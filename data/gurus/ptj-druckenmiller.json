@@ -1,5 +1,5 @@
 {
-  "_note": "폴 튜더 존스·스탠리 드러켄밀러 발언/공시 추적. 매일 06:47 KST 예약이 새 항목을 더하고, 07:30 모닝 브리핑이 읽는다. 확인 못 한 숫자는 쓰지 않는다.",
+  "_note": "투자자 다섯 명(폴 튜더 존스·스탠리 드러켄밀러·하워드 막스·레이 달리오·데이비드 테퍼) 발언/공시 추적. 파일 이름은 모닝 브리핑이 읽는 경로라 그대로 둔다. 매일 06:47 KST 예약이 새 항목을 더하고, 07:30 모닝 브리핑이 읽는다. 확인 못 한 숫자는 쓰지 않는다.",
   "_fields": {
     "date": "발언·공시가 실제로 나온 날 (기사 날짜가 아님)",
     "direct": "true = 본인 발언(인터뷰·연설 원문)이나 본인 공시, false = 기사가 옮긴 것만 확보",
@@ -8,13 +8,16 @@
     "points": "핵심 내용 4~6줄. 직접 인용은 따옴표, 기사 해석은 '보도:' 로 시작",
     "disputed": "매체끼리 엇갈리는 값",
     "stances": "견해 흐름표. 소식(seen) 하나에서 자산마다 한 줄. view = long·short·neutral·position(공시상 보유, 전망 아님). horizon = near(몇 주~몇 달, 판정함)·yearend(연말에 판정)·long(구조적 견해, 변화만 보임). check.key 는 data/market/*.json 의 indices 키, check.from 은 견줄 기준 스냅샷 날짜",
-    "filings": "13F 분기별 변화 요약. 기사 보도 기준이며 원본 표와 대조 여부를 verified 로 적는다"
+    "filings": "13F 분기별 변화 요약. verified=true 는 원본 정보표(Form13FInfoTable.xml)를 직전 분기와 직접 견준 것, false 는 기사 보도 기준",
+    "who": "druckenmiller · tudor_jones · marks · dalio · tepper (people 에 이름·회사·13F CIK)"
   },
-  "baseline_date": "2026-11-26",
+  "baseline_date": "2026-11-29",
   "next_13f_due": "2027-02-16 전후 (2026Q4분, 분기 말 뒤 45일) — 정확한 제출일은 EDGAR 에서 확인",
   "sources_to_check": [
     "CNBC·Bloomberg·FT·WSJ·Reuters 인터뷰/기사, 한국어 기사",
-    "SEC EDGAR 13F — Duquesne Family Office (CIK 1536411), Tudor Investment Corp (CIK 923093)",
+    "SEC EDGAR 13F — Duquesne Family Office (CIK 1536411), Tudor Investment Corp (CIK 923093), Appaloosa LP (CIK 1656456)",
+    "하워드 막스 메모 — https://www.oaktreecapital.com/insights/memos",
+    "레이 달리오 본인 X·링크드인 글, 팟캐스트·인터뷰",
     "유튜브·팟캐스트·컨퍼런스 출연 영상",
     "본인 기고문·SNS 계정이 확인되면 그것"
   ],
@@ -142,6 +145,92 @@
         }
       ],
       "disputed": "주식 수·옵션 수량은 코인 매체 보도 기준 — 원본 표와 아직 대조하지 못함"
+    },
+    {
+      "id": "marks-2026-11-11-memo",
+      "who": "marks",
+      "date": "2026-11-11",
+      "kind": "메모",
+      "direct": true,
+      "venue": "오크트리 메모 「A Layman Thinks About AI」",
+      "headline": "AI 가격이 맞는지는 「믿음의 문제」 — 대출자는 각별히 경계하라, 마비가 아니라 겸손한 행동",
+      "points": [
+        "\"answering this question is largely a matter of faith\" — AI 기업 가치가 적정한지 지금은 판단할 근거가 없다고 봄",
+        "\"we can’t judge the appropriateness of the prices being paid for stocks or the yields being offered on debt\" — 주가도, AI 관련 채권 금리도 적정성을 가늠할 수 없다",
+        "\"Lenders will have to be exceptionally vigilant regarding the creditworthiness of the borrowers they back\" — 데이터센터 건설 자금을 빌려주는 쪽에 경고. 데이터센터는 \"aren’t a 'layup'\"",
+        "\"the demand for debt from rate-insensitive hyperscalers willing to pay whatever it takes has the potential to elevate the interest rates the government must pay\" — 빅테크 차입이 국채 금리를 밀어올릴 수 있다",
+        "\"The sum of these trends has left the S&P 500 highly concentrated in a few AI and tech companies\" — 지수 쏠림 지적. 버핏을 들어 \"transformative technologies don’t necessarily reward investors\"",
+        "\"The right response isn’t paralysis but (a) calibrated humility regarding strategy selection, position sizing, and risk-taking and (b) a willingness to act in the presence of uncertainty\" — 방향 권고는 없고 태도만 말함"
+      ],
+      "full_text": "https://www.oaktreecapital.com/insights/memo/a-layman-thinks-about-ai",
+      "full_text_note": null,
+      "coverage": [
+        {
+          "name": "Business Insider / Yahoo Finance UK (11/13)",
+          "url": "https://uk.finance.yahoo.com/news/billionaire-investor-howard-marks-says-192939325.html"
+        }
+      ],
+      "disputed": null
+    },
+    {
+      "id": "dalio-2026-11-09-moneyrehab",
+      "who": "dalio",
+      "date": "2026-11-09",
+      "kind": "발언",
+      "direct": false,
+      "venue": "팟캐스트 Money Rehab (니콜 라핀) 인터뷰",
+      "headline": "미국 부채는 「동맥의 플라크」 — 금리가 오르거나 돈을 찍거나, 금 10~15%는 분산 수단",
+      "points": [
+        "\"We are very exposed to a heart attack\" · \"It's like plaque\" — 미국 부채를 심장마비 직전의 동맥에 비유",
+        "\"Either [interest rates] have to go up and constrict the demand...or the Federal Reserve has to come in and print money and buy all this debt, which is inflationary\" — 금리 상승이냐 돈 찍기(인플레이션)냐 둘 중 하나",
+        "\"You don't increase wealth by printing money. You just lessen the value of money\"",
+        "\"When there's too much debt, and there are big problems, gold is an effective diversifier\" — 보도: 시장 전망과 상관없이 자산의 10~15%를 금에",
+        "보도: 비트코인도 조금 갖고 있으나 금보다 적다(얼마인지는 밝히지 않음)",
+        "보도: 재정적자를 GDP의 3%로 줄여야 한다고 말함"
+      ],
+      "full_text": null,
+      "full_text_note": "Money Rehab 방송분 원본(영상·대본)을 찾지 못함. 인용은 IBTimes UK 기사에 실린 것",
+      "coverage": [
+        {
+          "name": "IBTimes UK (11/16, 인용 수록)",
+          "url": "https://www.ibtimes.co.uk/ray-dalio-warns-us-debt-financial-crisis-1832492"
+        },
+        {
+          "name": "investingLive (11/26)",
+          "url": "https://investinglive.com/commodities/ray-dalio-s-10-15-gold-call-resurfaces-as-bullion-tries-to-find-its-feet/"
+        }
+      ],
+      "disputed": "방송일은 investingLive 가 「11/9 무렵」이라고 적은 것뿐이고 IBTimes 는 날짜를 밝히지 않음. IBTimes 의 「현재 적자 약 6.5%」가 달리오의 숫자인지 기사 숫자인지 불분명해 뺐다. 같은 무렵 TokenPost(11/10)가 「12/11 임시예산 만료가 단기 국채금리를 올릴 수 있다」는 달리오 경고를 전했으나 출처를 밝히지 않아 기록하지 않음"
+    },
+    {
+      "id": "tepper-2026-11-16-13f",
+      "who": "tepper",
+      "date": "2026-11-16",
+      "kind": "13F",
+      "direct": true,
+      "venue": "Appaloosa LP 13F-HR (2026-09-30 기준)",
+      "headline": "마이크론 1위(17.6%)로 늘리고 AMD·브로드컴·애플 풋 정리 — 한국 ETF(EWY) 5.1% 유지",
+      "points": [
+        "원본 표: 24종목 약 75억6천만 달러(6월 말 27종목 약 77억3천만 달러)",
+        "원본 표: 상위 — 마이크론 17.6% · 아마존 14.7% · TSMC 9.5% · 스페이스X 7.4% · 우버 6.6% · 엔비디아 6.0% · iShares MSCI 한국 ETF(EWY) 5.1%",
+        "원본 표: 신규 오라클(약 1억7,200만 달러) · 어플라이드머티리얼즈 · 모딘. 전량 정리 AMD · 브로드컴 · 퀄컴 · 애플 풋옵션",
+        "원본 표: 주식 수 기준 스페이스X 22만5천 → 388만 주, 램리서치 +63%, 엔비디아 +31%, 마이크론 +28% / 알파벳 −46%",
+        "원본 표: EWY 242만5천 → 210만6천 주(약 −13%), 그래도 비중 5.1%",
+        "9/30 기준이라 10~11월 반도체 급락 이후의 매매는 알 수 없음"
+      ],
+      "full_text": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/0001656456-26-000004-index.html",
+      "full_text_note": null,
+      "coverage": [
+        {
+          "name": "24/7 Wall St. (11/26)",
+          "url": "https://247wallst.com/investing/2026/11/26/tepper-trims-alphabet-by-46-and-dumps-broadcom-amd-while-backing-micron-and-oracle"
+        },
+        {
+          "name": "Motley Fool (11/25)",
+          "url": "https://fool.com/investing/2026/11/25/david-tepper-sold-all-of-his-amd-stock-his-biggest-position-is-micron"
+        }
+      ],
+      "disputed": "마이크론 비중: 원본 표 계산과 24/7 Wall St. 는 17.6%, Motley Fool 은 「약 17.5%」. 2026년 테퍼 본인 발언은 찾지 못함"
     }
   ],
   "stances": [
@@ -281,6 +370,102 @@
         "key": "dxy",
         "from": "2026-11-17"
       }
+    },
+    {
+      "who": "marks",
+      "date": "2026-11-11",
+      "source_id": "marks-2026-11-11-memo",
+      "asset": "AI 인프라 대출(신용)",
+      "view": "watch",
+      "horizon": "long",
+      "basis": "직접 발언",
+      "text": "대출자는 차입자 신용도를 각별히 경계해야 — 데이터센터는 쉬운 승부가 아니다"
+    },
+    {
+      "who": "marks",
+      "date": "2026-11-11",
+      "source_id": "marks-2026-11-11-memo",
+      "asset": "미국 주식(AI 쏠림)",
+      "view": "watch",
+      "horizon": "long",
+      "basis": "직접 발언",
+      "text": "가격 적정성은 「믿음의 문제」, S&P 500 이 소수 AI·기술주에 쏠림 — 방향 권고는 없음",
+      "check": {
+        "key": "sp500",
+        "from": "2026-11-11"
+      }
+    },
+    {
+      "who": "marks",
+      "date": "2026-11-11",
+      "source_id": "marks-2026-11-11-memo",
+      "asset": "미국 국채",
+      "view": "watch",
+      "horizon": "long",
+      "basis": "직접 발언",
+      "text": "금리에 둔감한 빅테크의 차입 수요가 국채 금리를 끌어올릴 수 있다",
+      "check": {
+        "key": "ust10y",
+        "from": "2026-11-11",
+        "higher_is": "short"
+      }
+    },
+    {
+      "who": "dalio",
+      "date": "2026-11-09",
+      "source_id": "dalio-2026-11-09-moneyrehab",
+      "asset": "금",
+      "view": "long",
+      "horizon": "long",
+      "basis": "보도",
+      "text": "부채가 많을 때 금은 효과적인 분산 수단 — 자산의 10~15%",
+      "check": {
+        "key": "gold",
+        "from": "2026-11-09"
+      }
+    },
+    {
+      "who": "dalio",
+      "date": "2026-11-09",
+      "source_id": "dalio-2026-11-09-moneyrehab",
+      "asset": "미국 국채",
+      "view": "watch",
+      "horizon": "long",
+      "basis": "보도",
+      "text": "금리가 올라 수요를 누르거나 연준이 돈을 찍어 국채를 사야(인플레이션) 한다",
+      "check": {
+        "key": "ust10y",
+        "from": "2026-11-09",
+        "higher_is": "short"
+      }
+    },
+    {
+      "who": "tepper",
+      "date": "2026-11-16",
+      "source_id": "tepper-2026-11-16-13f",
+      "asset": "메모리·반도체",
+      "view": "position",
+      "horizon": "long",
+      "basis": "13F (9/30 기준)",
+      "text": "마이크론 1위 17.6%·램리서치·엔비디아 확대, AMD·브로드컴·퀄컴 정리",
+      "check": {
+        "key": "sox",
+        "from": "2026-09-30"
+      }
+    },
+    {
+      "who": "tepper",
+      "date": "2026-11-16",
+      "source_id": "tepper-2026-11-16-13f",
+      "asset": "한국 주식",
+      "view": "position",
+      "horizon": "long",
+      "basis": "13F (9/30 기준)",
+      "text": "iShares MSCI 한국 ETF(EWY) 비중 5.1% — 주식 수는 약 13% 줄임",
+      "check": {
+        "key": "kospi",
+        "from": "2026-09-30"
+      }
     }
   ],
   "filings": [
@@ -333,6 +518,69 @@
           "비트코인 관련 약 230억 달러 포트폴리오의 1% 미만"
         ]
       ]
+    },
+    {
+      "who": "tepper",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/0001656456-26-000004-index.html",
+      "verified": true,
+      "rows": [
+        [
+          "1위",
+          "마이크론 (17.6%)"
+        ],
+        [
+          "신규",
+          "오라클 (약 1억7,200만 달러) · 어플라이드머티리얼즈 · 모딘"
+        ],
+        [
+          "전량 매도",
+          "AMD · 브로드컴 · 퀄컴 · 애플 풋옵션"
+        ],
+        [
+          "확대",
+          "스페이스X (22만5천 → 388만 주) · 램리서치 +63% · 엔비디아 +31%"
+        ],
+        [
+          "축소",
+          "알파벳 −46% · 한국 ETF(EWY) −13% (비중 5.1%)"
+        ]
+      ]
     }
-  ]
+  ],
+  "people": {
+    "druckenmiller": {
+      "name": "스탠리 드러켄밀러",
+      "short": "드러켄밀러",
+      "firm": "Duquesne Family Office",
+      "edgar_cik": "1536411"
+    },
+    "tudor_jones": {
+      "name": "폴 튜더 존스",
+      "short": "튜더 존스",
+      "firm": "Tudor Investment",
+      "edgar_cik": "923093"
+    },
+    "marks": {
+      "name": "하워드 막스",
+      "short": "막스",
+      "firm": "Oaktree Capital (공동창업자)",
+      "edgar_cik": null,
+      "note": "오크트리 13F 는 2026Q3 부터 13F-NT(다른 운용사가 대신 보고) — 막스 본인 판단으로 보지 않는다. 메모 원문 oaktreecapital.com/insights/memos"
+    },
+    "dalio": {
+      "name": "레이 달리오",
+      "short": "달리오",
+      "firm": "Bridgewater 창업자 (운용에서 물러남)",
+      "edgar_cik": null,
+      "note": "브리지워터 13F(CIK 1350694)는 달리오가 운용하지 않으므로 그의 견해로 기록하지 않는다. 본인 X·링크드인 글과 인터뷰를 본다"
+    },
+    "tepper": {
+      "name": "데이비드 테퍼",
+      "short": "테퍼",
+      "firm": "Appaloosa",
+      "edgar_cik": "1656456"
+    }
+  }
 }
