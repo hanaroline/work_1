@@ -873,21 +873,27 @@ def sec_deep(C):
     if not isinstance(dp, dict) or not dp.get("title_ko"):
         return None
     N.used.add("deep")
-    if CORE[0] and dp.get("full_only"):
-        return None   # 전체판 전용 특별판 — 핵심판에서는 뺀다
+    # 핵심판에도 특별판을 **블록·표까지 전부** 싣는다(2026-11-27 사용자 지시
+    # 「앞으로 핵심본에도 특별판 블록 전부 넣어줘」). 예전에 핵심판을 줄이던
+    # full_only · core_all · core_blocks2 · table2_full_only 는 이제 읽지 않는다 —
+    # 옛 서술 파일에 남아 있어도 무시된다.
     blocks = [lede(dp.get("lede_ko", ""), dp.get("lede_en", ""))]
     for row in dp.get("blocks", []):
         blocks.append(card(row.get("q_ko", ""), row.get("q_en", ""),
                            row.get("a_ko", ""), row.get("a_en", "")))
-    if CORE[0] and not dp.get("core_all"):
-        # core_all: 특별판처럼 꼭지를 전부 핵심판에도 싣기로 한 날만 켠다.
-        # 핵심본에서도 **그날의 이슈와 실적은 남긴다.** 요약이 「무엇이 움직였나」만
-        # 말하고 「그래서 이것이 무슨 뜻인가」를 말하지 않으면, 받아 보는 쪽이 다시
-        # 물어야 한다. 카드는 넷까지, 딸린 표는 접어 두지 않고 그대로 싣는다.
-        blocks = blocks[:5]
     body = blocks[0] + '\n<div class="soft-grid">\n' + "\n".join(blocks[1:]) + '\n</div>'
     if dp.get("table"):
         body += "\n" + dp["table"]
+    # 제2부(선택) — 같은 특별판 안에서 표 뒤에 이어지는 두 번째 주제.
+    # 카드가 표보다 앞서 버리지 않도록 lede2 · blocks2 · table2 를 따로 받는다.
+    b2 = dp.get("blocks2") or []
+    if b2:
+        cards2 = [card(r.get("q_ko", ""), r.get("q_en", ""), r.get("a_ko", ""), r.get("a_en", ""))
+                  for r in b2]
+        body += ("\n" + lede(dp.get("lede2_ko", ""), dp.get("lede2_en", ""))
+                 + '\n<div class="soft-grid">\n' + "\n".join(cards2) + '\n</div>')
+        if dp.get("table2"):
+            body += "\n" + dp["table2"]
     return (dp["title_ko"], dp.get("title_en", dp["title_ko"]), body)
 
 
@@ -1294,6 +1300,9 @@ def _kr_snapshot_core(C, kr_idx, breadth):
 
     `kr_idx`&middot;`breadth` 는 전체 판이 쓰는 두 표다 &mdash; 받아만 두고 쓰지
     않는다. 인자로 받는 것은 **부르는 쪽이 둘 다 만들었다는 것을 드러내기 위해서**다.
+
+    「295 / 594」의 빗금 양옆은 좁은 띄어쓰기(&thinsp;)다 &mdash; 보통 띄어쓰기로는
+    11/25 핵심본이 940px 에서 1px 넘쳤다(칸 넓이 합 430 &gt; 429).
     """
     KS, KQ, ksb, kqb = C["KS"], C["KQ"], C["ksb"], C["kqb"]
     rows = [
@@ -1306,8 +1315,8 @@ def _kr_snapshot_core(C, kr_idx, breadth):
         _brow("상승 / 하락 종목", "Advancing / declining",
               "지수 방향과 어긋나면 대형주 몇 개가 지수를 움직인 것입니다",
               "If it disagrees with the index, a few heavyweights moved it",
-              n(ksb.get("advancing"), 0) + " / " + n(ksb.get("declining"), 0),
-              n(kqb.get("advancing"), 0) + " / " + n(kqb.get("declining"), 0)),
+              n(ksb.get("advancing"), 0) + "&thinsp;/&thinsp;" + n(ksb.get("declining"), 0),
+              n(kqb.get("advancing"), 0) + "&thinsp;/&thinsp;" + n(kqb.get("declining"), 0)),
         _brow("오른 종목 비율", "Share advancing", "열 종목 가운데 몇 개가 올랐는지",
               "How many in ten rose",
               "열에 " + n(C["adv_per_ten"], 0), "열에 " + n(C["adv_per_ten_q"], 0)),
@@ -1316,8 +1325,8 @@ def _kr_snapshot_core(C, kr_idx, breadth):
               "(close &minus; low) / (high &minus; low)",
               n(C["pos52_ks"], 1) + "%", n(C["pos52_kq"], 1) + "%"),
         _brow("상한 / 하한", "Limit up / down", "&nbsp;", "&nbsp;",
-              n(ksb.get("limit_up"), 0) + " / " + n(ksb.get("limit_down"), 0),
-              n(kqb.get("limit_up"), 0) + " / " + n(kqb.get("limit_down"), 0)),
+              n(ksb.get("limit_up"), 0) + "&thinsp;/&thinsp;" + n(ksb.get("limit_down"), 0),
+              n(kqb.get("limit_up"), 0) + "&thinsp;/&thinsp;" + n(kqb.get("limit_down"), 0)),
     ]
     head = [TH("항목", "Measure", "wrap"), TH("읽는 법", "How to read it", "note wrap"),
             TH("코스피", "KOSPI", "n"), TH("코스닥", "KOSDAQ", "n"),

@@ -1,11 +1,11 @@
-세션을 지닌 채 API 부르기 2026-11-17 09:49:18 KST
+세션을 지닌 채 API 부르기 2026-11-29 11:59:12 KST
 
 ### 증시자금동향
-    페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 133875 bytes
+    페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102980 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/market/trendDeposit?startIdx=0&pageSize=20
-        HTTP 200 · 11587 bytes · JSON!
-        앞머리: {"content":[{"bizdate":"20261113","customerDeposit":"874444","customerDepositDiff":"-47903","customerDepositDiffAbs":"47903","creditLoan":"256058","creditLoanDiff":"2266","creditLoanDiffAbs":"2266","b
+        HTTP 200 · 11591 bytes · JSON!
+        앞머리: {"content":[{"bizdate":"20261125","customerDeposit":"835107","customerDepositDiff":"14610","customerDepositDiffAbs":"14610","creditLoan":"249995","creditLoanDiff":"-4596","creditLoanDiffAbs":"4596","b
         남김: data/market/raw/session_trendDeposit.json
     API https://stock.naver.com/api/domestic/market/trendDeposit/chart?startDate=20260801&endDate=20260911
         HTTP 200 · 22502 bytes · JSON!
@@ -13,57 +13,57 @@
         남김: data/market/raw/session_chart.json
 
 ### 증시 기사
-    페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 124632 bytes
+    페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89756 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8835 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"008","officeHname":"머니투데이","articleId":"0005442119","title":"\"5천피 무너지나\" 장중 4천피 찍고 '철렁'...개미·외인 던진다","datetime":"2026-11-17 09:22:32","type":"1","subcontent":"코스피가 하락 출발해 50
+        HTTP 200 · 8750 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"018","officeHname":"이데일리","articleId":"0006417035","title":"\"60세 은퇴 공식 깨진다\"…'65세 정년' 입법 초읽기","datetime":"2026-11-29 11:52:16","type":"1","subcontent":"법정 정년을 오는 2037년까지 만 6
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8835 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"008","officeHname":"머니투데이","articleId":"0005442119","title":"\"5천피 무너지나\" 장중 4천피 찍고 '철렁'...개미·외인 던진다","datetime":"2026-11-17 09:22:32","type":"1","subcontent":"코스피가 하락 출발해 50
+        HTTP 200 · 8750 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"018","officeHname":"이데일리","articleId":"0006417035","title":"\"60세 은퇴 공식 깨진다\"…'65세 정년' 입법 초읽기","datetime":"2026-11-29 11:52:16","type":"1","subcontent":"법정 정년을 오는 2037년까지 만 6
         남김: data/market/raw/session_list.json
 
 ### 시장지표
-    페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 132260 bytes
+    페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99590 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26535 bytes · JSON!
+        HTTP 200 · 26546 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
-        HTTP 200 · 2410 bytes · JSON!
+        HTTP 200 · 2415 bytes · JSON!
         앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5020 bytes · JSON!
+        HTTP 200 · 5052 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
-        HTTP 200 · 7372 bytes · JSON!
+        HTTP 200 · 7378 bytes · JSON!
         앞머리: [{"categoryType":"bond","stockExchangeType":null,"reutersCode":"US10YT=RR","symbolCode":null,"name":"미국 국채 10년","fullName":null,"nameEng":null,"itemLogoUrl":null,"itemLogoPngUrl":null,"delayTime":0,"d
         남김: data/market/raw/session_bond.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dminte
-        HTTP 400 · 256 bytes · JSON!
-        앞머리: {"detailCode":"invalid_enum_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid enum value. Expected 'bond' | 'domesticInterest' | 'exchange' | 'exchangeWorld' | 'part1' | 'part2
+        HTTP 400 · 269 bytes · JSON!
+        앞머리: {"detailCode":"invalid_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid option: expected one of \\\"bond\\\"|\\\"domesticInterest\\\"|\\\"exchange\\\"|\\\"exchangeWorld\\\"|\\
         남김: data/market/raw/session_dminte.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dmInte
-        HTTP 400 · 256 bytes · JSON!
-        앞머리: {"detailCode":"invalid_enum_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid enum value. Expected 'bond' | 'domesticInterest' | 'exchange' | 'exchangeWorld' | 'part1' | 'part2
+        HTTP 400 · 269 bytes · JSON!
+        앞머리: {"detailCode":"invalid_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid option: expected one of \\\"bond\\\"|\\\"domesticInterest\\\"|\\\"exchange\\\"|\\\"exchangeWorld\\\"|\\
         남김: data/market/raw/session_dmInte.json
     API https://stock.naver.com/api/securityService/marketindex/majors/domesticInte
-        HTTP 400 · 262 bytes · JSON!
-        앞머리: {"detailCode":"invalid_enum_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid enum value. Expected 'bond' | 'domesticInterest' | 'exchange' | 'exchangeWorld' | 'part1' | 'part2
+        HTTP 400 · 269 bytes · JSON!
+        앞머리: {"detailCode":"invalid_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid option: expected one of \\\"bond\\\"|\\\"domesticInterest\\\"|\\\"exchange\\\"|\\\"exchangeWorld\\\"|\\
         남김: data/market/raw/session_domesticInte.json
     API https://stock.naver.com/api/securityService/marketindex/majors/domesticInterestRate
-        HTTP 400 · 270 bytes · JSON!
-        앞머리: {"detailCode":"invalid_enum_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid enum value. Expected 'bond' | 'domesticInterest' | 'exchange' | 'exchangeWorld' | 'part1' | 'part2
+        HTTP 400 · 269 bytes · JSON!
+        앞머리: {"detailCode":"invalid_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid option: expected one of \\\"bond\\\"|\\\"domesticInterest\\\"|\\\"exchange\\\"|\\\"exchangeWorld\\\"|\\
         남김: data/market/raw/session_domesticInterestRate.json
     API https://stock.naver.com/api/securityService/marketindex/majors/krRate
-        HTTP 400 · 256 bytes · JSON!
-        앞머리: {"detailCode":"invalid_enum_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid enum value. Expected 'bond' | 'domesticInterest' | 'exchange' | 'exchangeWorld' | 'part1' | 'part2
+        HTTP 400 · 269 bytes · JSON!
+        앞머리: {"detailCode":"invalid_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid option: expected one of \\\"bond\\\"|\\\"domesticInterest\\\"|\\\"exchange\\\"|\\\"exchangeWorld\\\"|\\
         남김: data/market/raw/session_krRate.json
     API https://stock.naver.com/api/securityService/marketindex/majors/marketRate
-        HTTP 400 · 260 bytes · JSON!
-        앞머리: {"detailCode":"invalid_enum_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid enum value. Expected 'bond' | 'domesticInterest' | 'exchange' | 'exchangeWorld' | 'part1' | 'part2
+        HTTP 400 · 269 bytes · JSON!
+        앞머리: {"detailCode":"invalid_value","message":"{\"formErrors\":[],\"fieldErrors\":{\"type\":[\"Invalid option: expected one of \\\"bond\\\"|\\\"domesticInterest\\\"|\\\"exchange\\\"|\\\"exchangeWorld\\\"|\\
         남김: data/market/raw/session_marketRate.json
