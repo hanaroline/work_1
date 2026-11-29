@@ -1,11 +1,11 @@
-세션을 지닌 채 API 부르기 2026-11-27 02:39:07 KST
+세션을 지닌 채 API 부르기 2026-11-29 11:59:12 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102980 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/market/trendDeposit?startIdx=0&pageSize=20
         HTTP 200 · 11591 bytes · JSON!
-        앞머리: {"content":[{"bizdate":"20261124","customerDeposit":"820497","customerDepositDiff":"-32865","customerDepositDiffAbs":"32865","creditLoan":"254591","creditLoanDiff":"-750","creditLoanDiffAbs":"750","be
+        앞머리: {"content":[{"bizdate":"20261125","customerDeposit":"835107","customerDepositDiff":"14610","customerDepositDiffAbs":"14610","creditLoan":"249995","creditLoanDiff":"-4596","creditLoanDiffAbs":"4596","b
         남김: data/market/raw/session_trendDeposit.json
     API https://stock.naver.com/api/domestic/market/trendDeposit/chart?startDate=20260801&endDate=20260911
         HTTP 200 · 22502 bytes · JSON!
@@ -16,31 +16,31 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89756 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8822 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"023","officeHname":"조선일보","articleId":"0004011995","title":"“한국 반도체 기업, 이익 변동성 줄이고 주주 환원 늘려야”","datetime":"2026-11-27 00:33:26","type":"1","subcontent":"M&G인베스트먼트 亞주식 매니저 “수년
+        HTTP 200 · 8750 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"018","officeHname":"이데일리","articleId":"0006417035","title":"\"60세 은퇴 공식 깨진다\"…'65세 정년' 입법 초읽기","datetime":"2026-11-29 11:52:16","type":"1","subcontent":"법정 정년을 오는 2037년까지 만 6
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8822 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"023","officeHname":"조선일보","articleId":"0004011995","title":"“한국 반도체 기업, 이익 변동성 줄이고 주주 환원 늘려야”","datetime":"2026-11-27 00:33:26","type":"1","subcontent":"M&G인베스트먼트 亞주식 매니저 “수년
+        HTTP 200 · 8750 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"018","officeHname":"이데일리","articleId":"0006417035","title":"\"60세 은퇴 공식 깨진다\"…'65세 정년' 입법 초읽기","datetime":"2026-11-29 11:52:16","type":"1","subcontent":"법정 정년을 오는 2037년까지 만 6
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99590 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26527 bytes · JSON!
+        HTTP 200 · 26546 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
-        HTTP 200 · 2414 bytes · JSON!
+        HTTP 200 · 2415 bytes · JSON!
         앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5046 bytes · JSON!
+        HTTP 200 · 5052 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
-        HTTP 200 · 7379 bytes · JSON!
+        HTTP 200 · 7378 bytes · JSON!
         앞머리: [{"categoryType":"bond","stockExchangeType":null,"reutersCode":"US10YT=RR","symbolCode":null,"name":"미국 국채 10년","fullName":null,"nameEng":null,"itemLogoUrl":null,"itemLogoPngUrl":null,"delayTime":0,"d
         남김: data/market/raw/session_bond.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dminte
