@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-11-28 08:46 KST",
- "builtAtUtc": "2026-11-27T23:46:03Z",
+ "builtAt": "2026-11-29 16:14 KST",
+ "builtAtUtc": "2026-11-29T07:14:53Z",
  "window": {
-  "from": "2026-10-13",
-  "to": "2028-04-10"
+  "from": "2026-10-15",
+  "to": "2028-04-12"
  },
  "note": "증시 일정 캘린더. confirmed 는 official(공식 확인) · websearch(검색 교차 확인) · tentative(기관이 잠정으로 공표) · estimate(제공사 추정 구간) · rule(규칙으로 만든 날짜) 다. 확정이 아닌 것은 화면에서 배지로 구분한다.",
  "confirmed_legend": {
@@ -22,19 +22,19 @@
  },
  "counts": {
   "policy": 60,
-  "indicator": 167,
+  "indicator": 165,
   "earnings": 266,
   "conference": 9,
   "supply": 36,
   "holiday": 89,
   "other": 2,
-  "total": 629,
+  "total": 627,
   "confirmed": {
-   "official": 404,
+   "official": 403,
    "websearch": 12,
    "tentative": 0,
    "estimate": 0,
-   "rule": 213
+   "rule": 212
   }
  },
  "sources": {
@@ -97,20 +97,20 @@
    "series_days": 400
   },
   "fed_implied": {
-   "contract_price": 95.855,
-   "implied_rate_pct": 4.145,
+   "contract_price": 96.1225,
+   "implied_rate_pct": 3.8775,
    "quote_date": "2026-11-27",
    "note": "해당 결제월의 평균 연방기금금리 기대치. policy_rate_us.effr 와 견주십시오 — 단기 국채와 견주면 안 됩니다(국채는 정책금리 위에서 거래되는 게 보통)",
    "source": "CBOT 30일 연방기금 금리선물 (ZQ=F)",
    "effr_pct": 3.88,
-   "vs_effr_bp": 26,
+   "vs_effr_bp": 0,
    "perf": {
-    "w1": 26.9,
-    "m1": 26.0,
-    "m3": 51.1,
-    "m6": 52.0,
-    "y1": 26.9,
-    "ytd": 42.4,
+    "w1": 0.0,
+    "m1": -1.0,
+    "m3": 25.1,
+    "m6": 25.1,
+    "y1": 0.0,
+    "ytd": 15.4,
     "unit": "bp",
     "basis": "내재금리(100 − 가격) 기준. 선물 가격 등락률에서 되짚었다"
    }
@@ -196,7 +196,7 @@
     }
    }
   },
-  "asof_kst": "2026-11-28 07:42:54"
+  "asof_kst": "2026-11-29 11:57:49"
  },
  "holidays": [
   {
@@ -3087,7 +3087,7 @@
    "source_en": "Federal Reserve — FOMC meeting calendars",
    "minutes_rule_en": "Minutes three weeks after the meeting, 14:00 local",
    "meetings_per_year": 8,
-   "fetched_at": "2026-11-27"
+   "fetched_at": "2026-11-29"
   },
   {
    "key": "bok",
@@ -3126,7 +3126,7 @@
    "source_en": "ECB — Meetings of the Governing Council and the General Council",
    "projections_note_en": "ECB staff macroeconomic projections accompany the March, June, September and December meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-11-27"
+   "fetched_at": "2026-11-29"
   },
   {
    "key": "boj",
@@ -3144,7 +3144,7 @@
    "source_en": "Bank of Japan — Monetary Policy Meetings",
    "projections_note_en": "The quarterly Outlook Report accompanies the January, April, July and October meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-11-27"
+   "fetched_at": "2026-11-29"
   },
   {
    "key": "boe",
@@ -3162,7 +3162,7 @@
    "source_en": "Bank of England — Upcoming MPC dates",
    "projections_note_en": "A Monetary Policy Report and press conference accompany the February, April (May), July (August) and November meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-11-27"
+   "fetched_at": "2026-11-29"
   },
   {
    "key": "pboc",
@@ -3566,81 +3566,6 @@
   }
  ],
  "events": [
-  {
-   "id": "indicator-us-cpi-2026-10-14",
-   "date": "2026-10-14",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "미국 소비자물가지수 (CPI)",
-   "title_en": "US Consumer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
-   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2026-10-14 21:30",
-   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "official",
-   "tags": [
-    "indicator",
-    "us-cpi"
-   ]
-  },
-  {
-   "id": "indicator-beige-book-2026-10-14",
-   "date": "2026-10-14",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "연준 베이지북",
-   "title_en": "Federal Reserve Beige Book",
-   "org": "美 연방준비제도",
-   "org_en": "Federal Reserve",
-   "detail_ko": "10/28 FOMC 를 앞둔 지역 경기 서술",
-   "detail_en": "Regional economic conditions ahead of the 2026-10-28 FOMC",
-   "time_local": "14:00",
-   "tz": "America/New_York",
-   "time_kst": "2026-10-15 03:00",
-   "url": "https://www.federalreserve.gov/monetarypolicy/beige-book-default.htm",
-   "source": "Federal Reserve",
-   "source_en": "Federal Reserve",
-   "confirmed": "rule",
-   "tags": [
-    "fed",
-    "beige-book"
-   ]
-  },
-  {
-   "id": "indicator-kr-employment-2026-10-14",
-   "date": "2026-10-14",
-   "end_date": null,
-   "country": "kr",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "한국 고용동향",
-   "title_en": "Korea Employment Trends",
-   "org": "통계청",
-   "org_en": "Statistics Korea",
-   "detail_ko": "통상 매월 중순 08:00",
-   "detail_en": "Usually mid-month, 08:00",
-   "time_local": "08:00",
-   "tz": "Asia/Seoul",
-   "time_kst": "2026-10-14 08:00",
-   "url": "https://kostat.go.kr/board.es?mid=a10301020600&bid=210",
-   "source": "통계청",
-   "source_en": "Statistics Korea",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "kr-employment"
-   ]
-  },
   {
    "id": "indicator-us-ppi-2026-10-15",
    "date": "2026-10-15",
@@ -9984,6 +9909,31 @@
     "earnings",
     "us",
     "MRSH"
+   ]
+  },
+  {
+   "id": "indicator-us-claims-2027-01-28",
+   "date": "2027-01-28",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 신규 실업수당 청구건수 (주간)",
+   "title_en": "US Initial Jobless Claims",
+   "org": "美 노동부 (DOL)",
+   "org_en": "Department of Labor",
+   "detail_ko": "매주 목요일 08:30 ET",
+   "detail_en": "Every Thursday, 08:30 ET",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-01-28 22:30",
+   "url": "https://www.dol.gov/ui/data.pdf",
+   "source": "美 노동부 (DOL)",
+   "source_en": "Department of Labor",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "us-claims"
    ]
   },
   {
