@@ -279,7 +279,16 @@ def shelves_all() -> list:
     return SHELVES + extra
 EVENT_KINDS = ["설명회", "교육", "상품 출시", "기타"]
 # 관리자가 언제든 끌 수 있는 새 기능. 끄면 화면은 이 기능을 넣기 전 모습으로 돌아가고, 써 둔 자료는 지우지 않고 그대로 둔다.
-FEATURES = {"notice": "📢 공지 게시판", "lib": "📁 상품·판매 자료실", "cal": "📅 일정 공유"}
+FEATURES = {"notice": "📢 공지 게시판", "lib": "📁 상품·판매 자료실", "cal": "📅 일정 공유", "gurus": "🧭 투자 대가 노트"}
+
+# 투자 대가 노트 — 저장소의 데이터 가지(gurus-data)에 매일 올라오는 완성 화면을 받아 로그인한 직원에게만 보여 준다.
+# 다시 배포하지 않아도 새 판이 보이게, 여기서는 받아서 잠깐(GURUS_TTL) 들고 있기만 한다.
+GURUS_URL = os.environ.get("INSIGHT_GURUS_URL",
+                           "https://raw.githubusercontent.com/hanaroline/work_1/gurus-data/data/gurus/page.html")
+GURUS_TTL = 600
+GURUS_MAX = 3 * 1048576
+_gurus_cache: dict = {"at": 0.0, "body": b""}
+
 
 
 def features() -> dict:
@@ -294,6 +303,24 @@ def features() -> dict:
 def need_feature(k: str):
     if not features()[k]:
         raise HTTPError_(403, f"관리자가 「{FEATURES[k]}」 기능을 꺼 두었습니다")
+
+
+def gurus_fetch() -> tuple[bytes, bool]:
+    """(화면, 직전 판인가). 받은 지 GURUS_TTL 안이면 다시 받지 않는다. 못 받으면 직전 판, 그것도 없으면 빈 값."""
+    c = _gurus_cache
+    if c["body"] and time.time() - c["at"] < GURUS_TTL:
+        return c["body"], False
+    try:
+        req = urllib.request.Request(GURUS_URL, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=8, context=ssl.create_default_context()) as r:
+            body = r.read(GURUS_MAX + 1)
+        if len(body) > GURUS_MAX or not body.lstrip()[:15].lower().startswith(b"<!doctype html"):
+            raise ValueError(f"화면 모양이 아님({len(body)} bytes)")
+        c["body"], c["at"] = body, time.time()
+        return body, False
+    except Exception as e:
+        print(f"[투자 대가] 받지 못함: {type(e).__name__}: {e}", file=sys.stderr)
+        return c["body"], bool(c["body"])
 
 
 def _pg_schema() -> list[str]:
@@ -2507,6 +2534,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if method == "GET" and path in STATIC_FILES:
                 return self.static(*STATIC_FILES[path])
+            if method == "GET" and path == "/gurus":
+                return self.gurus_page()
             if not path.startswith("/api/"):
                 raise HTTPError_(404, "없는 주소입니다")
             if method != "GET":
@@ -2555,6 +2584,44 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+    def gurus_page(self):
+        """투자 대가 노트. 로그인한 직원만 — 아니면 첫 화면(로그인)으로 돌려보낸다."""
+        u = self.current_user()
+        if not u or not features()["gurus"]:
+            self.send_response(302)
+            self.send_header("Location", "/")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        body, stale = gurus_fetch()
+        if not body:
+            msg = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+                   "<title>투자 대가 노트</title><body style='font:16px sans-serif;padding:24px'>"
+                   "<p>투자 대가 노트를 지금 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.</p>"
+                   "<p><a href='/'>← 처음 화면으로</a></p>").encode()
+            code = 503
+        else:
+            note = "<span style='opacity:.75'> · 원본을 새로 받지 못해 직전 판을 보여 줍니다</span>" if stale else ""
+            bar = ("<div style='position:sticky;top:0;z-index:9;background:var(--sheet,#fff);border-bottom:1px solid var(--rule,#ddd);"
+                   "padding:10px max(16px,env(safe-area-inset-left,0px));font-size:15px'>"
+                   f"<a href='/' style='font-weight:600'>← {html.escape(APP_NAME)}</a>{note}</div>").encode()
+            msg = re.sub(rb"(<body[^>]*>)", lambda m: m.group(1) + bar, body, count=1)
+            code = 200
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; "
+                         "font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; "
+                         "form-action 'none'")
+        self._sec_headers()
+        if self._renew_cookie:
+            self.send_header("Set-Cookie", self._renew_cookie)
+        self.send_header("Content-Length", str(len(msg)))
+        self.end_headers()
+        self.wfile.write(msg)
 
     # ── 인증 ──
     def api_version(self, qs):
