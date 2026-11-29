@@ -138,6 +138,18 @@ Claude 계정은 필요 없습니다.
 | `INSIGHT_INVITE_HOURS` | `72` | 초대·비번 재설정 코드 유효 시간 |
 | `INSIGHT_COOKIE_SECURE=1` | | HTTPS 리버스 프록시 뒤에서 돌릴 때 |
 | `INSIGHT_TRUST_PROXY=1` | | 프록시가 넘기는 `X-Forwarded-For`를 로그인 잠금에 씀 |
+| `INSIGHT_GURUS_URL` | `gurus-data` 가지의 `data/gurus/page.html` raw 주소 | 「🧭 투자 대가」 메뉴가 읽어 오는 화면 |
+
+## 🧭 투자 대가 메뉴
+
+첫 화면 빠른 단추 줄의 「🧭 투자 대가」는 `/gurus` 를 엽니다. 튜더 존스·드러켄밀러·막스·달리오·테퍼의
+발언·13F·견해 흐름을 모은 화면(`gurus.html`, `scripts/build_gurus_page.py` 가 지음)입니다.
+
+- 로그인한 사람만 볼 수 있습니다. 관리자 기능 설정의 「🧭 투자 대가 노트」를 끄면 단추가 숨고 `/gurus` 도 첫 화면으로 돌려보냅니다.
+- 서버는 이 화면을 **앱 안에 담지 않고** 데이터 가지 `gurus-data` 에서 읽어 옵니다(`INSIGHT_GURUS_URL`, 10분 캐시). 매일 예약이
+  `bash scripts/publish_gurus_data.sh` 로 그 가지를 갈아 끼우므로 **재배포 없이** 갱신됩니다.
+- 읽어 오지 못하면 마지막으로 받은 판을 「갱신 실패」 표시와 함께 보여 주고, 그마저 없으면 안내 화면(503)을 띄웁니다.
+- 받은 화면에는 위쪽에 「← 앱 이름」 띠를 붙이고, 외부 연결을 막는 CSP 를 겁니다.
 
 ## 새 화면(브리핑룸)과 이전 화면(클래식)
 

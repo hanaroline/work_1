@@ -369,7 +369,7 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
     <div class="installbar hidden" id="installBar"><img src="/icon-192.png" alt=""><div><b>바탕화면에 앱으로 설치</b>아이콘 한 번으로 바로 열립니다</div><button class="btn primary small" type="button" data-install>설치</button><button class="x" type="button" id="installBarX" aria-label="닫기">×</button></div>
     <div class="installbar hidden" id="pushBar"><img src="/icon-192.png" alt=""><div><b>새 글 알림 받기</b>새 글이 요약되면 휴대폰으로 알려 드립니다</div><button class="btn primary small" type="button" id="pushBarGo">켜기</button><button class="x" type="button" id="pushBarX" aria-label="닫기">×</button></div>
     <div class="intro"><b>읽고, 정리하고, 공유까지 AI가</b>기사·유튜브·캡처·PDF·글을 올리면 AI가 읽고 정리해 구성원 모두가 함께 봅니다.</div>
-    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button></div>
+    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button></div>
     <div class="pins" id="pins"></div><!--/quick-->
     <div class="kchips" id="fKind" role="group" aria-label="자료 종류">
       <button type="button" data-k="" aria-pressed="true">전체</button>
@@ -787,10 +787,10 @@ async function loadFeed(more = false) {
 $("#loadMore").onclick = () => loadFeed(true);
 
 // ── 새 기능 켜기·끄기(관리자가 끄면 기존 화면으로) ──
-const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유" };
+const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트" };
 const featOn = k => !state.features || state.features[k] !== false;
 function applyFeatures() {
-  $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal");
+  $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus");
   $(".quick").hidden = !Object.keys(FEAT).some(featOn);
   $("#pins").hidden = !featOn("notice");
   const nb = $('#fKind [data-k="notice"]'); if (nb) nb.hidden = !featOn("notice");
@@ -805,8 +805,8 @@ function featBox() {
     catch (e) { toast(e.message); featBox(); }
   };
   box.replaceChildren(...Object.entries(FEAT).map(([k, t]) => h("label", {}, h("input", { type: "checkbox", checked: featOn(k), onchange: e => save({ [k]: e.target.checked }) }), t)),
-    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정을 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false }); } }),
-      h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true }) })),
+    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false }); } }),
+      h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true }) })),
     h("div", { class: "hint2", text: "끄면 그 기능의 단추·창이 사라져 기존 화면으로 돌아갑니다. 써 둔 내용은 지우지 않으니 언제든 다시 켤 수 있습니다." }));
 }
 
@@ -1191,6 +1191,7 @@ async function openNotices() {
   } catch (e) { box.textContent = e.message; }
 }
 $("#qNotice").onclick = openNotices;
+$("#qGurus").onclick = () => { location.href = "/gurus"; };
 $("#nForm").onsubmit = async e => {
   e.preventDefault();
   const b = $("#nGo"); b.disabled = true;
