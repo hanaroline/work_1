@@ -323,6 +323,17 @@ def gurus_fetch() -> tuple[bytes, bool]:
         return c["body"], bool(c["body"])
 
 
+def gurus_version(body: bytes) -> str:
+    """판 표시값 — 발언 내용·13F 공시·건수만으로 만든다. 매일 바뀌는 시세(지금·변화·판정)와 점검 시각은 빼서,
+    새 발언이나 공시가 들어왔을 때만 값이 바뀐다(그때만 직원 화면에 NEW). 모양이 낯설면 화면 전체로."""
+    t = body.decode("utf-8", "replace")
+    parts = (re.findall(r'<td class="c-text"[^>]*>(.*?)</td>', t, re.S) + re.findall(r'<article class="filing"[^>]*>(.*?)</article>', t, re.S)
+             + re.findall(r'<article class="item" id="([^"]+)"', t))
+    m = re.search(r"발언·13F 공시 (\d+)건", t)
+    src = (m.group(1) if m else "") + "\n".join(parts) if parts else t
+    return hashlib.sha1(src.encode("utf-8")).hexdigest()[:12]
+
+
 def _pg_schema() -> list[str]:
     sql = re.sub(r"--[^\n]*", "", SCHEMA)
     sql = sql.replace("INTEGER PRIMARY KEY", "BIGSERIAL PRIMARY KEY").replace("INTEGER", "BIGINT")
@@ -2585,6 +2596,11 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def api_gurus_ver(self, qs):
+        self.need_user(); need_feature("gurus")
+        body, _ = gurus_fetch()
+        self.send_json(200, {"ver": gurus_version(body) if body else ""})
+
     def gurus_page(self):
         """투자 대가 노트. 로그인한 직원만 — 아니면 첫 화면(로그인)으로 돌려보낸다."""
         u = self.current_user()
@@ -3507,6 +3523,7 @@ class Handler(BaseHTTPRequestHandler):
 
 ROUTES = {
     ("GET", r"/api/me"): Handler.api_me,
+    ("GET", r"/api/gurus/ver"): Handler.api_gurus_ver,
     ("GET", r"/api/version"): Handler.api_version,
     ("POST", r"/api/login"): Handler.api_login,
     ("POST", r"/api/join"): Handler.api_join,

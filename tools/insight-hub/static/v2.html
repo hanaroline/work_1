@@ -275,7 +275,8 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
 .installbar .x{border:0;background:none;color:var(--faint);font-size:18px;cursor:pointer;padding:4px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:10px;font-size:13.5px;z-index:50;max-width:90vw}
 .quick{display:flex;gap:6px;margin:0 0 8px}
-.quick button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 4px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+.quick .new{position:absolute;top:-7px;right:-4px;background:#e5322d;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;line-height:1;padding:3px 6px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
+.quick button{position:relative;flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 4px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
 .pins{display:flex;flex-direction:column;gap:5px;margin:0 0 8px}
 .pins button{display:flex;align-items:center;gap:7px;text-align:left;border:1px solid var(--warn);background:var(--warn-bg);border-radius:12px;padding:8px 11px;font-size:14px;cursor:pointer;color:var(--ink)}
 .pins button b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
@@ -863,7 +864,7 @@ async function boot() {
   if (!r.user) { showAuth(); if (location.hash.startsWith("#join")) setTab(true); return; }
   state.me = r.user; state.cats = r.categories || [];
   state.shelves = r.shelves || []; state.eventKinds = r.event_kinds || [];
-  state.features = r.features || {}; applyFeatures();
+  state.features = r.features || {}; applyFeatures(); setTimeout(gurusCheck, 0);
   shelfFill($("#shelfIn"), "자료실에 넣지 않음", "");
   $("#shelfIn").onchange = () => { const s = $("#shelfIn"); if (s.value === SHELF_NEW) { const v = askShelf(); shelfFill(s, "자료실에 넣지 않음", v || ""); } };
   $("#evKind").replaceChildren(...state.eventKinds.map(v => h("option", { value: v, text: v })));
@@ -1556,7 +1557,22 @@ async function openNotices() {
   } catch (e) { box.textContent = e.message; }
 }
 $("#qNotice").onclick = openNotices;
-$("#qGurus").onclick = () => { location.href = "/gurus"; };
+// 투자 대가 NEW — 한 번도 안 눌렀거나, 마지막으로 본 뒤 새 발언·공시가 들어왔으면(판 값이 바뀌면) 빨간 NEW
+const GV_KEY = "gurusSeen";
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+let gurusVer = "";
+function gurusBadge(on) {
+  const b = $("#qGurus"); let n = b.querySelector(".new");
+  if (on && !n) b.append(h("span", { class: "new", text: "NEW" })); else if (!on && n) n.remove();
+}
+async function gurusCheck() {
+  if (!featOn("gurus") || !state.me) return;
+  const seen = lsGet(GV_KEY); gurusBadge(!seen);
+  try { gurusVer = (await api("/api/gurus/ver")).ver || ""; } catch { return; }
+  gurusBadge(!seen || (gurusVer && seen !== gurusVer && seen !== "1"));
+  if (seen === "1" && gurusVer) try { localStorage.setItem(GV_KEY, gurusVer); } catch {}
+}
+$("#qGurus").onclick = () => { try { localStorage.setItem(GV_KEY, gurusVer || "1"); } catch {} gurusBadge(false); location.href = "/gurus"; };
 $("#nForm").onsubmit = async e => {
   e.preventDefault();
   const b = $("#nGo"); b.disabled = true;
