@@ -967,6 +967,7 @@ function postCard(p, inDialog = false) {
   body.append(ai);
   if (busy) body.append(h("div", { class: "prog" }, h("i")));
 
+  const open0 = inDialog || openMore.has(p.id);
   const h3 = h("h3", { text: titleOf(p, s) });
   if (canEdit(p)) h3.append(h("button", { type: "button", class: "ttl-ed", title: "제목 고치기(올린 사람·관리자)", "aria-label": "제목 고치기", text: "✎",
     onclick: e => { e.stopPropagation(); h3.replaceWith(titleEditor(p, s, h3)); } }));
@@ -975,7 +976,8 @@ function postCard(p, inDialog = false) {
     const src = [p.source_site, p.source_published && p.source_published.slice(0, 10)].filter(Boolean).join(" · ");
     body.append(h("div", { class: "meta" }, h("span", { class: "chip cat", text: p.category || s.category || "기타" }),
       p.sentiment ? h("span", { class: "chip" + (p.sentiment === "긍정" ? " pos" : p.sentiment === "부정" ? " neg" : ""), text: "논조 " + p.sentiment }) : null,
-      src ? h("span", { text: src }) : null));
+      src ? h("span", { text: src }) : null,
+      open0 && (s.one_line || (s.key_points || []).length) ? copyBtn("요약 복사", () => sumText(p, s, false), "요약을") : null));
   }
 
   if (p.shelf && featOn("lib")) body.append(h("div", { class: "meta" }, h("span", { class: "chip cat", text: "📁 " + p.shelf })));
@@ -996,7 +998,6 @@ function postCard(p, inDialog = false) {
     if (kp.length) pd.append(h("ul", {}, kp.slice(0, open ? 99 : 3).map(k => h("li", {}, k.at ? h("span", { class: "at", text: k.at }) : null, k.point))));
     if (!s.one_line && !kp.length && s.readable === false) pd.append(h("p", { text: "자료에서 정리할 내용을 찾지 못했습니다." }));
     body.append(pd);
-    if (open && (s.one_line || kp.length)) body.append(h("div", { class: "cprow" }, copyBtn("요약 복사", () => sumText(p, s, false), "요약을")));
   }
   if (p.note) body.append(h("div", { class: "wm" }, h("b", { text: "WM 한마디 코멘트 · " + p.author }), p.note));
 
