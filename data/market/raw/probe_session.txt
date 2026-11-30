@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-11-30 11:45:08 KST
+세션을 지닌 채 API 부르기 2026-11-30 11:59:05 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102980 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89756 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8790 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004687598","title":"고수들, 삼성전자 보통주 팔고 우선주 샀다 [주식 초고수는 지금]","datetime":"2026-11-30 11:29:08","type":"1","subcontent":"미래에셋증권에서 거래하는 고수익 
+        HTTP 200 · 8767 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002730366","title":"시총 낮아도 흑자기업은 상폐 면한다","datetime":"2026-11-30 11:40:08","type":"1","subcontent":"한국거래소가 흑자기업을 구제하는 등 시가총액 미달 상장폐지 요
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8790 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004687598","title":"고수들, 삼성전자 보통주 팔고 우선주 샀다 [주식 초고수는 지금]","datetime":"2026-11-30 11:29:08","type":"1","subcontent":"미래에셋증권에서 거래하는 고수익 
+        HTTP 200 · 8767 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002730366","title":"시총 낮아도 흑자기업은 상폐 면한다","datetime":"2026-11-30 11:40:08","type":"1","subcontent":"한국거래소가 흑자기업을 구제하는 등 시가총액 미달 상장폐지 요
         남김: data/market/raw/session_list.json
 
 ### 시장지표
@@ -36,7 +36,7 @@
         앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","s
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5045 bytes · JSON!
+        HTTP 200 · 5046 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
