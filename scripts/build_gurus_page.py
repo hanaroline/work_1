@@ -14,6 +14,7 @@ import argparse
 import html
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -106,7 +107,7 @@ def link(url, label):
 
 
 CSS = r"""
-/* 두 사람을 나란히 세운 뒤, 그 아래로 견해 흐름 → 13F → 원문 순으로 내려간다 */
+/* 한눈에 → 자산별 → 사람별 → 견해 흐름 → 13F 순으로 내려가고, 원문과 읽는 법은 접어 둔다 */
 :root{
   --paper:#f5f6f8; --sheet:#ffffff; --ink:#18202b; --muted:#4f5b6b; --rule:#d9dee6;
   --accent:#0f5c6e; --accent-soft:#e3f0f2;
@@ -148,7 +149,7 @@ table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-size:.78rem;letter-spacing:.04em;color:var(--muted);font-weight:600;background:var(--paper)}
 tr:last-child td{border-bottom:0}
-td:nth-child(2){white-space:nowrap}
+td:nth-child(2),td.c-asset{white-space:nowrap}
 td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
 .date{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
 .verdict{font-weight:600;white-space:nowrap;padding:2px 8px;border-radius:6px}
@@ -179,6 +180,32 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--sheet);font-weight:600}
 .filter button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
+.glance ul{list-style:none;margin:0;padding:0;background:var(--sheet);border:1px solid var(--rule);border-radius:10px}
+.glance li{display:grid;grid-template-columns:6.5em 1fr auto;gap:4px 12px;padding:11px 16px;border-bottom:1px solid var(--rule);align-items:baseline}
+.glance li:last-child{border-bottom:0}
+.glance li b{font-weight:700}
+.glance li .date{color:var(--muted);font-size:.82rem}
+.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.asset{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;min-width:0}
+.asset h3{margin:0 0 8px;font-size:1rem}
+.asset ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.asset li{display:grid;grid-template-columns:5.5em max-content 1fr;gap:4px 10px;align-items:baseline;font-size:.92rem}
+.asset li em{font-style:normal;color:var(--muted)}
+.tbl.folded tr.more{display:none}
+.more-btn{margin-top:10px;font:inherit;font-size:.9rem;padding:8px 14px;min-height:40px;border-radius:8px;
+  border:1px solid var(--rule);background:var(--sheet);color:var(--accent);cursor:pointer}
+.more-btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fold-13f{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;min-width:0}
+.fold-13f>summary{padding:12px 16px;cursor:pointer;line-height:1.5}
+.fold-13f>summary b{margin-right:6px}
+.fold-13f[open]>summary{border-bottom:1px solid var(--rule)}
+.fold-13f .filing{border:0;border-radius:0 0 10px 10px}
+.filings{align-items:start}
+.fold>summary{cursor:pointer;list-style-position:inside}
+.fold>summary h2{display:inline;margin:0}
+.fold>summary small{font-size:.8rem;color:var(--muted);font-weight:400;margin-left:4px}
+.fold[open]>summary{margin-bottom:12px}
+footer p{margin:0;color:var(--muted);font-size:.82rem}
 .notes{color:var(--muted);font-size:.88rem;display:grid;gap:4px;margin:0;padding-left:1.2em}
 /* 휴대폰: 아홉 칸짜리 표를 가로로 밀지 않고 한 줄 = 카드 한 장으로 읽는다 */
 @media (max-width:640px){
@@ -205,6 +232,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .c-base,.c-now,.c-move{white-space:normal;border-top:1px solid var(--rule);padding-top:8px}
   .c-base .basis,.c-now .basis{white-space:normal;font-family:var(--f-body);font-size:.75rem;line-height:1.35;margin-top:2px}
   td[data-label]::before{content:attr(data-label);display:block;font-family:var(--f-body);font-size:.75rem;color:var(--muted)}
+  .glance li{grid-template-columns:1fr auto;padding:10px 14px}
+  .glance li span:not(.date){grid-column:1/-1;grid-row:2}
+  .asset li{grid-template-columns:max-content 1fr}
+  .asset li>span:last-child{grid-column:1/-1}
   .item .links a{display:inline-block;padding:6px 0}
   .filing dl{grid-template-columns:1fr;gap:2px}
   .filing dd{margin-bottom:8px}
@@ -228,7 +259,67 @@ FILTER_JS = r"""
   if(!bar.querySelector('[data-who="'+w+'"]')) w='all';
   pick(w);
 })();
+
+// 「더 보기」: 판정하지 않은 줄을 접어 둔다. 스크립트가 없으면 전부 보인다.
+(function(){
+  var t=document.getElementById('flow'), b=document.querySelector('.more-btn'); if(!t||!b) return;
+  t.classList.add('folded'); b.hidden=false;
+  b.addEventListener('click', function(){
+    var open=t.classList.toggle('folded')===false;
+    b.setAttribute('aria-expanded', String(open)); b.textContent=open?b.dataset.open:b.dataset.closed;});
+})();
+// 주소 끝 #소식id 로 들어오면 접힌 칸을 열고 그 자리로 간다
+(function(){
+  function go(){var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    for(var p=el.parentElement;p;p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
+    el.scrollIntoView();}
+  go(); window.addEventListener('hashchange', go);
+})();
 """
+
+
+DIRECTIONAL = ("long", "short", "neutral")
+# 「자산별 모아 보기」 묶음. 자산 이름(과 반도체는 본문 종목명)으로만 기계적으로 나눈다 — 손으로 고르지 않는다
+GROUPS = [
+    ("금", lambda st: st["asset"].startswith("금")),
+    ("국채", lambda st: "국채" in st["asset"]),
+    ("미국 주식", lambda st: "미국 주식" in st["asset"] or "미국 기술주" in st["asset"]),
+    ("반도체", lambda st: "반도체" in st["asset"] or any(
+        k in st["text"] for k in ("반도체", "TSMC", "AMD", "마이크론", "엔비디아", "램리서치"))),
+    ("AI", lambda st: "AI" in st["asset"]),
+]
+
+
+def latest_by_asset(stances, who):
+    """그 사람의 자산마다 가장 최근 견해 하나(stances 는 날짜 내림차순)."""
+    out = {}
+    for st in stances:
+        if st["who"] == who and st["asset"] not in out:
+            out[st["asset"]] = st
+    return list(out.values())
+
+
+def pick_chips(latest, n=3):
+    """방향 견해 → 공시 보유 → 시점 견해 순으로 n 개."""
+    order = {"long": 0, "short": 0, "neutral": 0, "position": 1, "watch": 2}
+    return sorted(latest, key=lambda st: order.get(st["view"], 3))[:n]
+
+
+def gist(latest, last_item):
+    """한눈에 한 줄 — 기록된 견해의 자산·방향만 이어 붙인다. 방향도 보유도 없으면 가장 최근 소식 제목."""
+    parts = ["%s %s" % (st["asset"], VIEW[st["view"]]) for st in latest if st["view"] in DIRECTIONAL][:3]
+    if len(parts) < 3:
+        parts += ["%s 보유(13F)" % st["asset"] for st in latest if st["view"] == "position"][:3 - len(parts)]
+    if parts:
+        return " · ".join(parts)
+    return last_item["headline"] if last_item else "기록 없음"
+
+
+def filing_line(f):
+    """13F 한 줄 — 신규·전량 매도만. 둘 다 없으면 첫 줄. 괄호 속 수치는 펼친 칸에서 본다."""
+    rows = [(a, b) for a, b in f["rows"] if a in ("신규", "전량 매도")] or f["rows"][:1]
+    return " / ".join("%s %s" % (a, re.sub(r"\s*\([^)]*\)", "", b)) for a, b in rows)
 
 
 def build(d, ref):
@@ -240,9 +331,12 @@ def build(d, ref):
     now = read_market(ref, "latest.json")
     stamp = (now or {}).get("generated_at_kst", "")
     seen = sorted(d["seen"], key=lambda x: x["date"], reverse=True)
-    byid = {x["id"]: x for x in d["seen"]}
     stances = sorted(d.get("stances", []), key=lambda x: (x["date"], x["who"]), reverse=True)
     rows = [(st, judge(st, ref, now)) for st in stances]
+    latest = {w: latest_by_asset(stances, w) for w in WHO}
+    last = {w: next((x for x in seen if x["who"] == w), None) for w in WHO}
+    bd = d.get("baseline_date", "")
+    updated = ("%d/%d 갱신" % (int(bd[5:7]), int(bd[8:10]))) if len(bd) == 10 else "갱신일 확인 못 함"
 
     # 받아 간 파일을 휴대폰에서 바로 열어도 폭이 맞도록 문서 머리를 온전히 갖춘다
     out = ['<!doctype html>', '<html lang="ko">', '<head>', '<meta charset="utf-8">',
@@ -254,67 +348,95 @@ def build(d, ref):
            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500'
            '&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">',
            "<style>" + CSS + "</style>", '</head>', '<body>', '<div class="wrap">']
-    out.append('<header><h1>투자 대가 노트</h1>'
-               '<p>%s · 발언·13F 공시 %d건 · 마지막 점검 %s · 시세 기준 %s</p></header>'
-               % (e(" · ".join(WHO.values())), len(seen), e(d.get("baseline_date", "")), e(stamp or "확인 못 함")))
+    out.append('<header><h1>투자 대가 노트</h1><p>%s</p></header>' % e(updated))
     out.append('<nav class="filter" aria-label="사람별로 보기" hidden><button type="button" data-who="all">전체</button>%s</nav>'
                % "".join('<button type="button" data-who="%s">%s</button>' % (e(k), e(v)) for k, v in SHORT.items()))
 
-    # 1. 사람별 — 자산마다 가장 최근 견해
-    out.append('<section><h2>지금 어느 쪽에 서 있나</h2>'
-               '<p class="sub">자산마다 가장 최근 견해만 모았습니다. 「보유(공시)」는 전망 발언이 아니라 분기 말 포트폴리오입니다.</p>'
-               '<div class="people">')
-    for who in WHO:
-        latest = {}
-        for st in stances:
-            if st["who"] == who and st["asset"] not in latest:
-                latest[st["asset"]] = st
-        last = next((x for x in seen if x["who"] == who), None)
-        chips = "".join('<span class="chip v-%s">%s <b>%s</b></span>' % (st["view"], e(a), e(VIEW[st["view"]]))
-                        for a, st in latest.items())
-        out.append('<article class="person" data-who="%s"><div><h3>%s</h3><p class="firm">%s</p></div>'
-                   '<p class="last">%s</p><div class="chips">%s</div>'
-                   '<p class="firm">가장 최근 소식 %s · %s</p></article>'
-                   % (e(who), e(WHO[who]), e(FIRM[who]), e(last["headline"] if last else "기록 없음"), chips,
-                      e(last["date"] if last else ""), e(last["venue"] if last else "")))
+    # 0. 한눈에 — 사람마다 한 줄
+    out.append('<section class="glance"><h2>한눈에</h2><ul>')
+    for w in WHO:
+        dt = max((st["date"] for st in latest[w]), default=(last[w] or {}).get("date", ""))
+        out.append('<li data-who="%s"><b>%s</b><span>%s</span><span class="date">%s</span></li>'
+                   % (e(w), e(SHORT[w]), e(gist(latest[w], last[w])), e(dt[5:].replace("-", "/"))))
+    out.append('</ul></section>')
+
+    # 1. 자산별 모아 보기
+    out.append('<section><h2>자산별 모아 보기</h2>'
+               '<p class="sub">사람마다 그 자산의 가장 최근 견해 한 줄입니다. 「보유(공시)」는 전망이 아니라 분기 말 포트폴리오입니다.</p>'
+               '<div class="assets">')
+    allst = [st for w in WHO for st in latest[w]]
+    used = set()
+    groups = []
+    for name, fn in GROUPS:
+        hit = [st for st in allst if fn(st)]
+        used.update(id(st) for st in hit)
+        groups.append((name, hit))
+    groups.append(("그 밖", [st for st in allst if id(st) not in used]))
+    for name, hit in groups:
+        if not hit:
+            continue
+        lis = "".join('<li data-who="%s"><b>%s</b><span class="chip v-%s">%s</span><span>%s%s</span></li>'
+                      % (e(st["who"]), e(SHORT[st["who"]]), st["view"], e(VIEW[st["view"]]),
+                         ('<em>%s</em> ' % e(st["asset"])) if st["asset"] != name else "", e(st["text"]))
+                      for st in hit)
+        out.append('<div class="asset"><h3>%s</h3><ul>%s</ul></div>' % (e(name), lis))
+    out.append('</div></section>')
+
+    # 2. 사람별 — 제목과 칩 두세 개
+    out.append('<section><h2>사람별</h2><div class="people">')
+    for w in WHO:
+        chips = "".join('<span class="chip v-%s">%s <b>%s</b></span>' % (st["view"], e(st["asset"]), e(VIEW[st["view"]]))
+                        for st in pick_chips(latest[w]))
+        out.append('<article class="person" data-who="%s"><h3>%s</h3><p class="last">%s</p><div class="chips">%s</div></article>'
+                   % (e(w), e(WHO[w]), e(last[w]["headline"] if last[w] else "기록 없음"), chips))
     out.append("</div></section>")
 
-    # 2. 견해 흐름과 그 뒤 시장
+    # 3. 견해 흐름과 그 뒤 시장 — 판정한 줄만 펼쳐 두고 나머지는 「더 보기」.
+    #    줄 순서는 날짜순 그대로 둔다(브리핑룸 NEW 표시가 c-text 칸을 순서대로 읽는다)
+    nmore = sum(1 for _, j in rows if j["tone"] == "none")
     out.append('<section><h2>견해 흐름과 그 뒤 시장</h2>'
-               '<p class="sub">견해가 나온 날의 저장 시세와 지금 시세를 견줬습니다. 몇 주~몇 달짜리 견해만 판정하고, 연말·구조적 견해와 공시 보유는 움직임만 보입니다.</p>'
-               '<div class="tbl"><table><thead><tr><th>날짜</th><th>누가</th><th>자산</th><th>견해</th>'
+               '<p class="sub">견해가 나온 날의 저장 시세와 지금 시세를 견줬습니다. 몇 주~몇 달짜리 견해만 판정합니다.</p>'
+               '<div class="tbl" id="flow"><table><thead><tr><th>날짜</th><th>누가</th><th>자산</th><th>견해</th>'
                '<th>내용</th><th>그날</th><th>지금</th><th>변화</th><th>판정</th></tr></thead><tbody>')
     for st, j in rows:
         key = (st.get("check") or {}).get("key")
         b, n = j["base"], j["now"]
-        out.append('<tr data-who="%s"><td class="date c-date">%s</td><td class="c-who">%s</td><td class="c-asset">%s</td>'
+        out.append('<tr data-who="%s"%s><td class="date c-date">%s</td><td class="c-who">%s</td><td class="c-asset">%s</td>'
                    '<td class="c-view"><span class="chip v-%s">%s</span><span class="basis">%s · %s</span></td>'
                    '<td class="c-text">%s</td><td class="num c-base" data-label="그날">%s<span class="basis">%s</span></td>'
                    '<td class="num c-now" data-label="지금">%s<span class="basis">%s</span></td>'
                    '<td class="num c-move" data-label="변화">%s</td>'
                    '<td class="c-verdict"><span class="verdict t-%s">%s</span></td></tr>'
-                   % (e(st["who"]), e(st["date"]), e(WHO[st["who"]]), e(st["asset"]),
+                   % (e(st["who"]), ' class="more"' if j["tone"] == "none" else "",
+                      e(st["date"]), e(WHO[st["who"]]), e(st["asset"]),
                       st["view"], e(VIEW[st["view"]]), e(st["basis"]), e(HORIZON[st["horizon"]]),
                       e(st["text"]),
                       e(fmt_val(key, b and b["close"])), e((KEYNAME.get(key, "") + " " + b["date"]) if b else ""),
                       e(fmt_val(key, n and n["close"])), e(n["date"] if n else ""),
                       e(j["move"]), j["tone"], e(j["verdict"])))
-    out.append("</tbody></table></div></section>")
+    out.append('</tbody></table></div>'
+               '<button type="button" class="more-btn" aria-controls="flow" aria-expanded="false" hidden '
+               'data-open="접기" data-closed="더 보기 — 연말·구조적 견해와 공시 보유 %d줄">더 보기 — 연말·구조적 견해와 공시 보유 %d줄</button>'
+               '</section>' % (nmore, nmore))
 
-    # 3. 13F
+    # 4. 13F — 사람마다 한 줄, 펼치면 전체
     out.append('<section><h2>13F 분기 변화</h2>'
-               '<p class="sub">분기 말 미국 상장 롱 포지션만 나옵니다. 공매도·헤지·매매 시점은 빠지고, 제출은 분기 말 뒤 최대 45일입니다.</p>'
-               '<div class="filings">')
+               '<p class="sub">분기 말 미국 상장 롱 포지션만 나옵니다. 줄을 누르면 전체 변화와 공시 원본이 열립니다. 다음 제출 예정: %s</p>'
+               '<div class="filings">' % e(d.get("next_13f_due", "")))
     for f in d.get("filings", []):
         dl = "".join("<dt>%s</dt><dd>%s</dd>" % (e(a), e(b)) for a, b in f["rows"])
+        out.append('<details class="fold-13f" data-who="%s"><summary><b>%s</b> %s</summary>'
+                   % (e(f["who"]), e(SHORT[f["who"]]), e(filing_line(f))))
         out.append('<article class="filing" data-who="%s"><h3>%s</h3><p class="firm">%s 기준 · %s 제출%s</p><dl>%s</dl>%s</article>'
                    % (e(f["who"]), e(WHO[f["who"]]), e(f["period"]), e(f["filed"]),
                       " · 원본 정보표를 직전 분기와 직접 대조" if f.get("verified") else " · 기사 보도 기준(원본 표와 아직 대조 안 함)",
                       dl, link(f["url"], "SEC 공시 원본")))
-    out.append('</div><p class="sub" style="margin-top:12px">다음 제출 예정: %s</p></section>' % e(d.get("next_13f_due", "")))
+        out.append('</details>')
+    out.append('</div></section>')
 
-    # 4. 소식 원문
-    out.append('<section><h2>소식과 원문</h2><p class="sub">따옴표는 본인 발언, 「보도:」는 기사가 옮긴 내용입니다.</p><div class="items">')
+    # 5. 소식 원문 — 접어 둔다
+    out.append('<section><details class="fold"><summary><h2>소식과 원문 <small>%d건</small></h2></summary>'
+               '<p class="sub">따옴표는 본인 발언, 「보도:」는 기사가 옮긴 내용입니다.</p><div class="items">' % len(seen))
     for it in seen:
         pts = "".join("<li>%s</li>" % e(p) for p in it["points"])
         links = []
@@ -330,13 +452,18 @@ def build(d, ref):
                    % (e(it["id"]), e(it["who"]), e(it["date"]), e(WHO[it["who"]]), e(it["venue"]),
                       e(it["kind"] + (" · 직접" if it.get("direct") else " · 보도만")),
                       e(it["headline"]), pts, disp, " · ".join(links)))
-    out.append("</div></section>")
+    out.append("</div></details></section>")
 
-    out.append('<section><h2>읽는 법</h2><ul class="notes">'
+    out.append('<section><details class="fold"><summary><h2>읽는 법</h2></summary><ul class="notes">'
                '<li>「지금까지 맞는 쪽」은 그 뒤 시세 방향이 견해와 같다는 뜻일 뿐, 수익률이나 매매 시점을 말하지 않습니다.</li>'
+               '<li>연말·구조적 견해와 공시 보유는 판정하지 않고 움직임만 보입니다.</li>'
+               '<li>「한눈에」와 「자산별 모아 보기」는 기록된 견해의 자산·방향을 그대로 모은 것이고, 따로 요약해 쓴 문장이 아닙니다.</li>'
+               '<li>13F 는 공매도·헤지·매매 시점이 빠지고, 제출은 분기 말 뒤 최대 45일입니다.</li>'
                '<li>시세는 저장소가 모은 스냅샷이고 수집 시각 기준이라 종가와 조금 다를 수 있습니다. 스냅샷이 없는 날은 비웁니다.</li>'
                '<li>매수·매도 권유가 아닙니다. 고객에게 옮길 때는 「직접 발언」과 「보도」를 구분해 말하십시오.</li>'
-               '</ul></section></div>')
+               '</ul></details></section>')
+    out.append('<footer><p>%s · 발언·13F 공시 %d건 · 마지막 점검 %s · 시세 기준 %s</p></footer></div>'
+               % (e(" · ".join(WHO.values())), len(seen), e(bd), e(stamp or "확인 못 함")))
     out += ['<script>' + FILTER_JS + '</script>', '</body>', '</html>']
     return "\n".join(out) + "\n", rows
 
