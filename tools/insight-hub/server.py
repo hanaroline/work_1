@@ -99,6 +99,20 @@ INVITE_MAX_FAIL = 5
 MAX_UPLOAD = 20 * 1024 * 1024
 UPLOAD_CHUNK = 2_560_000
 MAX_PARTS = -(-MAX_UPLOAD // UPLOAD_CHUNK)
+MAX_IMAGES = 10               # 스크린샷 한 글에 붙일 수 있는 장수
+MAX_IMAGES_BYTES = 16 * 1024 * 1024  # 여러 장 합친 크기(AI 요청 한 번에 들어가야 한다)
+
+
+def more_files(r) -> list:
+    """둘째 장부터의 첨부 목록. 없으면 빈 목록."""
+    try:
+        v = r["more_files"]
+    except (KeyError, IndexError):
+        return []
+    try:
+        return [m for m in json.loads(v or "[]") if isinstance(m, dict) and m.get("path")]
+    except ValueError:
+        return []
 # Gemini 에 본문째(inline) 넣는 상한 — 요청 전체가 20MB 를 넘으면 안 되므로, 그보다 크면 Files API 로 먼저 올린다
 GEMINI_INLINE_MAX = 12 * 1024 * 1024
 AI_TIMEOUT_CAP = 240 if SERVERLESS else 600   # 서버리스 함수는 300초 안에 끝나야 한다
@@ -257,7 +271,8 @@ CREATE TABLE IF NOT EXISTS ai_cache (
 PG_EXTRA = ["CREATE TABLE IF NOT EXISTS files (name TEXT PRIMARY KEY, data BYTEA NOT NULL)",
             "ALTER TABLE posts ADD COLUMN IF NOT EXISTS title_edit TEXT",  # 이전 판 DB 이어 쓰기
             "ALTER TABLE posts ADD COLUMN IF NOT EXISTS pinned BIGINT",
-            "ALTER TABLE posts ADD COLUMN IF NOT EXISTS shelf TEXT"]
+            "ALTER TABLE posts ADD COLUMN IF NOT EXISTS shelf TEXT",
+            "ALTER TABLE posts ADD COLUMN IF NOT EXISTS more_files TEXT"]  # 둘째 장부터의 이미지 [{path,type,name}]
 _RETURNING_ID = re.compile(r"^\s*INSERT\s+INTO\s+(users|invites|posts|comments|events)\b", re.I)
 SHELVES = ["상품설명서", "상품안내장", "제안서", "판매 스크립트", "교육자료", "기타"]
 SHELF_MAX = 20
@@ -381,7 +396,7 @@ def db():
         if "fails" not in cols:  # 이전 판 DB 이어 쓰기
             conn.execute("ALTER TABLE invites ADD COLUMN fails INTEGER NOT NULL DEFAULT 0")
         pcols = {r[1] for r in conn.execute("PRAGMA table_info(posts)")}
-        for col, typ in (("title_edit", "TEXT"), ("pinned", "INTEGER"), ("shelf", "TEXT")):
+        for col, typ in (("title_edit", "TEXT"), ("pinned", "INTEGER"), ("shelf", "TEXT"), ("more_files", "TEXT")):
             if col not in pcols:
                 conn.execute(f"ALTER TABLE posts ADD COLUMN {col} {typ}")
         _db = conn
@@ -1920,6 +1935,12 @@ def _process(pid: int) -> None:
                     content.append({"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": b64}})
                 else:
                     content.append({"type": "image", "source": {"type": "base64", "media_type": p["file_type"], "data": b64}})
+                    extra = more_files(p)
+                    for m in extra:
+                        content.append({"type": "image", "source": {"type": "base64", "media_type": m["type"],
+                                                                    "data": base64.b64encode(blob_get(m["path"])).decode()}})
+                    if extra:
+                        content.append({"type": "text", "text": f"이미지 {1 + len(extra)}장은 한 자료입니다. 순서대로 이어 읽고 하나로 정리하십시오."})
                 if p["pasted_text"]:
                     blk, n = text_block("직원이_붙여넣은_본문", p["pasted_text"], meta)
                     content.append({"type": "text", "text": blk})
@@ -2366,6 +2387,7 @@ def post_row(r: sqlite3.Row, me: int, full: bool = False, admin: bool = False) -
     d = {
         "id": r["id"], "url": r["url"], "kind": r["kind"], "engine": r["engine"], "note": r["note"],
         "file_name": r["file_name"], "has_file": bool(r["file_path"]),
+        "files_n": (1 + len(more_files(r))) if r["file_path"] else 0,
         "source_title": r["source_title"], "title_edit": r["title_edit"], "source_site": r["source_site"], "source_published": r["source_published"],
         "status": r["status"], "status_msg": r["status_msg"],
         "summary": json.loads(r["summary_json"]) if r["summary_json"] else None,
@@ -2811,6 +2833,34 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(200, {"ok": True}, cookie=self.cookie(tok, SESSION_DAYS * 86400))
 
     # ── 글 ──
+    def take_file(self, f: dict, u) -> tuple[bytes, str, str]:
+        """올린 파일 하나를 받아 (내용, 형식, 이름)으로 돌려준다. 저장은 하지 않는다."""
+        ftype = (f.get("type") or "").lower()
+        if ftype not in ALLOWED_UPLOAD:
+            raise HTTPError_(400, "PDF 또는 이미지(PNG·JPG·WEBP·GIF)만 올릴 수 있습니다")
+        if f.get("upload"):  # 조각으로 먼저 올린 파일을 이어 붙인다
+            up, n = f.get("upload"), f.get("parts")
+            if not isinstance(up, str) or not re.fullmatch(r"\d+-[0-9a-f]{16}", up) \
+                    or not isinstance(n, int) or not 1 <= n <= MAX_PARTS:
+                raise HTTPError_(400, "파일 조각 정보가 맞지 않습니다")
+            names = [f"up-{u['id']}-{up}-{i:03d}" for i in range(n)]
+            try:
+                raw = b"".join(blob_get(nm) for nm in names)
+            except FileNotFoundError:
+                raise HTTPError_(400, "파일 조각이 빠졌습니다. 다시 올려 주세요")
+            for nm in names:
+                blob_del(nm)
+        else:
+            try:
+                raw = base64.b64decode(f.get("data") or "", validate=True)
+            except ValueError:
+                raise HTTPError_(400, "파일을 읽지 못했습니다")
+        if len(raw) > MAX_UPLOAD:
+            raise HTTPError_(413, f"파일이 {MAX_UPLOAD // 1048576}MB를 넘습니다")
+        if ftype == "application/pdf" and not raw.startswith(b"%PDF-"):
+            raise HTTPError_(400, "PDF 파일이 아닙니다")
+        return raw, ftype, re.sub(r"[\\/\x00-\x1f]", "_", (f.get("name") or "file"))[:150]
+
     def api_posts(self, qs):
         u = self.need_user()
         requeue_quota_failures()
@@ -2879,6 +2929,17 @@ class Handler(BaseHTTPRequestHandler):
         note = (d.get("note") or "").strip()[:1000]
         pasted = (d.get("text") or "").strip()[:400_000]
         f = d.get("file")
+        fl = d.get("files")
+        if fl is not None:  # 이미지 여러 장
+            if not isinstance(fl, list) or not fl or not all(isinstance(z, dict) for z in fl):
+                raise HTTPError_(400, "파일 목록이 맞지 않습니다")
+            if len(fl) > MAX_IMAGES:
+                raise HTTPError_(400, f"이미지는 한 번에 {MAX_IMAGES}장까지 올릴 수 있습니다")
+            if len(fl) > 1 and any((z.get("type") or "").lower() == "application/pdf" for z in fl):
+                raise HTTPError_(400, "PDF는 한 번에 하나만 올릴 수 있습니다")
+            f = fl[0]
+        else:
+            fl = [f] if f else []
         if url and not looks_like_url(url):
             # 링크 칸에 제목·본문을 넣은 경우: 주소로 읽지 않고 붙여넣은 글로 다룬다
             if url not in pasted:
@@ -2888,6 +2949,7 @@ class Handler(BaseHTTPRequestHandler):
             raise HTTPError_(400, "링크, 파일, 본문 중 하나는 있어야 합니다")
         kind, engine, title, site = "article", text_engine(), "", ""
         file_name = file_path = file_type = None
+        more: list = []
         if url:
             if not re.match(r"^https?://", url, re.I):
                 url = "https://" + url
@@ -2912,35 +2974,17 @@ class Handler(BaseHTTPRequestHandler):
         if f:
             if kind == "video":
                 raise HTTPError_(400, "영상 링크와 파일은 따로 올려 주세요")
-            ftype = (f.get("type") or "").lower()
-            if ftype not in ALLOWED_UPLOAD:
-                raise HTTPError_(400, "PDF 또는 이미지(PNG·JPG·WEBP·GIF)만 올릴 수 있습니다")
-            if f.get("upload"):  # 조각으로 먼저 올린 파일을 이어 붙인다
-                up, n = f.get("upload"), f.get("parts")
-                if not isinstance(up, str) or not re.fullmatch(r"\d+-[0-9a-f]{16}", up) \
-                        or not isinstance(n, int) or not 1 <= n <= MAX_PARTS:
-                    raise HTTPError_(400, "파일 조각 정보가 맞지 않습니다")
-                names = [f"up-{u['id']}-{up}-{i:03d}" for i in range(n)]
-                try:
-                    raw = b"".join(blob_get(nm) for nm in names)
-                except FileNotFoundError:
-                    raise HTTPError_(400, "파일 조각이 빠졌습니다. 다시 올려 주세요")
-                for nm in names:
-                    blob_del(nm)
-            else:
-                try:
-                    raw = base64.b64decode(f.get("data") or "", validate=True)
-                except ValueError:
-                    raise HTTPError_(400, "파일을 읽지 못했습니다")
-            if len(raw) > MAX_UPLOAD:
-                raise HTTPError_(413, f"파일이 {MAX_UPLOAD // 1048576}MB를 넘습니다")
-            if ftype == "application/pdf" and not raw.startswith(b"%PDF-"):
-                raise HTTPError_(400, "PDF 파일이 아닙니다")
-            file_type = ftype
-            file_name = re.sub(r"[\\/\x00-\x1f]", "_", (f.get("name") or "file"))[:150]
-            file_path = f"{secrets.token_hex(16)}{ALLOWED_UPLOAD[ftype]}"
-            blob_put(file_path, raw)
-            kind = "pdf" if ftype == "application/pdf" else "image"
+            got = [self.take_file(z, u) for z in fl]  # 모두 받아 본 뒤에 저장한다(하나라도 틀리면 아무것도 남기지 않는다)
+            if len(got) > 1 and sum(len(g[0]) for g in got) > MAX_IMAGES_BYTES:
+                raise HTTPError_(413, f"이미지를 합쳐 {MAX_IMAGES_BYTES // 1048576}MB를 넘습니다. 장수를 줄여 주세요")
+            saved = []
+            for raw, ftype, fname in got:
+                path = f"{secrets.token_hex(16)}{ALLOWED_UPLOAD[ftype]}"
+                blob_put(path, raw)
+                saved.append({"path": path, "type": ftype, "name": fname})
+            file_path, file_type, file_name = saved[0]["path"], saved[0]["type"], saved[0]["name"]
+            more = saved[1:]
+            kind = "pdf" if file_type == "application/pdf" else "image"
             title = title or re.sub(r"\.[^.]+$", "", file_name)
         elif pasted and not url:
             kind = "text"
@@ -2954,6 +2998,8 @@ class Handler(BaseHTTPRequestHandler):
                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (u["id"], url or None, kind, engine, note, pasted or None, file_name, file_path, file_type,
                  title, site, "queued", t, t))
+        if more:
+            x("UPDATE posts SET more_files=? WHERE id=?", (json.dumps(more, ensure_ascii=False), pid))
         shelf = clean_shelf(d.get("shelf")) if features()["lib"] else None
         if shelf:
             x("UPDATE posts SET shelf=? WHERE id=?", (shelf, pid))
@@ -3074,6 +3120,8 @@ class Handler(BaseHTTPRequestHandler):
             raise HTTPError_(403, "올린 사람이나 관리자만 지울 수 있습니다")
         if p["file_path"]:
             blob_del(p["file_path"])
+        for m in more_files(p):
+            blob_del(m["path"])
         with _db_lock:
             x("DELETE FROM likes WHERE post_id=?", (pid,))
             x("DELETE FROM comments WHERE post_id=?", (pid,))
@@ -3240,9 +3288,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def api_file(self, qs, pid):
         self.need_user()
-        p = q("SELECT file_path, file_type, file_name FROM posts WHERE id=?", (pid,), one=True)
-        if not p or not p["file_path"]:
+        r = q("SELECT file_path, file_type, file_name, more_files FROM posts WHERE id=?", (pid,), one=True)
+        if not r or not r["file_path"]:
             raise HTTPError_(404, "파일이 없습니다")
+        p = {"file_path": r["file_path"], "file_type": r["file_type"], "file_name": r["file_name"]}
+        k = (qs.get("n") or [""])[0]
+        if k.isdigit() and int(k) > 0:  # 둘째 장부터
+            ms = more_files(r)
+            if int(k) > len(ms):
+                raise HTTPError_(404, "파일이 없습니다")
+            m = ms[int(k) - 1]
+            p = {"file_path": m["path"], "file_type": m["type"], "file_name": m.get("name") or "file"}
         part = (qs.get("part") or [""])[0]
         if part.isdigit():  # 조각으로 내려받기 — 화면이 이어 붙여 연다
             try:

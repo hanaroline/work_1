@@ -104,6 +104,11 @@ header.top h1::before,.sheet h2::before,.auth h2::before{content:"";flex:none;wi
 .hero .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
 .hero .ph{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;opacity:.85}
 .strip{display:block;width:100%;border:0;padding:12px 12px 0;background:var(--seg);height:200px;overflow:hidden;cursor:zoom-in}
+.strip{position:relative}
+.strip .nb{position:absolute;right:20px;top:20px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.gal{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 0;background:var(--seg)}
+.gal button{flex:none;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:zoom-in}
+.gal img{width:64px;height:64px;object-fit:cover;border-radius:6px;display:block;background:var(--card)}
 .strip img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;background:var(--card);display:block}
 .head{display:flex;align-items:center;gap:10px}
 .avatar{width:36px;height:36px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;font-size:15px}
@@ -219,7 +224,9 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.55}
 .pick2 label.main{border-color:var(--accent);color:var(--accent)}
 .pick2 svg{width:20px;height:20px}
 .drop.tap{cursor:pointer;display:block}
-.preview{margin-top:12px;display:flex;justify-content:center}
+.preview{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px 12px}
+.preview .cnt{flex-basis:100%;text-align:center;font-size:13px;color:var(--sub)}
+.preview.many img{max-width:88px;max-height:88px}
 .preview .thumb{position:relative}
 .preview img{max-width:160px;max-height:160px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 .preview button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--card);font-size:12px;cursor:pointer;line-height:1}
@@ -447,10 +454,10 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
       <div class="drop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
         <div class="big">스크린샷 · 사진 올리기</div>
-        <div class="s">이미지 1장 · 용량은 자동으로 줄여 올려요</div>
+        <div class="s">여러 장 고를 수 있어요(최대 10장) · 용량은 자동으로 줄여 올려요</div>
         <div class="pick2">
-          <label class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg>사진에서 선택<input type="file" id="imgPhoto" accept="image/*" hidden></label>
-          <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>파일에서 찾기<input type="file" id="imgFile" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" hidden></label>
+          <label class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg>사진에서 선택<input type="file" id="imgPhoto" accept="image/*" multiple hidden></label>
+          <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>파일에서 찾기<input type="file" id="imgFile" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" multiple hidden></label>
         </div>
         <div class="s" style="margin-top:10px">사진에 없으면 ‘파일에서 찾기’ (다운로드 · 카톡 받은 파일)</div>
         <div class="preview" id="preview"></div>
@@ -871,7 +878,7 @@ function ytId(u) {
   } catch (_) {}
   return null;
 }
-function heroOf(p) {
+function heroOf(p, inDialog) {
   const url = safeUrl(p.url);
   if (p.kind === "video" && url) {
     const id = ytId(url);
@@ -880,9 +887,15 @@ function heroOf(p) {
       h("span", { class: "play" }), h("span", { class: "ph", text: "유튜브에서 보기" }));
   }
   if (p.kind === "image" && p.has_file) {
-    const src = "/api/files/" + p.id;
-    return h("button", { class: "strip", type: "button", "aria-label": "이미지 크게 보기", onclick: () => lightbox(src, p.file_name) },
-      h("img", { src, alt: p.file_name || "첨부 이미지", loading: "lazy" }));
+    const n = p.files_n || 1, srcOf = i => "/api/files/" + p.id + (i ? "?n=" + i : "");
+    const nameOf = i => n > 1 ? `${p.file_name || "첨부 이미지"} (${i + 1}/${n})` : p.file_name;
+    const strip = h("button", { class: "strip", type: "button", "aria-label": "이미지 크게 보기", onclick: () => lightbox(srcOf(0), nameOf(0)) },
+      h("img", { src: srcOf(0), alt: p.file_name || "첨부 이미지", loading: "lazy" }), n > 1 ? h("span", { class: "nb", text: `📷 ${n}장` }) : null);
+    if (n < 2 || !inDialog) return strip;
+    const gal = h("div", { class: "gal" }, Array.from({ length: n }, (_, i) =>
+      h("button", { type: "button", "aria-label": `${i + 1}번째 이미지 크게 보기`, onclick: () => lightbox(srcOf(i), nameOf(i)) },
+        h("img", { src: srcOf(i), alt: "", loading: "lazy" }))));
+    return h("div", {}, strip, gal);
   }
   return null;
 }
@@ -936,7 +949,7 @@ const canEdit = p => p.mine || (state.me && state.me.role === "admin");
 function postCard(p, inDialog = false) {
   const s = p.summary || {}, isN = p.kind === "notice", done = p.status === "done" && p.summary && !isN, url = safeUrl(p.url);
   const card = h("article", { class: "card post" + (done || isN ? "" : " pending"), "data-id": p.id });
-  const hero = heroOf(p); if (hero) card.append(hero);
+  const hero = heroOf(p, inDialog); if (hero) card.append(hero);
   const body = h("div", { class: "body" }); card.append(body);
 
   // 작성자 줄
@@ -1359,7 +1372,8 @@ function stopPolling() { clearTimeout(state.polling); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && state.me) loadFeed(); });
 
 // ── 올리기 시트 ──
-let kind = "article", imgFile = null, imgUrl = null, pdf = null, sending = false;
+let kind = "article", imgs = [], pdf = null, sending = false;  // imgs: [{file, url}]
+const MAX_IMGS = 10;
 // 팝업(dialog)이 열려 있는 동안 뒤의 목록이 같이 스크롤되지 않게 페이지를 잠근다
 (() => {
   const sync = () => document.documentElement.classList.toggle("modal-open", !!document.querySelector("dialog[open]"));
@@ -1396,24 +1410,35 @@ async function shrink(file, maxSide = 1800, maxBytes) {
   if (!blob) return file;
   return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
 }
-async function pickImage(f) {
-  if (!f) return;
-  if (!/^image\//.test(f.type)) { say("이미지 파일이 아닙니다. (아이폰 HEIC는 ‘사진에서 선택’으로 골라 주세요)", true); return; }
-  say("사진 준비 중…");
-  const s = await shrink(f);
-  if (!/^image\/(png|jpeg|webp|gif)$/.test(s.type)) { say("이 형식의 사진은 올릴 수 없습니다. 캡처(PNG·JPG)로 올려 주세요.", true); return; }
-  if (imgUrl) URL.revokeObjectURL(imgUrl);
-  imgFile = s; imgUrl = URL.createObjectURL(s); say("");
+async function pickImages(list) {
+  const fs = [...(list || [])];
+  if (!fs.length) return;
+  const room = MAX_IMGS - imgs.length;
+  if (room <= 0) { say(`이미지는 ${MAX_IMGS}장까지 올릴 수 있습니다.`, true); return; }
+  let skipped = Math.max(0, fs.length - room), bad = 0;
+  for (const f of fs.slice(0, room)) {
+    if (!/^image\//.test(f.type)) { bad++; continue; }
+    say(fs.length > 1 ? `사진 준비 중… ${imgs.length + 1}장째` : "사진 준비 중…");
+    // 여러 장이면 장마다 조금 더 줄인다(합쳐서 AI 한 번에 읽혀야 한다)
+    const s = await shrink(f, 1800, (imgs.length || fs.length > 1) ? 1.4e6 : undefined);
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(s.type)) { bad++; continue; }
+    imgs.push({ file: s, url: URL.createObjectURL(s) });
+  }
+  const msg = [skipped ? `${MAX_IMGS}장을 넘는 ${skipped}장은 빼었습니다.` : "", bad ? `이미지가 아니거나 올릴 수 없는 형식 ${bad}개는 빼었습니다(아이폰 HEIC는 ‘사진에서 선택’으로 골라 주세요).` : ""].filter(Boolean).join(" ");
+  say(msg, !!msg);
   drawPreview(); validate();
 }
+function dropImg(i) { URL.revokeObjectURL(imgs[i].url); imgs.splice(i, 1); drawPreview(); validate(); }
+function clearImgs() { for (const m of imgs) URL.revokeObjectURL(m.url); imgs = []; drawPreview(); }
 function drawPreview() {
   const box = $("#preview"); box.textContent = "";
-  if (!imgFile) return;
-  box.append(h("div", { class: "thumb" }, h("img", { src: imgUrl, alt: "고른 이미지" }),
-    h("button", { type: "button", "aria-label": "이미지 빼기", text: "✕", onclick: () => { URL.revokeObjectURL(imgUrl); imgFile = imgUrl = null; drawPreview(); validate(); } })));
+  box.classList.toggle("many", imgs.length > 1);
+  imgs.forEach((m, i) => box.append(h("div", { class: "thumb" }, h("img", { src: m.url, alt: `고른 이미지 ${i + 1}` }),
+    h("button", { type: "button", "aria-label": `${i + 1}번째 이미지 빼기`, text: "✕", onclick: () => dropImg(i) }))));
+  if (imgs.length > 1) box.append(h("div", { class: "cnt", text: `${imgs.length}장 · 이 순서대로 한 자료로 정리합니다` }));
 }
-$("#imgPhoto").onchange = e => { pickImage(e.target.files[0]); e.target.value = ""; };
-$("#imgFile").onchange = e => { pickImage(e.target.files[0]); e.target.value = ""; };
+$("#imgPhoto").onchange = e => { pickImages(e.target.files); e.target.value = ""; };
+$("#imgFile").onchange = e => { pickImages(e.target.files); e.target.value = ""; };
 $("#pdfFile").onchange = e => {
   const f = e.target.files[0], lim = state.maxUpload || 3e6;
   if (f && f.size > lim) { pdf = null; say(`PDF가 ${Math.round(lim / 1048576)}MB를 넘습니다. 필요한 쪽만 캡처해 ‘스크린샷’으로 올리거나 PDF 주소를 ‘기사 URL’에 넣어 주세요.`, true); }
@@ -1426,7 +1451,7 @@ $("#pdfFile").onchange = e => {
 function hasMaterial() {
   if (kind === "article") return !!($("#aUrl").value.trim() || $("#aText").value.trim());
   if (kind === "youtube") return !!$("#yUrl").value.trim();
-  if (kind === "image") return !!imgFile;
+  if (kind === "image") return imgs.length > 0;
   if (kind === "text") return $("#tText").value.trim().length > 0;
   return !!pdf;
 }
@@ -1448,11 +1473,11 @@ function readFile(f) {
   return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => no(new Error("파일을 읽지 못했습니다")); r.readAsDataURL(f); });
 }
 // 서버가 요청 한 번에 받는 크기가 정해져 있어 파일을 조각으로 나눠 올린다
-async function uploadFile(f) {
+async function uploadFile(f, quiet) {
   const CH = state.chunk || 2560000, n = Math.max(1, Math.ceil(f.size / CH));
   let id = null;
   for (let i = 0; i < n; i++) {
-    say(n > 1 ? `파일 올리는 중… ${Math.round(i / n * 100)}%` : "파일 올리는 중…");
+    if (!quiet) say(n > 1 ? `파일 올리는 중… ${Math.round(i / n * 100)}%` : "파일 올리는 중…");
     const data = await readFile(f.slice(i * CH, (i + 1) * CH));
     id = (await api("/api/uploads", { method: "POST", body: { i, id, data } })).id;
   }
@@ -1486,8 +1511,19 @@ $("#submit").onclick = async () => {
   else if (kind === "youtube") {
     body.url = $("#yUrl").value.trim(); body.text = $("#yText").value.trim();
     if (!isYT(body.url)) { say("유튜브 주소가 아닙니다. (youtube.com/watch?v=… 또는 youtu.be/…)", true); return; }
+  } else if (kind === "image") {
+    const tot = imgs.reduce((a, m) => a + m.file.size, 0);
+    if (imgs.length > 1 && tot > 15.5e6) { say("이미지를 합친 크기가 너무 큽니다. 장수를 줄여 주세요.", true); return; }
+    sending = true; validate();
+    try {
+      body.files = [];
+      for (let i = 0; i < imgs.length; i++) {
+        if (imgs.length > 1) say(`사진 올리는 중… ${i + 1}/${imgs.length}`);
+        body.files.push(await uploadFile(imgs[i].file, imgs.length > 1));
+      }
+    } catch (e) { say(e.message, true); sending = false; validate(); return; }
   } else {
-    const f = kind === "image" ? imgFile : pdf;
+    const f = pdf;
     if (f.size > (state.maxUpload || 3e6)) { say(`파일이 ${Math.round(state.maxUpload / 1048576)}MB를 넘습니다.`, true); return; }
     sending = true; validate();
     try { body.file = await uploadFile(f); }
@@ -1516,7 +1552,7 @@ async function submitPost(body) {
 function resetForm() {
   for (const id of ["#aUrl", "#aText", "#yUrl", "#yText", "#tTitle", "#tText", "#wm", "#shelfIn"]) $(id).value = "";
   $("#tCount").textContent = "";
-  if (imgUrl) URL.revokeObjectURL(imgUrl); imgFile = imgUrl = null; drawPreview();
+  clearImgs();
   pdf = null; $("#pdfFile").value = ""; $("#pdfLine").classList.add("hidden");
   $("#agree").checked = false; say(""); validate();
 }
