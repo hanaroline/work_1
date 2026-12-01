@@ -411,8 +411,8 @@ def sec_today(C):
              "Institutions " + eokc(kf.get("institution")) + ", retail " + eokc(kf.get("retail"))),
         stat("미 10년물", "US 10-year", n(ru["curve"]["ust10y"], 3) + "%",
              bp(ru["change_bp"]["ust10y"]),
-             "2년 " + bp(ru["change_bp"]["ust2y"]) + " &middot; 30년 " + bp(ru["change_bp"]["ust30y"]),
-             "2y " + bp(ru["change_bp"]["ust2y"]) + ", 30y " + bp(ru["change_bp"]["ust30y"])),
+             "2년 " + bp(ru["change_bp"].get("ust2y")) + " &middot; 30년 " + bp(ru["change_bp"]["ust30y"]),
+             "2y " + bp(ru["change_bp"].get("ust2y")) + ", 30y " + bp(ru["change_bp"]["ust30y"])),
         stat("원/달러", "USD/KRW", n(C["usdkrw"]["close"], 2), pct(C["usdkrw"]["change_pct"]),
              # 달러인덱스는 미국 장중에만 갱신된다. 전체 판은 환율표 주석이
              # 그 사실을 달지만 핵심본에는 그 표가 없어, 카드에 한 마디 붙인다.
@@ -794,7 +794,7 @@ def sec_macro(C):
         _brow("미 국채 2년", "US 2-year",
               "<strong>정책금리 기대</strong>가 가장 먼저 붙는 만기입니다",
               "Where policy expectations show up first",
-              n(ru["curve"]["ust2y"], 3) + "%", bp(ru["change_bp"]["ust2y"]), True),
+              n(ru["curve"].get("ust2y"), 3) + "%", bp(ru["change_bp"].get("ust2y")), True),
         _brow("미 국채 10년", "US 10-year",
               "국내 성장주&middot;반도체의 <strong>할인율</strong>입니다",
               "The discount rate on Korean growth and semis",

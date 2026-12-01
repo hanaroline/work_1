@@ -661,11 +661,11 @@ def _fallbacks(C):
         + pct(I["nasdaq"]["change_pct"]) + ", SOX " + pct(I["sox"]["change_pct"]) + " " + VF_MD + ".")
 
     C["fb_macro"] = (
-        "미 국채는 2년 " + bp(ru["change_bp"]["ust2y"]) + ", 10년 " + bp(ru["change_bp"]["ust10y"])
+        "미 국채는 2년 " + bp(ru["change_bp"].get("ust2y")) + ", 10년 " + bp(ru["change_bp"]["ust10y"])
         + ", 30년 " + bp(ru["change_bp"]["ust30y"]) + " 입니다 " + VF_OK + ". 원/달러는 "
         + n(C["usdkrw"]["close"], 2) + "원(" + pct(C["usdkrw"]["change_pct"]) + "), 브렌트는 "
         + pct(I["brent"]["change_pct"]) + " 입니다.",
-        "The 2-year " + bp(ru["change_bp"]["ust2y"]) + ", 10-year " + bp(ru["change_bp"]["ust10y"])
+        "The 2-year " + bp(ru["change_bp"].get("ust2y")) + ", 10-year " + bp(ru["change_bp"]["ust10y"])
         + ", 30-year " + bp(ru["change_bp"]["ust30y"]) + " " + VF_OK + ".")
 
     # 표 꼬리말도 자료에서
