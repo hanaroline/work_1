@@ -37,6 +37,12 @@ AI_NOTICE = ('<div class="ai-notice">\n'
              '</div>')
 
 
+
+class _Blank(dict):
+    """없는 열쇠에 None 을 돌려주는 빈 사전 — 빠진 원천을 `—` 로 내보낸다."""
+    def __missing__(self, k):
+        return None
+
 def cm_foot(I, lang, short=False):
     """원자재 표 꼬리말 &mdash; 브렌트가 보도된 정산가로 바뀌어 있으면 그 사실을 적는다.
 
@@ -206,7 +212,12 @@ def prepare(D, H, N, today, now, kind):
     qf = KQI.get("investor_flows") or {}
     KSI.setdefault("investor_flows", kf)
     KQI.setdefault("investor_flows", qf)
-    ru, ec, rk = D["rates_us"], D.get("rates_ecos", {}), D.get("rates_kr", {})
+    # 미 재무부 곡선이 빠진 날(2026-12-02 재무부 CSV HTTP 404) 판이 통째로 멈추지
+    # 않게 한다. 빈 칸은 `—` 로 나가고 곡선 표는 「받지 못함」 한 줄로 나간다.
+    # **전날 곡선을 끌어오지 않습니다** — 묵은 수를 오늘 값처럼 적게 됩니다.
+    ru = D.get("rates_us") or {"curve": _Blank(), "change_bp": _Blank(), "perf": {},
+                               "missing": True}
+    ec, rk = D.get("rates_ecos", {}), D.get("rates_kr", {})
     S = D["stocks"]
     US = D["us_stocks"]
     mfl = (D.get("money_flow") or {}).get("latest") or {}
@@ -263,7 +274,7 @@ def prepare(D, H, N, today, now, kind):
     sec_top, sec_bot, sec_dropped = _sectors(D.get("sectors") or {})
 
     ktb10 = (ec.get("ktb10y") or {}).get("value")
-    gap = (ktb10 - ru["curve"]["ust10y"]) * 100 if ktb10 else None
+    gap = (ktb10 - ru["curve"]["ust10y"]) * 100 if ktb10 and ru["curve"].get("ust10y") is not None else None
 
     usdkrw = byk.get("usdkrw") or {"close": None, "change_pct": None}
 
@@ -512,6 +523,11 @@ def _tables(C):
                       '<td class="n">' + n(ru["curve"][k], 3) + '%</td>'
                       '<td class="n">' + bp(ru["change_bp"].get(k)) + '</td>'
                       + perf_cells(p, "bp") + '<td class="n opt">' + VF_OK + '</td></tr>')
+    if not curows:
+        curows.append('      <tr><td colspan="8" class="wrap">'
+                      + L("오늘은 미 재무부 곡선을 받지 못했습니다(원천 응답 없음). 전날 값을 옮겨 적지 않았습니다.",
+                          "The US Treasury curve was not received today; prior-day values were not carried over.")
+                      + '</td></tr>')
     C["curve_tbl"] = tbl("미 재무부 확정 곡선 &mdash; " + DK(C["prev_us"]),
                          "US Treasury official curve &mdash; " + DE(C["prev_us"]),
                          [TH("만기", "Maturity", "wrap"), TH("수익률", "Yield", "n"),
