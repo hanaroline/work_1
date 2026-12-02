@@ -1,11 +1,11 @@
-세션을 지닌 채 API 부르기 2026-12-03 02:23:47 KST
+세션을 지닌 채 API 부르기 2026-12-03 07:44:27 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102980 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/market/trendDeposit?startIdx=0&pageSize=20
-        HTTP 200 · 11596 bytes · JSON!
-        앞머리: {"content":[{"bizdate":"20261130","customerDeposit":"876794","customerDepositDiff":"15256","customerDepositDiffAbs":"15256","creditLoan":"243605","creditLoanDiff":"-2301","creditLoanDiffAbs":"2301","b
+        HTTP 200 · 11593 bytes · JSON!
+        앞머리: {"content":[{"bizdate":"20261201","customerDeposit":"893957","customerDepositDiff":"17162","customerDepositDiffAbs":"17162","creditLoan":"241355","creditLoanDiff":"-2250","creditLoanDiffAbs":"2250","b
         남김: data/market/raw/session_trendDeposit.json
     API https://stock.naver.com/api/domestic/market/trendDeposit/chart?startDate=20260801&endDate=20260911
         HTTP 200 · 22502 bytes · JSON!
@@ -16,19 +16,19 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89756 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8784 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"023","officeHname":"조선일보","articleId":"0004013112","title":"테슬라·스페이스X 합병 초읽기… 서학개미 전략은?","datetime":"2026-12-03 00:36:10","type":"1","subcontent":"이르면 올해말·내년초 합의할 듯 스페이스X와 테슬
+        HTTP 200 · 8873 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"277","officeHname":"아시아경제","articleId":"0005851162","title":"엇갈린 그들…서학개미는 '반도체 3배'·동학개미는 '인버스'","datetime":"2026-12-03 07:26:00","type":"1","subcontent":"개인 투자자들이 미국 시장과 국내 시
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8784 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"023","officeHname":"조선일보","articleId":"0004013112","title":"테슬라·스페이스X 합병 초읽기… 서학개미 전략은?","datetime":"2026-12-03 00:36:10","type":"1","subcontent":"이르면 올해말·내년초 합의할 듯 스페이스X와 테슬
+        HTTP 200 · 8873 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"277","officeHname":"아시아경제","articleId":"0005851162","title":"엇갈린 그들…서학개미는 '반도체 3배'·동학개미는 '인버스'","datetime":"2026-12-03 07:26:00","type":"1","subcontent":"개인 투자자들이 미국 시장과 국내 시
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99590 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26523 bytes · JSON!
+        HTTP 200 · 26537 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
