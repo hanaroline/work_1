@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-02 07:44:03 KST
+세션을 지닌 채 API 부르기 2026-12-02 12:31:15 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102980 bytes
@@ -16,27 +16,27 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89756 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8835 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"009","officeHname":"매일경제","articleId":"0005771935","title":"“SK, 늘어나는 이익 주주와 나눈다…목표가 58만원 유지”","datetime":"2026-12-02 07:23:07","type":"1","subcontent":"대신증권은 2일 SK에 대해 포트폴리오
+        HTTP 200 · 8847 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004688553","title":"초고수, SK하이닉스 쓸어담고 ‘20만 전자’·삼성전기는 팔았다 [주식 초고수는 지금]","datetime":"2026-12-02 12:20:10","type":"1","subcontent":"미래에셋증권
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8835 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"009","officeHname":"매일경제","articleId":"0005771935","title":"“SK, 늘어나는 이익 주주와 나눈다…목표가 58만원 유지”","datetime":"2026-12-02 07:23:07","type":"1","subcontent":"대신증권은 2일 SK에 대해 포트폴리오
+        HTTP 200 · 8847 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004688553","title":"초고수, SK하이닉스 쓸어담고 ‘20만 전자’·삼성전기는 팔았다 [주식 초고수는 지금]","datetime":"2026-12-02 12:20:10","type":"1","subcontent":"미래에셋증권
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99590 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26548 bytes · JSON!
+        HTTP 200 · 26507 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
-        HTTP 200 · 2411 bytes · JSON!
+        HTTP 200 · 2414 bytes · JSON!
         앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5041 bytes · JSON!
+        HTTP 200 · 5046 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
