@@ -1,7 +1,7 @@
-세션을 지닌 채 API 부르기 2026-12-03 16:13:55 KST
+세션을 지닌 채 API 부르기 2026-12-03 17:12:01 KST
 
 ### 증시자금동향
-    페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102980 bytes
+    페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102755 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/market/trendDeposit?startIdx=0&pageSize=20
         HTTP 200 · 11593 bytes · JSON!
@@ -13,19 +13,19 @@
         남김: data/market/raw/session_chart.json
 
 ### 증시 기사
-    페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89756 bytes
+    페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 91018 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8834 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004689102","title":"코스피 6거래일 올라 ‘5500피’ 탈환…20만 전자·130만 닉스 회복[마켓시그널]","datetime":"2026-12-03 16:02:08","type":"1","subcontent":"코스피가 미국
+        HTTP 200 · 8811 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"119","officeHname":"데일리안","articleId":"0003162663","title":"비트코인 지지선 뚫렸다…이젠 청산 경계[코인뉴스]","datetime":"2026-12-03 16:59:13","type":"1","subcontent":"비트코인이 5만8000달러 지지선마저 내주며 5만
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8834 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004689102","title":"코스피 6거래일 올라 ‘5500피’ 탈환…20만 전자·130만 닉스 회복[마켓시그널]","datetime":"2026-12-03 16:02:08","type":"1","subcontent":"코스피가 미국
+        HTTP 200 · 8811 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"119","officeHname":"데일리안","articleId":"0003162663","title":"비트코인 지지선 뚫렸다…이젠 청산 경계[코인뉴스]","datetime":"2026-12-03 16:59:13","type":"1","subcontent":"비트코인이 5만8000달러 지지선마저 내주며 5만
         남김: data/market/raw/session_list.json
 
 ### 시장지표
-    페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99590 bytes
+    페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 101352 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
         HTTP 200 · 26538 bytes · JSON!
@@ -36,11 +36,11 @@
         앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5046 bytes · JSON!
+        HTTP 200 · 5045 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
-        HTTP 200 · 7371 bytes · JSON!
+        HTTP 200 · 7368 bytes · JSON!
         앞머리: [{"categoryType":"bond","stockExchangeType":null,"reutersCode":"US10YT=RR","symbolCode":null,"name":"미국 국채 10년","fullName":null,"nameEng":null,"itemLogoUrl":null,"itemLogoPngUrl":null,"delayTime":0,"d
         남김: data/market/raw/session_bond.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dminte
