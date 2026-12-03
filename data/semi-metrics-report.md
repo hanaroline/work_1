@@ -1,6 +1,6 @@
-# 반도체 소부장 지표 수집 2026-12-01 09:00 KST
+# 반도체 소부장 지표 수집 2026-12-03 22:18 KST
 
-기준 거래일 2026-12-01 · 대상 87곳 · KIND 2692사
+기준 거래일 2026-12-03 · 대상 87곳 · KIND 2692사
 
 상장일 출처: daum 1 · kind+daum 86
 
@@ -20,7 +20,7 @@
 | rytd | 87/87 |
 | listed | 87/87 |
 
-첫 응답 integration totalInfos 원문(키 이름 확인용): `{"name": "신성이엔지", "totalInfos": [{"code": "lastClosePrice", "key": "전일", "value": "11,340"}, {"code": "openPrice", "key": "시가", "value": "11,340", "compareToPreviousPrice": {"code": "3", "text": "보합", "name": "UNCHANGED"}}, {"code": "highPrice", "key": "고가", "value": "11,340", "compareToPreviousPrice": {"code": "3", "text": "보합", "name": "UNCHANGED"}}, {"code": "lowPrice", "key": "저가", "value": "11,340", "compareToPreviousPrice": {"code": "3", "text": "보합", "name": "UNCHANGED"}}, {"code": "accumulatedTradingVolume", "key": "거래량", "value": "-"}, {"code": "accumulatedTradingValue", "key": "대금", "value": "-"}, {"code": "marketValue", "key": "시총", "value": "2,303억"}, {"code": "foreignRate", "key": "외인소진율", "value": "0.00%"}, {"code": "highPriceOf52WeeksAdjusted", "key": "52주 최고", "value": "49,700"}, {"code": "highPriceOf52Weeks", "key": "원주가 기준", "value": "49,000"}, {"code": "lowPriceOf52WeeksAdjusted", "key": "52주 최저", "value": "9,430"}, {"code": "lowPriceOf52Weeks", "key": "원주가 기준", "value": "1,527"}, {"code": "per", "key": "PER", "value": "N/A", "valueDesc": "2026.09."}, {"code": "eps", "key": "EPS", "value": "-355원", "valueDesc": "2026.09."}, {"code": "cnsPer", "key": "추정PER", "value": "N/A"}, {"code": "cnsEps", "key": "추정EPS", "value": "N/A"}, {"code": "pbr", "key": "PBR", "value": "1.09배", "valueDesc": "2026.09."}, {"code": "bps", "key": "BPS", "value": "10,364원", "valueDesc": "2026.09."}, {"code": "dividendYieldRatio", "key": "배당수익률", "value": "N/A"}, {"code": "dividend", "key": "주당배당금", "value": "N/A"}]}`
+첫 응답 integration totalInfos 원문(키 이름 확인용): `{"name": "신성이엔지", "totalInfos": [{"code": "lastClosePrice", "key": "전일", "value": "11,820"}, {"code": "openPrice", "key": "시가", "value": "11,710", "compareToPreviousPrice": {"code": "5", "text": "하락", "name": "FALLING"}}, {"code": "highPrice", "key": "고가", "value": "12,610", "compareToPreviousPrice": {"code": "2", "text": "상승", "name": "RISING"}}, {"code": "lowPrice", "key": "저가", "value": "11,700", "compareToPreviousPrice": {"code": "5", "text": "하락", "name": "FALLING"}}, {"code": "accumulatedTradingVolume", "key": "거래량", "value": "174,434"}, {"code": "accumulatedTradingValue", "key": "대금", "value": "21.5억"}, {"code": "marketValue", "key": "시총", "value": "2,538억"}, {"code": "foreignRate", "key": "외인소진율", "value": "0.00%"}, {"code": "highPriceOf52WeeksAdjusted", "key": "52주 최고", "value": "49,700"}, {"code": "highPriceOf52Weeks", "key": "원주가 기준", "value": "49,000"}, {"code": "lowPriceOf52WeeksAdjusted", "key": "52주 최저", "value": "9,430"}, {"code": "lowPriceOf52Weeks", "key": "원주가 기준", "value": "1,527"}, {"code": "per", "key": "PER", "value": "N/A", "valueDesc": "2026.09."}, {"code": "eps", "key": "EPS", "value": "-355원", "valueDesc": "2026.09."}, {"code": "cnsPer", "key": "추정PER", "value": "N/A"}, {"code": "cnsEps", "key": "추정EPS", "value": "N/A"}, {"code": "pbr", "key": "PBR", "value": "1.21배", "valueDesc": "2026.09."}, {"code": "bps", "key": "BPS", "value": "10,364원", "valueDesc": "2026.09."}, {"code": "dividendYieldRatio", "key": "배당수익률", "value": "N/A"}, {"code": "dividend", "key": "주당배당금", "value": "N/A"}]}`
 
 | 회사 | 코드 | 채움 | 오류 |
 |---|---|---|---|
