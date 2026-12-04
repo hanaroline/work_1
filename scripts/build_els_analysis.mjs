@@ -237,6 +237,27 @@ const avgLossOf = (kind) => {
   const g = items.filter((i) => kindOf(i) === kind && i.mcAvgLoss != null);
   return g.length ? Math.abs(g.reduce((s, i) => s + i.mcAvgLoss, 0) / g.length) : null;
 };
+// 1등이 기초자산 하나짜리면 상관계수가 없어 흔들 것이 없다(2026-12-04 제38330~38348회).
+// 그때 CS 는 null 이고, 이 소절은 통째로 뺀다.
+const sensSection = () => !CS ? '' : `  <h3 class="sub3">가장 크게 어긋난 상품은 따로 흔들어 봤습니다 — ${CS.isOverallBest ? '' : '값어치 멀쩡한 상품 중 '}손실 확률 1%당 수익률 1등인 제${CS.no}회${coupon.sensIsPick ? ` (추천 ${coupon.sensSlot}번)` : ''}</h3>
+  <p class="slead2">그 우위가 <b>"${sensText.subject(CS)} 서류에 적힌 만큼(${sensText.disclosed(CS)}) 같이 움직인다"는 공시 값에 얹혀 있는 건 아닌지</b>, 그 값을 억지로 낮춰가며 다시 돌려봤습니다.${CS.nPairs > 1 ? ` 칸 머리의 −0.1 등은 ${CS.nPairs}쌍 모두를 서류값에서 그만큼 낮춘 것입니다(0 아래로는 내리지 않음).` : ''}</p>
+  <div class="tw">
+    <table class="kt">
+      <thead><tr><th>${CS.nPairs === 1 ? '두 자산이 같이 움직이는 정도' : '같이 움직이는 정도 (모든 쌍)'}</th>${CS.rows.map((r) => `<th class="num">${sensText.col(CS, r)}</th>`).join('')}</tr></thead>
+      <tbody>
+        <tr><td>손실 확률</td>${sensRow((r) => f1(r.loss, 1) + '%')}</tr>
+        <tr><td><b>손실 확률 1%당 연 수익률</b></td>${sensRow((r) => `<b>${f1(r.ratio, 2)}%</b>`)}</tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">${CS.stillFirst && CS.isOverallBest
+    ? `같이 움직이는 정도를 ${sensText.to(CS, CS.rows[CS.rows.length - 1])} 억지로 낮춰도 손실 확률은 ${f1(CS.rows[0].loss, 1)}%에서 ${f1(CS.rows[CS.rows.length - 1].loss, 1)}%로 오르는 데 그치고, 손실 확률 1%당 수익률은 ${f1(CS.rows[CS.rows.length - 1].ratio, 2)}%로 <b>여전히 1등</b>입니다. ${CS.nAssets === 2 ? '두 기초자산의' : '기초자산끼리'} 변동성이 ${f1(CS.volSpread, 1)}%p나 벌어져 <b>같이 움직이든 말든 "더 나쁜 쪽"이 거의 항상 같은 자산</b>이기 때문입니다.`
+    : CS.stillFirst
+      ? `같이 움직이는 정도를 ${sensText.to(CS, CS.rows[CS.rows.length - 1])} 낮춰도 손실 확률 1%당 수익률은 ${f1(CS.rows[CS.rows.length - 1].ratio, 2)}%로 <b>값어치 멀쩡한 상품 중 1등을 지킵니다.</b>`
+      : `같이 움직이는 정도를 ${sensText.to(CS, CS.flipAt)}만 낮춰도 손실 확률 1%당 수익률이 ${f1(CS.flipAt.ratio, 2)}%로 제${CS.runnerUp.no}회(${f1(CS.runnerUpRatio, 2)}%)보다 낮아져 <b>1등을 내줍니다</b>(${sensText.at(CS, CS.rows[CS.rows.length - 1])} 손실 확률 ${f1(CS.rows[0].loss, 1)}% → ${f1(CS.rows[CS.rows.length - 1].loss, 1)}%). 이 상품의 우위는 <b>${sensText.subject(CS)} 서류에 적힌 만큼(${sensText.disclosed(CS)}) 같이 움직인다는 전제</b>에 기대고 있습니다.`}${CS.baseDiffers
+    ? ` 서류값 칸은 따로 다시 돌린 값이라 앞 숫자(${f1(CE.ratio(CE.fairBest), 2)}%)와 끝자리가 조금 다릅니다.` : ''}</p>
+
+`;
 const sensRow = (f) => CS.rows.map((r) => `<td class="num">${f(r)}</td>`).join('');
 
 /**
@@ -848,24 +869,7 @@ ${whyList}
   <h3 class="sub3">확률만 보면 왜 느슨해지나 — 잃을 때 잃는 크기가 다릅니다</h3>
   <p class="slead2">위 표에서 손실 확률은 <b>${f1(CR.loss.fair.r, 2)}</b>인데 <b>잃을 때 얼마나 잃는지</b>를 곱하면 <b>${f1(CR.expLoss.fair.r, 2)}</b>로 올라갑니다. 확률이 못 잡는 부분이 <b>손실의 크기</b>입니다 — 지수만 담은 상품은 손해가 나면 ${f1(avgLossOf('지수'), 0)}% 남짓 잃지만, 개별 종목 상품은 ${f1(avgLossOf('종목'), 0)}%가량 잃습니다. 발행사는 "얼마나 자주 잃느냐"만이 아니라 <b>"자주 × 크게"</b>로 값을 매기기 때문입니다. <b>그래서 등급이 같은 두 상품 중에 고르실 때는 기초자산 종류를 한 번 더 보십시오</b> — 손실 확률이 같아도 개별 종목 쪽이 실제로는 더 비싼 위험입니다.</p>
 
-  <h3 class="sub3">가장 크게 어긋난 상품은 따로 흔들어 봤습니다 — ${CS.isOverallBest ? '' : '값어치 멀쩡한 상품 중 '}손실 확률 1%당 수익률 1등인 제${CS.no}회${coupon.sensIsPick ? ` (추천 ${coupon.sensSlot}번)` : ''}</h3>
-  <p class="slead2">그 우위가 <b>"${sensText.subject(CS)} 서류에 적힌 만큼(${sensText.disclosed(CS)}) 같이 움직인다"는 공시 값에 얹혀 있는 건 아닌지</b>, 그 값을 억지로 낮춰가며 다시 돌려봤습니다.${CS.nPairs > 1 ? ` 칸 머리의 −0.1 등은 ${CS.nPairs}쌍 모두를 서류값에서 그만큼 낮춘 것입니다(0 아래로는 내리지 않음).` : ''}</p>
-  <div class="tw">
-    <table class="kt">
-      <thead><tr><th>${CS.nPairs === 1 ? '두 자산이 같이 움직이는 정도' : '같이 움직이는 정도 (모든 쌍)'}</th>${CS.rows.map((r) => `<th class="num">${sensText.col(CS, r)}</th>`).join('')}</tr></thead>
-      <tbody>
-        <tr><td>손실 확률</td>${sensRow((r) => f1(r.loss, 1) + '%')}</tr>
-        <tr><td><b>손실 확률 1%당 연 수익률</b></td>${sensRow((r) => `<b>${f1(r.ratio, 2)}%</b>`)}</tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="tnote">${CS.stillFirst && CS.isOverallBest
-    ? `같이 움직이는 정도를 ${sensText.to(CS, CS.rows[CS.rows.length - 1])} 억지로 낮춰도 손실 확률은 ${f1(CS.rows[0].loss, 1)}%에서 ${f1(CS.rows[CS.rows.length - 1].loss, 1)}%로 오르는 데 그치고, 손실 확률 1%당 수익률은 ${f1(CS.rows[CS.rows.length - 1].ratio, 2)}%로 <b>여전히 1등</b>입니다. ${CS.nAssets === 2 ? '두 기초자산의' : '기초자산끼리'} 변동성이 ${f1(CS.volSpread, 1)}%p나 벌어져 <b>같이 움직이든 말든 "더 나쁜 쪽"이 거의 항상 같은 자산</b>이기 때문입니다.`
-    : CS.stillFirst
-      ? `같이 움직이는 정도를 ${sensText.to(CS, CS.rows[CS.rows.length - 1])} 낮춰도 손실 확률 1%당 수익률은 ${f1(CS.rows[CS.rows.length - 1].ratio, 2)}%로 <b>값어치 멀쩡한 상품 중 1등을 지킵니다.</b>`
-      : `같이 움직이는 정도를 ${sensText.to(CS, CS.flipAt)}만 낮춰도 손실 확률 1%당 수익률이 ${f1(CS.flipAt.ratio, 2)}%로 제${CS.runnerUp.no}회(${f1(CS.runnerUpRatio, 2)}%)보다 낮아져 <b>1등을 내줍니다</b>(${sensText.at(CS, CS.rows[CS.rows.length - 1])} 손실 확률 ${f1(CS.rows[0].loss, 1)}% → ${f1(CS.rows[CS.rows.length - 1].loss, 1)}%). 이 상품의 우위는 <b>${sensText.subject(CS)} 서류에 적힌 만큼(${sensText.disclosed(CS)}) 같이 움직인다는 전제</b>에 기대고 있습니다.`}${CS.baseDiffers
-    ? ` 서류값 칸은 따로 다시 돌린 값이라 앞 숫자(${f1(CE.ratio(CE.fairBest), 2)}%)와 끝자리가 조금 다릅니다.` : ''}</p>
-
+${sensSection()}
   <p class="mnote"><b>상담에서 쓰실 한 줄</b> — ${topIsFairBest
       ? '고객이 "그냥 수익률 높은 순서대로 보여 달라"고 하시면'
       : `고객이 "연 ${f1(rateMax, 1)}%짜리도 있는데 왜 ${f1(CE.fairBest.annualRate, 1)}%짜리를 먼저 권하냐"고 물으시면`}: <b>"수익률이 높으면 위험도 큰 것, 맞습니다. 다만 같은 손실 확률을 지고도 남들보다 많이 받는 상품이 따로 있습니다. 이번 회차는 그 차이가 ${f1(CE.fairSpread, 1)}배까지 벌어집니다."</b> 수익률만 유난히 높고 손실 확률은 안 높은 상품을 만나면 ${CW.fx ? '넷' : '셋'} 중 하나입니다 — 조건 덕이거나, ${CW.fx ? '통화가 다르거나, ' : ''}값어치가 깎여 있거나, <b>아직 못 본 위험이 있거나.</b> 앞의 것들로 설명이 안 되면 마지막입니다.</p>
