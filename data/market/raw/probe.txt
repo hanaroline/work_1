@@ -1,13 +1,15 @@
-네이버 API 탐색 2026-12-04 06:28:09 KST
+네이버 API 탐색 2026-12-04 16:12:57 KST
 (원천이 실패한 날에만 돈다. 수집 결과는 바꾸지 않는다.)
 
 [internals] https://m.stock.naver.com/api/index/KOSPI/basic
-    쓸모 · 3162 bytes · 걸린 낱말 ['상승']
+    빈손 · 3165 bytes · 걸린 낱말 없음
+    응답 앞머리: {"stockEndType":"index","itemCode":"KOSPI","reutersCode":"KOSPI","symbolCode":"KOSPI","stockName":"코스피","itemLogoUrl":"https://ssl.pstatic.net/imgstock/fn/real/
     남김: data/market/raw/probe_00_internals.txt
     앞머리: {"stockEndType":"index","itemCode":"KOSPI","reutersCode":"KOSPI","symbolCode":"KOSPI","stockName":"코스피","itemLogoUrl":"https://ssl.pstatic.net/imgstock/fn/real/logo/index/IndexKOSPI.svg","itemLogoPngUrl":"https://ssl.pstatic.net/imgstock/fn
 
 [internals] https://m.stock.naver.com/api/index/KOSDAQ/basic
-    쓸모 · 3192 bytes · 걸린 낱말 ['상승']
+    빈손 · 3195 bytes · 걸린 낱말 없음
+    응답 앞머리: {"stockEndType":"index","itemCode":"KOSDAQ","reutersCode":"KOSDAQ","symbolCode":"KOSDAQ","stockName":"코스닥","itemLogoUrl":"https://ssl.pstatic.net/imgstock/fn/re
     남김: data/market/raw/probe_01_internals.txt
     앞머리: {"stockEndType":"index","itemCode":"KOSDAQ","reutersCode":"KOSDAQ","symbolCode":"KOSDAQ","stockName":"코스닥","itemLogoUrl":"https://ssl.pstatic.net/imgstock/fn/real/logo/index/IndexKOSDAQ.svg","itemLogoPngUrl":"https://ssl.pstatic.net/imgstoc
 
@@ -16,28 +18,28 @@
     응답 앞머리: HTTPError: HTTP Error 409: Conflict
 
 [internals] https://m.stock.naver.com/api/index/KOSPI/integration
-    쓸모 · 16284 bytes · 걸린 낱말 ['riseCount', 'fallCount', '상승']
+    쓸모 · 16332 bytes · 걸린 낱말 ['riseCount', 'fallCount', '상승']
     남김: data/market/raw/probe_03_internals.txt
-    앞머리: {"stockEndType":"index","itemCode":"KOSPI","reutersCode":"KOSPI","stockName":"코스피","totalInfos":[{"code":"lastClosePrice","key":"전일","value":"5,348.86"},{"code":"openPrice","key":"시가","value":"5,355.54","compareToPreviousPrice":{"code":"2",
+    앞머리: {"stockEndType":"index","itemCode":"KOSPI","reutersCode":"KOSPI","stockName":"코스피","totalInfos":[{"code":"lastClosePrice","key":"전일","value":"5,518.27"},{"code":"openPrice","key":"시가","value":"5,619.51","compareToPreviousPrice":{"code":"2",
 
 [internals] https://m.stock.naver.com/api/index/KOSPI/price?pageSize=5&page=1
-    쓸모 · 1274 bytes · 걸린 낱말 ['상승']
+    쓸모 · 1277 bytes · 걸린 낱말 ['상승']
     남김: data/market/raw/probe_04_internals.txt
-    앞머리: [{"localTradedAt":"2026-12-03","closePrice":"5,518.27","compareToPreviousClosePrice":"169.41","compareToPreviousPrice":{"code":"2","text":"상승","name":"RISING"},"fluctuationsRatio":"3.17","openPrice":"5,355.54","highPrice":"5,548.02","lowPri
+    앞머리: [{"localTradedAt":"2026-12-04","closePrice":"5,241.55","compareToPreviousClosePrice":"-276.72","compareToPreviousPrice":{"code":"5","text":"하락","name":"FALLING"},"fluctuationsRatio":"-5.01","openPrice":"5,619.51","highPrice":"5,682.55","low
 
 [sectors] https://m.stock.naver.com/api/stocks/industry
-    쓸모 · 2272 bytes · 걸린 낱말 ['changeRate']
+    쓸모 · 2256 bytes · 걸린 낱말 ['changeRate']
     남김: data/market/raw/probe_05_sectors.txt
-    앞머리: {"stockListSortType":"INDUSTRY","groups":[{"no":306,"name":"전기장비","totalCount":35,"changeRate":"13.79","riseCount":30,"fallCount":2,"steadyCount":3},{"no":267,"name":"IT서비스","totalCount":119,"changeRate":"8.90","riseCount":102,"fallCount":1
+    앞머리: {"stockListSortType":"INDUSTRY","groups":[{"no":298,"name":"가정용기기와용품","totalCount":20,"changeRate":"3.04","riseCount":8,"fallCount":11,"steadyCount":1},{"no":287,"name":"소프트웨어","totalCount":76,"changeRate":"1.86","riseCount":23,"fallCount":
 
 [sectors] https://api.stock.naver.com/industry
     실패 · 36 bytes · 걸린 낱말 없음
     응답 앞머리: HTTPError: HTTP Error 404: Not Found
 
 [sectors] https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100
-    쓸모 · 8613 bytes · 걸린 낱말 ['반도체', 'changeRate']
+    쓸모 · 8674 bytes · 걸린 낱말 ['반도체', 'changeRate']
     남김: data/market/raw/probe_07_sectors.txt
-    앞머리: {"stockListSortType":"INDUSTRY","groups":[{"no":306,"name":"전기장비","totalCount":35,"changeRate":"13.79","riseCount":30,"fallCount":2,"steadyCount":3},{"no":267,"name":"IT서비스","totalCount":119,"changeRate":"8.90","riseCount":102,"fallCount":1
+    앞머리: {"stockListSortType":"INDUSTRY","groups":[{"no":298,"name":"가정용기기와용품","totalCount":20,"changeRate":"3.04","riseCount":8,"fallCount":11,"steadyCount":1},{"no":287,"name":"소프트웨어","totalCount":76,"changeRate":"1.86","riseCount":23,"fallCount":
 
 [money_flow] https://m.stock.naver.com/api/domestic/market/trendDeposit?startIdx=0&pageSize=20
     실패 · 30 bytes · 걸린 낱말 없음
