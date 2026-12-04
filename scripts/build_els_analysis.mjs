@@ -232,7 +232,11 @@ const rhoRow = (label, k, hi) => `        <tr><td>${hi ? `<b>${label}</b>` : lab
 const eff1 = (it) => f1(CE.ratio(it), 2);
 // 위험당 대가 1등이 마침 수익률 1등이기도 한 주가 있다. 그때 "연 23.0%짜리도
 // 있는데 왜 23.0%짜리를 먼저 권하냐" 는 같은 숫자를 두 번 적는 문장이 된다.
-const topIsFairBest = Math.abs(rateMax - CE.fairBest.annualRate) < 0.05;
+// "왜 X%짜리를 먼저 권하냐" 의 X 는 실제로 권하는 상품이어야 한다. 위험당 1등(값어치 멀쩡한 것 중)이
+// 추천에 없으면(외화 등) 반반 자리 상품을 쓴다 — 2026-12-04 달러 제38334회(11.2%)를 가리켰다.
+const askPick = slots.find((s) => s.pick.no === CE.fairBest.no)?.pick
+  ?? slots.find((s) => s.label === '수익과 안정을 반반 보는 분')?.pick ?? CE.fairBest;
+const topIsFairBest = Math.abs(rateMax - askPick.annualRate) < 0.05;
 const avgLossOf = (kind) => {
   const g = items.filter((i) => kindOf(i) === kind && i.mcAvgLoss != null);
   return g.length ? Math.abs(g.reduce((s, i) => s + i.mcAvgLoss, 0) / g.length) : null;
@@ -872,7 +876,7 @@ ${whyList}
 ${sensSection()}
   <p class="mnote"><b>상담에서 쓰실 한 줄</b> — ${topIsFairBest
       ? '고객이 "그냥 수익률 높은 순서대로 보여 달라"고 하시면'
-      : `고객이 "연 ${f1(rateMax, 1)}%짜리도 있는데 왜 ${f1(CE.fairBest.annualRate, 1)}%짜리를 먼저 권하냐"고 물으시면`}: <b>"수익률이 높으면 위험도 큰 것, 맞습니다. 다만 같은 손실 확률을 지고도 남들보다 많이 받는 상품이 따로 있습니다. 이번 회차는 그 차이가 ${f1(CE.fairSpread, 1)}배까지 벌어집니다."</b> 수익률만 유난히 높고 손실 확률은 안 높은 상품을 만나면 ${CW.fx ? '넷' : '셋'} 중 하나입니다 — 조건 덕이거나, ${CW.fx ? '통화가 다르거나, ' : ''}값어치가 깎여 있거나, <b>아직 못 본 위험이 있거나.</b> 앞의 것들로 설명이 안 되면 마지막입니다.</p>
+      : `고객이 "연 ${f1(rateMax, 1)}%짜리도 있는데 왜 ${f1(askPick.annualRate, 1)}%짜리를 먼저 권하냐"고 물으시면`}: <b>"수익률이 높으면 위험도 큰 것, 맞습니다. 다만 같은 손실 확률을 지고도 남들보다 많이 받는 상품이 따로 있습니다. 이번 회차는 그 차이가 ${f1(CE.fairSpread, 1)}배까지 벌어집니다."</b> 수익률만 유난히 높고 손실 확률은 안 높은 상품을 만나면 ${CW.fx ? '넷' : '셋'} 중 하나입니다 — 조건 덕이거나, ${CW.fx ? '통화가 다르거나, ' : ''}값어치가 깎여 있거나, <b>아직 못 본 위험이 있거나.</b> 앞의 것들로 설명이 안 되면 마지막입니다.</p>
 </section>
 
 <section class="page-break">

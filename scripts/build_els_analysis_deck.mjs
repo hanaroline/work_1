@@ -469,6 +469,8 @@ if (A.plan.hasCooling) {
 // ══ 6. 어디서 갈라지나 ═════════════════════════════════════════════════════
 {
   const C = A.coupon, { eff: CE, why: CW2, sens: CS } = C;
+  const askPick = A.slots.find((x) => x.pick.no === CE.fairBest.no)?.pick
+    ?? A.slots.find((x) => x.label === '수익과 안정을 반반 보는 분')?.pick ?? CE.fairBest;
   const s = slide();
   /**
    * 이유가 매주 셋 다 성립하지는 않는다. ① 은 같은 기초자산 묶음이, ③ 은 원화 아닌
@@ -548,9 +550,10 @@ if (A.plan.hasCooling) {
 
   s.addShape(pres.ShapeType.rect, { x: M, y: y0 + 4.78, w: CW, h: 0.72, fill: { color: TINT }, line: { width: 0 } });
   s.addText([
-    { text: Math.abs(A.rateMax - CE.fairBest.annualRate) < 0.05
+    // 묻는 상품은 실제로 권하는 상품으로(2026-12-04 달러 제38334회를 가리켰다)
+    { text: Math.abs(A.rateMax - askPick.annualRate) < 0.05
       ? '"그냥 수익률 높은 순서대로 보여 주세요."  '
-      : `"연 ${f1(A.rateMax)}%짜리도 있는데 왜 ${f1(CE.fairBest.annualRate)}%짜리를 먼저 권하나요?"  `,
+      : `"연 ${f1(A.rateMax)}%짜리도 있는데 왜 ${f1(askPick.annualRate)}%짜리를 먼저 권하나요?"  `,
       options: { bold: true, color: INK } },
     { text: `→ "수익률이 높으면 위험도 큰 것, 맞습니다. 다만 같은 손실 확률을 지고도 남들보다 많이 받는 상품이 따로 있습니다. 이번 회차는 그 차이가 ${f1(CE.fairSpread)}배까지 벌어집니다."` },
   ], { x: M + 0.22, y: y0 + 4.78, w: CW - 0.44, h: 0.72, fontFace: F, fontSize: 11.5, color: BODY, valign: 'middle', lineSpacing: 16, margin: 0 });
