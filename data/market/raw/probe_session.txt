@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-05 12:07:51 KST
+세션을 지닌 채 API 부르기 2026-12-05 12:33:18 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102755 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 91018 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8850 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"030","officeHname":"전자신문","articleId":"0003493523","title":"아침에 3% 오르던 코스피, 오후엔 5% 폭락…어떤 기사 쏟아졌길래 맥 못췄나","datetime":"2026-12-05 11:41:10","type":"1","subcontent":"WSJ, 오픈AI 매
+        HTTP 200 · 8854 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005614692","title":"\"손절·물타기 하지 말고 버텨야\"…삼전닉스 물린 개미들에 조언 \"더 빠질 여지 없다\"","datetime":"2026-12-05 12:13:10","type":"1","subcontent":"반
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8850 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"030","officeHname":"전자신문","articleId":"0003493523","title":"아침에 3% 오르던 코스피, 오후엔 5% 폭락…어떤 기사 쏟아졌길래 맥 못췄나","datetime":"2026-12-05 11:41:10","type":"1","subcontent":"WSJ, 오픈AI 매
+        HTTP 200 · 8854 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005614692","title":"\"손절·물타기 하지 말고 버텨야\"…삼전닉스 물린 개미들에 조언 \"더 빠질 여지 없다\"","datetime":"2026-12-05 12:13:10","type":"1","subcontent":"반
         남김: data/market/raw/session_list.json
 
 ### 시장지표
