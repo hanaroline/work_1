@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-06 11:47:44 KST
+세션을 지닌 채 API 부르기 2026-12-06 12:10:19 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102755 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 91018 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8819 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004689807","title":"거래소, IR 의무화 공청회 추진…미이행시 관리종목 검토 [마켓시그널]","datetime":"2026-12-06 11:21:06","type":"1","subcontent":"한국거래소가 코스닥 상장사의
+        HTTP 200 · 8809 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"023","officeHname":"조선일보","articleId":"0004013692","title":"금감원 “대부중개사이트 이용할 땐 등록번호와 전화번호 함께 확인해야”","datetime":"2026-12-06 12:02:14","type":"1","subcontent":"3줄 요약 ㆍ불법 사금융업자,
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8819 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004689807","title":"거래소, IR 의무화 공청회 추진…미이행시 관리종목 검토 [마켓시그널]","datetime":"2026-12-06 11:21:06","type":"1","subcontent":"한국거래소가 코스닥 상장사의
+        HTTP 200 · 8809 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"023","officeHname":"조선일보","articleId":"0004013692","title":"금감원 “대부중개사이트 이용할 땐 등록번호와 전화번호 함께 확인해야”","datetime":"2026-12-06 12:02:14","type":"1","subcontent":"3줄 요약 ㆍ불법 사금융업자,
         남김: data/market/raw/session_list.json
 
 ### 시장지표
