@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-07 11:54:42 KST
+세션을 지닌 채 API 부르기 2026-12-07 12:19:04 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102755 bytes
@@ -16,24 +16,24 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 91018 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8788 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002733501","title":"HJ중공업, 군산조선소 인수위해 CB발행 추진","datetime":"2026-12-07 11:36:15","type":"1","subcontent":"HJ중공업이 10년 만에 전환사채(CB) 발행에 나
+        HTTP 200 · 8781 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"021","officeHname":"문화일보","articleId":"0002838169","title":"잠들지 않는 미국증시… 서학개미 종일 몰려 한국 변동성 커지나","datetime":"2026-12-07 11:56:28","type":"1","subcontent":"미국 주식을 사고팔기 위해 밤잠을 설
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8788 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002733501","title":"HJ중공업, 군산조선소 인수위해 CB발행 추진","datetime":"2026-12-07 11:36:15","type":"1","subcontent":"HJ중공업이 10년 만에 전환사채(CB) 발행에 나
+        HTTP 200 · 8781 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"021","officeHname":"문화일보","articleId":"0002838169","title":"잠들지 않는 미국증시… 서학개미 종일 몰려 한국 변동성 커지나","datetime":"2026-12-07 11:56:28","type":"1","subcontent":"미국 주식을 사고팔기 위해 밤잠을 설
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 101352 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26514 bytes · JSON!
+        HTTP 200 · 26515 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
         HTTP 200 · 2414 bytes · JSON!
-        앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","s
+        앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
         HTTP 200 · 5046 bytes · JSON!
