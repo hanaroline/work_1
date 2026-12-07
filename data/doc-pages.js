@@ -6,7 +6,7 @@
  */
 (function (g) {
   g.DOC_PAGES = {
- "updatedAt": "2026-12-06T23:44:54.025Z",
+ "updatedAt": "2026-12-07T05:48:23.199Z",
  "source": "securities.miraeasset.com /public/editor/elsdls/<ISIN>.pdf",
  "docLabel": "간이투자설명서 및 투자설명서 (교부본)",
  "anchors": [
@@ -448,6 +448,427 @@
   "KR6MD00096S3": {
    "name": "미래에셋증권(ELB)4128",
    "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00096S3.pdf",
+   "pages": 67,
+   "briefUntil": 19,
+   "at": {
+    "payoff": 11,
+    "payoffChart": 12,
+    "sim": 14,
+    "midRedeem": 16,
+    "caution": 17,
+    "prospectus": 20,
+    "riskFactors": 53,
+    "offering": 24,
+    "fundUse": 62
+   }
+  },
+  "KR6MD00097F8": {
+   "name": "미래에셋증권(ELS)38346e",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097F8.pdf",
+   "pages": 83,
+   "briefUntil": 24,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "payoff": 14,
+    "payoffChart": 16,
+    "lossCase": 17,
+    "sim": 19,
+    "midRedeem": 21,
+    "caution": 22,
+    "prospectus": 25,
+    "riskFactors": 65,
+    "offering": 30,
+    "fundUse": 78
+   }
+  },
+  "KR6MD00097H4": {
+   "name": "미래에셋증권(ELS)38348e",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097H4.pdf",
+   "pages": 76,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 58,
+    "offering": 27,
+    "fundUse": 71
+   }
+  },
+  "KR6MD00097E1": {
+   "name": "미래에셋증권(ELS)38345e",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097E1.pdf",
+   "pages": 83,
+   "briefUntil": 24,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "payoff": 14,
+    "payoffChart": 16,
+    "lossCase": 17,
+    "sim": 19,
+    "midRedeem": 21,
+    "caution": 22,
+    "prospectus": 25,
+    "riskFactors": 65,
+    "offering": 30,
+    "fundUse": 78
+   }
+  },
+  "KR6MD00097G6": {
+   "name": "미래에셋증권(ELS)38347e",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097G6.pdf",
+   "pages": 77,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 59,
+    "offering": 27,
+    "fundUse": 72
+   }
+  },
+  "KR6MD00097D3": {
+   "name": "미래에셋증권(ELS)38344e",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097D3.pdf",
+   "pages": 77,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 58,
+    "offering": 27,
+    "fundUse": 72
+   }
+  },
+  "KR6MD0009794": {
+   "name": "미래에셋증권(ELS)38340",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009794.pdf",
+   "pages": 81,
+   "briefUntil": 23,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "payoff": 13,
+    "payoffChart": 15,
+    "lossCase": 16,
+    "sim": 17,
+    "midRedeem": 18,
+    "caution": 21,
+    "prospectus": 24,
+    "offering": 29,
+    "fundUse": 76
+   }
+  },
+  "KR6MD00097C5": {
+   "name": "미래에셋증권(ELS)38343e",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097C5.pdf",
+   "pages": 79,
+   "briefUntil": 22,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "lossCase": 16,
+    "sim": 17,
+    "midRedeem": 19,
+    "caution": 20,
+    "prospectus": 23,
+    "riskFactors": 60,
+    "offering": 28,
+    "fundUse": 74
+   }
+  },
+  "KR6MD00097B7": {
+   "name": "미래에셋증권(ELS)38342e",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097B7.pdf",
+   "pages": 76,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 59,
+    "offering": 27,
+    "fundUse": 71
+   }
+  },
+  "KR6MD0009786": {
+   "name": "미래에셋증권(ELS)38339",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009786.pdf",
+   "pages": 75,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 58,
+    "offering": 27,
+    "fundUse": 70
+   }
+  },
+  "KR6MD0009778": {
+   "name": "미래에셋증권(ELS)38338",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009778.pdf",
+   "pages": 81,
+   "briefUntil": 23,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 14,
+    "payoffChart": 15,
+    "lossCase": 17,
+    "sim": 18,
+    "midRedeem": 20,
+    "caution": 21,
+    "prospectus": 24,
+    "riskFactors": 63,
+    "offering": 29,
+    "fundUse": 76
+   }
+  },
+  "KR6MD0009760": {
+   "name": "미래에셋증권(ELS)38337",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009760.pdf",
+   "pages": 77,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 59,
+    "offering": 27,
+    "fundUse": 72
+   }
+  },
+  "KR6MD0009752": {
+   "name": "미래에셋증권(ELS)38336",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009752.pdf",
+   "pages": 77,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 58,
+    "offering": 27,
+    "fundUse": 72
+   }
+  },
+  "KR6MD00097A9": {
+   "name": "미래에셋증권(ELS)38341e",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097A9.pdf",
+   "pages": 72,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 58,
+    "offering": 27,
+    "fundUse": 67
+   }
+  },
+  "KR6MD0009745": {
+   "name": "미래에셋증권(ELS)38335",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009745.pdf",
+   "pages": 76,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 58,
+    "offering": 27,
+    "fundUse": 71
+   }
+  },
+  "KR6MD0009737": {
+   "name": "미래에셋증권(ELS)38334",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009737.pdf",
+   "pages": 72,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 58,
+    "offering": 27,
+    "fundUse": 67
+   }
+  },
+  "KR6MD0009729": {
+   "name": "미래에셋증권(ELS)38333",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009729.pdf",
+   "pages": 77,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 59,
+    "offering": 27,
+    "fundUse": 72
+   }
+  },
+  "KR6MD0009711": {
+   "name": "미래에셋증권(ELS)38332",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009711.pdf",
+   "pages": 77,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 59,
+    "offering": 27,
+    "fundUse": 72
+   }
+  },
+  "KR6MD0009703": {
+   "name": "미래에셋증권(ELS)38331",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD0009703.pdf",
+   "pages": 77,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "fixDate": 12,
+    "payoff": 13,
+    "payoffChart": 14,
+    "lossCase": 15,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 59,
+    "offering": 27,
+    "fundUse": 72
+   }
+  },
+  "KR6MD00096Z8": {
+   "name": "미래에셋증권(ELS)38330",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00096Z8.pdf",
+   "pages": 72,
+   "briefUntil": 21,
+   "at": {
+    "docStart": 5,
+    "target": 9,
+    "payoff": 13,
+    "payoffChart": 14,
+    "sim": 16,
+    "midRedeem": 18,
+    "caution": 19,
+    "prospectus": 22,
+    "riskFactors": 58,
+    "offering": 27,
+    "fundUse": 67
+   }
+  },
+  "KR6MD00097K8": {
+   "name": "미래에셋증권(ELB)4137",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097K8.pdf",
+   "pages": 73,
+   "briefUntil": 19,
+   "at": {
+    "payoff": 11,
+    "payoffChart": 12,
+    "sim": 14,
+    "midRedeem": 16,
+    "caution": 17,
+    "prospectus": 20,
+    "riskFactors": 54,
+    "offering": 24,
+    "fundUse": 68
+   }
+  },
+  "KR6MD00097J0": {
+   "name": "미래에셋증권(ELB)4136",
+   "url": "https://securities.miraeasset.com/public/editor/elsdls/KR6MD00097J0.pdf",
    "pages": 67,
    "briefUntil": 19,
    "at": {
