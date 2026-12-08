@@ -250,8 +250,14 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.55}
 .lb .top{display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;color:#fff}
 .lb .top span{flex:1}
 .lb .top a,.lb .top button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;padding:6px 12px;text-decoration:none;cursor:pointer;font-size:14px}
-.lb .pic{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 8px 16px}
+.lb .stage{flex:1;min-height:0;position:relative}
+.lb .track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.lb .track::-webkit-scrollbar{display:none}
+.lb .pic{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 8px 16px}
 .lb .pic img{max-width:100%;height:auto;border-radius:6px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lb .nav.l{left:6px}.lb .nav.r{right:6px}.lb .nav:disabled{opacity:0;pointer-events:none}
+@media (hover:none){.lb .nav{display:none}}
 
 /* 대화상자 */
 dialog{border:0;border-radius:20px;padding:0;max-width:min(600px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink)}
@@ -1062,26 +1068,35 @@ function heroOf(p, inDialog) {
       h("span", { class: "play" }), h("span", { class: "ph", text: "유튜브에서 보기" }));
   }
   if (p.kind === "image" && p.has_file) {
-    const n = p.files_n || 1, srcOf = i => "/api/files/" + p.id + (i ? "?n=" + i : "");
-    const nameOf = i => n > 1 ? `${p.file_name || "첨부 이미지"} (${i + 1}/${n})` : p.file_name;
-    const strip = h("button", { class: "strip", type: "button", "aria-label": "이미지 크게 보기", onclick: () => lightbox(srcOf(0), nameOf(0)) },
+    const n = p.files_n || 1, srcOf = i => imgSrc(p, i);
+    const strip = h("button", { class: "strip", type: "button", "aria-label": "이미지 크게 보기", onclick: () => lightbox(p, 0) },
       h("img", { src: srcOf(0), alt: p.file_name || "첨부 이미지", loading: "lazy" }), n > 1 ? h("span", { class: "nb", text: `📷 ${n}장` }) : null);
     if (n < 2 || !inDialog) return strip;
     const gal = h("div", { class: "gal" }, Array.from({ length: n }, (_, i) =>
-      h("button", { type: "button", "aria-label": `${i + 1}번째 이미지 크게 보기`, onclick: () => lightbox(srcOf(i), nameOf(i)) },
+      h("button", { type: "button", "aria-label": `${i + 1}번째 이미지 크게 보기`, onclick: () => lightbox(p, i) },
         h("img", { src: srcOf(i), alt: "", loading: "lazy" }))));
     return h("div", {}, strip, gal);
   }
   return null;
 }
-function lightbox(src, name) {
-  // 자료 자세히 창(모달) 위에서도 보이도록 뷰어 자체를 최상위 모달로 연다
-  const x = h("button", { type: "button", text: "닫기 ✕", onclick: () => ov.close() });
-  const ov = h("dialog", { class: "lb" },
-    h("div", { class: "top" }, h("span", { text: name || "첨부 이미지" }), x),
-    h("div", { class: "pic" }, h("img", { src, alt: name || "첨부 이미지" })));
+const imgSrc = (p, i) => "/api/files/" + p.id + (i ? "?n=" + i : "");
+// 이미지 뷰어 — 여러 장이면 손가락으로 옆으로 밀어 넘긴다(가로 스냅). 자료 자세히 창 위에서도 보이도록 최상위 모달로 연다
+function lightbox(p, start = 0) {
+  const n = Math.max(1, p.files_n || 1), base = p.file_name || "첨부 이미지";
+  const cap = h("span"), x = h("button", { type: "button", text: "닫기 ✕", onclick: () => ov.close() });
+  const track = h("div", { class: "track" }, Array.from({ length: n }, (_, i) =>
+    h("div", { class: "pic" }, h("img", { src: imgSrc(p, i), alt: `${base} ${i + 1}/${n}`, loading: Math.abs(i - start) < 2 ? "eager" : "lazy" }))));
+  let cur = start;
+  const show = i => { cur = i; cap.textContent = n > 1 ? `${base} (${i + 1}/${n})` : base; if (prev) { prev.disabled = i === 0; next.disabled = i === n - 1; } };
+  const go = i => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); show(i); };
+  const prev = n > 1 ? h("button", { type: "button", class: "nav l", "aria-label": "이전 이미지", text: "‹", onclick: () => go(cur - 1) }) : null;
+  const next = n > 1 ? h("button", { type: "button", class: "nav r", "aria-label": "다음 이미지", text: "›", onclick: () => go(cur + 1) }) : null;
+  track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== cur) show(i); }, { passive: true });
+  const ov = h("dialog", { class: "lb" }, h("div", { class: "top" }, cap, x), h("div", { class: "stage" }, track, prev, next));
+  ov.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } else if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } });
   ov.addEventListener("close", () => ov.remove());
   document.body.append(ov); ov.showModal(); x.focus();
+  track.scrollLeft = start * track.clientWidth; show(start);
 }
 function aiLine(p) {
   const who = p.kind === "video" ? "Gemini" : (p.engine === "gemini" ? "Gemini" : "Claude");
@@ -1116,7 +1131,7 @@ function sourceLink(p, url) {
   } else if (p.kind === "pdf" && p.has_file) { href = "/api/files/" + p.id; label = "PDF 보기"; icon = "📄"; site = ""; }
   else return null;
   return h("a", { class: "golink" + (label === "영상 보기" ? " yt" : ""), href, target: "_blank", rel: "noopener noreferrer",
-      onclick: !url ? e => openFile(e, p.id) : null },  // 올린 PDF 는 첨부 보기와 같은 길로 연다(새 탭 직접 열기는 로그인이 안 따라감)
+      onclick: !url ? e => openFile(e, p) : null },  // 올린 PDF 는 첨부 보기와 같은 길로 연다(새 탭 직접 열기는 로그인이 안 따라감)
     h("span", { class: "gi", text: icon }), h("b", { text: label }), site ? h("span", { class: "gs", text: site }) : null);
 }
 const canEdit = p => p.mine || (state.me && state.me.role === "admin");
@@ -1204,7 +1219,8 @@ function postCard(p, inDialog = false) {
     sec("위험 요인", s.risks);
     sec("근거가 약하거나 확인되지 않은 주장", s.unverified);
     if (url) det.append(h("a", { class: "src", href: url, target: "_blank", rel: "noopener noreferrer", text: "원문: " + url }));
-    if (p.has_file) det.append(h("a", { class: "src", href: "/api/files/" + p.id, target: "_blank", rel: "noopener", onclick: e => openFile(e, p.id), text: "📄 첨부 보기: " + (p.file_name || "파일") }));
+    if (p.has_file) det.append(h("a", { class: "src", href: "/api/files/" + p.id, target: "_blank", rel: "noopener", onclick: e => openFile(e, p),
+      text: (p.kind === "image" ? "🖼 " : "📄 ") + "첨부 보기: " + (p.file_name || "파일") + ((p.files_n || 1) > 1 ? ` 외 ${p.files_n - 1}장` : "") }));
     if (p.pasted) det.append(pastedBox(p.pasted));
     det.append(h("div", { class: "caution" }, ...(s.notes || []).map(n => h("div", { text: "· " + n })),
       h("div", { text: "· AI 정리입니다. 고객에게 전달하기 전에 원문과 숫자를 꼭 확인하세요." }),
@@ -1847,10 +1863,14 @@ async function uploadFile(f, quiet) {
   return { name: f.name, type: f.type, upload: id, parts: n };
 }
 // 첨부 열기 — 클라우드 서버는 응답 한 번 크기도 정해져 있어 조각으로 받아 이어 붙인다
-async function openFile(e, id) {
-  if (!state.serverless) return;
+async function openFile(e, p) {
+  const id = p.id;
+  if (p.kind === "image") { e.preventDefault(); return lightbox(p, 0); }  // 이미지는 여러 장을 한 뷰어에서 넘겨 본다
+  // 휴대폰 크롬은 PDF 를 탭 안에서 못 띄운다(빈 about:blank) — 내려받아 휴대폰 PDF 앱으로 열게 한다
+  const dl = p.kind === "pdf" && navigator.pdfViewerEnabled === false;
+  if (!state.serverless && !dl) return;
   e.preventDefault();
-  const w = window.open("", "_blank");
+  const w = dl ? null : window.open("", "_blank");
   try {
     const parts = []; let n = 1, type = "";
     for (let i = 0; i < n; i++) {
@@ -1860,7 +1880,11 @@ async function openFile(e, id) {
       parts.push(await r.blob());
     }
     const url = URL.createObjectURL(new Blob(parts, { type }));
-    if (w) w.location.href = url; else location.href = url;
+    if (dl) {
+      const a = h("a", { href: url, download: p.file_name || "자료.pdf" }); document.body.append(a); a.click(); a.remove();
+      toast("PDF를 내려받았습니다 — 알림창이나 ‘다운로드’에서 눌러 여세요");
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } else if (w) w.location.href = url; else location.href = url;
   } catch (err) { if (w) w.close(); toast(err.message); }
 }
 const isYT = u => /(?:youtube\.com\/(?:watch|shorts|live|embed)|youtu\.be\/)/i.test(u);
