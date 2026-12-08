@@ -2569,6 +2569,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.static(*STATIC_FILES[path])
             if method == "GET" and path == "/gurus":
                 return self.gurus_page()
+            if method == "GET" and path.startswith("/vendor/"):
+                return self.vendor(path[len("/vendor/"):])
             if not path.startswith("/api/"):
                 raise HTTPError_(404, "없는 주소입니다")
             if method != "GET":
@@ -2592,6 +2594,26 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             traceback.print_exc()
             self.send_json(500, {"error": f"서버 오류: {type(e).__name__}"})
+
+    VENDOR_TYPES = {".mjs": "text/javascript; charset=utf-8", ".bcmap": "application/octet-stream",
+                    ".pfb": "application/octet-stream", ".ttf": "font/ttf"}
+
+    def vendor(self, rel: str):
+        """함께 싣고 다니는 외부 라이브러리(PDF 뷰어 pdf.js) — 판 번호가 주소에 있어 오래 저장해도 된다."""
+        if not re.fullmatch(r"[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+){0,2}", rel) or ".." in rel:
+            raise HTTPError_(404, "없는 주소입니다")
+        f = STATIC / "vendor" / rel
+        ctype = self.VENDOR_TYPES.get(f.suffix)
+        if not ctype or not f.is_file():
+            raise HTTPError_(404, "없는 주소입니다")
+        data = f.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+        self._sec_headers()
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
 
     def static(self, name: str, ctype: str):
         data = (STATIC / name).read_bytes()

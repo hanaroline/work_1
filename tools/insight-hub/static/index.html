@@ -255,6 +255,15 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.55}
 .lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .lb .nav.l{left:6px}.lb .nav.r{right:6px}.lb .nav:disabled{opacity:0;pointer-events:none}
 @media (hover:none){.lb .nav{display:none}}
+.lb .pt{display:flex;gap:8px;align-items:center;padding:0 14px 10px;color:#fff}
+.lb .pt button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;padding:6px 12px;font-size:15px;cursor:pointer;min-width:40px}
+.lb .pt button:last-child{margin-left:auto}
+.lb .pt .zl{min-width:48px;text-align:center;font-weight:600}
+.lb .pdfv{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 8px 24px}
+.lb .pages{min-width:100%;display:flex;flex-direction:column;gap:10px}
+.lb .pg{width:100%;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#666;font-size:14px}
+.lb .pg canvas{width:100%;height:100%;display:block;border-radius:4px}
+.lb .pmsg{color:#ddd;text-align:center;padding:40px 16px;line-height:1.6}
 
 /* 대화상자 */
 dialog{border:0;border-radius:20px;padding:0;max-width:min(600px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink)}
@@ -1052,7 +1061,7 @@ function postCard(p, inDialog = false) {
     body.append(det);
   } else if (!done && !isN) {
     if (url) body.append(h("a", { class: "src", href: url, target: "_blank", rel: "noopener noreferrer", text: "원문: " + url }));
-    else if (p.has_file && p.kind !== "image") body.append(h("a", { class: "src", href: "/api/files/" + p.id, target: "_blank", rel: "noopener", onclick: e => openFile(e, p.id), text: "📄 " + (p.file_name || "첨부") }));
+    else if (p.has_file && p.kind !== "image") body.append(h("a", { class: "src", href: "/api/files/" + p.id, target: "_blank", rel: "noopener", onclick: e => openFile(e, p), text: "📄 " + (p.file_name || "첨부") }));
   }
   if (done && s.tags && s.tags.length) body.append(h("div", { class: "tags" }, s.tags.map(t => h("button", { type: "button", text: "#" + t, onclick: () => { $("#postDlg").open && $("#postDlg").close(); setTag(t); } }))));
   if (done && !inDialog) body.append(h("button", { class: "more", type: "button", text: open ? "접기 ⌃" : "더보기 ⌄", onclick: () => { open ? openMore.delete(p.id) : openMore.add(p.id); renderFeed(); } }));
@@ -1500,29 +1509,95 @@ async function uploadFile(f, quiet) {
   return { name: f.name, type: f.type, upload: id, parts: n };
 }
 // 첨부 열기 — 클라우드 서버는 응답 한 번 크기도 정해져 있어 조각으로 받아 이어 붙인다
+// 첨부 받아 오기 — 클라우드 서버는 응답 한 번 크기도 정해져 있어 조각으로 받아 이어 붙인다
+async function fetchFile(id) {
+  if (!state.serverless) {
+    const r = await fetch(`/api/files/${id}`, { credentials: "same-origin" });
+    if (!r.ok) throw new Error("첨부를 열지 못했습니다");
+    return await r.blob();
+  }
+  const parts = []; let n = 1, type = "";
+  for (let i = 0; i < n; i++) {
+    const r = await fetch(`/api/files/${id}?part=${i}`, { credentials: "same-origin" });
+    if (!r.ok) throw new Error("첨부를 열지 못했습니다");
+    n = +r.headers.get("X-File-Parts") || 1; type = r.headers.get("X-File-Type") || "";
+    parts.push(await r.blob());
+  }
+  return new Blob(parts, { type });
+}
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob), a = h("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+// 첨부 열기 — 이미지는 여러 장 뷰어, PDF 는 앱 안의 PDF 뷰어(휴대폰 크롬은 PDF 를 탭에서 못 띄운다), 그 밖은 새 탭
 async function openFile(e, p) {
   const id = p.id;
-  if (p.kind === "image") { e.preventDefault(); return lightbox(p, 0); }  // 이미지는 여러 장을 한 뷰어에서 넘겨 본다
-  // 휴대폰 크롬은 PDF 를 탭 안에서 못 띄운다(빈 about:blank) — 내려받아 휴대폰 PDF 앱으로 열게 한다
-  const dl = p.kind === "pdf" && navigator.pdfViewerEnabled === false;
-  if (!state.serverless && !dl) return;
+  if (p.kind === "image") { e.preventDefault(); return lightbox(p, 0); }
+  if (p.kind === "pdf") { e.preventDefault(); return pdfViewer(p); }
+  if (!state.serverless) return;
   e.preventDefault();
-  const w = dl ? null : window.open("", "_blank");
+  const w = window.open("", "_blank");
   try {
-    const parts = []; let n = 1, type = "";
-    for (let i = 0; i < n; i++) {
-      const r = await fetch(`/api/files/${id}?part=${i}`, { credentials: "same-origin" });
-      if (!r.ok) throw new Error("첨부를 열지 못했습니다");
-      n = +r.headers.get("X-File-Parts") || 1; type = r.headers.get("X-File-Type") || "";
-      parts.push(await r.blob());
-    }
-    const url = URL.createObjectURL(new Blob(parts, { type }));
-    if (dl) {
-      const a = h("a", { href: url, download: p.file_name || "자료.pdf" }); document.body.append(a); a.click(); a.remove();
-      toast("PDF를 내려받았습니다 — 알림창이나 ‘다운로드’에서 눌러 여세요");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
-    } else if (w) w.location.href = url; else location.href = url;
+    const url = URL.createObjectURL(await fetchFile(id));
+    if (w) w.location.href = url; else location.href = url;
   } catch (err) { if (w) w.close(); toast(err.message); }
+}
+// PDF 뷰어 — 함께 싣고 다니는 pdf.js 로 쪽마다 그림을 그려 위아래로 넘겨 본다(바깥 주소로 나가지 않는다)
+const PDFJS = "/vendor/pdfjs-4.10.38/";
+async function pdfViewer(p) {
+  const name = p.file_name || "자료.pdf";
+  let blob = null, doc = null, zoom = 1, closed = false, io = null;
+  const cap = h("span", { text: name }), x = h("button", { type: "button", text: "닫기 ✕", onclick: () => ov.close() });
+  const zl = h("b", { class: "zl", text: "100%" });
+  const setZoom = z => { zoom = Math.max(1, Math.min(3, z)); zl.textContent = Math.round(zoom * 100) + "%"; pages.style.width = zoom * 100 + "%"; redraw(); };
+  const tools = h("div", { class: "pt" },
+    h("button", { type: "button", "aria-label": "작게", text: "−", onclick: () => setZoom(zoom - .5) }), zl,
+    h("button", { type: "button", "aria-label": "크게", text: "+", onclick: () => setZoom(zoom + .5) }),
+    h("button", { type: "button", text: "⤓ 내려받기", onclick: () => blob ? saveBlob(blob, name) : toast("아직 받는 중입니다") }));
+  const msg = h("div", { class: "pmsg", text: "PDF 불러오는 중…" });
+  const pages = h("div", { class: "pages" });
+  const scroller = h("div", { class: "pdfv" }, msg, pages);
+  const ov = h("dialog", { class: "lb" }, h("div", { class: "top" }, cap, x), tools, scroller);
+  ov.addEventListener("close", () => { closed = true; io && io.disconnect(); doc && doc.destroy(); ov.remove(); });
+  document.body.append(ov); ov.showModal(); x.focus();
+  const slots = [];
+  const draw = async slot => {
+    if (slot.busy) { slot.again = true; return; }
+    slot.busy = true;
+    try {
+      const pg = await doc.getPage(slot.no);
+      const base = pg.getViewport({ scale: 1 }), cssW = slot.el.clientWidth || pages.clientWidth;
+      const vp = pg.getViewport({ scale: cssW / base.width * Math.min(window.devicePixelRatio || 1, 2) });
+      const cv = document.createElement("canvas"); cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+      await pg.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+      if (closed) return;
+      slot.el.replaceChildren(cv); slot.done = zoom;
+    } catch (err) { slot.el.textContent = `${slot.no}쪽을 그리지 못했습니다`; }
+    finally { slot.busy = false; if (slot.again) { slot.again = false; draw(slot); } }
+  };
+  io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
+    const slot = slots[+en.target.dataset.i]; slot.seen = en.isIntersecting;
+    if (en.isIntersecting && slot.done !== zoom) draw(slot);
+  }), { root: scroller, rootMargin: "800px 0px" }) : null;
+  function redraw() { slots.forEach(s => { if (s.seen || !io) draw(s); }); }
+  try {
+    const [lib, b] = await Promise.all([import(PDFJS + "pdf.min.mjs"), fetchFile(p.id)]);
+    blob = b; if (closed) return;
+    lib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+    doc = await lib.getDocument({ data: new Uint8Array(await b.arrayBuffer()), cMapUrl: PDFJS + "cmaps/", cMapPacked: true,
+      standardFontDataUrl: PDFJS + "standard_fonts/", isEvalSupported: false }).promise;
+    if (closed) { doc.destroy(); return; }
+    msg.remove(); cap.textContent = `${name} · ${doc.numPages}쪽`;
+    const r0 = (await doc.getPage(1)).getViewport({ scale: 1 }), ratio = r0.height / r0.width;
+    for (let i = 0; i < doc.numPages; i++) {
+      const el = h("div", { class: "pg", "data-i": i, style: `aspect-ratio:1/${ratio.toFixed(4)}` });
+      slots.push({ no: i + 1, el }); pages.append(el); io && io.observe(el);
+    }
+    if (!io) redraw();
+  } catch (err) {
+    msg.textContent = "PDF를 화면에 띄우지 못했습니다. 「⤓ 내려받기」로 받아서 여세요.";
+    console.warn(err);
+  }
 }
 const isYT = u => /(?:youtube\.com\/(?:watch|shorts|live|embed)|youtu\.be\/)/i.test(u);
 
