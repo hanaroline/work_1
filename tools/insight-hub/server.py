@@ -36,6 +36,9 @@ import traceback
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+import io
 from html.parser import HTMLParser
 from http import HTTPStatus
 from http.cookies import SimpleCookie
@@ -136,6 +139,13 @@ ALLOWED_UPLOAD = {
     "image/jpeg": ".jpg",
     "image/webp": ".webp",
     "image/gif": ".gif",
+}
+# AI 자동 요약(저장 안 함)에서만 받는 문서 — 글자만 뽑아 AI에 넘긴다
+OFFICE_UPLOAD = {
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+    "application/hwp+zip": "hwpx",
 }
 USER_AGENT = "Mozilla/5.0 (compatible; CenterInsightBot/1.0)"
 
@@ -1839,6 +1849,83 @@ def text_block(label: str, text: str, meta: dict) -> tuple[str, list[str]]:
     return f"<{label}>\n{head}\n\n{text}\n</{label}>", notes
 
 
+def office_text(raw: bytes, kind: str, limit: int = 400_000) -> str:
+    """docx·pptx·xlsx·hwpx(모두 zip 안의 XML)에서 글자만 뽑는다. 압축 폭탄을 막으려 파일마다 읽는 양을 묶는다."""
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(raw))
+    except zipfile.BadZipFile:
+        raise ValueError("문서 파일을 열지 못했습니다(손상되었거나 암호가 걸린 파일)")
+    names = zf.namelist()
+    key = lambda n: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", n)]
+    if kind == "docx":
+        picks = [n for n in names if n == "word/document.xml"] + sorted(
+            (n for n in names if re.fullmatch(r"word/(footnotes|endnotes)\.xml", n)), key=key)
+        para, text_tag = "p", "t"
+    elif kind == "pptx":
+        picks = sorted((n for n in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)), key=key)
+        para, text_tag = "p", "t"
+    elif kind == "hwpx":
+        picks = sorted((n for n in names if re.fullmatch(r"Contents/section\d+\.xml", n)), key=key)
+        para, text_tag = "p", "t"
+    elif kind == "xlsx":
+        picks = []
+    else:
+        raise ValueError("읽을 수 없는 문서 형식입니다")
+    out: list[str] = []
+    size = 0
+
+    def load(n):
+        with zf.open(n) as fh:
+            data = fh.read(30 * 1024 * 1024 + 1)
+        if len(data) > 30 * 1024 * 1024:
+            raise ValueError("문서가 너무 큽니다")
+        return ET.fromstring(data)
+
+    local = lambda t: t.rsplit("}", 1)[-1]
+    if kind == "xlsx":
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in names:
+            for si in load("xl/sharedStrings.xml"):
+                if local(si.tag) == "si":
+                    shared.append("".join(t.text or "" for t in si.iter() if local(t.tag) == "t"))
+        for i, n in enumerate(sorted((n for n in names if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)), key=key)):
+            out.append(f"[시트 {i + 1}]")
+            for row in load(n).iter():
+                if local(row.tag) != "row":
+                    continue
+                cells = []
+                for c in row:
+                    if local(c.tag) != "c":
+                        continue
+                    v = next((e.text for e in c if local(e.tag) == "v"), None)
+                    if c.get("t") == "s" and v is not None and v.isdigit() and int(v) < len(shared):
+                        v = shared[int(v)]
+                    elif c.get("t") == "inlineStr":
+                        v = "".join(t.text or "" for t in c.iter() if local(t.tag) == "t")
+                    if v not in (None, ""):
+                        cells.append(v)
+                if cells:
+                    line = " | ".join(cells)
+                    out.append(line); size += len(line)
+                    if size > limit:
+                        break
+            if size > limit:
+                break
+    else:
+        for i, n in enumerate(picks):
+            if kind == "pptx":
+                out.append(f"[슬라이드 {i + 1}]")
+            for p in load(n).iter():
+                if local(p.tag) != para:
+                    continue
+                line = "".join(t.text or "" for t in p.iter() if local(t.tag) == text_tag).strip()
+                if line:
+                    out.append(line); size += len(line)
+            if size > limit:
+                break
+    return "\n".join(out)[:limit]
+
+
 # ───────────────────────────── 작업 큐 ─────────────────────────────
 
 jobs: "queue.Queue[int]" = queue.Queue()
@@ -2286,13 +2373,43 @@ def video_step(url: str, st, note: str) -> dict:
     return {"done": True, "summary": summary, "model": model, "notes": notes}
 
 
-def quick_summarize(url: str, text: str, st) -> dict:
+def quick_summarize(url: str, text: str, st, files: list | None = None) -> dict:
     """한 번 부를 때 한 걸음: 끝났으면 done=True 와 요약, 긴 영상이면 다음 구간 상태를 돌려준다."""
     _run_ctx.deadline = time.time() + RUN_BUDGET_SEC
     try:
         notes: list[str] = []
         vid = youtube_id(url) if url else None
-        if vid and not text:
+        if files:
+            content: list[dict] = []
+            imgs = docs = 0
+            for raw, ftype, name in files:
+                if ftype in OFFICE_UPLOAD:
+                    try:
+                        body = office_text(raw, OFFICE_UPLOAD[ftype])
+                    except (ValueError, ET.ParseError, zipfile.BadZipFile, KeyError, RuntimeError) as e:
+                        raise QuickStop(f"{name}: {e if isinstance(e, ValueError) else '문서를 읽지 못했습니다'} — PDF로 저장해 붙여 주세요.")
+                    if len(body.strip()) < 20:
+                        raise QuickStop(f"{name}: 글자를 뽑지 못했습니다(그림만 있는 문서일 수 있습니다). PDF로 저장하거나 화면을 캡처해 붙여 주세요.")
+                    blk, n = text_block("첨부_문서", body, {"파일": name})
+                    content.append({"type": "text", "text": blk}); notes += n; docs += 1
+                elif ftype == "application/pdf":
+                    content.append({"type": "document", "source": {"type": "base64", "media_type": "application/pdf",
+                                                                    "data": base64.b64encode(raw).decode()}})
+                else:
+                    content.append({"type": "image", "source": {"type": "base64", "media_type": ftype,
+                                                                 "data": base64.b64encode(raw).decode()}})
+                    imgs += 1
+            if imgs > 1:
+                content.append({"type": "text", "text": f"이미지 {imgs}장은 한 자료입니다. 순서대로 이어 읽고 하나로 정리하십시오."})
+            if text:
+                blk, n = text_block("직원이_붙여넣은_본문", text, {})
+                content.append({"type": "text", "text": blk}); notes += n
+            if len(files) > 1:
+                content.append({"type": "text", "text": "위 첨부들은 함께 올라온 한 묶음입니다. 하나로 정리하십시오."})
+            content.append({"type": "text", "text": "위 자료를 정리하십시오."})
+            summary, model = ai_blocks(content)
+            source = files[0][2] + (f" 외 {len(files) - 1}개" if len(files) > 1 else "")
+        elif vid and not text:
             r = video_step(url, st, "")
             if not r["done"]:
                 return r
@@ -2855,10 +2972,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(200, {"ok": True}, cookie=self.cookie(tok, SESSION_DAYS * 86400))
 
     # ── 글 ──
-    def take_file(self, f: dict, u) -> tuple[bytes, str, str]:
+    def take_file(self, f: dict, u, extra: dict | None = None) -> tuple[bytes, str, str]:
         """올린 파일 하나를 받아 (내용, 형식, 이름)으로 돌려준다. 저장은 하지 않는다."""
         ftype = (f.get("type") or "").lower()
-        if ftype not in ALLOWED_UPLOAD:
+        if ftype not in ALLOWED_UPLOAD and ftype not in (extra or {}):
             raise HTTPError_(400, "PDF 또는 이미지(PNG·JPG·WEBP·GIF)만 올릴 수 있습니다")
         if f.get("upload"):  # 조각으로 먼저 올린 파일을 이어 붙인다
             up, n = f.get("upload"), f.get("parts")
@@ -3212,14 +3329,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def api_quick(self, qs):
         """요약 전용: 저장하지 않고 요약만 돌려준다(긴 영상은 화면이 state 를 들고 여러 번 부른다)."""
-        self.need_user()
+        u = self.need_user()
         d = self.body_json()
         url = (d.get("url") or "").strip()
         text = (d.get("text") or "").strip()[:400_000]
-        if url and not looks_like_url(url):
+        files = self.quick_files(d.get("files"), u)
+        if url and (files or not looks_like_url(url)):
             text, url = (url + "\n\n" + text).strip()[:400_000], ""
-        if not url and not text:
-            raise HTTPError_(400, "링크나 본문을 넣어 주세요")
+        if not url and not text and not files:
+            raise HTTPError_(400, "링크나 본문, 첨부 파일을 넣어 주세요")
         if url:
             if not re.match(r"^https?://", url, re.I):
                 url = "https://" + url
@@ -3233,7 +3351,7 @@ class Handler(BaseHTTPRequestHandler):
             elif (urllib.parse.urlsplit(url).hostname or "").endswith(VIDEO_HOSTS):
                 raise HTTPError_(400, "유튜브 영상 주소를 알아보지 못했습니다(watch?v=… 또는 youtu.be/… 형태)")
         try:
-            r = quick_summarize(url, text, d.get("state"))
+            r = quick_summarize(url, text, d.get("state"), files)
         except QuickStop as e:
             return self.send_json(200, {"done": True, "blocked": str(e)})
         except BlockedURL as e:
@@ -3249,6 +3367,30 @@ class Handler(BaseHTTPRequestHandler):
             raise HTTPError_(502, f"원문을 받아 오지 못했습니다: {e}")
         r["url"] = url
         self.send_json(200, r)
+
+    def quick_files(self, fl, u) -> list[tuple[bytes, str, str]]:
+        """AI 자동 요약에 붙인 파일들 — 이미지 여러 장, PDF 하나, 워드·파워포인트·엑셀·한글(hwpx). 받은 뒤 조각은 바로 지운다."""
+        if not fl:
+            return []
+        if not isinstance(fl, list) or not all(isinstance(z, dict) for z in fl):
+            raise HTTPError_(400, "파일 목록이 맞지 않습니다")
+        types = [(z.get("type") or "").lower() for z in fl]
+        if sum(t.startswith("image/") for t in types) > MAX_IMAGES:
+            raise HTTPError_(400, f"이미지는 한 번에 {MAX_IMAGES}장까지 붙일 수 있습니다")
+        if types.count("application/pdf") > 1:
+            raise HTTPError_(400, "PDF는 한 번에 하나만 붙일 수 있습니다")
+        if sum(t in OFFICE_UPLOAD for t in types) > 5 or len(fl) > MAX_IMAGES + 6:
+            raise HTTPError_(400, "첨부가 너무 많습니다")
+        out, total = [], 0
+        for z in fl:
+            raw, ftype, name = self.take_file(z, u, OFFICE_UPLOAD)
+            if ftype in OFFICE_UPLOAD and not raw.startswith(b"PK"):
+                raise HTTPError_(400, f"{name}: 문서 파일이 아닙니다")
+            total += len(raw) if ftype not in OFFICE_UPLOAD else 0
+            out.append((raw, ftype, name))
+        if total > MAX_IMAGES_BYTES:
+            raise HTTPError_(413, f"첨부한 이미지·PDF를 합친 크기가 {MAX_IMAGES_BYTES // 1048576}MB를 넘습니다")
+        return out
 
     def api_like(self, qs, pid):
         u = self.need_user()
