@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-08 16:19:13 KST
+세션을 지닌 채 API 부르기 2026-12-08 16:34:28 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102755 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 91018 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8783 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"015","officeHname":"한국경제","articleId":"0005363337","title":"\"산타는 저점에서 출발한다…코스피 내년초 랠리 가능성\"","datetime":"2026-12-08 16:02:18","type":"1","subcontent":"급락하던 코스피가 연일 반등에 성공하면서
+        HTTP 200 · 8794 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005616082","title":"\"꿈꾸던 평단이 되었나요?\"…증권사 SNS 게시물에, \"돈 꾸는 어른 됐다\" 발끈 [어떻게 생각하세요]","datetime":"2026-12-08 16:16:20","type":"1","subc
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8783 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"015","officeHname":"한국경제","articleId":"0005363337","title":"\"산타는 저점에서 출발한다…코스피 내년초 랠리 가능성\"","datetime":"2026-12-08 16:02:18","type":"1","subcontent":"급락하던 코스피가 연일 반등에 성공하면서
+        HTTP 200 · 8794 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005616082","title":"\"꿈꾸던 평단이 되었나요?\"…증권사 SNS 게시물에, \"돈 꾸는 어른 됐다\" 발끈 [어떻게 생각하세요]","datetime":"2026-12-08 16:16:20","type":"1","subc
         남김: data/market/raw/session_list.json
 
 ### 시장지표
@@ -33,10 +33,10 @@
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
         HTTP 200 · 2411 bytes · JSON!
-        앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","s
+        앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5036 bytes · JSON!
+        HTTP 200 · 5037 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
