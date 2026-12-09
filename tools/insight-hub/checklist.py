@@ -32,7 +32,8 @@ S = None  # server 모듈 — install() 이 넣어 준다(순환 import 를 피�
 
 FEATURE_KEY = "checklist"
 FEATURE_LABEL = "🏛 매수 전 체크리스트 (Gemini)"
-PER_USER = max(1, int(os.environ.get("INSIGHT_CHECKLIST_PER_USER", "5")))     # 직원 1명 하루 새 분석 수
+PER_USER = max(1, int(os.environ.get("INSIGHT_CHECKLIST_PER_USER", "5")))     # 관리자 1명 하루 새 분석 수
+PER_MEMBER = max(0, int(os.environ.get("INSIGHT_CHECKLIST_PER_MEMBER", "2")))  # 일반 직원 1명 하루 새 분석 수
 PER_DAY = max(1, int(os.environ.get("INSIGHT_CHECKLIST_PER_DAY", "20")))      # 센터 전체 하루 새 분석 수
 KEEP_DAYS = 30                 # 이보다 오래된 분석은 지운다
 STALE_SEC = 320                # 이보다 오래 '진행 중' 이면 멈춘 것으로 보고 다시 돌린다
@@ -441,9 +442,14 @@ def count(key: str) -> int:
         return 0
 
 
-def quota(uid: int, day: str) -> dict:
-    return {"user_left": max(0, PER_USER - count(f"ckq:{day}:{uid}")), "day_left": max(0, PER_DAY - count(f"ckq:{day}")),
-            "per_user": PER_USER, "per_day": PER_DAY}
+def user_limit(u) -> int:
+    return PER_USER if u["role"] == "admin" else PER_MEMBER
+
+
+def quota(u, day: str) -> dict:
+    lim = user_limit(u)
+    return {"user_left": max(0, lim - count(f"ckq:{day}:{u['id']}")), "day_left": max(0, PER_DAY - count(f"ckq:{day}")),
+            "per_user": lim, "per_day": PER_DAY}
 
 
 def brief(key: str, job: dict) -> dict:
@@ -494,7 +500,7 @@ def api_list(h, qs):
             continue
     items.sort(key=lambda i: i.get("created") or 0, reverse=True)
     day = S.kst_day(S.now())
-    h.send_json(200, {"items": items, "quota": quota(u["id"], day), "model": model(), "me": u["id"],
+    h.send_json(200, {"items": items, "quota": quota(u, day), "model": model(), "me": u["id"],
                       "admin": u["role"] == "admin", "stale_sec": STALE_SEC})
 
 
@@ -516,11 +522,11 @@ def api_create(h, qs):
         if job:   # 실패한 분석은 한도를 다시 쓰지 않고 다시 돌린다
             job.update(status="queued", stage=job.get("stage") or 1, msg="다시 시도합니다")
         else:
-            qt = quota(u["id"], day)
+            qt = quota(u, day)
             if qt["day_left"] <= 0:
                 raise S.HTTPError_(429, f"오늘 센터 전체 분석 한도({PER_DAY}건)를 다 썼습니다. 내일 다시 할 수 있습니다")
             if qt["user_left"] <= 0:
-                raise S.HTTPError_(429, f"오늘 한 사람 분석 한도({PER_USER}건)를 다 썼습니다. 오늘 나온 분석은 목록에서 볼 수 있습니다")
+                raise S.HTTPError_(429, f"오늘 한 사람 분석 한도({qt['per_user']}건)를 다 썼습니다. 오늘 나온 분석은 목록에서 볼 수 있습니다")
             S.cache_put(f"ckq:{day}:{u['id']}", "", count(f"ckq:{day}:{u['id']}") + 1)
             S.cache_put(f"ckq:{day}", "", count(f"ckq:{day}") + 1)
             job = {"name": name, "day": day, "status": "queued", "stage": 1, "msg": "", "by": u["id"],
