@@ -847,6 +847,8 @@ def _investor_urls(now, back=0):
 INV_RETAIL = ("8000",)
 INV_FOREIGN = ("9000", "9001")
 INV_INST = ("1000", "2000", "3000", "3100", "4000", "5000", "6000")
+INV_PENSION = ("6000",)
+INV_CORP = ("7000", "7100")
 
 TREND_DAILY = "https://stock.naver.com/api/domestic/market/trend/daily"
 
@@ -896,6 +898,17 @@ def naver_investors_api(now, market="KOSPI", days=30, dump_dir=None):
             "retail": s(INV_RETAIL),
             "foreign": s(INV_FOREIGN),
             "institution": s(INV_INST),
+            # 기관 안쪽과 기타법인 — 2026-12-09 사용자 요청으로 더한다.
+            # 연기금(6000)은 기관계에 **이미 들어 있는** 일부다. 따로 더하지 않는다.
+            # 기타법인(7000+7100)은 기관계 **밖**이다 — 개인+외국인+기관+기타법인 ≈ 0.
+            "pension": s(INV_PENSION),
+            "corp": s(INV_CORP),
+            "fin_invest": s(("1000",)),
+            "trust": s(("3000",)),
+            "private_eq": s(("3100",)),
+            "insurance": s(("2000",)),
+            "bank": s(("4000",)),
+            "other_fin": s(("5000",)),
             "unit": "억원",
             "source_url": url,
         })
@@ -3456,7 +3469,8 @@ def update_history(out, path="data/market/history.json"):
                               "fund_equity") if k in mf}
     if inv and "20" + str(inv[0].get("date") or "").replace(".", "") == kd8:
         row["investors_kospi"] = {k: inv[0].get(k)
-                                  for k in ("date", "retail", "foreign", "institution")}
+                                  for k in ("date", "retail", "foreign", "institution",
+                                            "pension", "corp")}
     rk = out.get("rates_kr") or {}
     if rk:
         # cofix_balance 도 쌓는다 — 빠져 있어서 잔액 기준 코픽스만 기간 변화를
@@ -4418,6 +4432,11 @@ def main():
     out["sources"]["naver:investors"] = st
     if v:
         out["investors_kospi"] = v
+    # 코스닥도 같은 API 로 — 수급 표의 코스닥 칸에 연기금·기타법인을 채운다.
+    v, st = run("investors_kosdaq", naver_investors_api, now, "KOSDAQ", 30, "data/market/raw")
+    out["sources"]["naver:investors_kosdaq"] = st
+    if v:
+        out["investors_kosdaq"] = v
 
     # 지수 한 장에서 등락 종목 수·투자자별·프로그램 매매·장중 고저.
     # **API 를 먼저 부르고, 안 되면 옛 긁기로 물러선다**(2026-09-10 개편).
