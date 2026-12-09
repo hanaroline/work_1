@@ -537,7 +537,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
       <div class="bcard" id="brief" aria-live="polite"><div class="t">✦ 오늘의 브리핑</div><div class="wait">불러오는 중…</div></div>
       <button class="askbar" type="button" id="askOpen"><span>💬 <b>룸 자료로 물어보기</b> — 「요즘 반도체 의견 어때?」</span><span class="ar">›</span></button>
     </div>
-    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qCheck" hidden>🏛 체크</button></div>
+    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qCheck" hidden>🏛 종목 점검</button></div>
     <div class="pins" id="pins"></div><!--/quick-->
     <div class="tabs2" id="fKind" role="group" aria-label="자료 종류">
       <button type="button" data-k="" aria-pressed="true">전체</button>
@@ -985,7 +985,7 @@ async function loadFeed(more = false) {
 $("#loadMore").onclick = () => loadFeed(true);
 
 // ── 새 기능 켜기·끄기(관리자가 끄면 기존 화면으로) ──
-const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", checklist: "🏛 매수 전 체크리스트 (Gemini · 시험)" };
+const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)" };
 const featOn = k => !state.features || state.features[k] !== false;
 function applyFeatures() {
   $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus");

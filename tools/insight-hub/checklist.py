@@ -31,7 +31,7 @@ import urllib.parse
 S = None  # server 모듈 — install() 이 넣어 준다(순환 import 를 피하려고 모듈을 받아 쓴다)
 
 FEATURE_KEY = "checklist"
-FEATURE_LABEL = "🏛 매수 전 체크리스트 (Gemini)"
+FEATURE_LABEL = "🏛 종목 점검 (매수 전 체크리스트 · Gemini)"
 PER_USER = max(1, int(os.environ.get("INSIGHT_CHECKLIST_PER_USER", "5")))     # 관리자 1명 하루 새 분석 수
 PER_MEMBER = max(0, int(os.environ.get("INSIGHT_CHECKLIST_PER_MEMBER", "2")))  # 일반 직원 1명 하루 새 분석 수
 PER_DAY = max(1, int(os.environ.get("INSIGHT_CHECKLIST_PER_DAY", "20")))      # 센터 전체 하루 새 분석 수
