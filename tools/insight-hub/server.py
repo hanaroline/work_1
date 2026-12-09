@@ -305,6 +305,7 @@ def shelves_all() -> list:
 EVENT_KINDS = ["설명회", "교육", "상품 출시", "기타"]
 # 관리자가 언제든 끌 수 있는 새 기능. 끄면 화면은 이 기능을 넣기 전 모습으로 돌아가고, 써 둔 자료는 지우지 않고 그대로 둔다.
 FEATURES = {"notice": "📢 공지 게시판", "lib": "📁 상품·판매 자료실", "cal": "📅 일정 공유", "gurus": "🧭 투자 대가 노트"}
+FEATURES_DEFAULT_OFF: set = set()   # 관리자가 켜기 전까지 꺼져 있는 기능(시험 기능 — checklist.py 가 채운다)
 
 # 투자 대가 노트 — 저장소의 데이터 가지(gurus-data)에 매일 올라오는 완성 화면을 받아 로그인한 직원에게만 보여 준다.
 # 다시 배포하지 않아도 새 판이 보이게, 여기서는 받아서 잠깐(GURUS_TTL) 들고 있기만 한다.
@@ -322,7 +323,7 @@ def features() -> dict:
         d = json.loads(r["value"]) if r and r["value"] else {}
     except ValueError:
         d = {}
-    return {k: d.get(k) is not False for k in FEATURES}
+    return {k: (d.get(k) is True) if k in FEATURES_DEFAULT_OFF else (d.get(k) is not False) for k in FEATURES}
 
 
 def need_feature(k: str):
@@ -2734,7 +2735,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def static(self, name: str, ctype: str):
         data = (STATIC / name).read_bytes()
-        is_html = name in ("index.html", "v2.html", "quick.html")
+        is_html = name.endswith(".html")
         if is_html:
             data = data.replace(b"{{CENTER_NAME}}", html.escape(CENTER_NAME).encode())
             data = data.replace(b"{{APP_NAME}}", html.escape(V2_NAME).encode())
@@ -3787,6 +3788,14 @@ ROUTES = {
     ("DELETE", r"/api/admin/invites/(\d+)"): Handler.api_admin_invite_delete,
     ("POST", r"/api/admin/users/(\d+)"): Handler.api_admin_user,
 }
+
+
+# ── 매수 전 체크리스트(Gemini, 시험 기능) — 빼려면 이 블록과 checklist.py 를 지우면 된다 ──
+try:
+    import checklist as _checklist  # noqa: E402
+    _checklist.install(sys.modules[__name__])
+except ImportError as _e:  # 파일이 없는 꾸러미(예: 옛 윈도우 판)에서는 기능만 빠지고 나머지는 그대로 돈다
+    print(f"[체크리스트] 붙이지 못함: {_e}", file=sys.stderr)
 
 
 # ───────────────────────────── 실행 ─────────────────────────────

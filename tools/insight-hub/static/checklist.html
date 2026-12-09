@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#13294b">
+<title>매수 전 체크리스트</title>
+<link rel="icon" href="/icon.svg">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#0f1b2d;--sub:#5d6b80;--faint:#8e9aab;--line:#e3e8ef;--field:#fff;--chip:#eef1f5;
+  --accent:#0e9f9a;--accent-ink:#fff;--accent-soft:#e3f5f4;--navy:#13294b;--warn:#9a5b00;--warn-bg:#fff4df;
+  --pos:#0a7a43;--pos-bg:#e5f5ec;--neg:#c0392b;--neg-bg:#fdecea;--gray:#7a5d00;--gray-bg:#fff6d6;--hd:#13294b;--hd-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1424;--card:#13203a;--ink:#e8edf5;--sub:#9fb0c6;--faint:#6f8199;--line:#243552;
+  --field:#0f1a2f;--chip:#1c2b47;--accent:#2cc4bd;--accent-ink:#04201f;--accent-soft:#0f3437;--navy:#a9c2ea;--warn:#f0b75a;
+  --warn-bg:#2d2414;--pos:#5fd39a;--pos-bg:#12301f;--neg:#ff8a80;--neg-bg:#3a1a18;--gray:#f0cf6a;--gray-bg:#2e2812;--hd:#0f1d36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  -webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:5;background:var(--hd);color:var(--hd-ink);padding:10px max(14px,env(safe-area-inset-left));
+  padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+.top a{color:var(--hd-ink);text-decoration:none;font-weight:700;white-space:nowrap}
+.top h1{font-size:16px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .tag{font-size:11.5px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:0 0 12px;font-weight:600}
+form.ask{display:flex;gap:8px}
+form.ask input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{font-size:13px;padding:6px 10px}
+.btn:disabled{opacity:.5;cursor:default}
+.s{color:var(--sub);font-size:13px;margin:8px 0 0}
+h2{font-size:15px;margin:0 0 8px}
+h3{font-size:14.5px;margin:16px 0 6px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;padding:11px 2px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.list .nm{font-weight:700}
+.list .mt{color:var(--sub);font-size:12.5px}
+.list .ol{color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .grow{flex:1;min-width:0}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.b-pass{background:var(--pos-bg);color:var(--pos)}.b-fail{background:var(--neg-bg);color:var(--neg)}
+.b-gray{background:var(--gray-bg);color:var(--gray)}.b-na,.b-wait{background:var(--chip);color:var(--sub)}
+.verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.verdict .badge{font-size:15px;padding:4px 12px}
+.big{font-size:18px;font-weight:800;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-top:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.src{color:var(--faint);font-size:12px}
+.stars{color:#e0a100;letter-spacing:1px;white-space:nowrap}
+ul.b{margin:4px 0;padding-left:20px}
+ul.b li{margin:3px 0}
+.hit{color:var(--neg);font-weight:700}
+.chk{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:13px;margin:6px 0}
+.prog{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--accent-soft);margin:8px 0}
+.spin{width:18px;height:18px;border:3px solid var(--accent);border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:var(--neg-bg);color:var(--neg);border-radius:12px;padding:10px 12px;margin:8px 0}
+.foot{color:var(--faint);font-size:12px;margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hidden{display:none!important}
+.srcs a{word-break:break-all}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="/" aria-label="처음 화면으로">← 브리핑룸</a>
+  <h1>🏛 매수 전 체크리스트</h1>
+  <span class="tag">Gemini · 시험</span>
+</header>
+<main class="wrap">
+  <div class="warn">⚠ 내부 참고용 · 투자 권유 아님 · 고객 배포 금지. AI(Gemini)가 공개 웹 검색으로 만든 1차 점검이라 틀릴 수 있습니다 — 숫자는 원문(공시)으로 확인한 뒤 쓰십시오.</div>
+
+  <section class="card" id="askCard">
+    <h2>종목 넣기</h2>
+    <form class="ask" id="askForm" autocomplete="off">
+      <input type="text" id="askName" maxlength="40" placeholder="예: SK하이닉스, 삼성전자, NVDA" aria-label="종목명 또는 티커" required>
+      <button class="btn primary" type="submit" id="askBtn">분석</button>
+    </form>
+    <p class="s" id="quota"></p>
+    <p class="s">오늘 이미 누가 분석한 종목은 새로 돌리지 않고 그 결과를 보여 줍니다(한도를 쓰지 않음). 한 건에 2~5분 걸립니다.</p>
+  </section>
+
+  <section class="card hidden" id="detail" aria-live="polite"></section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">최근 분석 <span class="s">(센터 공유 · 30일 보관)</span></h2>
+      <button class="btn small" type="button" id="reload">새로 고침</button></div>
+    <ul class="list" id="list"><li class="s">불러오는 중…</li></ul>
+  </section>
+
+  <p class="foot">원본: AI 버크셔 investment-checklist(MIT 라이선스)를 한국어로 옮긴 절차. 비율·시가총액·시나리오 가치는 AI가 아니라 서버가 계산합니다.</p>
+</main>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const st = { items: [], me: null, admin: false, driving: new Set(), open: null, stale: 320 };
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "text") el.textContent = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) el.append(k instanceof Node ? k : String(k));
+  return el;
+}
+async function api(path, body) {
+  const init = { method: body === undefined ? "GET" : "POST", headers: { "X-Insight": "1" }, credentials: "same-origin" };
+  if (body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(body); }
+  const r = await fetch(path, init);
+  let d = {}; try { d = await r.json(); } catch (_) {}
+  if (r.status === 401) { location.href = "/"; throw new Error("로그인이 필요합니다"); }
+  if (!r.ok) { const e = new Error(d.error || ("오류 " + r.status)); e.status = r.status; throw e; }
+  return d;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const VERD = { pass: ["✅ 통과", "b-pass"], fail: ["❌ 미통과", "b-fail"], gray: ["❓ 회색지대", "b-gray"], na: ["N/A 비상장·매수 불가", "b-na"] };
+function badge(it) {
+  if (it.status === "done") { const v = VERD[it.verdict] || VERD.gray; return h("span", { class: "badge " + v[1], text: v[0] }); }
+  if (it.status === "failed") return h("span", { class: "badge b-fail", text: "실패" });
+  return h("span", { class: "badge b-wait", text: it.stage === 2 ? "2/2 작성 중" : "1/2 자료 찾는 중" });
+}
+function when(ts) { if (!ts) return ""; const d = new Date(ts * 1000), p = n => String(n).padStart(2, "0"); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function n(v, dg = 0) { return (v == null || !isFinite(v)) ? "—" : Number(v).toLocaleString("ko-KR", { minimumFractionDigits: dg, maximumFractionDigits: dg }); }
+function money(v, unit) {
+  if (v == null || !isFinite(v)) return "—";
+  if (unit === "억원" && Math.abs(v) >= 10000) return n(v / 10000, 1) + "조원";
+  return n(v, Math.abs(v) < 100 ? 1 : 0) + (unit || "");
+}
+function pct(v, dg = 1) { return (v == null || !isFinite(v)) ? "—" : (v > 0 ? "+" : "") + n(v, dg) + "%"; }
+function stars(k) { return k ? "★".repeat(k) + "☆".repeat(5 - k) : "—"; }
+function srcOf(o) { if (!o || typeof o !== "object") return ""; return [o.as_of, o.source].filter(Boolean).join(" · "); }
+function safeUrl(u) { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch (_) { return null; } }
+
+async function loadList() {
+  try {
+    const r = await api("/api/checklist");
+    st.items = r.items; st.me = r.me; st.admin = r.admin; st.stale = r.stale_sec || 320;
+    const q = r.quota;
+    $("#quota").textContent = `오늘 남은 새 분석: 나 ${q.user_left}/${q.per_user}건 · 센터 ${q.day_left}/${q.per_day}건 · 모델 ${r.model}`;
+    renderList();
+    // 내가 요청했는데 화면을 닫아 멈춘 분석은 이어서 돌린다
+    const now = Date.now() / 1000;
+    for (const it of st.items)
+      if (it.by === st.me && (it.status === "queued" || (it.status === "running" && now - (it.updated || 0) > st.stale))) drive(it.key);
+  } catch (e) {
+    $("#list").replaceChildren(h("li", { class: "err", text: e.status === 403 ? e.message + " — 관리자에게 「관리 → 새 기능」에서 켜 달라고 요청하십시오." : e.message }));
+    if (e.status === 403) $("#askCard").classList.add("hidden");
+  }
+}
+function renderList() {
+  const ul = $("#list");
+  if (!st.items.length) { ul.replaceChildren(h("li", { class: "s", text: "아직 분석이 없습니다. 위에 종목을 넣어 보십시오." })); return; }
+  ul.replaceChildren(...st.items.map(it => h("li", {}, h("button", { type: "button", onclick: () => openItem(it.key) },
+    h("div", { class: "grow" }, h("div", {}, h("span", { class: "nm", text: it.name }), " ", h("span", { class: "mt", text: `${when(it.created)} · ${it.by_name || ""}` })),
+      it.one_line ? h("div", { class: "ol", text: it.one_line }) : (it.status === "failed" ? h("div", { class: "ol", text: it.msg }) : null)),
+    badge(it)))));
+}
+
+$("#askForm").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("#askName").value.trim(); if (!name) return;
+  $("#askBtn").disabled = true;
+  try {
+    const r = await api("/api/checklist", { name });
+    $("#askName").value = "";
+    await loadList();
+    openItem(r.key);
+    if (!r.reused) drive(r.key);
+  } catch (err) { alert(err.message); }
+  finally { $("#askBtn").disabled = false; }
+};
+$("#reload").onclick = loadList;
+
+async function drive(key) {
+  if (st.driving.has(key)) return;
+  st.driving.add(key);
+  try {
+    for (let i = 0; i < 12; i++) {
+      let r;
+      try { r = await api("/api/checklist/run", { key }); }
+      catch (e) { if (e.status >= 500 || !e.status) { await sleep(8000); continue; } throw e; }
+      const it = r.item;
+      patch(it);
+      if (it.status === "done" || it.status === "failed") break;
+      if (r.busy) await sleep(15000);
+    }
+  } catch (e) { if (st.open === key) showErr(e.message); }
+  finally { st.driving.delete(key); await loadList(); if (st.open === key) openItem(key, true); }
+}
+function patch(it) {
+  const i = st.items.findIndex(x => x.key === it.key);
+  if (i >= 0) st.items[i] = { ...st.items[i], ...it }; renderList();
+  if (st.open === it.key && it.status !== "done") showProgress(it);
+}
+function showProgress(it) {
+  const d = $("#detail"); d.classList.remove("hidden");
+  const txt = it.status === "failed" ? null : (it.stage === 2 ? "2/2 체크리스트 작성 중… (검색 없이 모은 자료만으로)" : "1/2 자료 찾는 중… (Google 검색 · 1~3분)");
+  d.replaceChildren(h("p", { class: "big", text: it.name }),
+    txt ? h("div", { class: "prog" }, h("span", { class: "spin" }), h("span", { text: txt })) : null,
+    it.status === "failed" ? failBox(it) : h("p", { class: "s", text: "이 화면을 닫아도 됩니다 — 다시 열면 이어서 정리합니다." }));
+}
+function failBox(it) {
+  return h("div", {}, h("div", { class: "err", text: it.msg || "분석하지 못했습니다" }),
+    h("button", { class: "btn", type: "button", text: "다시 시도 (한도를 쓰지 않음)", onclick: async () => {
+      try { await api("/api/checklist", { name: it.name }); drive(it.key); showProgress({ ...it, status: "queued", stage: it.stage }); } catch (e) { alert(e.message); }
+    } }));
+}
+function showErr(m) { const d = $("#detail"); d.classList.remove("hidden"); d.append(h("div", { class: "err", text: m })); }
+
+async function openItem(key, quiet) {
+  st.open = key;
+  const d = $("#detail"); d.classList.remove("hidden");
+  if (!quiet) { d.replaceChildren(h("p", { class: "s", text: "불러오는 중…" })); d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  try {
+    const it = (await api("/api/checklist?key=" + encodeURIComponent(key))).item;
+    if (it.status !== "done") { showProgress(it); if (it.status !== "failed" && it.by === st.me) drive(key); return; }
+    render(it);
+  } catch (e) { d.replaceChildren(h("div", { class: "err", text: e.message })); }
+}
+
+function render(it) {
+  const d = $("#detail"), D = it.data || {}, M = it.metrics || {}, A = it.analysis || {}, U = M.unit || D.money_unit || "";
+  const C = D.company || {}, v = VERD[A.verdict] || VERD.gray;
+  const cur = { KRW: "원", USD: "달러", JPY: "엔", EUR: "유로", HKD: "홍콩달러", CNY: "위안", TWD: "대만달러" }[(C.currency || "").toUpperCase()] || "";
+  const kids = [];
+  kids.push(h("div", { class: "row", style: "justify-content:space-between" },
+    h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
+    (it.by === st.me || st.admin) ? h("button", { class: "btn small", type: "button", text: "지우기", onclick: async () => {
+      if (!confirm("이 분석을 지울까요?")) return; await api("/api/checklist/delete", { key: it.key }); d.classList.add("hidden"); st.open = null; loadList(); } }) : null));
+  kids.push(h("p", { class: "s", style: "margin:0", text: `${C.exchange || ""} · ${it.day} 분석 · 요청 ${it.by_name || ""} · 정보 풍부도 ${D.info_grade || "?"}등급` }));
+  kids.push(h("div", { class: "verdict" }, h("span", { class: "badge " + v[1], text: v[0] }), h("b", { text: A.one_line || "" })));
+  if (A.verdict_why) kids.push(h("p", { style: "margin:4px 0", text: A.verdict_why }));
+  if (A.forced) kids.push(h("div", { class: "chk", text: "⚙ " + A.forced }));
+  if (A.grade_note) kids.push(h("p", { class: "s", text: "정보 풍부도: " + A.grade_note }));
+  if (C.business) kids.push(h("p", { class: "s", text: "사업: " + C.business }));
+
+  // 핵심 숫자(서버 계산)
+  const P = D.per_share || {}, R = D.reported_multiples || {};
+  const rows = [
+    ["주가", n(M.price, M.price < 1000 ? 2 : 0) + cur, srcOf(D.price)],
+    ["시가총액 (주가×주식수)", money(M.market_cap_calc, U), M.market_cap_reported != null ? "보도 " + money(M.market_cap_reported, U) : ""],
+    ["PER (최근 12개월)", M.per_calc != null ? n(M.per_calc, 1) + "배" : "—", R.per_ttm != null ? "보도 " + n(R.per_ttm, 1) + "배" : ""],
+    ["선행 PER (컨센서스 순이익)", M.per_forward_calc != null ? n(M.per_forward_calc, 1) + "배" : (R.per_forward != null ? n(R.per_forward, 1) + "배 (보도)" : "—"), srcOf(D.consensus)],
+    ["PBR", M.pbr_calc != null ? n(M.pbr_calc, 2) + "배" : "—", R.pbr != null ? "보도 " + n(R.pbr, 2) + "배" : ""],
+    ["배당수익률", M.div_yield_calc != null ? n(M.div_yield_calc, 2) + "%" : "—", srcOf(P)],
+    ["FCF 수익률 (최근 연도)", M.fcf_yield != null ? n(M.fcf_yield, 1) + "%" : "—", ""],
+    ["ROE 평균", M.roe_avg != null ? n(M.roe_avg, 1) + "% (" + M.roe_n + "년)" : "—", ""],
+    ["순현금", money(M.net_cash, U), M.net_cash_to_mcap != null ? "시총의 " + n(M.net_cash_to_mcap, 1) + "%" : srcOf(D.balance)],
+  ];
+  kids.push(h("h3", { text: "핵심 숫자 (서버가 계산)" }),
+    h("div", { class: "scroll" }, h("table", {}, h("tbody", {}, rows.map(r => h("tr", {}, h("th", { text: r[0] }), h("td", { class: "n" }, r[1], r[2] ? h("div", { class: "src", text: r[2] }) : null)))))));
+  if ((M.checks || []).length) kids.push(...M.checks.map(c => h("div", { class: "chk", text: "검산: " + c })));
+
+  const ann = (D.annual || []).filter(a => a && typeof a === "object");
+  if (ann.length) kids.push(h("h3", { text: `연간 실적 (${U})` }), h("div", { class: "scroll" }, h("table", {},
+    h("thead", {}, h("tr", {}, ["연도", "매출", "영업이익", "순이익", "FCF", "ROE"].map(t => h("th", { text: t })))),
+    h("tbody", {}, ann.map(a => h("tr", {}, h("td", { text: String(a.year || "") }), ...[a.revenue, a.operating_income, a.net_income, a.fcf].map(x => h("td", { class: "n", text: money(x, "") })),
+      h("td", { class: "n", text: a.roe_pct != null ? n(a.roe_pct, 1) + "%" : "—" })))))));
+  const lq = D.latest_quarter || {};
+  if (lq.period && (lq.revenue != null || lq.note)) kids.push(h("p", { class: "s", text: `${lq.period}: 매출 ${money(lq.revenue, U)} · 영업이익 ${money(lq.operating_income, U)} · 순이익 ${money(lq.net_income, U)}${lq.note ? " — " + lq.note : ""}` }));
+
+  kids.push(h("h3", { text: "6관문" }), h("div", { class: "scroll" }, h("table", {}, h("tbody", {},
+    (A.gates || []).map(g => h("tr", {}, h("th", { text: `${g.no}. ${g.title}` }), h("td", { class: "stars", text: stars(g.stars) }), h("td", { text: g.why || "" }))),
+    h("tr", {}, h("th", { text: "6. 규율" }), h("td", { class: "stars", text: "본인" }), h("td", {}, h("ul", { class: "b" }, (A.gate6 || []).map(x => h("li", { text: x })))))))));
+
+  const sc = it.scenarios || [];
+  if (sc.length) kids.push(h("h3", { text: "3년 뒤 시나리오 (가정은 AI, 계산은 서버)" }), h("div", { class: "scroll" }, h("table", {},
+    h("thead", {}, h("tr", {}, ["", "순이익", "PER", "가치", "주당", "현재 대비"].map(t => h("th", { text: t })))),
+    h("tbody", {}, sc.flatMap(s => [h("tr", {}, h("th", { text: s.label }), h("td", { class: "n", text: money(s.net_income, U) }), h("td", { class: "n", text: s.per != null ? n(s.per, 1) + "배" : "—" }),
+      h("td", { class: "n", text: money(s.value, U) }), h("td", { class: "n", text: s.per_share != null ? n(s.per_share, s.per_share < 1000 ? 2 : 0) + cur : "—" }), h("td", { class: "n", text: pct(s.vs_now_pct, 0) })),
+      s.why ? h("tr", {}, h("td", { class: "src", colspan: "6", text: "가정: " + s.why })) : null])))));
+
+  if ((A.risks || []).length) kids.push(h("h3", { text: "핵심 리스크" }), h("ul", { class: "b" }, A.risks.map(x => h("li", { text: x }))));
+  const mir = A.mirror || {};
+  kids.push(h("h3", { text: `거울 테스트 — ${mir.complete ? "완성" : "미완성"}` }), h("ul", { class: "b" }, (mir.sentences || []).map(x => h("li", { text: x }))));
+  if (mir.note) kids.push(h("p", { class: "s", text: mir.note }));
+  if ((A.veto || []).length) kids.push(h("h3", { text: "즉시 거부 목록" }), h("ul", { class: "b" }, A.veto.map(x => h("li", { class: x.hit ? "hit" : "" }, (x.hit ? "해당 · " : "해당 없음 · ") + x.item, x.why ? h("span", { class: "src", text: " — " + x.why }) : null))));
+  if ((A.watch || []).length) kids.push(h("h3", { text: "다음 확인할 것" }), h("ul", { class: "b" }, A.watch.map(x => h("li", { text: x }))));
+  const unv = (D.unverified || []).filter(Boolean);
+  if (unv.length) kids.push(h("h3", { text: "확인하지 못한 것" }), h("ul", { class: "b" }, unv.map(x => h("li", { class: "src", text: String(x) }))));
+  const srcs = (it.sources || []).map(s => [s, safeUrl(s.url)]).filter(x => x[1]);
+  if (srcs.length) kids.push(h("h3", { text: "검색 근거 (Google 검색 결과)" }), h("ul", { class: "b srcs" }, srcs.map(([s, u]) => h("li", {}, h("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.title || u })))));
+  const tm = it.timing || {};
+  kids.push(h("p", { class: "foot", text: `모델 ${it.model || ""} · 자료 찾기 ${tm.stage1 || "?"}초 · 작성 ${tm.stage2 || "?"}초 · 수치의 기준 시점과 출처는 각 줄에 적었습니다. 내부 참고용 · 투자 권유 아님.` }));
+  d.replaceChildren(...kids);
+}
+loadList();
+</script>
+</body>
+</html>
