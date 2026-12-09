@@ -94227,5 +94227,341 @@
         "targetMarket": null
       }
     ]
+  },
+  "20261208000043": {
+    "rcpNo": "20261208000043",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000043",
+    "range": "4139~4139",
+    "offer": "2026-12-10 ~ 2026-12-10",
+    "count": 1,
+    "items": [
+      {
+        "title": "미래에셋증권 제4139회 파생결합사채(주가연계파생결합사채)(낮은위험)",
+        "no": 4139,
+        "riskLabel": "낮은위험",
+        "riskGrade": null,
+        "instrument": "파생결합사채",
+        "principalProtected": true,
+        "underlyings": [
+          "KOSPI200",
+          "삼성전자"
+        ],
+        "issueSize": 10000000000,
+        "offerStart": "2026-12-10",
+        "offerEnd": "2026-12-10",
+        "coolStart": null,
+        "coolEnd": null,
+        "coolingFrom": null,
+        "coolingTo": null,
+        "confirmBy": null,
+        "confirmNote": null,
+        "payDate": "2026-12-10",
+        "minAmount": 10000,
+        "minAmountCcy": "KRW",
+        "recordingRight": false,
+        "riskSummaryDoc": false,
+        "maxLossNotice": false,
+        "issueDate": "2026-12-10",
+        "maturityDate": "2027-12-10",
+        "maturityEvalDate": "2027-12-08",
+        "baseDate": "2026-12-10",
+        "currency": "KRW",
+        "faceValue": 10000,
+        "fairValue": 10012.97,
+        "fairValueDate": "2026-12-07",
+        "fairValueGap": 0.13,
+        "volatility": [
+          {
+            "asset": "KOSPI200",
+            "vol": 49.7
+          },
+          {
+            "asset": "삼성전자",
+            "vol": 60.42
+          }
+        ],
+        "correlation": [
+          {
+            "pair": "KOSPI200 · 삼성전자",
+            "rho": 0.9623
+          }
+        ],
+        "schedule": [],
+        "lizard": null,
+        "monthlyIncome": null,
+        "midPeriod": "발행일 익 영업일부터 중도상환 신청 불가능일을 제외한 모든 영업일(단, 조기/만기 상환평가 확정시 중도상환 신청 불가)",
+        "maturityBarrier": 500,
+        "maturityRate": 4.431,
+        "maturityPayLabel": "연 4.4310%",
+        "maturityPrincipalOnly": false,
+        "knockIn": null,
+        "knockInBasis": null,
+        "annualRate": 4.431,
+        "docMaxRate": 4.431,
+        "simulation": [
+          {
+            "label": "만기상환1",
+            "ret": "4.431%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "만기상환2",
+            "ret": "4.43%",
+            "count": 5158,
+            "share": 100
+          },
+          {
+            "label": "손실",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "진행중",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "Total",
+            "ret": null,
+            "count": 5158,
+            "share": 100
+          }
+        ],
+        "simRange": {
+          "from": "2005-01-03",
+          "to": "2025-11-28"
+        },
+        "simRuns": 5158,
+        "simFirst": null,
+        "simLoss": 0,
+        "targetMarket": null
+      }
+    ]
+  },
+  "20261208000103": {
+    "rcpNo": "20261208000103",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000103",
+    "range": "36753~36753",
+    "offer": "2026-12-30 ~ 2026-12-30",
+    "count": 1,
+    "items": [
+      {
+        "title": "미래에셋증권 제36753회 파생결합증권(주가연계증권)(매우높은위험,원금비보장)(상품위험등급:1등급)",
+        "no": 36753,
+        "riskLabel": "매우높은위험",
+        "riskGrade": 1,
+        "instrument": "파생결합증권",
+        "principalProtected": false,
+        "underlyings": [
+          "EuroStoxx50",
+          "S&P500",
+          "KOSPI200"
+        ],
+        "issueSize": 19800000000,
+        "offerStart": "2026-12-30",
+        "offerEnd": "2026-12-30",
+        "coolStart": null,
+        "coolEnd": null,
+        "coolingFrom": null,
+        "coolingTo": null,
+        "confirmBy": null,
+        "confirmNote": null,
+        "payDate": "2026-12-30",
+        "minAmount": 990000,
+        "minAmountCcy": "KRW",
+        "recordingRight": true,
+        "riskSummaryDoc": true,
+        "maxLossNotice": true,
+        "issueDate": "2026-12-30",
+        "maturityDate": "2029-12-27",
+        "maturityEvalDate": "2029-12-24",
+        "baseDate": "2026-12-29",
+        "currency": "KRW",
+        "faceValue": 10000,
+        "fairValue": 9749.38,
+        "fairValueDate": "2026-12-07",
+        "fairValueGap": -2.51,
+        "volatility": [
+          {
+            "asset": "EuroStoxx50",
+            "vol": 22.23
+          },
+          {
+            "asset": "S&P500",
+            "vol": 23.86
+          },
+          {
+            "asset": "KOSPI200",
+            "vol": 40.07
+          }
+        ],
+        "correlation": [
+          {
+            "pair": "EuroStoxx50 · S&P500",
+            "rho": 0.61
+          },
+          {
+            "pair": "EuroStoxx50 · KOSPI200",
+            "rho": 0.2623
+          },
+          {
+            "pair": "S&P500 · KOSPI200",
+            "rho": 0.2409
+          }
+        ],
+        "schedule": [],
+        "lizard": null,
+        "monthlyIncome": {
+          "barrier": 50,
+          "rate": 0.775,
+          "count": 36,
+          "payRule": "해당 차수 월수익지급평가일(불포함) 후 2영업일 (서울시간 기준)"
+        },
+        "midPeriod": "발행일 익 영업일부터 중도상환 신청 불가능일을 제외한 모든 영업일(단, 조기/만기 상환평가 확정시 중도상환 신청 불가)",
+        "maturityBarrier": 50,
+        "maturityRate": 0,
+        "maturityPayLabel": "액면잔액",
+        "maturityPrincipalOnly": true,
+        "knockIn": null,
+        "knockInBasis": null,
+        "annualRate": 9.3,
+        "docMaxRate": 0.775,
+        "simulation": [
+          {
+            "label": "1차 조기상환",
+            "ret": "~4.65%",
+            "count": 4495,
+            "share": 90.28
+          },
+          {
+            "label": "2차 조기상환",
+            "ret": "~9.30%",
+            "count": 390,
+            "share": 7.83
+          },
+          {
+            "label": "3차 조기상환",
+            "ret": "~13.95%",
+            "count": 56,
+            "share": 1.12
+          },
+          {
+            "label": "4차 조기상환",
+            "ret": "~18.60%",
+            "count": 38,
+            "share": 0.76
+          },
+          {
+            "label": "5차 조기상환",
+            "ret": "~23.25%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "만기상환",
+            "ret": "~27.90%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "만기상환손실",
+            "ret": "-10% ~ 0%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-20% ~ -10%",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-30% ~ -20%",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-40% ~ -30%",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-50% ~ -40%",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-50%이하",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "진행중",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "Total",
+            "ret": null,
+            "count": 4979,
+            "share": 100
+          }
+        ],
+        "simRange": {
+          "from": "2003-01-02",
+          "to": "2023-12-01"
+        },
+        "simRuns": 4979,
+        "simFirst": 90.28,
+        "simLoss": 0,
+        "lossBuckets": [
+          {
+            "label": "만기상환손실",
+            "ret": "-10% ~ 0%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-20% ~ -10%",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-30% ~ -20%",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-40% ~ -30%",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-50% ~ -40%",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "-50%이하",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          }
+        ],
+        "targetMarket": null
+      }
+    ]
   }
 }
