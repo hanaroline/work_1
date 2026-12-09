@@ -297,6 +297,11 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
 .installbar .x{border:0;background:none;color:var(--faint);font-size:18px;cursor:pointer;padding:4px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:10px;font-size:13.5px;z-index:50;max-width:90vw}
 .quick{display:flex;gap:6px;margin:0 0 8px}
+.quick #qCheck{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800;box-shadow:0 2px 8px rgba(14,159,154,.35)}
+.quick #qCheck:active{filter:brightness(.92)}
+.quick #qCheck.fresh{animation:qpulse 1.8s ease-out infinite}
+@keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(14,159,154,.55)}70%{box-shadow:0 0 0 9px rgba(14,159,154,0)}100%{box-shadow:0 0 0 0 rgba(14,159,154,0)}}
+@media(prefers-reduced-motion:reduce){.quick #qCheck.fresh{animation:none}}
 .quick .new{position:absolute;top:-7px;right:-4px;background:#e5322d;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;line-height:1;padding:3px 6px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
 .quick button{position:relative;flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 4px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
 .pins{display:flex;flex-direction:column;gap:5px;margin:0 0 8px}
@@ -990,6 +995,7 @@ const featOn = k => !state.features || state.features[k] !== false;
 function applyFeatures() {
   $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus");
   $("#qCheck").hidden = !(state.features && state.features.checklist === true);  // 시험 기능: 켜야만 보인다
+  checkFresh();
   $(".quick").hidden = !Object.keys(FEAT).some(featOn);
   $("#pins").hidden = !featOn("notice");
   const nb = $('#fKind [data-k="notice"]'); if (nb) nb.hidden = !featOn("notice");
@@ -1612,7 +1618,12 @@ async function gurusCheck() {
   gurusBadge(!seen || (gurusVer && seen !== gurusVer && seen !== "1"));
   if (seen === "1" && gurusVer) try { localStorage.setItem(GV_KEY, gurusVer); } catch {}
 }
-$("#qCheck").onclick = () => { location.href = "/checklist"; };
+// 종목 점검 — 한 번도 안 눌렀으면 NEW 배지와 맥박 테두리로 눈에 띄게(눌렀으면 색만 남는다)
+function checkFresh() {
+  const b = $("#qCheck"), on = !(() => { try { return localStorage.getItem("checkSeen"); } catch { return 1; } })(); b.classList.toggle("fresh", on);
+  const n = b.querySelector(".new"); if (on && !n) b.append(h("span", { class: "new", text: "NEW" })); else if (!on && n) n.remove();
+}
+$("#qCheck").onclick = () => { try { localStorage.setItem("checkSeen", "1"); } catch {} location.href = "/checklist"; };
 $("#qGurus").onclick = () => { try { localStorage.setItem(GV_KEY, gurusVer || "1"); } catch {} gurusBadge(false); location.href = "/gurus"; };
 $("#nForm").onsubmit = async e => {
   e.preventDefault();
