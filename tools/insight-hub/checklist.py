@@ -570,7 +570,8 @@ def brief(key: str, job: dict) -> dict:
 def cleanup() -> None:
     cut = S.now() - KEEP_DAYS * 86400
     try:
-        S.xn("DELETE FROM ai_cache WHERE (key LIKE ? OR key LIKE ?) AND created_at<?", ("ck:%", "ckq:%", cut))
+        S.xn("DELETE FROM ai_cache WHERE (key LIKE ? OR key LIKE ? OR key LIKE ?) AND created_at<?",
+             ("ck:%", "ckq:%", "ckv:%", cut))
     except Exception:
         traceback.print_exc()
 
@@ -586,6 +587,29 @@ def _need(h):
     return u
 
 
+def _viewed(key: str, u, record: bool) -> list:
+    """세부 내역을 연 사람을 남긴다(ckv:<key>). 남기다 실패해도 보는 일은 막지 않는다."""
+    vk = "ckv:" + key
+    try:
+        row = S.cache_get(vk)
+        v = json.loads(row["body"]) if row else {}
+    except Exception:
+        v = {}
+    if not isinstance(v, dict):
+        v = {}
+    if not record:     # 진행 중 새로 고침은 조회로 세지 않는다
+        return sorted(({"id": k, **r} for k, r in v.items()), key=lambda r: r.get("last") or 0, reverse=True)
+    try:
+        t = S.now()
+        r = v.get(u["id"]) or {"first": t, "n": 0}
+        r.update(name=u["name"], last=t, n=int(r.get("n") or 0) + 1)
+        v[u["id"]] = r
+        S.cache_put(vk, "", v)
+    except Exception:
+        traceback.print_exc()
+    return sorted(({"id": k, **r} for k, r in v.items()), key=lambda r: r.get("last") or 0, reverse=True)
+
+
 def api_list(h, qs):
     """GET /api/checklist — 최근 분석 목록(센터 전체가 함께 봄), ?key= 면 그 분석 전체."""
     u = _need(h)
@@ -596,7 +620,11 @@ def api_list(h, qs):
         job = load(key)
         if not job:
             raise S.HTTPError_(404, "분석을 찾지 못했습니다(30일이 지나 지워졌을 수 있습니다)")
-        return h.send_json(200, {"item": {**job, "key": key}})
+        viewers = _viewed(key, u, (qs.get("seen") or [""])[0] == "1")
+        item = {**job, "key": key}
+        if u["role"] == "admin":          # 조회한 사람은 관리자에게만 보낸다
+            item["viewers"] = viewers
+        return h.send_json(200, {"item": item})
     cleanup()
     rows = S.q("SELECT key, body FROM ai_cache WHERE key LIKE ? ORDER BY created_at DESC LIMIT 80", ("ck:%",))
     items = []
@@ -698,7 +726,7 @@ def api_delete(h, qs):
         return h.send_json(200, {"ok": True})
     if job.get("by") != u["id"] and u["role"] != "admin":
         raise S.HTTPError_(403, "요청한 사람이나 관리자만 지울 수 있습니다")
-    S.xn("DELETE FROM ai_cache WHERE key=?", (key,))
+    S.xn("DELETE FROM ai_cache WHERE key=? OR key=?", (key, "ckv:" + key))
     h.send_json(200, {"ok": True})
 
 

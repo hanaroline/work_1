@@ -74,6 +74,9 @@ ul.b li{margin:3px 0}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .acts.head{justify-content:space-between;margin:8px 0 6px}.acts .btn{min-height:40px;padding:8px 14px}
 .acts.bottom{gap:12px;margin-top:16px}.acts.bottom .btn{flex:1}
+.viewers{margin-top:18px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.viewers b{display:block;margin-bottom:6px}.viewers ul{margin:0;padding-left:18px}.viewers li{margin:2px 0}
+.copying .viewers{display:none!important}
 .acts.del{margin-top:22px;padding-top:12px;border-top:1px dashed var(--line)}
 .btn.danger{color:#c62828;border-color:#f0b4b4;background:transparent}
 .copying .acts{display:none!important}
@@ -260,7 +263,7 @@ async function openItem(key, quiet) {
   const d = $("#detail"); d.classList.remove("hidden");
   if (!quiet) { d.replaceChildren(h("p", { class: "s", text: "불러오는 중…" })); d.scrollIntoView({ behavior: "smooth", block: "start" }); }
   try {
-    const it = (await api("/api/checklist?key=" + encodeURIComponent(key))).item;
+    const it = (await api("/api/checklist?key=" + encodeURIComponent(key) + (quiet ? "" : "&seen=1"))).item;
     if (it.status !== "done") { showProgress(it); if (it.status !== "failed" && it.by === st.me) drive(key); return; }
     render(it);
   } catch (e) { d.replaceChildren(h("div", { class: "err", text: e.message })); }
@@ -334,6 +337,10 @@ function render(it) {
   const tm = it.timing || {};
   kids.push(h("p", { class: "foot", text: `모델 ${it.model || ""} · 자료 찾기 ${tm.stage1 || "?"}초 · 작성 ${tm.stage2 || "?"}초 · 수치의 기준 시점과 출처는 각 줄에 적었습니다. 내부 참고용 · 투자 권유 아님.` }));
   kids.push(h("div", { class: "acts bottom" }, copyBtn(it), closeBtn("✕ 닫고 목록으로")));
+  if (st.admin && Array.isArray(it.viewers)) kids.push(h("div", { class: "viewers" },
+    h("b", { text: `👁 조회한 사람 ${it.viewers.length}명 · 관리자만 보임` }),
+    it.viewers.length ? h("ul", {}, ...it.viewers.map(r => h("li", { text: `${r.name || "?"} · 마지막 ${when(r.last)}${r.n > 1 ? ` · ${r.n}회` : ""}` })))
+      : h("span", { class: "s", text: "아직 없습니다" })));
   if (it.by === st.me || st.admin) kids.push(h("div", { class: "acts del" }, h("button", { class: "btn small danger", type: "button", text: "🗑 이 분석 지우기", onclick: async () => {
     if (!confirm("이 분석을 센터 목록에서 완전히 지울까요? 되돌릴 수 없습니다.")) return;
     try { await api("/api/checklist/delete", { key: it.key }); closeDetail(); loadList(); } catch (e) { alert(e.message); } } })));
