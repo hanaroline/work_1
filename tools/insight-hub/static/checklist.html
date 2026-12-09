@@ -229,10 +229,15 @@ function failBox(it) {
 }
 function showErr(m) { const d = $("#detail"); d.classList.remove("hidden"); d.append(h("div", { class: "err", text: m })); }
 
-function closeDetail() {
+// 분석 결과를 열 때 방문 기록을 한 칸 쌓아, 휴대폰 뒤로(〈)가 페이지를 떠나지 않고 결과만 닫게 한다
+const inDetail = () => !!(history.state && history.state.ck);
+function hideDetail() {
   const d = $("#detail"); d.classList.add("hidden"); d.replaceChildren(); st.open = null;
   $("#listCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+function closeDetail() { if (inDetail()) history.back(); else hideDetail(); }
+addEventListener("popstate", () => { if (!inDetail() && st.open) hideDetail(); });
+if (inDetail()) history.replaceState(null, "");
 function closeBtn(label) { return h("button", { class: "btn small", type: "button", text: label || "✕ 닫기", onclick: closeDetail }); }
 async function copyText(t) {
   try { await navigator.clipboard.writeText(t); return true; } catch (_) {}
@@ -251,6 +256,7 @@ function copyBtn(it) {
 }
 async function openItem(key, quiet) {
   st.open = key;
+  if (!quiet) { if (inDetail()) history.replaceState({ ck: key }, ""); else history.pushState({ ck: key }, ""); }
   const d = $("#detail"); d.classList.remove("hidden");
   if (!quiet) { d.replaceChildren(h("p", { class: "s", text: "불러오는 중…" })); d.scrollIntoView({ behavior: "smooth", block: "start" }); }
   try {
