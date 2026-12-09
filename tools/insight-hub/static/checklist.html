@@ -69,6 +69,9 @@ ul.b li{margin:3px 0}
 .foot{color:var(--faint);font-size:12px;margin-top:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hidden{display:none!important}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts.bottom{justify-content:stretch;margin-top:14px}.acts.bottom .btn{flex:1}
+.copying .acts{display:none!important}
 .srcs a{word-break:break-all}
 </style>
 </head>
@@ -93,7 +96,7 @@ ul.b li{margin:3px 0}
 
   <section class="card hidden" id="detail" aria-live="polite"></section>
 
-  <section class="card">
+  <section class="card" id="listCard">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">최근 분석 <span class="s">(센터 공유 · 30일 보관)</span></h2>
       <button class="btn small" type="button" id="reload">새로 고침</button></div>
     <ul class="list" id="list"><li class="s">불러오는 중…</li></ul>
@@ -209,7 +212,7 @@ function patch(it) {
 function showProgress(it) {
   const d = $("#detail"); d.classList.remove("hidden");
   const txt = it.status === "failed" ? null : (it.stage === 2 ? "2/2 체크리스트 작성 중… (검색 없이 모은 자료만으로)" : "1/2 자료 찾는 중… (Google 검색 · 1~3분)");
-  d.replaceChildren(h("p", { class: "big", text: it.name }),
+  d.replaceChildren(h("div", { class: "row", style: "justify-content:space-between" }, h("p", { class: "big", text: it.name }), h("div", { class: "acts" }, closeBtn())),
     txt ? h("div", { class: "prog" }, h("span", { class: "spin" }), h("span", { text: txt })) : null,
     it.status === "failed" ? failBox(it) : h("p", { class: "s", text: "이 화면을 닫아도 됩니다 — 다시 열면 이어서 정리합니다." }));
 }
@@ -221,6 +224,26 @@ function failBox(it) {
 }
 function showErr(m) { const d = $("#detail"); d.classList.remove("hidden"); d.append(h("div", { class: "err", text: m })); }
 
+function closeDetail() {
+  const d = $("#detail"); d.classList.add("hidden"); d.replaceChildren(); st.open = null;
+  $("#listCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function closeBtn(label) { return h("button", { class: "btn small", type: "button", text: label || "✕ 닫기", onclick: closeDetail }); }
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (_) {}
+  const ta = h("textarea", { style: "position:fixed;top:0;left:0;opacity:0" }); ta.value = t; document.body.append(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); return ok;
+}
+function copyBtn(it) {
+  return h("button", { class: "btn small", type: "button", text: "📋 복사", onclick: async e => {
+    const b = e.currentTarget, d = $("#detail");
+    d.classList.add("copying"); let t = d.innerText; d.classList.remove("copying");
+    const urls = (it.sources || []).map(s => safeUrl(s.url)).filter(Boolean);
+    if (urls.length) t += "\n\n출처 링크\n" + urls.join("\n");
+    t = "[종목 점검] 내부 참고용 · 투자 권유 아님 · 고객 배포 금지\n\n" + t.replace(/\n{3,}/g, "\n\n").trim() + "\n";
+    const ok = await copyText(t); b.textContent = ok ? "✔ 복사됨" : "복사 실패"; setTimeout(() => { b.textContent = "📋 복사"; }, 1800);
+  } });
+}
 async function openItem(key, quiet) {
   st.open = key;
   const d = $("#detail"); d.classList.remove("hidden");
@@ -239,8 +262,10 @@ function render(it) {
   const kids = [];
   kids.push(h("div", { class: "row", style: "justify-content:space-between" },
     h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
-    (it.by === st.me || st.admin) ? h("button", { class: "btn small", type: "button", text: "지우기", onclick: async () => {
-      if (!confirm("이 분석을 지울까요?")) return; await api("/api/checklist/delete", { key: it.key }); d.classList.add("hidden"); st.open = null; loadList(); } }) : null));
+    h("div", { class: "acts" }, copyBtn(it),
+      (it.by === st.me || st.admin) ? h("button", { class: "btn small", type: "button", text: "지우기", onclick: async () => {
+        if (!confirm("이 분석을 지울까요?")) return; await api("/api/checklist/delete", { key: it.key }); closeDetail(); loadList(); } }) : null,
+      closeBtn())));
   kids.push(h("p", { class: "s", style: "margin:0", text: `${C.exchange || ""} · ${it.day} 분석 · 요청 ${it.by_name || ""} · 정보 풍부도 ${D.info_grade || "?"}등급` }));
   kids.push(h("div", { class: "verdict" }, h("span", { class: "badge " + v[1], text: v[0] }), h("b", { text: A.one_line || "" })));
   if (A.verdict_why) kids.push(h("p", { style: "margin:4px 0", text: A.verdict_why }));
@@ -301,6 +326,7 @@ function render(it) {
   if (srcs.length) kids.push(h("h3", { text: "검색 근거 (Google 검색 결과)" }), h("ul", { class: "b srcs" }, srcs.map(([s, u]) => h("li", {}, h("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.title || u })))));
   const tm = it.timing || {};
   kids.push(h("p", { class: "foot", text: `모델 ${it.model || ""} · 자료 찾기 ${tm.stage1 || "?"}초 · 작성 ${tm.stage2 || "?"}초 · 수치의 기준 시점과 출처는 각 줄에 적었습니다. 내부 참고용 · 투자 권유 아님.` }));
+  kids.push(h("div", { class: "acts bottom" }, copyBtn(it), closeBtn("✕ 닫고 목록으로")));
   d.replaceChildren(...kids.filter(Boolean));
 }
 loadList();
