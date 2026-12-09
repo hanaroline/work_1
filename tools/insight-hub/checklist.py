@@ -64,6 +64,14 @@ GATHER_SYSTEM = """당신은 증권사 WM 센터의 리서치 보조입니다. �
 - 주가·주당 값(EPS·BPS·DPS)은 통화 1단위(원·달러) 기준 숫자로 씁니다. 주식수는 주 단위 숫자로 씁니다.
 - 숫자 칸에는 숫자만(쉼표·단위·% 기호 없이). 비율은 % 숫자(예: 23.5)로 씁니다.
 - 비상장이면 listed 를 false 로 두고 간접 투자 경로만 note 에 적습니다.
+- 최근 4개 분기 실적을 quarters 에 분기마다 따로 적습니다(연간 실적과 섞지 않음). 사이클 업종은 최근 분기 이익이
+  연간 이익보다 훨씬 클 수 있으니 분기 값과 연간 값을 정확히 구분합니다.
+- BPS(주당순자산)는 가장 최근 분기 말 기준으로 찾고 bps_as_of 에 그 분기를 적습니다. 지난 연말 값밖에 없으면 그렇다고 적습니다.
+- 점유율은 반드시 "무엇 중의 점유율인가"를 scope 에 적습니다(예: 전체 HBM 시장 매출 기준 / 특정 고객 물량 중 비중).
+  특정 고객 내 비중을 시장 점유율이라고 쓰지 않습니다. 1년 전 값을 찾으면 year_ago 에 함께 적어 추세를 보입니다.
+- 영업이익과 순이익 차이가 크면 그 이유는 회사 실적 발표·컨퍼런스콜·공시에 나온 표현 그대로만 적습니다.
+  회사 설명을 찾지 못하면 null 로 두고 짐작하지 않습니다.
+- 찾지 못한 자료를 "미공시"라고 쓰지 않습니다. 공시가 없다는 것을 확인한 경우가 아니면 "찾지 못함"이라고 씁니다.
 - 출력은 아래 모양의 JSON 객체 하나만. 앞뒤 설명·코드펜스 없이."""
 
 GATHER_SHAPE = {
@@ -74,17 +82,20 @@ GATHER_SHAPE = {
     "price": {"value": None, "as_of": "", "source": ""},
     "shares_outstanding": {"value": None, "as_of": "", "source": "", "note": "자사주 소각 등 반영 여부"},
     "market_cap": {"value": None, "unit": "money_unit 과 같은 단위", "as_of": "", "source": ""},
-    "per_share": {"eps_ttm": None, "bps": None, "dps": None, "as_of": "", "source": ""},
+    "per_share": {"eps_ttm": None, "bps": None, "bps_as_of": "최근 분기 말", "dps": None, "as_of": "", "source": ""},
     "reported_multiples": {"per_ttm": None, "per_forward": None, "pbr": None, "dividend_yield_pct": None,
                            "as_of": "", "source": ""},
     "annual": [{"year": "2025", "revenue": None, "operating_income": None, "net_income": None,
                 "operating_cf": None, "capex": None, "fcf": None, "gross_margin_pct": None, "roe_pct": None,
                 "source": ""}],
     "latest_quarter": {"period": "2026Q3", "revenue": None, "operating_income": None, "net_income": None,
-                       "note": "영업이익과 순이익 차이가 크면 그 이유", "source": ""},
+                       "note": "영업이익과 순이익 차이가 크면 회사가 밝힌 이유(원문 표현, 못 찾으면 null)", "source": ""},
     "balance": {"cash": None, "debt": None, "net_cash": None, "as_of": "", "source": ""},
+    "quarters": [{"period": "2025Q4", "revenue": None, "operating_income": None, "net_income": None, "source": ""}],
+    "ttm_net_income": {"value": None, "periods": "합산한 4개 분기", "source": ""},
     "consensus": {"period": "내년 회계연도", "net_income": None, "operating_income": None, "source": "", "as_of": ""},
-    "competition": [{"fact": "점유율·경쟁사·변화 — 숫자는 출처와 함께", "as_of": "", "source": ""}],
+    "competition": [{"fact": "점유율·경쟁사·변화 — 숫자는 출처와 함께", "scope": "무엇 중의 점유율인가",
+                     "year_ago": "1년 전 값(찾으면)", "as_of": "", "source": ""}],
     "moat_evidence": [{"type": "브랜드|전환비용|네트워크|규모|기술", "fact": "", "source": ""}],
     "management": [{"fact": "CEO 이력·지분·자본배분(배당·자사주·M&A)·지배구조", "as_of": "", "source": ""}],
     "recent_events": [{"date": "YYYY-MM-DD", "fact": "최근 6개월 주요 사건", "source": ""}],
@@ -95,7 +106,8 @@ GATHER_SHAPE = {
 
 ANALYZE_SYSTEM = f"""당신은 증권사 WM 센터의 리서치 보조입니다. {LICENSE_NOTE} 절차로 '버핏식 매수 전 체크리스트'를 씁니다.
 근거는 함께 받은 [수집 자료]와 [파이썬 검산값]뿐입니다. 검색하지 않고, 기억으로 숫자를 보태지 않습니다.
-자료에 없는 숫자는 쓰지 말고 "자료 없음"이라고 씁니다. 계산이 필요한 값은 [파이썬 검산값]의 것을 그대로 씁니다.
+자료에 없는 숫자는 쓰지 말고 "자료 없음"이라고 씁니다. 자료가 null 인 것을 "미공시"라고 단정하지 말고 "확인하지 못함"이라고 씁니다.
+점유율을 말할 때는 자료의 scope(전체 시장인지 특정 고객 내 비중인지)를 그대로 밝히고, year_ago 가 있으면 추세(늘어나는지 줄어드는지)를 함께 씁니다. 계산이 필요한 값은 [파이썬 검산값]의 것을 그대로 씁니다.
 
 원칙
 - 체크리스트의 목적은 나쁜 선택을 걸러내는 것입니다. 놓칠지언정 잘못 사지 않습니다. 모르면 모른다고 씁니다.
@@ -118,6 +130,9 @@ ANALYZE_SYSTEM = f"""당신은 증권사 WM 센터의 리서치 보조입니다.
 
 시나리오(3년 뒤): 비관·중립·낙관 각각 '3년 뒤 연간 순이익(money_unit 단위 숫자)', '그때 적용할 PER', '그때 순현금(money_unit, 모르면 null)',
 가정의 근거 한 줄을 씁니다. 가치 계산은 하지 마십시오 — 서버의 파이썬이 합니다.
+순이익은 반드시 '연간' 값입니다. [시나리오 기준점](최근 4분기 순이익 합계·최근 분기×4·컨센서스)과 견주어,
+why 에 "기준점 대비 몇 % 수준인지와 그 이유"를 적습니다. 비관 ≤ 중립 ≤ 낙관 순서를 지킵니다.
+사이클 업종의 비관은 업황 하강을 반영하되, 근거 없이 기준점의 몇 분의 일로 떨어뜨리지 않습니다.
 
 거울 테스트: "나는 ___에 ___를 산다. 왜냐하면 1) 사업 본질 2) 해자 3) 경영진 4) 내재가치 대비 가격 5) 틀려도 하방 위험" 다섯 문장.
 완성하지 못하는 문장이 있으면 complete 를 false 로 두고 왜인지 적습니다.
@@ -252,6 +267,28 @@ def compute(data: dict) -> dict:
     out["net_cash_to_mcap"] = nc / out["mcap_used"] * 100 if nc is not None and out["mcap_used"] else None
     cni = num(_g(data, "consensus", "net_income"))
     out["per_forward_calc"] = out["mcap_used"] / cni if out["mcap_used"] and cni and cni > 0 else None
+    out["consensus_ni"] = cni
+
+    # 최근 4개 분기 순이익 — 분기 값을 직접 더한다(모델이 적은 합계는 대조용)
+    qs = [qq for qq in (data.get("quarters") or []) if isinstance(qq, dict)]
+    qs.sort(key=lambda qq: str(qq.get("period")))
+    last4 = [num(qq.get("net_income")) for qq in qs[-4:]]
+    ttm = sum(last4) if len(last4) == 4 and all(v is not None for v in last4) else None
+    ttm_rep = num(_g(data, "ttm_net_income", "value"))
+    if ttm is not None and ttm_rep is not None and abs(ttm - ttm_rep) > max(abs(ttm), 1) * 0.1:
+        out["checks"].append(f"최근 4분기 순이익: 분기 합 {ttm:,.0f}{unit} vs 적힌 합계 {ttm_rep:,.0f}{unit} — 분기 합을 씁니다")
+    out["ttm_ni"] = ttm if ttm is not None else ttm_rep
+    out["ttm_periods"] = ", ".join(str(qq.get("period")) for qq in qs[-4:]) if ttm is not None else str(_g(data, "ttm_net_income", "periods") or "")
+    lq = num(_g(data, "latest_quarter", "net_income"))
+    out["annualized_q"] = lq * 4 if lq is not None else None
+    out["per_ttm_calc"] = out["mcap_used"] / out["ttm_ni"] if out["mcap_used"] and out["ttm_ni"] and out["ttm_ni"] > 0 else None
+    if out["per_calc"] and out["per_ttm_calc"] and abs(out["per_calc"] / out["per_ttm_calc"] - 1) > 0.25:
+        out["checks"].append(f"PER: EPS 기준 {out['per_calc']:.1f}배 vs 최근 4분기 순이익 기준 {out['per_ttm_calc']:.1f}배 — EPS 기준 시점 확인 필요")
+    bps_at = str(_g(data, "per_share", "bps_as_of") or "")
+    out["bps_as_of"] = bps_at
+    year_end = re.search(r"연말|년\s*말|12[-./]31|12월\s*31", bps_at) or re.fullmatch(r"\s*20\d\d\s*년?\s*", bps_at)
+    if out["pbr_calc"] and year_end and S.kst_day(S.now())[5:7] not in ("01", "02", "03"):
+        out["checks"].append(f"PBR: BPS 기준이 「{bps_at}」 — 올해 쌓인 이익이 빠져 실제보다 높게 나올 수 있음")
     if not mult:
         out["checks"].append("금액 단위(unit_multiplier)를 알 수 없어 시가총액 대비 값은 계산하지 않았습니다")
     return out
@@ -278,6 +315,43 @@ def scenarios(an: dict, data: dict, met: dict) -> list[dict]:
                     row["vs_now_pct"] = (row["per_share"] / price - 1) * 100
         rows.append(row)
     return rows
+
+
+def fmt_money(v: float, unit: str) -> str:
+    if unit == "억원" and abs(v) >= 10000:
+        return f"{v / 10000:,.1f}조원"
+    return f"{v:,.0f}{unit}"
+
+
+def scenario_refs(met: dict) -> dict:
+    return {k: v for k, v in (("최근 4분기 순이익 합계", met.get("ttm_ni")), ("최근 분기×4", met.get("annualized_q")),
+                              ("컨센서스 순이익", met.get("consensus_ni"))) if v is not None and v > 0}
+
+
+def scenario_problems(an: dict, met: dict) -> list[str]:
+    """모델이 낸 시나리오 순이익이 최근 실적과 동떨어졌는지 서버가 본다(연간·분기 혼동, 단위 착오를 잡는다)."""
+    unit = met.get("unit") or ""
+    probs = []
+    vals = {}
+    for k, label in (("bear", "비관"), ("base", "중립"), ("bull", "낙관")):
+        s_ = _g(an, "scenarios", k) or {}
+        ni, per = num(s_.get("net_income")), num(s_.get("per"))
+        if ni is None or per is None:
+            probs.append(f"{label} 시나리오에 순이익이나 PER 이 없습니다")
+        vals[k] = ni
+    refs = scenario_refs(met)
+    if refs:
+        lo, hi = min(refs.values()), max(refs.values())
+        ref_txt = ", ".join(f"{k} {fmt_money(v, unit)}" for k, v in refs.items())
+        base, bull = vals.get("base"), vals.get("bull")
+        if base is not None and (base < lo * 0.4 or base > hi * 2.5):
+            probs.append(f"중립 순이익 {fmt_money(base, unit)}이 기준점({ref_txt})과 크게 다릅니다 — 연간·분기 혼동이나 단위를 확인하십시오")
+        if bull is not None and bull < lo * 0.6:
+            probs.append(f"낙관 순이익 {fmt_money(bull, unit)}이 기준점 가운데 가장 작은 값의 60%에도 못 미칩니다")
+    b_, m_, u_ = vals.get("bear"), vals.get("base"), vals.get("bull")
+    if None not in (b_, m_, u_) and not (b_ <= m_ <= u_):
+        probs.append("순이익이 비관 ≤ 중립 ≤ 낙관 순서가 아닙니다")
+    return probs
 
 
 # ───────────────────────────── Gemini 부르기 ─────────────────────────────
@@ -365,7 +439,27 @@ def run_analyze(job: dict) -> None:
             f"[파이썬 검산값] (금액은 {met.get('unit') or '수집 자료의 money_unit'} 단위, 비율은 %)\n"
             f"{json.dumps(shown, ensure_ascii=False)}\n\n아래 JSON 모양으로 써 주십시오.\n"
             + json.dumps(ANALYZE_SHAPE, ensure_ascii=False))
+    refs = scenario_refs(met)
+    if refs:
+        user += ("\n\n[시나리오 기준점] (연간, " + (met.get("unit") or "") + ")\n"
+                 + "\n".join(f"- {k}: {v:,.0f}" for k, v in refs.items()))
     an, _ = _gemini(ANALYZE_SYSTEM, user, False, ["high", "medium"])
+    probs = scenario_problems(an, met)
+    job["scenario_retry"] = False
+    if probs and time.time() < (getattr(S._run_ctx, "deadline", None) or 0) - 80:
+        # 한 번만 고쳐 쓰게 한다 — 무엇이 틀렸는지 알려 주고 같은 모양으로 전체를 다시 받는다
+        fix = (user + "\n\n[앞선 답의 문제 — 서버 검산]\n" + "\n".join("- " + p for p in probs)
+               + "\n앞선 시나리오: " + json.dumps(an.get("scenarios"), ensure_ascii=False)
+               + "\n위 문제를 고쳐 같은 JSON 모양 전체를 다시 쓰십시오. 기준점과의 관계를 why 에 밝히십시오.")
+        try:
+            an2, _ = _gemini(ANALYZE_SYSTEM, fix, False, ["high", "medium"])
+            probs2 = scenario_problems(an2, met)
+            if len(probs2) <= len(probs):
+                an, probs = an2, probs2
+            job["scenario_retry"] = True
+        except S.AIError as e:   # 고쳐 쓰기가 실패해도 첫 답과 경고로 마친다
+            print(f"[체크리스트] 시나리오 고쳐 쓰기 실패: {str(e)[:120]}", file=sys.stderr)
+    job["scenario_warnings"] = probs
     job["analysis"] = normalize(an, data)
     job["scenarios"] = scenarios(an, data, met)
 
@@ -418,6 +512,19 @@ def norm_name(name: str) -> str:
     t = unicodedata.normalize("NFKC", name or "").strip()
     t = re.sub(r"\s+", " ", t)
     return t
+
+
+_ASK_WORDS = re.compile(
+    r"(?:\s*(?:의|에\s*대한|에\s*대해|관련))?\s+(?:매수\s*전\s*)?(?:버핏식\s*)?"
+    r"(?:체크\s*리스트|체크|점검|분석|검토|평가)?\s*"
+    r"(?:좀\s*)?(?:을|를)?\s*(?:돌려|해|진행해|부탁해|실행해|만들어)?\s*(?:줘|주세요|줄래|주라|봐|봐줘|볼래)?\s*[.!?~]*$")
+
+
+def clean_name(name: str) -> str:
+    """「SK하이닉스 매수 전 체크리스트 돌려줘」 → 「SK하이닉스」. 다 지우면 원래 글자를 둔다."""
+    t = norm_name(name)
+    c = _ASK_WORDS.sub("", t).strip()
+    return c if c else t
 
 
 def job_key(day: str, name: str) -> str:
@@ -508,7 +615,7 @@ def api_create(h, qs):
     """POST /api/checklist {name} — 오늘 같은 종목이 이미 있으면 그것을 돌려준다(한도를 쓰지 않음)."""
     u = _need(h)
     d = h.body_json()
-    name = norm_name(str(d.get("name") or ""))
+    name = clean_name(str(d.get("name") or ""))
     if not name or len(name) > NAME_MAX or re.search(r"[<>{}\\]|https?:|\n", name):
         raise S.HTTPError_(400, f"종목명 또는 티커를 {NAME_MAX}자 안으로 넣어 주십시오(예: SK하이닉스, NVDA)")
     day = S.kst_day(S.now())

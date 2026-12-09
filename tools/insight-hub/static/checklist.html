@@ -55,6 +55,8 @@ th{color:var(--sub);font-weight:600;white-space:nowrap}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .src{color:var(--faint);font-size:12px}
+table.kv th{white-space:normal;width:46%}
+table.kv td.n .src{white-space:normal;text-align:right}
 .stars{color:#e0a100;letter-spacing:1px;white-space:nowrap}
 ul.b{margin:4px 0;padding-left:20px}
 ul.b li{margin:3px 0}
@@ -251,16 +253,18 @@ function render(it) {
   const rows = [
     ["주가", n(M.price, M.price < 1000 ? 2 : 0) + cur, srcOf(D.price)],
     ["시가총액 (주가×주식수)", money(M.market_cap_calc, U), M.market_cap_reported != null ? "보도 " + money(M.market_cap_reported, U) : ""],
-    ["PER (최근 12개월)", M.per_calc != null ? n(M.per_calc, 1) + "배" : "—", R.per_ttm != null ? "보도 " + n(R.per_ttm, 1) + "배" : ""],
+    ["최근 4분기 순이익", money(M.ttm_ni, U), M.ttm_periods || ""],
+    ["PER (최근 4분기 순이익)", M.per_ttm_calc != null ? n(M.per_ttm_calc, 1) + "배" : "—", "시가총액 ÷ 최근 4분기 순이익"],
+    ["PER (EPS 기준)", M.per_calc != null ? n(M.per_calc, 1) + "배" : "—", R.per_ttm != null ? "보도 " + n(R.per_ttm, 1) + "배" : ""],
     ["선행 PER (컨센서스 순이익)", M.per_forward_calc != null ? n(M.per_forward_calc, 1) + "배" : (R.per_forward != null ? n(R.per_forward, 1) + "배 (보도)" : "—"), srcOf(D.consensus)],
-    ["PBR", M.pbr_calc != null ? n(M.pbr_calc, 2) + "배" : "—", R.pbr != null ? "보도 " + n(R.pbr, 2) + "배" : ""],
+    ["PBR", M.pbr_calc != null ? n(M.pbr_calc, 2) + "배" : "—", [M.bps_as_of ? "BPS 기준 " + M.bps_as_of : "", R.pbr != null ? "보도 " + n(R.pbr, 2) + "배" : ""].filter(Boolean).join(" · ")],
     ["배당수익률", M.div_yield_calc != null ? n(M.div_yield_calc, 2) + "%" : "—", srcOf(P)],
     ["FCF 수익률 (최근 연도)", M.fcf_yield != null ? n(M.fcf_yield, 1) + "%" : "—", ""],
     ["ROE 평균", M.roe_avg != null ? n(M.roe_avg, 1) + "% (" + M.roe_n + "년)" : "—", ""],
     ["순현금", money(M.net_cash, U), M.net_cash_to_mcap != null ? "시총의 " + n(M.net_cash_to_mcap, 1) + "%" : srcOf(D.balance)],
   ];
   kids.push(h("h3", { text: "핵심 숫자 (서버가 계산)" }),
-    h("div", { class: "scroll" }, h("table", {}, h("tbody", {}, rows.map(r => h("tr", {}, h("th", { text: r[0] }), h("td", { class: "n" }, r[1], r[2] ? h("div", { class: "src", text: r[2] }) : null)))))));
+    h("div", { class: "scroll" }, h("table", { class: "kv" }, h("tbody", {}, rows.map(r => h("tr", {}, h("th", { text: r[0] }), h("td", { class: "n" }, r[1], r[2] ? h("div", { class: "src", text: r[2] }) : null)))))));
   if ((M.checks || []).length) kids.push(...M.checks.map(c => h("div", { class: "chk", text: "검산: " + c })));
 
   const ann = (D.annual || []).filter(a => a && typeof a === "object");
@@ -276,7 +280,10 @@ function render(it) {
     h("tr", {}, h("th", { text: "6. 규율" }), h("td", { class: "stars", text: "본인" }), h("td", {}, h("ul", { class: "b" }, (A.gate6 || []).map(x => h("li", { text: x })))))))));
 
   const sc = it.scenarios || [];
-  if (sc.length) kids.push(h("h3", { text: "3년 뒤 시나리오 (가정은 AI, 계산은 서버)" }), h("div", { class: "scroll" }, h("table", {},
+  const sw = it.scenario_warnings || [];
+  if (sc.length) kids.push(h("h3", { text: "3년 뒤 시나리오 (가정은 AI, 계산은 서버)" }),
+    it.scenario_retry ? h("p", { class: "s", text: "서버 검산에서 시나리오가 최근 실적과 어긋나 AI에게 한 번 고쳐 쓰게 했습니다." }) : null,
+    ...sw.map(w => h("div", { class: "chk", text: "⚠ 시나리오 검산: " + w + " — 아래 표는 참고만 하십시오" })), h("div", { class: "scroll" }, h("table", {},
     h("thead", {}, h("tr", {}, ["", "순이익", "PER", "가치", "주당", "현재 대비"].map(t => h("th", { text: t })))),
     h("tbody", {}, sc.flatMap(s => [h("tr", {}, h("th", { text: s.label }), h("td", { class: "n", text: money(s.net_income, U) }), h("td", { class: "n", text: s.per != null ? n(s.per, 1) + "배" : "—" }),
       h("td", { class: "n", text: money(s.value, U) }), h("td", { class: "n", text: s.per_share != null ? n(s.per_share, s.per_share < 1000 ? 2 : 0) + cur : "—" }), h("td", { class: "n", text: pct(s.vs_now_pct, 0) })),
@@ -294,7 +301,7 @@ function render(it) {
   if (srcs.length) kids.push(h("h3", { text: "검색 근거 (Google 검색 결과)" }), h("ul", { class: "b srcs" }, srcs.map(([s, u]) => h("li", {}, h("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.title || u })))));
   const tm = it.timing || {};
   kids.push(h("p", { class: "foot", text: `모델 ${it.model || ""} · 자료 찾기 ${tm.stage1 || "?"}초 · 작성 ${tm.stage2 || "?"}초 · 수치의 기준 시점과 출처는 각 줄에 적었습니다. 내부 참고용 · 투자 권유 아님.` }));
-  d.replaceChildren(...kids);
+  d.replaceChildren(...kids.filter(Boolean));
 }
 loadList();
 </script>
