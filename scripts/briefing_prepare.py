@@ -405,19 +405,29 @@ def _tables(C):
 
     # 투자자별 추이
     ih = [TH("날짜", "Date", "wrap"), TH("개인", "Retail", "n"), TH("외국인", "Foreign", "n"),
-          TH("기관", "Institution", "n"), TH("└ 연기금", "of which pensions", "n"),
-          TH("기타법인", "Other corporates", "n"), TH("검증", "Verified", "n opt")]
+          TH("기관", "Inst.", "n"), TH("연기금", "Pension", "n"),
+          TH("기타법인", "Corp.", "n")] + ([] if CORE[0] else [TH("검증", "Verified", "n opt")])
+    # 핵심본은 이 표를 반 칸에 세운다. 검증 배지 칸(120px)까지 두면 940~1340px 에서
+    # 20px 남짓 넘쳐, 핵심본에서만 뺀다 — 같은 표가 전체 판에는 배지와 함께 있다.
+    # 이 표는 제목에 「단위 억원」을 달고 칸에는 숫자만 둔다. 연기금·기타법인 두 칸이
+    # 늘면서 칸마다 「억/조」가 붙으면 340~440px 과 핵심본 반 칸(940~1220px)에서
+    # 30~67px 넘쳤다(2026-12-10). 조 단위로 바꾸지 않아 줄끼리 자릿수도 맞는다.
+    def _ek(v):
+        if v is None:
+            return '<span class="mut">&mdash;</span>'
+        cls = "up" if v > 0 else ("down" if v < 0 else "flat")
+        return '<span class="%s">%s%s</span>' % (cls, "&minus;" if v < 0 else "+", n(abs(v), 0))
     irows = ['      <tr><th class="wrap">' + _md(r["date"]) + '</th>'
-             '<td class="n">' + eokc(r["retail"]) + '</td>'
-             '<td class="n">' + eokc(r["foreign"]) + '</td>'
-             '<td class="n">' + eokc(r["institution"]) + '</td>'
-             '<td class="n">' + eokc(r.get("pension")) + '</td>'
-             '<td class="n">' + eokc(r.get("corp")) + '</td>'
-             '<td class="n opt">' + VF_MD + '</td></tr>'
+             '<td class="n">' + _ek(r["retail"]) + '</td>'
+             '<td class="n">' + _ek(r["foreign"]) + '</td>'
+             '<td class="n">' + _ek(r["institution"]) + '</td>'
+             '<td class="n">' + _ek(r.get("pension")) + '</td>'
+             '<td class="n">' + _ek(r.get("corp")) + '</td>'
+             + ('' if CORE[0] else '<td class="n opt">' + VF_MD + '</td>') + '</tr>'
              for r in (D.get("investors_kospi") or [])[:10]]
     C["inv_trend"] = tbl("코스피 투자자별 순매수 &mdash; 최근 10거래일, 단위 억원",
                          "KOSPI net buying by investor type &mdash; last 10 sessions",
-                         ih, irows, cls="data compact",
+                         ih, irows, cls="data compact flows",
                          foot_ko=FLOW_LEGEND_KO + " <strong>하루치가 아니라 방향이 언제 바뀌었는지를 보십시오.</strong> 외국인이 "
                                  "며칠째 같은 쪽인지, 그 흐름이 끊긴 날이 언제인지가 위 표의 하루치보다 "
                                  "오래 갑니다 " + VF_MD + ". 개인과 외국인이 <strong>거울처럼 반대</strong>인 "
