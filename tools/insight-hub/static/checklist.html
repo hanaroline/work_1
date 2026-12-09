@@ -70,7 +70,10 @@ ul.b li{margin:3px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hidden{display:none!important}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.acts.bottom{justify-content:stretch;margin-top:14px}.acts.bottom .btn{flex:1}
+.acts.head{justify-content:space-between;margin:8px 0 6px}.acts .btn{min-height:40px;padding:8px 14px}
+.acts.bottom{gap:12px;margin-top:16px}.acts.bottom .btn{flex:1}
+.acts.del{margin-top:22px;padding-top:12px;border-top:1px dashed var(--line)}
+.btn.danger{color:#c62828;border-color:#f0b4b4;background:transparent}
 .copying .acts{display:none!important}
 .srcs a{word-break:break-all}
 </style>
@@ -260,12 +263,8 @@ function render(it) {
   const C = D.company || {}, v = VERD[A.verdict] || VERD.gray;
   const cur = { KRW: "원", USD: "달러", JPY: "엔", EUR: "유로", HKD: "홍콩달러", CNY: "위안", TWD: "대만달러" }[(C.currency || "").toUpperCase()] || "";
   const kids = [];
-  kids.push(h("div", { class: "row", style: "justify-content:space-between" },
-    h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
-    h("div", { class: "acts" }, copyBtn(it),
-      (it.by === st.me || st.admin) ? h("button", { class: "btn small", type: "button", text: "지우기", onclick: async () => {
-        if (!confirm("이 분석을 지울까요?")) return; await api("/api/checklist/delete", { key: it.key }); closeDetail(); loadList(); } }) : null,
-      closeBtn())));
+  kids.push(h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
+    h("div", { class: "acts head" }, copyBtn(it), closeBtn()));
   kids.push(h("p", { class: "s", style: "margin:0", text: `${C.exchange || ""} · ${it.day} 분석 · 요청 ${it.by_name || ""} · 정보 풍부도 ${D.info_grade || "?"}등급` }));
   kids.push(h("div", { class: "verdict" }, h("span", { class: "badge " + v[1], text: v[0] }), h("b", { text: A.one_line || "" })));
   if (A.verdict_why) kids.push(h("p", { style: "margin:4px 0", text: A.verdict_why }));
@@ -327,6 +326,9 @@ function render(it) {
   const tm = it.timing || {};
   kids.push(h("p", { class: "foot", text: `모델 ${it.model || ""} · 자료 찾기 ${tm.stage1 || "?"}초 · 작성 ${tm.stage2 || "?"}초 · 수치의 기준 시점과 출처는 각 줄에 적었습니다. 내부 참고용 · 투자 권유 아님.` }));
   kids.push(h("div", { class: "acts bottom" }, copyBtn(it), closeBtn("✕ 닫고 목록으로")));
+  if (it.by === st.me || st.admin) kids.push(h("div", { class: "acts del" }, h("button", { class: "btn small danger", type: "button", text: "🗑 이 분석 지우기", onclick: async () => {
+    if (!confirm("이 분석을 센터 목록에서 완전히 지울까요? 되돌릴 수 없습니다.")) return;
+    try { await api("/api/checklist/delete", { key: it.key }); closeDetail(); loadList(); } catch (e) { alert(e.message); } } })));
   d.replaceChildren(...kids.filter(Boolean));
 }
 loadList();
