@@ -212,6 +212,26 @@ def prepare(D, H, N, today, now, kind):
     qf = KQI.get("investor_flows") or {}
     KSI.setdefault("investor_flows", kf)
     KQI.setdefault("investor_flows", qf)
+    # 연기금·기타법인 — 투자자별 일별 API(investors_kospi/kosdaq)에서 **같은 날**
+    # 줄만 가져온다. 외국인 값이 지수 화면 값과 어긋나면 다른 날·다른 집계이므로
+    # 붙이지 않고 빈칸으로 둔다(틀린 값보다 빈칸).
+    _d8 = str(KS.get("date") or "").replace("-", "")
+
+    def _flow_extra(rows, flows):
+        r = next((x for x in rows or []
+                  if "20" + str(x.get("date") or "").replace(".", "") == _d8), None)
+        if not r:
+            return
+        a, b = flows.get("foreign"), r.get("foreign")
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) \
+                and abs(a - b) > max(5, abs(b) * 0.01):
+            return
+        for k in ("pension", "corp", "fin_invest", "trust"):
+            if isinstance(r.get(k), (int, float)):
+                flows.setdefault(k, r[k])
+
+    _flow_extra(D.get("investors_kospi"), kf)
+    _flow_extra(D.get("investors_kosdaq"), qf)
     # 미 재무부 곡선이 빠진 날(2026-12-02 재무부 CSV HTTP 404) 판이 통째로 멈추지
     # 않게 한다. 빈 칸은 `—` 로 나가고 곡선 표는 「받지 못함」 한 줄로 나간다.
     # **전날 곡선을 끌어오지 않습니다** — 묵은 수를 오늘 값처럼 적게 됩니다.
@@ -385,11 +405,14 @@ def _tables(C):
 
     # 투자자별 추이
     ih = [TH("날짜", "Date", "wrap"), TH("개인", "Retail", "n"), TH("외국인", "Foreign", "n"),
-          TH("기관", "Institution", "n"), TH("검증", "Verified", "n opt")]
+          TH("기관", "Institution", "n"), TH("└ 연기금", "of which pensions", "n"),
+          TH("기타법인", "Other corporates", "n"), TH("검증", "Verified", "n opt")]
     irows = ['      <tr><th class="wrap">' + _md(r["date"]) + '</th>'
              '<td class="n">' + eokc(r["retail"]) + '</td>'
              '<td class="n">' + eokc(r["foreign"]) + '</td>'
              '<td class="n">' + eokc(r["institution"]) + '</td>'
+             '<td class="n">' + eokc(r.get("pension")) + '</td>'
+             '<td class="n">' + eokc(r.get("corp")) + '</td>'
              '<td class="n opt">' + VF_MD + '</td></tr>'
              for r in (D.get("investors_kospi") or [])[:10]]
     C["inv_trend"] = tbl("코스피 투자자별 순매수 &mdash; 최근 10거래일, 단위 억원",
@@ -715,10 +738,12 @@ def _fallbacks(C):
         _fut_en = ("<strong>Foreign futures " + ("+" if _fut["foreign"] >= 0 else "&minus;")
                    + format(abs(int(round(_fut["foreign"]))), ",") + "억 KRW</strong> (not in the table) &mdash; "
                    "read with non-arb programme trading ")
-    C["flow_foot_ko"] = (FLOW_LEGEND_KO + " 세 주체 합이 0 이 아닌 것은 <strong>기타법인이 빠져 있기 때문</strong>입니다. "
+    C["flow_foot_ko"] = (FLOW_LEGEND_KO + " <strong>연기금·금융투자·투신은 기관 안에 든 몫</strong>이라 기관과 따로 더하지 않습니다. "
+                         "개인+외국인+기관+기타법인을 더하면 0 에 가깝습니다. "
                          + (_fut_ko if _fut else
                             "<strong>선물 외국인은 받지 못하므로 프로그램 비차익을 대용</strong>으로 봅니다 ") + VF_1 + ".")
-    C["flow_foot_en"] = (FLOW_LEGEND_EN + " The columns do not sum to zero because <strong>other corporates are excluded</strong>. "
+    C["flow_foot_en"] = (FLOW_LEGEND_EN + " <strong>Pensions, broker-dealers and asset managers are part of institutions</strong>, not additional to them. "
+                         "Retail + foreign + institutions + other corporates sum to roughly zero. "
                          + (_fut_en if _fut else
                             "<strong>Foreign futures flow is unavailable; non-arb programme trading stands in</strong> ")
                          + VF_1 + ".")
