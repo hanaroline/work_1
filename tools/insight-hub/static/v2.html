@@ -1618,12 +1618,12 @@ async function gurusCheck() {
   gurusBadge(!seen || (gurusVer && seen !== gurusVer && seen !== "1"));
   if (seen === "1" && gurusVer) try { localStorage.setItem(GV_KEY, gurusVer); } catch {}
 }
-// 종목 점검 — 한 번도 안 눌렀으면 NEW 배지와 맥박 테두리로 눈에 띄게(눌렀으면 색만 남는다)
+// 종목 점검 — 늘 강조한다: 청록 바탕 + NEW 배지 + 맥박 테두리(누른 뒤에도 그대로)
 function checkFresh() {
-  const b = $("#qCheck"), on = !(() => { try { return localStorage.getItem("checkSeen"); } catch { return 1; } })(); b.classList.toggle("fresh", on);
-  const n = b.querySelector(".new"); if (on && !n) b.append(h("span", { class: "new", text: "NEW" })); else if (!on && n) n.remove();
+  const b = $("#qCheck"); b.classList.add("fresh");
+  if (!b.querySelector(".new")) b.append(h("span", { class: "new", text: "NEW" }));
 }
-$("#qCheck").onclick = () => { try { localStorage.setItem("checkSeen", "1"); } catch {} location.href = "/checklist"; };
+$("#qCheck").onclick = () => { location.href = "/checklist"; };
 $("#qGurus").onclick = () => { try { localStorage.setItem(GV_KEY, gurusVer || "1"); } catch {} gurusBadge(false); location.href = "/gurus"; };
 $("#nForm").onsubmit = async e => {
   e.preventDefault();
