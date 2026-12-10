@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-07 11:05 KST",
- "builtAtUtc": "2026-12-07T02:05:50Z",
+ "builtAt": "2026-12-11 06:30 KST",
+ "builtAtUtc": "2026-12-10T21:30:11Z",
  "window": {
-  "from": "2026-10-23",
-  "to": "2028-04-20"
+  "from": "2026-10-26",
+  "to": "2028-04-23"
  },
  "note": "증시 일정 캘린더. confirmed 는 official(공식 확인) · websearch(검색 교차 확인) · tentative(기관이 잠정으로 공표) · estimate(제공사 추정 구간) · rule(규칙으로 만든 날짜) 다. 확정이 아닌 것은 화면에서 배지로 구분한다.",
  "confirmed_legend": {
@@ -22,19 +22,19 @@
  },
  "counts": {
   "policy": 57,
-  "indicator": 170,
-  "earnings": 266,
-  "conference": 9,
+  "indicator": 172,
+  "earnings": 265,
+  "conference": 8,
   "supply": 35,
   "holiday": 88,
   "other": 2,
   "total": 627,
   "confirmed": {
-   "official": 401,
-   "websearch": 11,
+   "official": 400,
+   "websearch": 10,
    "tentative": 0,
    "estimate": 0,
-   "rule": 215
+   "rule": 217
   }
  },
  "sources": {
@@ -78,45 +78,45 @@
  "context": {
   "policy_rate_us": {
    "effr_pct": 3.89,
-   "date": "2026-12-03",
-   "percentile_1": 3.85,
-   "percentile_99": 3.94,
-   "volume_bn_usd": 96,
+   "date": "2026-12-08",
+   "percentile_1": 3.86,
+   "percentile_99": 3.95,
+   "volume_bn_usd": 93,
    "note": "실효 연방기금금리. 하루 지연 공표라 시세일보다 하루 이르다",
    "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr",
    "perf": {
-    "w1": 1.0,
+    "w1": 0.0,
     "m1": 1.0,
     "m3": 26.0,
     "m6": 27.0,
     "y1": 0.0,
     "ytd": 25.0,
     "unit": "bp",
-    "from": "2025-04-30"
+    "from": "2025-05-05"
    },
    "series_days": 400
   },
   "fed_implied": {
-   "contract_price": 95.93,
-   "implied_rate_pct": 4.07,
-   "quote_date": "2026-12-04",
+   "contract_price": 95.675,
+   "implied_rate_pct": 4.325,
+   "quote_date": "2026-12-10",
    "note": "해당 결제월의 평균 연방기금금리 기대치. policy_rate_us.effr 와 견주십시오 — 단기 국채와 견주면 안 됩니다(국채는 정책금리 위에서 거래되는 게 보통)",
    "source": "CBOT 30일 연방기금 금리선물 (ZQ=F)",
    "effr_pct": 3.89,
-   "vs_effr_bp": 18,
+   "vs_effr_bp": 44,
    "perf": {
-    "w1": 19.2,
-    "m1": 19.2,
-    "m3": 37.6,
-    "m6": 44.3,
-    "y1": 33.7,
-    "ytd": 34.7,
+    "w1": 24.9,
+    "m1": 44.2,
+    "m3": 59.7,
+    "m6": 70.4,
+    "y1": 60.7,
+    "ytd": 60.7,
     "unit": "bp",
     "basis": "내재금리(100 − 가격) 기준. 선물 가격 등락률에서 되짚었다"
    }
   },
   "rates_kr": {
-   "call": 3.273,
+   "call": 3.244,
    "cd91": 3.41,
    "cofix_new": 3.62,
    "cofix_balance": 3.26,
@@ -131,49 +131,49 @@
     "COFIX 신잔액"
    ],
    "ktb10y_errors": [
-    "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(102186 bytes)",
-    "nds/south-korea-10-year-bond-yield -> HTTP Error 403: Forbidden"
+    "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100016 bytes)"
    ],
-   "ktb1y": 3.714,
-   "ktb5y": 3.816,
-   "ktb10y": 3.929,
+   "ktb10y": 3.73,
+   "ktb10y_source": "https://kr.investing.com/rates-bonds/south-korea-10-year-bond-yield",
+   "ktb1y": 3.682,
+   "ktb5y": 3.682,
    "perf": {
     "ktb1y": {
-     "w1": 3.7,
-     "m1": 13.6,
-     "m3": 24.5,
+     "w1": -4.0,
+     "m1": 11.2,
+     "m3": 17.5,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb5y": {
-     "w1": 8.2,
-     "m1": -2.1,
-     "m3": -28.5,
+     "w1": -15.6,
+     "m1": -3.6,
+     "m3": -50.4,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb10y": {
-     "w1": 9.7,
-     "m1": -3.9,
-     "m3": -43.1,
+     "w1": -22.6,
+     "m1": -12.0,
+     "m3": -72.3,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "cd91": {
-     "w1": 1.0,
-     "m1": 6.0,
+     "w1": -1.0,
+     "m1": 5.0,
      "m3": 29.0,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "call": {
-     "w1": -4.8,
-     "m1": 24.1,
-     "m3": 26.3,
+     "w1": 0.5,
+     "m1": 20.7,
+     "m3": 26.4,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
@@ -196,7 +196,7 @@
     }
    }
   },
-  "asof_kst": "2026-12-06 12:08:57"
+  "asof_kst": "2026-12-10 19:18:09"
  },
  "holidays": [
   {
@@ -2601,12 +2601,6 @@
    "market": "us",
    "sector": "ind"
   },
-  "KEYS": {
-   "ko": "키사이트테크놀로지스",
-   "en": "Keysight Technologies",
-   "market": "us",
-   "sector": "it"
-  },
   "MRSH": {
    "ko": "마시앤드맥레넌",
    "en": "Marsh McLennan",
@@ -2678,6 +2672,12 @@
    "en": "Waters",
    "market": "us",
    "sector": "hc"
+  },
+  "ANT": {
+   "ko": "앤트로픽",
+   "en": "Anthropic",
+   "market": "us",
+   "sector": "it"
   }
  },
  "earnings_snapshot_bases": {
@@ -3087,7 +3087,7 @@
    "source_en": "Federal Reserve — FOMC meeting calendars",
    "minutes_rule_en": "Minutes three weeks after the meeting, 14:00 local",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-07"
+   "fetched_at": "2026-12-10"
   },
   {
    "key": "bok",
@@ -3126,7 +3126,7 @@
    "source_en": "ECB — Meetings of the Governing Council and the General Council",
    "projections_note_en": "ECB staff macroeconomic projections accompany the March, June, September and December meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-07"
+   "fetched_at": "2026-12-10"
   },
   {
    "key": "boj",
@@ -3144,7 +3144,7 @@
    "source_en": "Bank of Japan — Monetary Policy Meetings",
    "projections_note_en": "The quarterly Outlook Report accompanies the January, April, July and October meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-07"
+   "fetched_at": "2026-12-10"
   },
   {
    "key": "boe",
@@ -3162,7 +3162,7 @@
    "source_en": "Bank of England — Upcoming MPC dates",
    "projections_note_en": "A Monetary Policy Report and press conference accompany the February, April (May), July (August) and November meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-07"
+   "fetched_at": "2026-12-10"
   },
   {
    "key": "pboc",
@@ -3566,32 +3566,6 @@
   }
  ],
  "events": [
-  {
-   "id": "conf-esmo-2026",
-   "date": "2026-10-23",
-   "end_date": "2026-10-27",
-   "country": "es",
-   "category": "conference",
-   "importance": 3,
-   "title_ko": "유럽종양학회 연례학술대회 (ESMO Congress 2026)",
-   "title_en": "ESMO Congress 2026",
-   "org": "ESMO",
-   "org_en": "ESMO",
-   "detail_ko": "항암 (전 고형암) · 마드리드 (IFEMA)",
-   "detail_en": "Oncology (solid tumors) · Madrid, Spain",
-   "time_local": null,
-   "tz": null,
-   "time_kst": null,
-   "url": "https://www.esmo.org/meeting-calendar/esmo-congress-2026",
-   "source": "ESMO 공식 meeting calendar",
-   "source_en": "ESMO — official meeting calendar",
-   "confirmed": "websearch",
-   "tags": [
-    "conference",
-    "bio",
-    "esmo"
-   ]
-  },
   {
    "id": "indicator-eu-pmi-2026-10-26",
    "date": "2026-10-26",
@@ -5028,32 +5002,6 @@
    ]
   },
   {
-   "id": "earnings-SNPS-2026-12-08",
-   "date": "2026-12-08",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "시놉시스 실적발표",
-   "title_en": "Synopsys earnings",
-   "org": "SNPS",
-   "org_en": "SNPS",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://www.synopsys.com/Company/InvestorRelations/Pages/default.aspx",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "SNPS"
-   ]
-  },
-  {
    "id": "policy-fed-2026-12-09",
    "date": "2026-12-09",
    "end_date": null,
@@ -5077,58 +5025,6 @@
     "central-bank",
     "fed",
     "sep"
-   ]
-  },
-  {
-   "id": "earnings-AVGO-2026-12-09",
-   "date": "2026-12-09",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "브로드컴 실적발표",
-   "title_en": "Broadcom earnings",
-   "org": "AVGO",
-   "org_en": "AVGO",
-   "detail_ko": "회사 IR 공지가 원문이다",
-   "detail_en": "The company's IR notice is the record",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://finance.yahoo.com/quote/AVGO",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "AVGO"
-   ]
-  },
-  {
-   "id": "earnings-ADBE-2026-12-09",
-   "date": "2026-12-09",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "어도비 실적발표",
-   "title_en": "Adobe earnings",
-   "org": "ADBE",
-   "org_en": "ADBE",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://www.adobe.com/aboutadobe/invrelations/",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "ADBE"
    ]
   },
   {
@@ -7351,32 +7247,6 @@
    ]
   },
   {
-   "id": "earnings-PLD-2027-01-20",
-   "date": "2027-01-20",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "프로로지스 실적발표",
-   "title_en": "Prologis earnings",
-   "org": "PLD",
-   "org_en": "PLD",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://ir.prologis.com/index.cfm?discAccept=true",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "PLD"
-   ]
-  },
-  {
    "id": "earnings-009150.KS-2027-01-21",
    "date": "2027-01-21",
    "end_date": null,
@@ -7503,6 +7373,32 @@
     "earnings",
     "us",
     "SCHW"
+   ]
+  },
+  {
+   "id": "earnings-PLD-2027-01-21",
+   "date": "2027-01-21",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "프로로지스 실적발표",
+   "title_en": "Prologis earnings",
+   "org": "PLD",
+   "org_en": "PLD",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://ir.prologis.com/index.cfm?discAccept=true",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "PLD"
    ]
   },
   {
@@ -10433,32 +10329,6 @@
    ]
   },
   {
-   "id": "earnings-PEP-2027-02-02",
-   "date": "2027-02-02",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "펩시코 실적발표",
-   "title_en": "PepsiCo earnings",
-   "org": "PEP",
-   "org_en": "PEP",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://www.pepsico.com/Investors.html",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "PEP"
-   ]
-  },
-  {
    "id": "earnings-PFE-2027-02-02",
    "date": "2027-02-02",
    "end_date": null,
@@ -12818,6 +12688,32 @@
    ]
   },
   {
+   "id": "earnings-PEP-2027-02-10",
+   "date": "2027-02-10",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "펩시코 실적발표",
+   "title_en": "PepsiCo earnings",
+   "org": "PEP",
+   "org_en": "PEP",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://www.pepsico.com/Investors.html",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "PEP"
+   ]
+  },
+  {
    "id": "indicator-kr-employment-2027-02-10",
    "date": "2027-02-10",
    "end_date": null,
@@ -14082,32 +13978,6 @@
    ]
   },
   {
-   "id": "earnings-KEYS-2027-02-23",
-   "date": "2027-02-23",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "키사이트테크놀로지스 실적발표",
-   "title_en": "Keysight Technologies earnings",
-   "org": "KEYS",
-   "org_en": "KEYS",
-   "detail_ko": "회사 IR 공지가 원문이다",
-   "detail_en": "The company's IR notice is the record",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://finance.yahoo.com/quote/KEYS",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "KEYS"
-   ]
-  },
-  {
    "id": "earnings-HD-2027-02-23",
    "date": "2027-02-23",
    "end_date": null,
@@ -14235,6 +14105,32 @@
     "earnings",
     "us",
     "CRM"
+   ]
+  },
+  {
+   "id": "earnings-SNPS-2027-02-24",
+   "date": "2027-02-24",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "시놉시스 실적발표",
+   "title_en": "Synopsys earnings",
+   "org": "SNPS",
+   "org_en": "SNPS",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://www.synopsys.com/Company/InvestorRelations/Pages/default.aspx",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "SNPS"
    ]
   },
   {
@@ -14724,6 +14620,32 @@
    ]
   },
   {
+   "id": "earnings-AVGO-2027-03-03",
+   "date": "2027-03-03",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "브로드컴 실적발표",
+   "title_en": "Broadcom earnings",
+   "org": "AVGO",
+   "org_en": "AVGO",
+   "detail_ko": "회사 IR 공지가 원문이다",
+   "detail_en": "The company's IR notice is the record",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "https://finance.yahoo.com/quote/AVGO",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "AVGO"
+   ]
+  },
+  {
    "id": "indicator-beige-book-2027-03-03",
    "date": "2027-03-03",
    "end_date": null,
@@ -15052,6 +14974,32 @@
    ]
   },
   {
+   "id": "earnings-ADBE-2027-03-11",
+   "date": "2027-03-11",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "어도비 실적발표",
+   "title_en": "Adobe earnings",
+   "org": "ADBE",
+   "org_en": "ADBE",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://www.adobe.com/aboutadobe/invrelations/",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "ADBE"
+   ]
+  },
+  {
    "id": "indicator-cn-activity-2027-03-15",
    "date": "2027-03-15",
    "end_date": null,
@@ -15163,8 +15111,8 @@
    "title_en": "Federal Reserve (FOMC) rate decision",
    "org": "미국 연방준비제도 (FOMC)",
    "org_en": "Federal Reserve (FOMC)",
-   "detail_ko": "기자회견 · 03-16~03-17 이틀 회의의 둘째 날",
-   "detail_en": "press conference",
+   "detail_ko": "기자회견 · 경제전망 동시 발표 · 03-16~03-17 이틀 회의의 둘째 날",
+   "detail_en": "press conference · projections released",
    "time_local": "14:00",
    "tz": "America/New_York",
    "time_kst": "2027-03-18 03:00",
@@ -15174,7 +15122,8 @@
    "confirmed": "official",
    "tags": [
     "central-bank",
-    "fed"
+    "fed",
+    "sep"
    ]
   },
   {
@@ -17580,6 +17529,56 @@
    ]
   },
   {
+   "id": "indicator-cn-trade-2027-06-07",
+   "date": "2027-06-07",
+   "end_date": null,
+   "country": "cn",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "중국 수출입 (해관총서)",
+   "title_en": "China Trade Balance",
+   "org": "중국 해관총서",
+   "org_en": "General Administration of Customs China",
+   "detail_ko": "통상 매월 상순 — 발표 시각이 고정돼 있지 않다",
+   "detail_en": "Usually in the first third of the month — no fixed release time",
+   "time_local": null,
+   "tz": "Asia/Shanghai",
+   "time_kst": null,
+   "url": "http://english.customs.gov.cn/",
+   "source": "중국 해관총서",
+   "source_en": "General Administration of Customs China",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "cn-trade"
+   ]
+  },
+  {
+   "id": "indicator-kr-bop-2027-06-07",
+   "date": "2027-06-07",
+   "end_date": null,
+   "country": "kr",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "한국 국제수지 (경상수지)",
+   "title_en": "Korea Balance of Payments",
+   "org": "한국은행",
+   "org_en": "Bank of Korea",
+   "detail_ko": "통상 매월 초순 08:00",
+   "detail_en": "Usually in the first third of the month, 08:00",
+   "time_local": "08:00",
+   "tz": "Asia/Seoul",
+   "time_kst": "2027-06-07 08:00",
+   "url": "https://www.bok.or.kr/portal/bbs/P0000559/list.do?menuNo=200690",
+   "source": "한국은행",
+   "source_en": "Bank of Korea",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "kr-bop"
+   ]
+  },
+  {
    "id": "policy-fed-2027-06-09",
    "date": "2027-06-09",
    "end_date": null,
@@ -17590,8 +17589,8 @@
    "title_en": "Federal Reserve (FOMC) rate decision",
    "org": "미국 연방준비제도 (FOMC)",
    "org_en": "Federal Reserve (FOMC)",
-   "detail_ko": "기자회견 · 06-08~06-09 이틀 회의의 둘째 날",
-   "detail_en": "press conference",
+   "detail_ko": "기자회견 · 경제전망 동시 발표 · 06-08~06-09 이틀 회의의 둘째 날",
+   "detail_en": "press conference · projections released",
    "time_local": "14:00",
    "tz": "America/New_York",
    "time_kst": "2027-06-10 03:00",
@@ -17601,7 +17600,8 @@
    "confirmed": "official",
    "tags": [
     "central-bank",
-    "fed"
+    "fed",
+    "sep"
    ]
   },
   {
@@ -18380,8 +18380,8 @@
    "title_en": "Federal Reserve (FOMC) rate decision",
    "org": "미국 연방준비제도 (FOMC)",
    "org_en": "Federal Reserve (FOMC)",
-   "detail_ko": "기자회견 · 09-14~09-15 이틀 회의의 둘째 날",
-   "detail_en": "press conference",
+   "detail_ko": "기자회견 · 경제전망 동시 발표 · 09-14~09-15 이틀 회의의 둘째 날",
+   "detail_en": "press conference · projections released",
    "time_local": "14:00",
    "tz": "America/New_York",
    "time_kst": "2027-09-16 03:00",
@@ -18391,7 +18391,8 @@
    "confirmed": "official",
    "tags": [
     "central-bank",
-    "fed"
+    "fed",
+    "sep"
    ]
   },
   {
@@ -19068,8 +19069,8 @@
    "title_en": "Federal Reserve (FOMC) rate decision",
    "org": "미국 연방준비제도 (FOMC)",
    "org_en": "Federal Reserve (FOMC)",
-   "detail_ko": "기자회견 · 11-16~11-17 이틀 회의의 둘째 날",
-   "detail_en": "press conference",
+   "detail_ko": "기자회견 · 경제전망 동시 발표 · 11-16~11-17 이틀 회의의 둘째 날",
+   "detail_en": "press conference · projections released",
    "time_local": "14:00",
    "tz": "America/New_York",
    "time_kst": "2027-11-18 04:00",
@@ -19079,7 +19080,8 @@
    "confirmed": "official",
    "tags": [
     "central-bank",
-    "fed"
+    "fed",
+    "sep"
    ]
   },
   {
