@@ -572,6 +572,7 @@ def cleanup() -> None:
     try:
         S.xn("DELETE FROM ai_cache WHERE (key LIKE ? OR key LIKE ? OR key LIKE ?) AND created_at<?",
              ("ck:%", "ckq:%", "ckv:%", cut))
+        S.xn("DELETE FROM ai_cache WHERE key LIKE ? AND created_at<?", ("cka:%", cut))
     except Exception:
         traceback.print_exc()
 
@@ -652,6 +653,10 @@ def api_create(h, qs):
         raise S.HTTPError_(409, "같은 종목을 방금 누가 요청했습니다 — 잠시 뒤 목록을 새로 고쳐 주십시오")
     try:
         job = load(key)
+        if not job:   # 이름을 고친 분석이면 고친 이름으로 들어와도 그 분석을 보여 준다
+            real = alias_of(key)
+            if real and load(real):
+                key, job = real, load(real)
         if job and job.get("status") != "failed":
             return h.send_json(200, {"key": key, "reused": True, "item": brief(key, job)})
         if job:   # 실패한 분석은 한도를 다시 쓰지 않고 다시 돌린다
@@ -715,6 +720,48 @@ def api_run(h, qs):
     h.send_json(200, {"item": brief(key, job)})
 
 
+def alias_of(key: str):
+    """cka:<고친 이름의 키> → 원래 분석 키."""
+    row = S.cache_get("cka:" + key)
+    try:
+        v = json.loads(row["body"]) if row else None
+    except ValueError:
+        return None
+    return v if isinstance(v, str) and KEY_RE.fullmatch(v) else None
+
+
+def api_rename(h, qs):
+    """POST /api/checklist/rename {key, name} — 요청한 사람이나 관리자만. 분석은 다시 돌리지 않고 이름만 고친다."""
+    u = _need(h)
+    d = h.body_json()
+    key = str(d.get("key") or "")
+    if not KEY_RE.fullmatch(key):
+        raise S.HTTPError_(400, "잘못된 요청입니다")
+    name = clean_name(str(d.get("name") or ""))
+    if not name or len(name) > NAME_MAX or re.search(r"[<>{}\\]|https?:|\n", name):
+        raise S.HTTPError_(400, f"종목명 또는 티커를 {NAME_MAX}자 안으로 넣어 주십시오(예: 현대오토에버)")
+    job = load(key)
+    if not job:
+        raise S.HTTPError_(404, "분석을 찾지 못했습니다")
+    if job.get("by") != u["id"] and u["role"] != "admin":
+        raise S.HTTPError_(403, "요청한 사람이나 관리자만 이름을 고칠 수 있습니다")
+    if job.get("status") not in ("done", "failed"):
+        raise S.HTTPError_(409, "분석이 끝난 뒤에 고칠 수 있습니다")
+    nk = job_key(job.get("day") or S.kst_day(S.now()), name)
+    if nk != key:
+        other = load(nk)
+        if other:
+            raise S.HTTPError_(409, f"같은 날 「{other.get('name')}」 분석이 이미 있습니다 — 이 분석은 지우는 편이 낫습니다")
+        S.cache_put("cka:" + nk, "", key)
+    old = job.get("name")
+    job["name"] = name
+    job.setdefault("orig_name", old)
+    job["renamed"] = {"by_name": u["name"], "at": S.now()}
+    save(key, job)
+    print(f"[체크리스트] 이름 고침 {old} → {name} ({u['name']})", file=sys.stderr)
+    h.send_json(200, {"ok": True, "item": brief(key, job)})
+
+
 def api_delete(h, qs):
     """POST /api/checklist/delete {key} — 요청한 사람이나 관리자만."""
     u = _need(h)
@@ -727,6 +774,7 @@ def api_delete(h, qs):
     if job.get("by") != u["id"] and u["role"] != "admin":
         raise S.HTTPError_(403, "요청한 사람이나 관리자만 지울 수 있습니다")
     S.xn("DELETE FROM ai_cache WHERE key=? OR key=?", (key, "ckv:" + key))
+    S.xn("DELETE FROM ai_cache WHERE key LIKE ? AND body=?", ("cka:%", json.dumps(key)))
     h.send_json(200, {"ok": True})
 
 
@@ -738,9 +786,11 @@ def install(srv) -> None:
     srv.FEATURES_DEFAULT_OFF.add(FEATURE_KEY)
     srv.STATIC_FILES["/checklist"] = ("checklist.html", "text/html; charset=utf-8")
     for name, fn in (("api_checklist_list", api_list), ("api_checklist_create", api_create),
-                     ("api_checklist_run", api_run), ("api_checklist_delete", api_delete)):
+                     ("api_checklist_run", api_run), ("api_checklist_delete", api_delete),
+                     ("api_checklist_rename", api_rename)):
         setattr(srv.Handler, name, fn)
     srv.ROUTES[("GET", r"/api/checklist")] = api_list
     srv.ROUTES[("POST", r"/api/checklist")] = api_create
     srv.ROUTES[("POST", r"/api/checklist/run")] = api_run
     srv.ROUTES[("POST", r"/api/checklist/delete")] = api_delete
+    srv.ROUTES[("POST", r"/api/checklist/rename")] = api_rename

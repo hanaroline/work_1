@@ -277,6 +277,7 @@ function render(it) {
   kids.push(h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
     h("div", { class: "acts head" }, copyBtn(it), closeBtn()));
   kids.push(h("p", { class: "s", style: "margin:0", text: `${C.exchange || ""} · ${it.day} 분석 · 요청 ${it.by_name || ""} · 정보 풍부도 ${D.info_grade || "?"}등급` }));
+  if (it.renamed && it.orig_name && it.orig_name !== it.name) kids.push(h("p", { class: "s", style: "margin:2px 0 0", text: `✏️ 종목명 고침: 「${it.orig_name}」 → 「${it.name}」 · ${it.renamed.by_name || ""} ${when(it.renamed.at)}` }));
   kids.push(h("div", { class: "verdict" }, h("span", { class: "badge " + v[1], text: v[0] }), h("b", { text: A.one_line || "" })));
   if (A.verdict_why) kids.push(h("p", { style: "margin:4px 0", text: A.verdict_why }));
   if (A.forced) kids.push(h("div", { class: "chk", text: "⚙ " + A.forced }));
@@ -341,7 +342,11 @@ function render(it) {
     h("b", { text: `👁 조회한 사람 ${it.viewers.length}명 · 관리자만 보임` }),
     it.viewers.length ? h("ul", {}, ...it.viewers.map(r => h("li", { text: `${r.name || "?"} · 마지막 ${when(r.last)}${r.n > 1 ? ` · ${r.n}회` : ""}` })))
       : h("span", { class: "s", text: "아직 없습니다" })));
-  if (it.by === st.me || st.admin) kids.push(h("div", { class: "acts del" }, h("button", { class: "btn small danger", type: "button", text: "🗑 이 분석 지우기", onclick: async () => {
+  if (it.by === st.me || st.admin) kids.push(h("div", { class: "acts del" }, h("button", { class: "btn small", type: "button", text: "✏️ 종목명 고치기", onclick: async () => {
+    const nm = (prompt("목록에 보일 종목명을 바로잡아 주십시오.\n분석은 다시 돌리지 않고 이름만 바뀝니다(한도를 쓰지 않음).", it.name || "") || "").trim();
+    if (!nm || nm === it.name) return;
+    try { await api("/api/checklist/rename", { key: it.key, name: nm }); await loadList(); openItem(it.key, true); } catch (e) { alert(e.message); } } }),
+    h("button", { class: "btn small danger", type: "button", text: "🗑 이 분석 지우기", onclick: async () => {
     if (!confirm("이 분석을 센터 목록에서 완전히 지울까요? 되돌릴 수 없습니다.")) return;
     try { await api("/api/checklist/delete", { key: it.key }); closeDetail(); loadList(); } catch (e) { alert(e.message); } } })));
   d.replaceChildren(...kids.filter(Boolean));
