@@ -407,8 +407,13 @@ def sec_today(C):
         stat("거래대금", "Turnover", C["turnover_now"], C["turnover_word"],
              C["turnover_trail"], C["turnover_trail_en"]),
         stat("외국인 순매수", "Foreign net", eokc(kf.get("foreign")), "",
-             "기관 " + eokc(kf.get("institution")) + " &middot; 개인 " + eokc(kf.get("retail")),
-             "Institutions " + eokc(kf.get("institution")) + ", retail " + eokc(kf.get("retail"))),
+             "기관 " + eokc(kf.get("institution")) + " &middot; 개인 " + eokc(kf.get("retail"))
+             # 연기금·기타법인은 자료에 있을 때만 붙인다 — 없는 값을 「—」로 채우지 않는다.
+             + ("<br>연기금 " + eokc(kf["pension"]) if kf.get("pension") is not None else "")
+             + (" &middot; 기타법인 " + eokc(kf["corp"]) if kf.get("corp") is not None else ""),
+             "Institutions " + eokc(kf.get("institution")) + ", retail " + eokc(kf.get("retail"))
+             + ("<br>pensions " + eokc(kf["pension"]) if kf.get("pension") is not None else "")
+             + (", other corporates " + eokc(kf["corp"]) if kf.get("corp") is not None else "")),
         stat("미 10년물", "US 10-year", (n(ru["curve"]["ust10y"], 3) + "%" if ru["curve"]["ust10y"] is not None else n(None)),
              bp(ru["change_bp"]["ust10y"]),
              "2년 " + bp(ru["change_bp"].get("ust2y")) + " &middot; 30년 " + bp(ru["change_bp"]["ust30y"]),
