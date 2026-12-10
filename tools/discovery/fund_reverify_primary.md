@@ -1,6 +1,6 @@
 # 재검증 L3 (2차 시도) — 브라우저로 1차 출처를 연다
 
-검증 시각: 2026-12-07T09:21:31.529Z
+검증 시각: 2026-12-10T16:01:16.759Z
 
 **1차 출처에서 표준코드 조회 경로를 찾지 못함 — 2차 출처 단독 근거로 남는다**
 
@@ -12,11 +12,11 @@
 
 | 표준코드 | 펀드 | 유형 | 기준가 | 설정액 | 총보수 |
 |---|---|---|---:|---:|---:|
-| KR5234472706 | IBK그랑프리국공채MMF법인투자신탁 1[국공채] | MMF | 1026.54 | 122768억 | 0.093~0.168% |
-| KR5105409225 | 삼성MMF법인 1 | MMF | 1029.1 | 110060억 | 0.05~0.09% |
-| K55107BJ2329 | 우리큰만족법인MMF 1(국공채) | MMF | 1002.12 | 101514억 | 0.078~0.098% |
-| K55235B39924 | 피델리티글로벌테크놀로지증권자투자신탁(주식-재간접형) | 해외주식형 | 5508.08 | 9217억 | 0.162~1.362% |
-| KR5209676463 | 신영밸류고배당증권자투자신탁(주식)운용 | 국내주식형 | 2346.97 | 8168억 | 0.45~1.35% |
+| KR5234472706 | IBK그랑프리국공채MMF법인투자신탁 1[국공채] | MMF | 1027.05 | 118534억 | 0.093~0.168% |
+| KR5105409225 | 삼성MMF법인 1 | MMF | 1029.6 | 108748억 | 0.05~0.09% |
+| K55107BJ2329 | 우리큰만족법인MMF 1(국공채) | MMF | 1002.62 | 102872억 | 0.078~0.098% |
+| K55235B39924 | 피델리티글로벌테크놀로지증권자투자신탁(주식-재간접형) | 해외주식형 | 5426.81 | 9216억 | 0.162~1.362% |
+| KR5209676463 | 신영밸류고배당증권자투자신탁(주식)운용 | 국내주식형 | 2338.56 | 8174억 | 0.45~1.35% |
 
 ## 접근 결과
 
@@ -33,16 +33,16 @@
 
 ### 펀드닥터 (에프앤가이드)
 
-- `POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=898412831&t=event&ni=0&_s=1&dl=https%3A%2F%2Fwww.funddoctor.co.kr%2F&ul=ko-kr&dt=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0&sr=1280x720&vp=1280x720&ec=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0%EC%83%81%EB%8B%A8%EB%B0%B0%EB%84%88&ea=undefined&el=%2F&_u=YGBAgEABAAAAACAAI~&jid=516379644&gjid=1341009490&cid=1781820218.1796635415&tid=UA-150939181-1&_gid=1343747699.1796635415&_slc=1&gtm=45He6c21n81WSBDNCLza200xf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938468~120385422~124324574~124324582~124760741&z=928608184` → 200
-- `POST https://stats.g.doubleclick.net/j/collect?t=dc&aip=1&_r=3&v=1&_v=j102&tid=UA-150939181-1&cid=1781820218.1796635415&jid=516379644&gjid=1341009490&_gid=1343747699.1796635415&_u=YGBAgEABAAAAAGAAI~&z=440363414` → 200
-- `POST https://analytics.google.com/g/collect?v=2&tid=G-D7RCDX73LB&gtm=45je6c21v9136902590za20oxf1&_p=1796635414904&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAIAGAC&are=1&cid=1781820218.1796635415&frm=0&pscdl=noapi&rcb=19&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B141.0.7390.37%7CNot%253FA_Brand%3B8.0.0.0%7CChromium%3B141.0.7390.37&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=ko-kr&gaf=2&_s=1&tag_exp=115938465~115938468~119404696~120213116~120385422~124324574~124324582&sid=1796635415&sct=1&seg=0&dl=https%3A%2F%2Fwww.funddoctor.co.kr%2F&dt=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0&en=page_view&_fv=1&_ss=1&tfd=1085` → 204
+- `POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1406958731&t=event&ni=0&_s=1&dl=https%3A%2F%2Fwww.funddoctor.co.kr%2F&ul=ko-kr&dt=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0&sr=1280x720&vp=1280x720&ec=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0%EC%83%81%EB%8B%A8%EB%B0%B0%EB%84%88&ea=undefined&el=%2F&_u=YCDAgEABAAAAACAAI~&jid=597793157&gjid=30689436&cid=1528142456.1796918601&tid=UA-150939181-1&_gid=1164048539.1796918601&_slc=1&gtm=45He6c81n81WSBDNCLza200xf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~124706729~124706737&z=1902074327` → 200
+- `POST https://stats.g.doubleclick.net/j/collect?t=dc&aip=1&_r=3&v=1&_v=j102&tid=UA-150939181-1&cid=1528142456.1796918601&jid=597793157&gjid=30689436&_gid=1164048539.1796918601&_u=YCDAgEABAAAAAGAAI~&z=569504263` → 200
+- `POST https://analytics.google.com/g/collect?v=2&tid=G-D7RCDX73LB&gtm=45je6c81v9136902590za20oxf1&_p=1796918600697&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAIAGAC&are=1&cid=1528142456.1796918601&frm=0&pscdl=noapi&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B141.0.7390.37%7CNot%253FA_Brand%3B8.0.0.0%7CChromium%3B141.0.7390.37&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=ko-kr&gaf=2&_s=1&tag_exp=115616986~115938465~115938469~120213116~120385422~124706729~124706737~124896446&sid=1796918600&sct=1&seg=0&dl=https%3A%2F%2Fwww.funddoctor.co.kr%2F&dt=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=1092` → 204
 - `GET https://www.funddoctor.co.kr/common/footer.jsp` → 200
 
 ### 펀드닥터 펀드검색
 
-- `POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=871877431&t=event&ni=0&_s=1&dl=https%3A%2F%2Fwww.funddoctor.co.kr%2Fafn%2Ffund%2Ffdlist.jsp%3Ffund_cd%3DKR5234472706&ul=ko-kr&dt=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0&sr=1280x720&vp=1280x720&ec=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0%EC%83%81%EB%8B%A8%EB%B0%B0%EB%84%88&ea=undefined&el=%2Fafn%2Ffund%2Ffdlist.jsp&_u=YGBAgEABAAAAACAAI~&jid=1089478294&gjid=996512146&cid=689009416.1796635426&tid=UA-150939181-1&_gid=23282879.1796635426&_slc=1&gtm=45He6c21n81WSBDNCLza200xf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123785232~124324574~124324582~124689244&z=1090632581` → 200
-- `POST https://stats.g.doubleclick.net/j/collect?t=dc&aip=1&_r=3&v=1&_v=j102&tid=UA-150939181-1&cid=689009416.1796635426&jid=1089478294&gjid=996512146&_gid=23282879.1796635426&_u=YGBAgEABAAAAAGAAI~&z=590894513` → 200
-- `POST https://analytics.google.com/g/collect?v=2&tid=G-D7RCDX73LB&gtm=45je6c21v9136902590za20oxf1&_p=1796635423897&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAIAGAC&are=1&cid=689009416.1796635426&frm=0&pscdl=noapi&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B141.0.7390.37%7CNot%253FA_Brand%3B8.0.0.0%7CChromium%3B141.0.7390.37&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=ko-kr&gaf=2&_s=1&tag_exp=115616985~115938466~115938468~119404697~120213116~120385423~124324574~124324582~124334914~124411063&sid=1796635425&sct=1&seg=0&dl=https%3A%2F%2Fwww.funddoctor.co.kr%2Fafn%2Ffund%2Ffdlist.jsp%3Ffund_cd%3DKR5234472706&dt=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0&en=page_view&_fv=1&_ss=1&tfd=3010` → 204
+- `POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1417161617&t=event&ni=0&_s=1&dl=https%3A%2F%2Fwww.funddoctor.co.kr%2Fafn%2Ffund%2Ffdlist.jsp%3Ffund_cd%3DKR5234472706&ul=ko-kr&dt=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0&sr=1280x720&vp=1280x720&ec=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0%EC%83%81%EB%8B%A8%EB%B0%B0%EB%84%88&ea=undefined&el=%2Fafn%2Ffund%2Ffdlist.jsp&_u=YCDAgEABAAAAACAAI~&jid=176772023&gjid=1743072299&cid=1741768887.1796918612&tid=UA-150939181-1&_gid=1970733451.1796918612&_slc=1&gtm=45He6c81n81WSBDNCLza200xf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~124664542~124706729~124706737&z=1136069664` → 200
+- `POST https://stats.g.doubleclick.net/j/collect?t=dc&aip=1&_r=3&v=1&_v=j102&tid=UA-150939181-1&cid=1741768887.1796918612&jid=176772023&gjid=1743072299&_gid=1970733451.1796918612&_u=YCDAgEABAAAAAGAAI~&z=200483021` → 200
+- `POST https://analytics.google.com/g/collect?v=2&tid=G-D7RCDX73LB&gtm=45je6c81v9136902590za20oxf1&_p=1796918609875&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAIAGAC&are=1&cid=1741768887.1796918612&frm=0&pscdl=noapi&rcb=1&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B141.0.7390.37%7CNot%253FA_Brand%3B8.0.0.0%7CChromium%3B141.0.7390.37&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=ko-kr&gaf=2&_s=1&tag_exp=115938466~115938468~120213116~120385423~124706729~124706737&sid=1796918611&sct=1&seg=0&dl=https%3A%2F%2Fwww.funddoctor.co.kr%2Fafn%2Ffund%2Ffdlist.jsp%3Ffund_cd%3DKR5234472706&dt=%ED%8E%80%EB%93%9C%EB%8B%A5%ED%84%B0&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=2594` → 204
 - `GET https://www.funddoctor.co.kr/common/footer.jsp` → 200
 
 ## 대조하지 못했습니다
