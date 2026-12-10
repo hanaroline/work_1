@@ -356,9 +356,16 @@ for (const e of ETFS) {
       if (v == null) continue;
       if (!Number.isFinite(v)) { flag('error', '유입-비수치', e, `flow.${k}=${v}`); continue; }
       const cap = flowCeiling(k);
-      if (Math.abs(v) > aum * cap) {
+      // 유출은 **빠져나가기 전** 자산에 대어 본다(지금 설정액 + 나간 돈).
+      // 만기형 채권 ETF 는 만기에 거의 전부를 돌려주므로 남은 설정액에 대면
+      // 몇십 배가 된다 — 0123S0 HANARO 26-12 은행채액티브가 2026-12-10 에
+      // 616억을 내주고 15억이 남아 "40배" 로 막혔다. 이 분모로는 유출이 한도
+      // (20배 이상)를 넘을 수 없으므로, 사실상 이 규칙은 유입만 본다.
+      // 유출 쪽 단위 오류는 '시총-설정액-괴리'·'유입-기간역전' 이 잡는다.
+      const base = v < 0 ? aum + Math.abs(v) : aum;
+      if (Math.abs(v) > base * cap) {
         flag('error', '유입-과대', e,
-             `flow.${k}=${v} 가 설정액 ${aum} 의 ${(Math.abs(v) / aum).toFixed(0)}배 (${k} 한도 ${cap}배)`,
+             `flow.${k}=${v} 가 설정액 ${base} 의 ${(Math.abs(v) / base).toFixed(0)}배 (${k} 한도 ${cap}배)`,
              { period: k, flow: v, aum, cap });
       }
     }
