@@ -371,7 +371,9 @@ window.ELS_DATA = {
         },
         {
           "months": 12,
-          "barrier": 75
+          "barrier": 75,
+          "lizard": 50,
+          "lizardRate": 15
         },
         {
           "months": 18,

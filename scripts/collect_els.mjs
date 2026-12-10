@@ -102,7 +102,7 @@ function parseStructure(desc) {
       const bar = Number(m[1]);
       if (!(bar > 0 && bar <= 200)) continue;
       const index = barriers.push(bar) - 1;
-      if (m[2] && /^\d{2,3}(?:\.\d+)?$/.test(m[2])) lizards.push({ index, barrier: Number(m[2]) });
+      if (m[2] && /^L?\s*\d{2,3}(?:\.\d+)?$/i.test(m[2])) lizards.push({ index, barrier: Number(m[2].replace(/^L\s*/i, '')) });
     }
     if (!barriers.length) barriers = null;
   }
