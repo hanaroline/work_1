@@ -1,6 +1,6 @@
 {
-  "generated_at_kst": "2026-12-11 07:46:02",
-  "generated_at_utc": "2026-12-10 22:46:02",
+  "generated_at_kst": "2026-12-11 08:28:41",
+  "generated_at_utc": "2026-12-10 23:28:41",
   "sources": {
     "yahoo:kospi": {
       "ok": true
@@ -583,7 +583,8 @@
       "error": "ValueError: 네이버는 VKOSPI 를 취급하지 않는다(지수 코드가 KOSPI/KOSDAQ/FUT/KPI100/KPI200/KVALUE 뿐). 야후 미수록, 인베스팅 403, stooq 자바스크립트 차단. KRX 오픈API 무료 인증키(KRX_AUTH_KEY)를 넣으면 열린다. 시도: VKOSPI -> HTTP Error 409: 409; VKOSPI200 -> HTTP Error 409: 409"
     },
     "naver:sectors": {
-      "ok": true
+      "ok": false,
+      "error": "ValueError: 업종 등락률이 전부 0 — 개장 전 응답이다(79개)"
     },
     "naver:investors": {
       "ok": true
@@ -596,6 +597,10 @@
     },
     "naver:market_api:KOSDAQ": {
       "ok": true
+    },
+    "carry:used": {
+      "ok": true,
+      "note": "직전 마감분 이어 붙임: kospi, kosdaq, sectors"
     },
     "naver:rates": {
       "ok": true
@@ -646,7 +651,7 @@
     },
     "krx:openapi": {
       "ok": false,
-      "error": "HTTP 401"
+      "error": "TimeoutError: The read operation timed out"
     },
     "naver:limit:upper": {
       "ok": true
@@ -734,22 +739,22 @@
     "usdkrw": {
       "symbol": "KRW=X",
       "date": "2026-12-10",
-      "close": 1330.24,
-      "open": 1317.7,
-      "high": 1332.08,
-      "low": 1315.58,
+      "close": 1327.75,
+      "open": 1329.39,
+      "high": 1329.39,
+      "low": 1327.3199,
       "volume": 0,
       "prev_close": 1317.26,
-      "change": 12.98,
-      "change_pct": 0.9854,
+      "change": 10.49,
+      "change_pct": 0.7963,
       "currency": "KRW",
       "perf": {
-        "w1": 0.35,
-        "m1": -1.01,
-        "m3": -1.33,
-        "m6": -12.77,
-        "y1": -9.38,
-        "ytd": -7.49,
+        "w1": 0.16,
+        "m1": -1.2,
+        "m3": -1.51,
+        "m6": -12.94,
+        "y1": -9.55,
+        "ytd": -7.66,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -872,22 +877,22 @@
     "dxy": {
       "symbol": "DX-Y.NYB",
       "date": "2026-12-10",
-      "close": 105.664,
+      "close": 105.697,
       "open": 104.701,
       "high": 105.762,
       "low": 104.444,
       "volume": 0,
       "prev_close": 104.65,
-      "change": 1.014,
-      "change_pct": 0.9689,
+      "change": 1.047,
+      "change_pct": 1.0005,
       "currency": "USD",
       "perf": {
-        "w1": 0.59,
-        "m1": 3.36,
-        "m3": 6.6,
-        "m6": 5.81,
-        "y1": 6.96,
-        "ytd": 7.51,
+        "w1": 0.63,
+        "m1": 3.39,
+        "m3": 6.64,
+        "m6": 5.85,
+        "y1": 6.99,
+        "ytd": 7.55,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -895,22 +900,22 @@
     "usdjpy": {
       "symbol": "JPY=X",
       "date": "2026-12-10",
-      "close": 161.525,
-      "open": 161.011,
-      "high": 161.743,
-      "low": 160.73,
+      "close": 161.578,
+      "open": 161.529,
+      "high": 161.634,
+      "low": 161.517,
       "volume": 0,
       "prev_close": 160.734,
-      "change": 0.791,
-      "change_pct": 0.4921,
+      "change": 0.844,
+      "change_pct": 0.5251,
       "currency": "JPY",
       "perf": {
-        "w1": 0.59,
-        "m1": 2.24,
-        "m3": 4.56,
-        "m6": 0.62,
-        "y1": 2.99,
-        "ytd": 3.27,
+        "w1": 0.62,
+        "m1": 2.28,
+        "m3": 4.59,
+        "m6": 0.65,
+        "y1": 3.02,
+        "ytd": 3.3,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -918,22 +923,22 @@
     "wti": {
       "symbol": "CL=F",
       "date": "2026-12-10",
-      "close": 81.37,
-      "open": 82.36,
-      "high": 83.1,
-      "low": 81.21,
-      "volume": 182221,
+      "close": 81.31,
+      "open": 81.37,
+      "high": 81.39,
+      "low": 81.1,
+      "volume": 736,
       "prev_close": 82.01,
-      "change": -0.64,
-      "change_pct": -0.7804,
+      "change": -0.7,
+      "change_pct": -0.8536,
       "currency": "USD",
       "perf": {
-        "w1": -3.54,
-        "m1": -5.43,
-        "m3": -18.67,
-        "m6": -7.23,
-        "y1": 39.19,
-        "ytd": 41.71,
+        "w1": -3.62,
+        "m1": -5.5,
+        "m3": -18.73,
+        "m6": -7.3,
+        "y1": 39.09,
+        "ytd": 41.61,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -941,22 +946,22 @@
     "brent": {
       "symbol": "BZ=F",
       "date": "2026-12-10",
-      "close": 89.59,
-      "open": 88.03,
-      "high": 90.85,
-      "low": 88.93,
-      "volume": 23365,
+      "close": 89.53,
+      "open": 89.44,
+      "high": 89.53,
+      "low": 89.41,
+      "volume": 11,
       "prev_close": 89.7,
-      "change": -0.11,
-      "change_pct": -0.1226,
+      "change": -0.17,
+      "change_pct": -0.1895,
       "currency": "USD",
       "perf": {
-        "w1": -3.6,
-        "m1": -2.08,
-        "m3": -14.36,
-        "m6": -0.87,
-        "y1": 44.01,
-        "ytd": 47.23,
+        "w1": -3.67,
+        "m1": -2.14,
+        "m3": -14.42,
+        "m6": -0.94,
+        "y1": 43.92,
+        "ytd": 47.13,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -965,10 +970,10 @@
       "symbol": "GC=F",
       "date": "2026-12-10",
       "close": 3705.3999,
-      "open": 3857.7,
-      "high": 3867.1001,
-      "low": 3702.8999,
-      "volume": 169438,
+      "open": 3704.8999,
+      "high": 3712.6001,
+      "low": 3703.5,
+      "volume": 1150,
       "prev_close": 3801.8,
       "change": -96.4001,
       "change_pct": -2.5356,
@@ -1110,22 +1115,22 @@
     "silver": {
       "symbol": "SI=F",
       "date": "2026-12-10",
-      "close": 43.215,
-      "open": 47.055,
-      "high": 47.265,
-      "low": 43.195,
-      "volume": 70502,
+      "close": 43.25,
+      "open": 43.17,
+      "high": 43.445,
+      "low": 43.17,
+      "volume": 368,
       "prev_close": 45.467,
-      "change": -2.252,
-      "change_pct": -4.953,
+      "change": -2.217,
+      "change_pct": -4.8761,
       "currency": "USD",
       "perf": {
-        "w1": -5.9,
-        "m1": -15.43,
-        "m3": -33.06,
-        "m6": -32.36,
-        "y1": -28.43,
-        "ytd": -38.38,
+        "w1": -5.83,
+        "m1": -15.36,
+        "m3": -33.0,
+        "m6": -32.3,
+        "y1": -28.37,
+        "ytd": -38.33,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1133,22 +1138,22 @@
     "copper": {
       "symbol": "HG=F",
       "date": "2026-12-10",
-      "close": 5.5045,
-      "open": 5.687,
-      "high": 5.69,
-      "low": 5.5035,
-      "volume": 44108,
+      "close": 5.511,
+      "open": 5.5055,
+      "high": 5.52,
+      "low": 5.5045,
+      "volume": 318,
       "prev_close": 5.5785,
-      "change": -0.074,
-      "change_pct": -1.3265,
+      "change": -0.0675,
+      "change_pct": -1.21,
       "currency": "USD",
       "perf": {
-        "w1": -2.02,
-        "m1": -11.5,
-        "m3": -14.92,
-        "m6": -12.05,
-        "y1": 4.34,
-        "ytd": -2.23,
+        "w1": -1.9,
+        "m1": -11.39,
+        "m3": -14.82,
+        "m6": -11.95,
+        "y1": 4.46,
+        "ytd": -2.11,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1156,22 +1161,22 @@
     "natgas": {
       "symbol": "NG=F",
       "date": "2026-12-10",
-      "close": 4.026,
-      "open": 3.678,
-      "high": 4.039,
-      "low": 3.596,
-      "volume": 293094,
+      "close": 4.025,
+      "open": 4.022,
+      "high": 4.029,
+      "low": 4.012,
+      "volume": 340,
       "prev_close": 3.648,
-      "change": 0.378,
-      "change_pct": 10.3618,
+      "change": 0.377,
+      "change_pct": 10.3344,
       "currency": "USD",
       "perf": {
-        "w1": 10.03,
-        "m1": 22.15,
-        "m3": 42.21,
-        "m6": 30.42,
-        "y1": -12.38,
-        "ytd": 9.22,
+        "w1": 10.0,
+        "m1": 22.12,
+        "m3": 42.18,
+        "m6": 30.39,
+        "y1": -12.4,
+        "ytd": 9.2,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1283,7 +1288,8 @@
       "prev_close": 6210.2998,
       "change": -89.3398,
       "change_pct": -1.4386,
-      "currency": null,
+      "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -1.61,
         "m1": -3.27,
@@ -1298,15 +1304,16 @@
     "dax": {
       "symbol": "^GDAXI",
       "date": "2026-12-10",
-      "close": 25605.0508,
+      "close": 25605.05,
       "open": 25913.4395,
       "high": 25952.2402,
       "low": 25594.7695,
       "volume": 0,
       "prev_close": 25975.2598,
-      "change": -370.209,
+      "change": -370.2098,
       "change_pct": -1.4252,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.8,
         "m1": -2.82,
@@ -1344,22 +1351,22 @@
     "eurusd": {
       "symbol": "EURUSD=X",
       "date": "2026-12-10",
-      "close": 1.0768,
-      "open": 1.0896,
-      "high": 1.09,
-      "low": 1.0758,
+      "close": 1.0767,
+      "open": 1.0768,
+      "high": 1.0768,
+      "low": 1.0764,
       "volume": 0,
       "prev_close": 1.0866,
-      "change": -0.0098,
-      "change_pct": -0.9045,
+      "change": -0.0099,
+      "change_pct": -0.9152,
       "currency": "USD",
       "perf": {
-        "w1": -0.7,
-        "m1": -4.05,
-        "m3": -7.25,
-        "m6": -6.66,
-        "y1": -7.4,
-        "ytd": -8.34,
+        "w1": -0.71,
+        "m1": -4.06,
+        "m3": -7.26,
+        "m6": -6.67,
+        "y1": -7.41,
+        "ytd": -8.35,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1367,22 +1374,22 @@
     "usdcny": {
       "symbol": "CNY=X",
       "date": "2026-12-10",
-      "close": 6.6685,
+      "close": 6.6776,
       "open": 6.6734,
       "high": 6.6787,
       "low": 6.6596,
       "volume": 0,
       "prev_close": 6.6743,
-      "change": -0.0058,
-      "change_pct": -0.0869,
+      "change": 0.0033,
+      "change_pct": 0.0494,
       "currency": "CNY",
       "perf": {
-        "w1": 0.12,
-        "m1": -0.06,
-        "m3": -0.56,
-        "m6": -1.54,
-        "y1": -5.59,
-        "ytd": -4.68,
+        "w1": 0.26,
+        "m1": 0.07,
+        "m3": -0.42,
+        "m6": -1.4,
+        "y1": -5.46,
+        "ytd": -4.55,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1390,22 +1397,22 @@
     "btc": {
       "symbol": "BTC-USD",
       "date": "2026-12-10",
-      "close": 46961.1289,
+      "close": 47125.4609,
       "open": 50426.25,
       "high": 50426.25,
-      "low": 47023.5039,
-      "volume": 30624372736,
+      "low": 46940.1445,
+      "volume": 30876481536,
       "prev_close": 50420.1289,
-      "change": -3459.0,
-      "change_pct": -6.8604,
+      "change": -3294.668,
+      "change_pct": -6.5344,
       "currency": "USD",
       "perf": {
-        "w1": -10.99,
-        "m1": -36.3,
-        "m3": -38.67,
-        "m6": -23.58,
-        "y1": -48.97,
-        "ytd": -46.34,
+        "w1": -10.68,
+        "m1": -36.08,
+        "m3": -38.45,
+        "m6": -23.31,
+        "y1": -48.79,
+        "ytd": -46.15,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1422,6 +1429,7 @@
       "change": -8.21,
       "change_pct": -1.2515,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -1.35,
         "m1": -1.6,
@@ -1436,15 +1444,16 @@
     "cac": {
       "symbol": "^FCHI",
       "date": "2026-12-10",
-      "close": 8260.8096,
+      "close": 8260.81,
       "open": 8368.9102,
       "high": 8369.8301,
       "low": 8260.8096,
       "volume": 0,
       "prev_close": 8375.7803,
-      "change": -114.9707,
+      "change": -114.9703,
       "change_pct": -1.3727,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -1.25,
         "m1": -0.21,
@@ -1459,15 +1468,16 @@
     "ftsemib": {
       "symbol": "FTSEMIB.MI",
       "date": "2026-12-10",
-      "close": 49787.8203,
+      "close": 49787.82,
       "open": 50113.8789,
       "high": 50353.9297,
       "low": 49779.8008,
       "volume": 0,
       "prev_close": 50453.0,
-      "change": -665.1797,
+      "change": -665.18,
       "change_pct": -1.3184,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.61,
         "m1": -3.8,
@@ -1482,15 +1492,16 @@
     "ibex": {
       "symbol": "^IBEX",
       "date": "2026-12-10",
-      "close": 19242.6992,
+      "close": 19242.7,
       "open": 19416.5,
       "high": 19471.0996,
       "low": 19236.5,
       "volume": 107858866,
       "prev_close": 19467.1992,
-      "change": -224.5,
+      "change": -224.4992,
       "change_pct": -1.1532,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -1.77,
         "m1": -3.48,
@@ -1505,15 +1516,16 @@
     "smi": {
       "symbol": "^SSMI",
       "date": "2026-12-10",
-      "close": 14918.2197,
+      "close": 14918.22,
       "open": 15110.6904,
       "high": 15115.8301,
       "low": 14918.2197,
       "volume": 0,
       "prev_close": 15129.1904,
-      "change": -210.9707,
+      "change": -210.9704,
       "change_pct": -1.3945,
       "currency": "CHF",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -1.39,
         "m1": -0.8,
@@ -1534,9 +1546,10 @@
       "low": 1108.5601,
       "volume": 0,
       "prev_close": 1121.46,
-      "change": -12.6799,
+      "change": -12.68,
       "change_pct": -1.1307,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.75,
         "m1": -2.09,
@@ -1574,46 +1587,46 @@
     },
     "asx200": {
       "symbol": "^AXJO",
-      "date": "2026-12-10",
-      "close": 9096.5,
-      "open": 9084.4004,
-      "high": 9137.4004,
-      "low": 9084.4004,
+      "date": "2026-12-11",
+      "close": 8959.5996,
+      "open": 9096.5,
+      "high": 9096.5,
+      "low": 8936.4004,
       "volume": 0,
       "prev_close": 9084.4004,
-      "change": 12.0996,
-      "change_pct": 0.1332,
+      "change": -124.8008,
+      "change_pct": -1.3738,
       "currency": "AUD",
       "perf": {
-        "w1": -0.28,
-        "m1": -0.36,
-        "m3": 3.14,
-        "m6": 5.12,
-        "y1": 6.03,
-        "ytd": 4.39,
+        "w1": -2.21,
+        "m1": -2.12,
+        "m3": 2.5,
+        "m6": 3.78,
+        "y1": 4.28,
+        "ytd": 2.81,
         "unit": "%",
-        "from": "2024-12-10"
+        "from": "2024-12-11"
       }
     },
     "eth": {
       "symbol": "ETH-USD",
       "date": "2026-12-10",
-      "close": 1448.15,
+      "close": 1452.1899,
       "open": 1509.8024,
       "high": 1509.8024,
-      "low": 1450.2784,
-      "volume": 9509095424,
+      "low": 1446.4159,
+      "volume": 9454492672,
       "prev_close": 1509.6072,
-      "change": -61.4572,
-      "change_pct": -4.0711,
+      "change": -57.4172,
+      "change_pct": -3.8035,
       "currency": "USD",
       "perf": {
-        "w1": -10.11,
-        "m1": -29.36,
-        "m3": -40.58,
-        "m6": -10.62,
-        "y1": -56.45,
-        "ytd": -51.19,
+        "w1": -9.86,
+        "m1": -29.17,
+        "m3": -40.41,
+        "m6": -10.37,
+        "y1": -56.33,
+        "ytd": -51.06,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1622,10 +1635,10 @@
       "symbol": "PL=F",
       "date": "2026-12-10",
       "close": 1288.4,
-      "open": 1376.0,
-      "high": 1376.0,
-      "low": 1287.3,
-      "volume": 23982,
+      "open": 1288.7,
+      "high": 1291.4,
+      "low": 1279.6,
+      "volume": 421,
       "prev_close": 1355.6,
       "change": -67.2,
       "change_pct": -4.9572,
@@ -1645,9 +1658,9 @@
       "symbol": "TWD=X",
       "date": "2026-12-10",
       "close": 33.035,
-      "open": 32.998,
-      "high": 33.076,
-      "low": 32.97,
+      "open": 33.035,
+      "high": 33.06,
+      "low": 33.002,
       "volume": 0,
       "prev_close": 32.9607,
       "change": 0.0743,
@@ -1668,21 +1681,21 @@
       "symbol": "GBPUSD=X",
       "date": "2026-12-10",
       "close": 1.2913,
-      "open": 1.3049,
-      "high": 1.3054,
-      "low": 1.2903,
+      "open": 1.2913,
+      "high": 1.2914,
+      "low": 1.2908,
       "volume": 0,
       "prev_close": 1.3016,
-      "change": -0.0103,
-      "change_pct": -0.7929,
+      "change": -0.0104,
+      "change_pct": -0.7954,
       "currency": "USD",
       "perf": {
         "w1": -0.8,
         "m1": -3.93,
         "m3": -4.41,
         "m6": -3.36,
-        "y1": -2.93,
-        "ytd": -4.11,
+        "y1": -2.94,
+        "ytd": -4.12,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1713,22 +1726,22 @@
     "sp500_fut": {
       "symbol": "ES=F",
       "date": "2026-12-10",
-      "close": 7040.25,
-      "open": 7285.0,
-      "high": 7302.0,
-      "low": 7033.5,
-      "volume": 2017056,
+      "close": 7051.75,
+      "open": 7039.0,
+      "high": 7056.5,
+      "low": 7030.5,
+      "volume": 6938,
       "prev_close": 7264.25,
-      "change": -224.0,
-      "change_pct": -3.0836,
+      "change": -212.5,
+      "change_pct": -2.9253,
       "currency": "USD",
       "perf": {
-        "w1": -5.06,
-        "m1": -6.68,
-        "m3": -8.08,
-        "m6": -4.81,
-        "y1": 2.15,
-        "ytd": 2.14,
+        "w1": -4.91,
+        "m1": -6.53,
+        "m3": -7.93,
+        "m6": -4.65,
+        "y1": 2.32,
+        "ytd": 2.31,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1736,22 +1749,22 @@
     "nasdaq_fut": {
       "symbol": "NQ=F",
       "date": "2026-12-10",
-      "close": 25933.75,
-      "open": 27014.5,
-      "high": 27058.0,
-      "low": 25885.0,
-      "volume": 802309,
+      "close": 25989.75,
+      "open": 25942.0,
+      "high": 26009.25,
+      "low": 25872.25,
+      "volume": 6822,
       "prev_close": 26884.25,
-      "change": -950.5,
-      "change_pct": -3.5355,
+      "change": -894.5,
+      "change_pct": -3.3272,
       "currency": "USD",
       "perf": {
-        "w1": -6.23,
-        "m1": -6.83,
-        "m3": -11.75,
-        "m6": -11.98,
-        "y1": 0.53,
-        "ytd": 1.87,
+        "w1": -6.03,
+        "m1": -6.63,
+        "m3": -11.56,
+        "m6": -11.79,
+        "y1": 0.74,
+        "ytd": 2.09,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1759,22 +1772,22 @@
     "dow_fut": {
       "symbol": "YM=F",
       "date": "2026-12-10",
-      "close": 49113.0,
-      "open": 50825.0,
-      "high": 50958.0,
-      "low": 49092.0,
-      "volume": 106313,
+      "close": 49186.0,
+      "open": 49150.0,
+      "high": 49220.0,
+      "low": 49094.0,
+      "volume": 647,
       "prev_close": 50793.0,
-      "change": -1680.0,
-      "change_pct": -3.3075,
+      "change": -1607.0,
+      "change_pct": -3.1638,
       "currency": "USD",
       "perf": {
-        "w1": -4.15,
-        "m1": -6.12,
-        "m3": -6.6,
-        "m6": -3.46,
-        "y1": 2.09,
-        "ytd": 1.61,
+        "w1": -4.0,
+        "m1": -5.98,
+        "m3": -6.46,
+        "m6": -3.32,
+        "y1": 2.24,
+        "ytd": 1.76,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1782,22 +1795,22 @@
     "russell_fut": {
       "symbol": "RTY=F",
       "date": "2026-12-10",
-      "close": 2648.8999,
-      "open": 2740.5,
-      "high": 2747.0,
-      "low": 2648.3,
-      "volume": 248230,
+      "close": 2652.0,
+      "open": 2648.8999,
+      "high": 2653.3,
+      "low": 2646.3999,
+      "volume": 1334,
       "prev_close": 2738.8,
-      "change": -89.9001,
-      "change_pct": -3.2825,
+      "change": -86.8,
+      "change_pct": -3.1693,
       "currency": "USD",
       "perf": {
-        "w1": -4.8,
-        "m1": -6.36,
-        "m3": -8.8,
-        "m6": -9.35,
-        "y1": 3.32,
-        "ytd": 6.04,
+        "w1": -4.69,
+        "m1": -6.25,
+        "m3": -8.69,
+        "m6": -9.24,
+        "y1": 3.44,
+        "ytd": 6.16,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -1805,20 +1818,20 @@
     "fedfunds_fut": {
       "symbol": "ZQ=F",
       "date": "2026-12-10",
-      "close": 95.685,
-      "open": 95.67,
+      "close": 95.68,
+      "open": 95.685,
       "high": 95.685,
-      "low": 95.66,
-      "volume": 215868,
+      "low": 95.68,
+      "volume": 365,
       "prev_close": 95.9325,
-      "change": -0.2475,
-      "change_pct": -0.258,
+      "change": -0.2525,
+      "change_pct": -0.2632,
       "currency": "USD",
       "perf": {
-        "w1": -0.25,
-        "m1": -0.45,
+        "w1": -0.26,
+        "m1": -0.46,
         "m3": -0.61,
-        "m6": -0.72,
+        "m6": -0.73,
         "y1": -0.62,
         "ytd": -0.62,
         "unit": "%",
@@ -1836,7 +1849,7 @@
       "prev_close": 808.73,
       "change": 15.17,
       "change_pct": 1.8758,
-      "currency": null,
+      "currency": "KRW",
       "perf": {
         "w1": -3.94,
         "m1": 1.18,
@@ -3442,9 +3455,9 @@
       "symbol": "BRL=X",
       "date": "2026-12-10",
       "close": 5.7633,
-      "open": 5.6842,
-      "high": 5.7831,
-      "low": 5.6774,
+      "open": 5.7633,
+      "high": 5.7633,
+      "low": 5.7633,
       "volume": 0,
       "prev_close": 5.7107,
       "change": 0.0526,
@@ -3464,22 +3477,22 @@
     "audusd": {
       "symbol": "AUDUSD=X",
       "date": "2026-12-10",
-      "close": 0.6504,
-      "open": 0.6601,
-      "high": 0.6605,
-      "low": 0.6504,
+      "close": 0.6505,
+      "open": 0.6504,
+      "high": 0.6507,
+      "low": 0.6503,
       "volume": 0,
       "prev_close": 0.6577,
-      "change": -0.0073,
-      "change_pct": -1.1089,
+      "change": -0.0072,
+      "change_pct": -1.0896,
       "currency": "USD",
       "perf": {
-        "w1": -1.99,
-        "m1": -6.03,
-        "m3": -9.11,
-        "m6": -7.01,
-        "y1": -2.06,
-        "ytd": -2.9,
+        "w1": -1.97,
+        "m1": -6.01,
+        "m3": -9.09,
+        "m6": -6.99,
+        "y1": -2.04,
+        "ytd": -2.88,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -3487,22 +3500,22 @@
     "usdchf": {
       "symbol": "CHF=X",
       "date": "2026-12-10",
-      "close": 0.8648,
-      "open": 0.853,
-      "high": 0.8665,
-      "low": 0.8511,
+      "close": 0.8655,
+      "open": 0.8642,
+      "high": 0.8657,
+      "low": 0.8642,
       "volume": 0,
       "prev_close": 0.8558,
-      "change": 0.009,
-      "change_pct": 1.0481,
+      "change": 0.0096,
+      "change_pct": 1.1276,
       "currency": "CHF",
       "perf": {
-        "w1": 1.94,
-        "m1": 5.52,
-        "m3": 6.34,
-        "m6": 8.1,
-        "y1": 7.31,
-        "ytd": 9.23,
+        "w1": 2.02,
+        "m1": 5.61,
+        "m3": 6.42,
+        "m6": 8.19,
+        "y1": 7.39,
+        "ytd": 9.32,
         "unit": "%",
         "from": "2024-12-10"
       }
@@ -4443,11 +4456,12 @@
       "open": 191.02,
       "high": 191.4,
       "low": 186.14,
-      "volume": 1881730,
+      "volume": 1881880,
       "prev_close": 193.22,
       "change": -6.62,
       "change_pct": -3.4261,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": 0.31,
         "m1": -11.12,
@@ -4473,6 +4487,7 @@
       "change": -0.63,
       "change_pct": -1.3629,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -4.73,
         "m1": -7.04,
@@ -4498,6 +4513,7 @@
       "change": -1.25,
       "change_pct": -0.4681,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -1.28,
         "m1": -2.12,
@@ -4523,6 +4539,7 @@
       "change": -15.0,
       "change_pct": -1.25,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -6.24,
         "m1": -12.93,
@@ -4548,6 +4565,7 @@
       "change": -9.15,
       "change_pct": -2.3115,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -3.03,
         "m1": -3.57,
@@ -4573,6 +4591,7 @@
       "change": -6.7,
       "change_pct": -1.4426,
       "currency": "EUR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": 0.12,
         "m1": 3.13,
@@ -4598,6 +4617,7 @@
       "change": -0.49,
       "change_pct": -0.5641,
       "currency": "CHF",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -1.03,
         "m1": -0.05,
@@ -4618,11 +4638,12 @@
       "open": 285.0,
       "high": 290.75,
       "low": 285.0,
-      "volume": 4082493,
+      "volume": 4083304,
       "prev_close": 285.15,
       "change": 1.05,
       "change_pct": 0.3682,
       "currency": "DKK",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.66,
         "m1": 5.41,
@@ -4723,6 +4744,7 @@
       "change": -1.22,
       "change_pct": -0.9129,
       "currency": "CHF",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": 1.27,
         "m1": -1.53,
@@ -5502,13 +5524,13 @@
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       },
-      "ust30y": {
-        "w1": 0.0,
-        "m1": -6.0,
-        "m3": -20.0,
-        "m6": -13.0,
-        "y1": -11.0,
-        "ytd": -10.0,
+      "ust7y": {
+        "w1": -1.0,
+        "m1": -10.0,
+        "m3": -30.0,
+        "m6": -25.0,
+        "y1": -16.0,
+        "ytd": -12.0,
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       },
@@ -5532,13 +5554,13 @@
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       },
-      "ust7y": {
-        "w1": -1.0,
-        "m1": -10.0,
-        "m3": -30.0,
-        "m6": -25.0,
-        "y1": -16.0,
-        "ytd": -12.0,
+      "ust30y": {
+        "w1": 0.0,
+        "m1": -6.0,
+        "m3": -20.0,
+        "m6": -13.0,
+        "y1": -11.0,
+        "ytd": -10.0,
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       }
@@ -6304,1722 +6326,23 @@
     }
   },
   "fed_implied": {
-    "contract_price": 95.685,
-    "implied_rate_pct": 4.315,
+    "contract_price": 95.68,
+    "implied_rate_pct": 4.32,
     "quote_date": "2026-12-10",
     "note": "해당 결제월의 평균 연방기금금리 기대치. policy_rate_us.effr 와 견주십시오 — 단기 국채와 견주면 안 됩니다(국채는 정책금리 위에서 거래되는 게 보통)",
     "source": "CBOT 30일 연방기금 금리선물 (ZQ=F)",
     "effr_pct": 3.89,
     "vs_effr_bp": 43,
     "perf": {
-      "w1": 24.0,
-      "m1": 43.3,
+      "w1": 24.9,
+      "m1": 44.2,
       "m3": 58.7,
-      "m6": 69.4,
+      "m6": 70.4,
       "y1": 59.7,
       "ytd": 59.7,
       "unit": "bp",
       "basis": "내재금리(100 − 가격) 기준. 선물 가격 등락률에서 되짚었다"
     }
-  },
-  "sectors": {
-    "all": [
-      {
-        "name": "창업투자",
-        "change_pct": 5.9,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 28,
-        "declining": 42,
-        "unchanged": 15,
-        "total": 85,
-        "perf": {
-          "w1": 0.03,
-          "w1_days": 5,
-          "m1": 24.98,
-          "m1_days": 20,
-          "m3": 11.12,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "소프트웨어",
-        "change_pct": 4.91,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 46,
-        "declining": 19,
-        "unchanged": 11,
-        "total": 76,
-        "perf": {
-          "w1": 20.05,
-          "w1_days": 5,
-          "m1": 58.75,
-          "m1_days": 20,
-          "m3": 112.22,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "IT서비스",
-        "change_pct": 4.58,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 78,
-        "declining": 36,
-        "unchanged": 5,
-        "total": 119,
-        "perf": {
-          "w1": 14.65,
-          "w1_days": 5,
-          "m1": 28.86,
-          "m1_days": 20,
-          "m3": 18.29,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "건강관리기술",
-        "change_pct": 3.91,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 10,
-        "declining": 3,
-        "unchanged": 0,
-        "total": 13,
-        "perf": {
-          "w1": 0.87,
-          "w1_days": 5,
-          "m1": 21.64,
-          "m1_days": 20,
-          "m3": 29.41,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "통신장비",
-        "change_pct": 3.59,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 37,
-        "declining": 14,
-        "unchanged": 5,
-        "total": 56,
-        "perf": {
-          "w1": 5.76,
-          "w1_days": 5,
-          "m1": 27.57,
-          "m1_days": 20,
-          "m3": 33.08,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "전자제품",
-        "change_pct": 2.69,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 10,
-        "declining": 4,
-        "unchanged": 1,
-        "total": 15,
-        "perf": {
-          "w1": -5.35,
-          "w1_days": 5,
-          "m1": 6.13,
-          "m1_days": 20,
-          "m3": -25.9,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "전자장비와기기",
-        "change_pct": 2.32,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 68,
-        "declining": 31,
-        "unchanged": 5,
-        "total": 104,
-        "perf": {
-          "w1": -6.09,
-          "w1_days": 5,
-          "m1": 6.25,
-          "m1_days": 20,
-          "m3": -21.18,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "자동차부품",
-        "change_pct": 2.27,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 93,
-        "declining": 45,
-        "unchanged": 14,
-        "total": 152,
-        "perf": {
-          "w1": 8.74,
-          "w1_days": 5,
-          "m1": 9.29,
-          "m1_days": 20,
-          "m3": 1.0,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "반도체와반도체장비",
-        "change_pct": 2.17,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 121,
-        "declining": 51,
-        "unchanged": 2,
-        "total": 174,
-        "perf": {
-          "w1": -6.23,
-          "w1_days": 5,
-          "m1": -8.23,
-          "m1_days": 20,
-          "m3": -23.42,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "화장품",
-        "change_pct": 2.02,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 36,
-        "declining": 24,
-        "unchanged": 4,
-        "total": 64,
-        "perf": {
-          "w1": -1.72,
-          "w1_days": 5,
-          "m1": 23.06,
-          "m1_days": 20,
-          "m3": -6.01,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "전기장비",
-        "change_pct": 1.9,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 21,
-        "declining": 11,
-        "unchanged": 3,
-        "total": 35,
-        "perf": {
-          "w1": -4.89,
-          "w1_days": 5,
-          "m1": 21.95,
-          "m1_days": 20,
-          "m3": -18.67,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "전기제품",
-        "change_pct": 1.8,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 44,
-        "declining": 15,
-        "unchanged": 9,
-        "total": 68,
-        "perf": {
-          "w1": 3.03,
-          "w1_days": 5,
-          "m1": 1.65,
-          "m1_days": 20,
-          "m3": -11.72,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "생명과학도구및서비스",
-        "change_pct": 1.73,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 16,
-        "declining": 19,
-        "unchanged": 7,
-        "total": 42,
-        "perf": {
-          "w1": -0.08,
-          "w1_days": 5,
-          "m1": 10.7,
-          "m1_days": 20,
-          "m3": 1.66,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "무선통신서비스",
-        "change_pct": 1.72,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 2,
-        "declining": 1,
-        "unchanged": 1,
-        "total": 4,
-        "perf": {
-          "w1": 5.55,
-          "w1_days": 5,
-          "m1": -2.69,
-          "m1_days": 20,
-          "m3": -9.36,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "복합기업",
-        "change_pct": 1.71,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 11,
-        "declining": 11,
-        "unchanged": 2,
-        "total": 24,
-        "perf": {
-          "w1": 7.2,
-          "w1_days": 5,
-          "m1": 11.88,
-          "m1_days": 20,
-          "m3": -17.73,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "가정용품",
-        "change_pct": 1.7,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 7,
-        "declining": 2,
-        "unchanged": 3,
-        "total": 12,
-        "perf": {
-          "w1": -0.22,
-          "w1_days": 5,
-          "m1": 1.08,
-          "m1_days": 20,
-          "m3": 41.35,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "핸드셋",
-        "change_pct": 1.67,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 31,
-        "declining": 19,
-        "unchanged": 7,
-        "total": 57,
-        "perf": {
-          "w1": 0.06,
-          "w1_days": 5,
-          "m1": 8.02,
-          "m1_days": 20,
-          "m3": 14.29,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "게임엔터테인먼트",
-        "change_pct": 1.45,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 17,
-        "declining": 11,
-        "unchanged": 6,
-        "total": 34,
-        "perf": {
-          "w1": 2.52,
-          "w1_days": 5,
-          "m1": 4.51,
-          "m1_days": 20,
-          "m3": -4.08,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "증권",
-        "change_pct": 1.44,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 27,
-        "declining": 5,
-        "unchanged": 7,
-        "total": 39,
-        "perf": {
-          "w1": -1.1,
-          "w1_days": 5,
-          "m1": 19.08,
-          "m1_days": 20,
-          "m3": -9.6,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "기계",
-        "change_pct": 1.32,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 65,
-        "declining": 33,
-        "unchanged": 9,
-        "total": 107,
-        "perf": {
-          "w1": -2.74,
-          "w1_days": 5,
-          "m1": 14.82,
-          "m1_days": 20,
-          "m3": -22.2,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "전기유틸리티",
-        "change_pct": 1.29,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 4,
-        "declining": 1,
-        "unchanged": 0,
-        "total": 5,
-        "perf": {
-          "w1": 1.27,
-          "w1_days": 5,
-          "m1": -10.61,
-          "m1_days": 20,
-          "m3": -29.82,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "양방향미디어와서비스",
-        "change_pct": 1.24,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 10,
-        "declining": 5,
-        "unchanged": 1,
-        "total": 16,
-        "perf": {
-          "w1": -1.13,
-          "w1_days": 5,
-          "m1": -7.81,
-          "m1_days": 20,
-          "m3": -16.96,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "우주항공과국방",
-        "change_pct": 1.22,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 27,
-        "declining": 9,
-        "unchanged": 1,
-        "total": 37,
-        "perf": {
-          "w1": -3.19,
-          "w1_days": 5,
-          "m1": 8.49,
-          "m1_days": 20,
-          "m3": -30.53,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "방송과엔터테인먼트",
-        "change_pct": 1.21,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 29,
-        "declining": 16,
-        "unchanged": 13,
-        "total": 58,
-        "perf": {
-          "w1": -4.36,
-          "w1_days": 5,
-          "m1": 20.51,
-          "m1_days": 20,
-          "m3": 21.31,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "디스플레이패널",
-        "change_pct": 1.19,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 4,
-        "declining": 0,
-        "unchanged": 2,
-        "total": 6,
-        "perf": {
-          "w1": -0.6,
-          "w1_days": 5,
-          "m1": 0.64,
-          "m1_days": 20,
-          "m3": -13.19,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "레저용장비와제품",
-        "change_pct": 1.04,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 7,
-        "declining": 5,
-        "unchanged": 1,
-        "total": 13,
-        "perf": {
-          "w1": 5.58,
-          "w1_days": 5,
-          "m1": 21.22,
-          "m1_days": 20,
-          "m3": 44.42,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "기타",
-        "change_pct": 1.03,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1154,
-        "declining": 352,
-        "unchanged": 52,
-        "total": 1558,
-        "perf": {
-          "w1": -2.45,
-          "w1_days": 5,
-          "m1": -0.78,
-          "m1_days": 20,
-          "m3": -11.42,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "광고",
-        "change_pct": 1.02,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 13,
-        "declining": 5,
-        "unchanged": 1,
-        "total": 19,
-        "perf": {
-          "w1": 3.25,
-          "w1_days": 5,
-          "m1": 9.39,
-          "m1_days": 20,
-          "m3": 13.86,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "식품과기본식료품소매",
-        "change_pct": 0.99,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 4,
-        "declining": 3,
-        "unchanged": 0,
-        "total": 7,
-        "perf": {
-          "w1": 5.87,
-          "w1_days": 5,
-          "m1": 9.34,
-          "m1_days": 20,
-          "m3": 4.76,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "생명보험",
-        "change_pct": 0.93,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 2,
-        "declining": 1,
-        "unchanged": 0,
-        "total": 3,
-        "perf": {
-          "w1": 0.39,
-          "w1_days": 5,
-          "m1": 6.47,
-          "m1_days": 20,
-          "m3": -14.8,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "석유와가스",
-        "change_pct": 0.89,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 10,
-        "declining": 6,
-        "unchanged": 3,
-        "total": 19,
-        "perf": {
-          "w1": 6.39,
-          "w1_days": 5,
-          "m1": 9.8,
-          "m1_days": 20,
-          "m3": -10.34,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "화학",
-        "change_pct": 0.87,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 70,
-        "declining": 42,
-        "unchanged": 10,
-        "total": 122,
-        "perf": {
-          "w1": 4.25,
-          "w1_days": 5,
-          "m1": 4.71,
-          "m1_days": 20,
-          "m3": -5.04,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "컴퓨터와주변기기",
-        "change_pct": 0.87,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 12,
-        "declining": 6,
-        "unchanged": 3,
-        "total": 21,
-        "perf": {
-          "w1": 1.97,
-          "w1_days": 5,
-          "m1": 17.23,
-          "m1_days": 20,
-          "m3": 38.75,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "비철금속",
-        "change_pct": 0.83,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 25,
-        "declining": 12,
-        "unchanged": 3,
-        "total": 40,
-        "perf": {
-          "w1": 14.58,
-          "w1_days": 5,
-          "m1": 15.47,
-          "m1_days": 20,
-          "m3": -2.62,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "포장재",
-        "change_pct": 0.59,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 16,
-        "declining": 7,
-        "unchanged": 4,
-        "total": 27,
-        "perf": {
-          "w1": 1.2,
-          "w1_days": 5,
-          "m1": -2.07,
-          "m1_days": 20,
-          "m3": 2.49,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "복합유틸리티",
-        "change_pct": 0.59,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1,
-        "declining": 0,
-        "unchanged": 0,
-        "total": 1,
-        "perf": {
-          "w1": 5.86,
-          "w1_days": 5,
-          "m1": 8.11,
-          "m1_days": 20,
-          "m3": 0.15,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "자동차",
-        "change_pct": 0.58,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 9,
-        "declining": 2,
-        "unchanged": 1,
-        "total": 12,
-        "perf": {
-          "w1": -0.69,
-          "w1_days": 5,
-          "m1": -2.26,
-          "m1_days": 20,
-          "m3": -29.13,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "제약",
-        "change_pct": 0.51,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 72,
-        "declining": 75,
-        "unchanged": 27,
-        "total": 174,
-        "perf": {
-          "w1": 3.28,
-          "w1_days": 5,
-          "m1": 3.22,
-          "m1_days": 20,
-          "m3": 5.14,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "생물공학",
-        "change_pct": 0.41,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 32,
-        "declining": 24,
-        "unchanged": 4,
-        "total": 60,
-        "perf": {
-          "w1": -6.47,
-          "w1_days": 5,
-          "m1": 4.92,
-          "m1_days": 20,
-          "m3": -21.77,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "에너지장비및서비스",
-        "change_pct": 0.38,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 20,
-        "declining": 13,
-        "unchanged": 2,
-        "total": 35,
-        "perf": {
-          "w1": -4.15,
-          "w1_days": 5,
-          "m1": 0.15,
-          "m1_days": 20,
-          "m3": -24.84,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "운송인프라",
-        "change_pct": 0.34,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 6,
-        "declining": 1,
-        "unchanged": 1,
-        "total": 8,
-        "perf": {
-          "w1": 1.33,
-          "w1_days": 5,
-          "m1": 0.84,
-          "m1_days": 20,
-          "m3": 1.98,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "건강관리장비와용품",
-        "change_pct": 0.32,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 60,
-        "declining": 33,
-        "unchanged": 12,
-        "total": 105,
-        "perf": {
-          "w1": -3.66,
-          "w1_days": 5,
-          "m1": 4.71,
-          "m1_days": 20,
-          "m3": -0.19,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "담배",
-        "change_pct": 0.3,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1,
-        "declining": 0,
-        "unchanged": 0,
-        "total": 1,
-        "perf": {
-          "w1": 0.18,
-          "w1_days": 5,
-          "m1": 1.62,
-          "m1_days": 20,
-          "m3": 4.79,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "판매업체",
-        "change_pct": 0.26,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 8,
-        "declining": 3,
-        "unchanged": 2,
-        "total": 13,
-        "perf": {
-          "w1": 2.58,
-          "w1_days": 5,
-          "m1": 16.45,
-          "m1_days": 20,
-          "m3": 22.79,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "조선",
-        "change_pct": 0.25,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 13,
-        "declining": 12,
-        "unchanged": 6,
-        "total": 31,
-        "perf": {
-          "w1": 2.38,
-          "w1_days": 5,
-          "m1": 4.32,
-          "m1_days": 20,
-          "m3": -36.11,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "건강관리업체및서비스",
-        "change_pct": 0.25,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 19,
-        "declining": 12,
-        "unchanged": 0,
-        "total": 31,
-        "perf": {
-          "w1": -3.57,
-          "w1_days": 5,
-          "m1": 3.87,
-          "m1_days": 20,
-          "m3": -20.56,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "건설",
-        "change_pct": 0.24,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 30,
-        "declining": 39,
-        "unchanged": 7,
-        "total": 76,
-        "perf": {
-          "w1": 1.6,
-          "w1_days": 5,
-          "m1": 0.98,
-          "m1_days": 20,
-          "m3": -16.66,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "건축제품",
-        "change_pct": 0.16,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 4,
-        "declining": 3,
-        "unchanged": 4,
-        "total": 11,
-        "perf": {
-          "w1": 0.3,
-          "w1_days": 5,
-          "m1": -0.36,
-          "m1_days": 20,
-          "m3": -7.72,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "디스플레이장비및부품",
-        "change_pct": 0.15,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 45,
-        "declining": 21,
-        "unchanged": 6,
-        "total": 72,
-        "perf": {
-          "w1": -0.85,
-          "w1_days": 5,
-          "m1": 1.23,
-          "m1_days": 20,
-          "m3": 1.27,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "출판",
-        "change_pct": 0.15,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 5,
-        "declining": 2,
-        "unchanged": 0,
-        "total": 7,
-        "perf": {
-          "w1": 7.6,
-          "w1_days": 5,
-          "m1": 13.2,
-          "m1_days": 20,
-          "m3": 15.15,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "교육서비스",
-        "change_pct": -0.05,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 11,
-        "declining": 8,
-        "unchanged": 5,
-        "total": 24,
-        "perf": {
-          "w1": 2.81,
-          "w1_days": 5,
-          "m1": 8.49,
-          "m1_days": 20,
-          "m3": 17.49,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "기타금융",
-        "change_pct": -0.2,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 3,
-        "declining": 1,
-        "unchanged": 2,
-        "total": 6,
-        "perf": {
-          "w1": -0.69,
-          "w1_days": 5,
-          "m1": 12.72,
-          "m1_days": 20,
-          "m3": 23.99,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "도로와철도운송",
-        "change_pct": -0.21,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1,
-        "declining": 5,
-        "unchanged": 2,
-        "total": 8,
-        "perf": {
-          "w1": 1.38,
-          "w1_days": 5,
-          "m1": 2.25,
-          "m1_days": 20,
-          "m3": 9.37,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "다각화된통신서비스",
-        "change_pct": -0.28,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 2,
-        "declining": 1,
-        "unchanged": 0,
-        "total": 3,
-        "perf": {
-          "w1": 7.46,
-          "w1_days": 5,
-          "m1": -2.75,
-          "m1_days": 20,
-          "m3": -3.77,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "섬유,의류,신발,호화품",
-        "change_pct": -0.31,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 45,
-        "declining": 31,
-        "unchanged": 6,
-        "total": 82,
-        "perf": {
-          "w1": 5.3,
-          "w1_days": 5,
-          "m1": 6.77,
-          "m1_days": 20,
-          "m3": 8.24,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "철강",
-        "change_pct": -0.34,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 21,
-        "declining": 28,
-        "unchanged": 7,
-        "total": 56,
-        "perf": {
-          "w1": 8.18,
-          "w1_days": 5,
-          "m1": 7.6,
-          "m1_days": 20,
-          "m3": -8.46,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "항공사",
-        "change_pct": -0.34,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 6,
-        "declining": 3,
-        "unchanged": 0,
-        "total": 9,
-        "perf": {
-          "w1": -12.52,
-          "w1_days": 5,
-          "m1": -0.66,
-          "m1_days": 20,
-          "m3": 26.84,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "백화점과일반상점",
-        "change_pct": -0.4,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 4,
-        "declining": 9,
-        "unchanged": 1,
-        "total": 14,
-        "perf": {
-          "w1": 2.87,
-          "w1_days": 5,
-          "m1": 6.51,
-          "m1_days": 20,
-          "m3": -14.02,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "가스유틸리티",
-        "change_pct": -0.4,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 5,
-        "declining": 7,
-        "unchanged": 0,
-        "total": 12,
-        "perf": {
-          "w1": 2.94,
-          "w1_days": 5,
-          "m1": -4.28,
-          "m1_days": 20,
-          "m3": -12.48,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "식품",
-        "change_pct": -0.44,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 38,
-        "declining": 43,
-        "unchanged": 9,
-        "total": 90,
-        "perf": {
-          "w1": 3.63,
-          "w1_days": 5,
-          "m1": 0.65,
-          "m1_days": 20,
-          "m3": -4.33,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "사무용전자제품",
-        "change_pct": -0.45,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 0,
-        "declining": 1,
-        "unchanged": 0,
-        "total": 1,
-        "perf": {
-          "w1": 3.67,
-          "w1_days": 5,
-          "m1": 17.28,
-          "m1_days": 20,
-          "m3": 14.5,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "인터넷과카탈로그소매",
-        "change_pct": -0.47,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 3,
-        "declining": 3,
-        "unchanged": 0,
-        "total": 6,
-        "perf": {
-          "w1": -6.0,
-          "w1_days": 5,
-          "m1": 19.27,
-          "m1_days": 20,
-          "m3": -21.44,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "다각화된소비자서비스",
-        "change_pct": -0.61,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 0,
-        "declining": 1,
-        "unchanged": 0,
-        "total": 1,
-        "perf": {
-          "w1": -3.82,
-          "w1_days": 5,
-          "m1": -1.0,
-          "m1_days": 20,
-          "m3": -10.4,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "상업서비스와공급품",
-        "change_pct": -0.62,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 13,
-        "declining": 12,
-        "unchanged": 6,
-        "total": 31,
-        "perf": {
-          "w1": 2.17,
-          "w1_days": 5,
-          "m1": 8.07,
-          "m1_days": 20,
-          "m3": 28.83,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "항공화물운송과물류",
-        "change_pct": -0.66,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 5,
-        "declining": 7,
-        "unchanged": 1,
-        "total": 13,
-        "perf": {
-          "w1": 3.12,
-          "w1_days": 5,
-          "m1": -4.52,
-          "m1_days": 20,
-          "m3": -12.53,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "부동산",
-        "change_pct": -0.67,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 15,
-        "declining": 12,
-        "unchanged": 2,
-        "total": 29,
-        "perf": {
-          "w1": 1.63,
-          "w1_days": 5,
-          "m1": 1.49,
-          "m1_days": 20,
-          "m3": -11.97,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "해운사",
-        "change_pct": -0.68,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 4,
-        "declining": 7,
-        "unchanged": 0,
-        "total": 11,
-        "perf": {
-          "w1": 6.16,
-          "w1_days": 5,
-          "m1": 9.83,
-          "m1_days": 20,
-          "m3": 6.89,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "건축자재",
-        "change_pct": -0.75,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 14,
-        "declining": 34,
-        "unchanged": 3,
-        "total": 51,
-        "perf": {
-          "w1": 8.95,
-          "w1_days": 5,
-          "m1": 10.03,
-          "m1_days": 20,
-          "m3": -3.26,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "호텔,레스토랑,레저",
-        "change_pct": -0.75,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 6,
-        "declining": 13,
-        "unchanged": 1,
-        "total": 20,
-        "perf": {
-          "w1": -0.38,
-          "w1_days": 5,
-          "m1": 3.52,
-          "m1_days": 20,
-          "m3": -3.2,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "은행",
-        "change_pct": -0.78,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1,
-        "declining": 10,
-        "unchanged": 0,
-        "total": 11,
-        "perf": {
-          "w1": 3.27,
-          "w1_days": 5,
-          "m1": 5.51,
-          "m1_days": 20,
-          "m3": -2.03,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "음료",
-        "change_pct": -0.92,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 8,
-        "declining": 5,
-        "unchanged": 3,
-        "total": 16,
-        "perf": {
-          "w1": 0.67,
-          "w1_days": 5,
-          "m1": 0.99,
-          "m1_days": 20,
-          "m3": 1.29,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "카드",
-        "change_pct": -1.03,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 0,
-        "declining": 1,
-        "unchanged": 0,
-        "total": 1,
-        "perf": {
-          "w1": 1.63,
-          "w1_days": 5,
-          "m1": 10.61,
-          "m1_days": 20,
-          "m3": 8.34,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "가정용기기와용품",
-        "change_pct": -1.13,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 11,
-        "declining": 7,
-        "unchanged": 2,
-        "total": 20,
-        "perf": {
-          "w1": 7.47,
-          "w1_days": 5,
-          "m1": 8.66,
-          "m1_days": 20,
-          "m3": 18.71,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "전문소매",
-        "change_pct": -1.16,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 0,
-        "declining": 4,
-        "unchanged": 1,
-        "total": 5,
-        "perf": {
-          "w1": -2.97,
-          "w1_days": 5,
-          "m1": 6.39,
-          "m1_days": 20,
-          "m3": 24.28,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "손해보험",
-        "change_pct": -1.22,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1,
-        "declining": 8,
-        "unchanged": 3,
-        "total": 12,
-        "perf": {
-          "w1": 2.02,
-          "w1_days": 5,
-          "m1": 2.24,
-          "m1_days": 20,
-          "m3": -14.78,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "종이와목재",
-        "change_pct": -1.25,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 5,
-        "declining": 8,
-        "unchanged": 1,
-        "total": 14,
-        "perf": {
-          "w1": 4.23,
-          "w1_days": 5,
-          "m1": 0.72,
-          "m1_days": 20,
-          "m3": -0.47,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "무역회사와판매업체",
-        "change_pct": -1.26,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1,
-        "declining": 6,
-        "unchanged": 1,
-        "total": 8,
-        "perf": {
-          "w1": 6.9,
-          "w1_days": 5,
-          "m1": 7.51,
-          "m1_days": 20,
-          "m3": -6.85,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "문구류",
-        "change_pct": -1.27,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 0,
-        "declining": 1,
-        "unchanged": 0,
-        "total": 1,
-        "perf": {
-          "w1": -2.24,
-          "w1_days": 5,
-          "m1": 12.63,
-          "m1_days": 20,
-          "m3": -22.67,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "가구",
-        "change_pct": -1.28,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 5,
-        "declining": 5,
-        "unchanged": 1,
-        "total": 11,
-        "perf": {
-          "w1": 0.09,
-          "w1_days": 5,
-          "m1": -6.5,
-          "m1_days": 20,
-          "m3": -15.08,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      }
-    ],
-    "top5": [
-      {
-        "name": "창업투자",
-        "change_pct": 5.9,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 28,
-        "declining": 42,
-        "unchanged": 15,
-        "total": 85,
-        "perf": {
-          "w1": 0.03,
-          "w1_days": 5,
-          "m1": 24.98,
-          "m1_days": 20,
-          "m3": 11.12,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "소프트웨어",
-        "change_pct": 4.91,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 46,
-        "declining": 19,
-        "unchanged": 11,
-        "total": 76,
-        "perf": {
-          "w1": 20.05,
-          "w1_days": 5,
-          "m1": 58.75,
-          "m1_days": 20,
-          "m3": 112.22,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "IT서비스",
-        "change_pct": 4.58,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 78,
-        "declining": 36,
-        "unchanged": 5,
-        "total": 119,
-        "perf": {
-          "w1": 14.65,
-          "w1_days": 5,
-          "m1": 28.86,
-          "m1_days": 20,
-          "m3": 18.29,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "건강관리기술",
-        "change_pct": 3.91,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 10,
-        "declining": 3,
-        "unchanged": 0,
-        "total": 13,
-        "perf": {
-          "w1": 0.87,
-          "w1_days": 5,
-          "m1": 21.64,
-          "m1_days": 20,
-          "m3": 29.41,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "통신장비",
-        "change_pct": 3.59,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 37,
-        "declining": 14,
-        "unchanged": 5,
-        "total": 56,
-        "perf": {
-          "w1": 5.76,
-          "w1_days": 5,
-          "m1": 27.57,
-          "m1_days": 20,
-          "m3": 33.08,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      }
-    ],
-    "bottom5": [
-      {
-        "name": "손해보험",
-        "change_pct": -1.22,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1,
-        "declining": 8,
-        "unchanged": 3,
-        "total": 12,
-        "perf": {
-          "w1": 2.02,
-          "w1_days": 5,
-          "m1": 2.24,
-          "m1_days": 20,
-          "m3": -14.78,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "종이와목재",
-        "change_pct": -1.25,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 5,
-        "declining": 8,
-        "unchanged": 1,
-        "total": 14,
-        "perf": {
-          "w1": 4.23,
-          "w1_days": 5,
-          "m1": 0.72,
-          "m1_days": 20,
-          "m3": -0.47,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "무역회사와판매업체",
-        "change_pct": -1.26,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 1,
-        "declining": 6,
-        "unchanged": 1,
-        "total": 8,
-        "perf": {
-          "w1": 6.9,
-          "w1_days": 5,
-          "m1": 7.51,
-          "m1_days": 20,
-          "m3": -6.85,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "문구류",
-        "change_pct": -1.27,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 0,
-        "declining": 1,
-        "unchanged": 0,
-        "total": 1,
-        "perf": {
-          "w1": -2.24,
-          "w1_days": 5,
-          "m1": 12.63,
-          "m1_days": 20,
-          "m3": -22.67,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      },
-      {
-        "name": "가구",
-        "change_pct": -1.28,
-        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-        "advancing": 5,
-        "declining": 5,
-        "unchanged": 1,
-        "total": 11,
-        "perf": {
-          "w1": 0.09,
-          "w1_days": 5,
-          "m1": -6.5,
-          "m1_days": 20,
-          "m3": -15.08,
-          "m3_days": 60,
-          "unit": "%",
-          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
-        }
-      }
-    ]
   },
   "investors_kospi": [
     {
@@ -8996,16 +7319,16 @@
         "declining": 426,
         "limit_down": 0
       },
-      "bizdate": "20261210",
+      "bizdate": "20261211",
       "investor_flows": {
-        "retail": -5682.0,
-        "foreign": -5429.0,
-        "institution": 1575.0
+        "retail": -6420.0,
+        "foreign": -4775.0,
+        "institution": 1656.0
       },
       "program_trading": {
-        "arb": 9606.0,
-        "non_arb": 8833.0,
-        "total": 18440.0
+        "arb": 9584.0,
+        "non_arb": 9557.0,
+        "total": 19140.0
       },
       "intraday": {
         "high": 5445.97,
@@ -9014,7 +7337,9 @@
       "fifty_two_week": {
         "high": 9385.59,
         "low": 3975.5
-      }
+      },
+      "carried_from": "20261210",
+      "carried_note": "개장 전이라 20261210 마감분을 이어 붙였다"
     },
     "kosdaq": {
       "source_url": "https://m.stock.naver.com/api/index/KOSDAQ/integration",
@@ -9026,16 +7351,16 @@
         "declining": 667,
         "limit_down": 0
       },
-      "bizdate": "20261210",
+      "bizdate": "20261211",
       "investor_flows": {
-        "retail": -687.0,
-        "foreign": 416.0,
-        "institution": 441.0
+        "retail": -744.0,
+        "foreign": 417.0,
+        "institution": 495.0
       },
       "program_trading": {
         "arb": 727.0,
-        "non_arb": 1600.0,
-        "total": 2327.0
+        "non_arb": 1602.0,
+        "total": 2329.0
       },
       "intraday": {
         "high": 746.43,
@@ -9044,8 +7369,1711 @@
       "fifty_two_week": {
         "high": 1229.42,
         "low": 618.74
-      }
+      },
+      "carried_from": "20261210",
+      "carried_note": "개장 전이라 20261210 마감분을 이어 붙였다"
     }
+  },
+  "sectors": {
+    "all": [
+      {
+        "name": "창업투자",
+        "change_pct": 5.78,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 28,
+        "declining": 38,
+        "unchanged": 19,
+        "total": 85,
+        "perf": {
+          "w1": -0.09,
+          "w1_days": 5,
+          "m1": 24.84,
+          "m1_days": 20,
+          "m3": 11.0,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "소프트웨어",
+        "change_pct": 4.78,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 44,
+        "declining": 19,
+        "unchanged": 13,
+        "total": 76,
+        "perf": {
+          "w1": 19.9,
+          "w1_days": 5,
+          "m1": 58.55,
+          "m1_days": 20,
+          "m3": 111.96,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "IT서비스",
+        "change_pct": 3.95,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 81,
+        "declining": 34,
+        "unchanged": 4,
+        "total": 119,
+        "perf": {
+          "w1": 13.96,
+          "w1_days": 5,
+          "m1": 28.08,
+          "m1_days": 20,
+          "m3": 17.57,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "건강관리기술",
+        "change_pct": 3.54,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 10,
+        "declining": 3,
+        "unchanged": 0,
+        "total": 13,
+        "perf": {
+          "w1": 0.51,
+          "w1_days": 5,
+          "m1": 21.2,
+          "m1_days": 20,
+          "m3": 28.95,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "통신장비",
+        "change_pct": 3.4,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 34,
+        "declining": 17,
+        "unchanged": 5,
+        "total": 56,
+        "perf": {
+          "w1": 5.57,
+          "w1_days": 5,
+          "m1": 27.34,
+          "m1_days": 20,
+          "m3": 32.84,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "전자제품",
+        "change_pct": 2.63,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 10,
+        "declining": 4,
+        "unchanged": 1,
+        "total": 15,
+        "perf": {
+          "w1": -5.41,
+          "w1_days": 5,
+          "m1": 6.07,
+          "m1_days": 20,
+          "m3": -25.94,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "전자장비와기기",
+        "change_pct": 2.22,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 63,
+        "declining": 35,
+        "unchanged": 6,
+        "total": 104,
+        "perf": {
+          "w1": -6.18,
+          "w1_days": 5,
+          "m1": 6.14,
+          "m1_days": 20,
+          "m3": -21.25,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "반도체와반도체장비",
+        "change_pct": 2.03,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 110,
+        "declining": 58,
+        "unchanged": 6,
+        "total": 174,
+        "perf": {
+          "w1": -6.35,
+          "w1_days": 5,
+          "m1": -8.36,
+          "m1_days": 20,
+          "m3": -23.53,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "화장품",
+        "change_pct": 1.9,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 32,
+        "declining": 25,
+        "unchanged": 7,
+        "total": 64,
+        "perf": {
+          "w1": -1.84,
+          "w1_days": 5,
+          "m1": 22.91,
+          "m1_days": 20,
+          "m3": -6.12,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "자동차부품",
+        "change_pct": 1.86,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 82,
+        "declining": 51,
+        "unchanged": 19,
+        "total": 152,
+        "perf": {
+          "w1": 8.31,
+          "w1_days": 5,
+          "m1": 8.86,
+          "m1_days": 20,
+          "m3": 0.59,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "전기장비",
+        "change_pct": 1.78,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 18,
+        "declining": 14,
+        "unchanged": 3,
+        "total": 35,
+        "perf": {
+          "w1": -5.01,
+          "w1_days": 5,
+          "m1": 21.81,
+          "m1_days": 20,
+          "m3": -18.76,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "생명과학도구및서비스",
+        "change_pct": 1.63,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 16,
+        "declining": 16,
+        "unchanged": 10,
+        "total": 42,
+        "perf": {
+          "w1": -0.17,
+          "w1_days": 5,
+          "m1": 10.59,
+          "m1_days": 20,
+          "m3": 1.56,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "전기제품",
+        "change_pct": 1.61,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 38,
+        "declining": 20,
+        "unchanged": 10,
+        "total": 68,
+        "perf": {
+          "w1": 2.83,
+          "w1_days": 5,
+          "m1": 1.46,
+          "m1_days": 20,
+          "m3": -11.88,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "핸드셋",
+        "change_pct": 1.6,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 30,
+        "declining": 22,
+        "unchanged": 5,
+        "total": 57,
+        "perf": {
+          "w1": -0.01,
+          "w1_days": 5,
+          "m1": 7.94,
+          "m1_days": 20,
+          "m3": 14.21,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "복합기업",
+        "change_pct": 1.44,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 12,
+        "declining": 12,
+        "unchanged": 0,
+        "total": 24,
+        "perf": {
+          "w1": 6.92,
+          "w1_days": 5,
+          "m1": 11.58,
+          "m1_days": 20,
+          "m3": -17.94,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "가정용품",
+        "change_pct": 1.44,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 7,
+        "declining": 3,
+        "unchanged": 2,
+        "total": 12,
+        "perf": {
+          "w1": -0.48,
+          "w1_days": 5,
+          "m1": 0.82,
+          "m1_days": 20,
+          "m3": 40.99,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "게임엔터테인먼트",
+        "change_pct": 1.43,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 16,
+        "declining": 15,
+        "unchanged": 3,
+        "total": 34,
+        "perf": {
+          "w1": 2.5,
+          "w1_days": 5,
+          "m1": 4.49,
+          "m1_days": 20,
+          "m3": -4.1,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "무선통신서비스",
+        "change_pct": 1.26,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 2,
+        "declining": 1,
+        "unchanged": 1,
+        "total": 4,
+        "perf": {
+          "w1": 5.07,
+          "w1_days": 5,
+          "m1": -3.13,
+          "m1_days": 20,
+          "m3": -9.77,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "증권",
+        "change_pct": 1.2,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 23,
+        "declining": 11,
+        "unchanged": 5,
+        "total": 39,
+        "perf": {
+          "w1": -1.33,
+          "w1_days": 5,
+          "m1": 18.8,
+          "m1_days": 20,
+          "m3": -9.82,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "사무용전자제품",
+        "change_pct": 1.13,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 1,
+        "declining": 0,
+        "unchanged": 0,
+        "total": 1,
+        "perf": {
+          "w1": 5.32,
+          "w1_days": 5,
+          "m1": 19.14,
+          "m1_days": 20,
+          "m3": 16.31,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "레저용장비와제품",
+        "change_pct": 1.1,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 6,
+        "declining": 6,
+        "unchanged": 1,
+        "total": 13,
+        "perf": {
+          "w1": 5.65,
+          "w1_days": 5,
+          "m1": 21.29,
+          "m1_days": 20,
+          "m3": 44.5,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "양방향미디어와서비스",
+        "change_pct": 1.09,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 12,
+        "declining": 3,
+        "unchanged": 1,
+        "total": 16,
+        "perf": {
+          "w1": -1.27,
+          "w1_days": 5,
+          "m1": -7.94,
+          "m1_days": 20,
+          "m3": -17.08,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "방송과엔터테인먼트",
+        "change_pct": 1.08,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 29,
+        "declining": 18,
+        "unchanged": 11,
+        "total": 58,
+        "perf": {
+          "w1": -4.48,
+          "w1_days": 5,
+          "m1": 20.36,
+          "m1_days": 20,
+          "m3": 21.15,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "디스플레이패널",
+        "change_pct": 1.06,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 4,
+        "declining": 0,
+        "unchanged": 2,
+        "total": 6,
+        "perf": {
+          "w1": -0.73,
+          "w1_days": 5,
+          "m1": 0.51,
+          "m1_days": 20,
+          "m3": -13.3,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "기계",
+        "change_pct": 1.04,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 65,
+        "declining": 31,
+        "unchanged": 11,
+        "total": 107,
+        "perf": {
+          "w1": -3.0,
+          "w1_days": 5,
+          "m1": 14.5,
+          "m1_days": 20,
+          "m3": -22.42,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "기타",
+        "change_pct": 1.03,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 1154,
+        "declining": 351,
+        "unchanged": 53,
+        "total": 1558,
+        "perf": {
+          "w1": -2.45,
+          "w1_days": 5,
+          "m1": -0.78,
+          "m1_days": 20,
+          "m3": -11.42,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "우주항공과국방",
+        "change_pct": 0.98,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 29,
+        "declining": 7,
+        "unchanged": 1,
+        "total": 37,
+        "perf": {
+          "w1": -3.42,
+          "w1_days": 5,
+          "m1": 8.23,
+          "m1_days": 20,
+          "m3": -30.69,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "전기유틸리티",
+        "change_pct": 0.97,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 4,
+        "declining": 0,
+        "unchanged": 1,
+        "total": 5,
+        "perf": {
+          "w1": 0.95,
+          "w1_days": 5,
+          "m1": -10.89,
+          "m1_days": 20,
+          "m3": -30.04,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "식품과기본식료품소매",
+        "change_pct": 0.91,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 3,
+        "declining": 3,
+        "unchanged": 1,
+        "total": 7,
+        "perf": {
+          "w1": 5.79,
+          "w1_days": 5,
+          "m1": 9.25,
+          "m1_days": 20,
+          "m3": 4.67,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "비철금속",
+        "change_pct": 0.77,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 24,
+        "declining": 12,
+        "unchanged": 4,
+        "total": 40,
+        "perf": {
+          "w1": 14.51,
+          "w1_days": 5,
+          "m1": 15.4,
+          "m1_days": 20,
+          "m3": -2.68,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "생명보험",
+        "change_pct": 0.74,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 2,
+        "declining": 1,
+        "unchanged": 0,
+        "total": 3,
+        "perf": {
+          "w1": 0.2,
+          "w1_days": 5,
+          "m1": 6.27,
+          "m1_days": 20,
+          "m3": -14.96,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "광고",
+        "change_pct": 0.7,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 11,
+        "declining": 7,
+        "unchanged": 1,
+        "total": 19,
+        "perf": {
+          "w1": 2.93,
+          "w1_days": 5,
+          "m1": 9.04,
+          "m1_days": 20,
+          "m3": 13.5,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "석유와가스",
+        "change_pct": 0.67,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 9,
+        "declining": 6,
+        "unchanged": 4,
+        "total": 19,
+        "perf": {
+          "w1": 6.16,
+          "w1_days": 5,
+          "m1": 9.56,
+          "m1_days": 20,
+          "m3": -10.54,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "화학",
+        "change_pct": 0.6,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 62,
+        "declining": 49,
+        "unchanged": 11,
+        "total": 122,
+        "perf": {
+          "w1": 3.97,
+          "w1_days": 5,
+          "m1": 4.43,
+          "m1_days": 20,
+          "m3": -5.29,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "컴퓨터와주변기기",
+        "change_pct": 0.57,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 12,
+        "declining": 6,
+        "unchanged": 3,
+        "total": 21,
+        "perf": {
+          "w1": 1.67,
+          "w1_days": 5,
+          "m1": 16.88,
+          "m1_days": 20,
+          "m3": 38.34,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "복합유틸리티",
+        "change_pct": 0.44,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 1,
+        "declining": 0,
+        "unchanged": 0,
+        "total": 1,
+        "perf": {
+          "w1": 5.71,
+          "w1_days": 5,
+          "m1": 7.95,
+          "m1_days": 20,
+          "m3": 0.0,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "자동차",
+        "change_pct": 0.43,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 8,
+        "declining": 1,
+        "unchanged": 3,
+        "total": 12,
+        "perf": {
+          "w1": -0.84,
+          "w1_days": 5,
+          "m1": -2.41,
+          "m1_days": 20,
+          "m3": -29.24,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "판매업체",
+        "change_pct": 0.42,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 8,
+        "declining": 2,
+        "unchanged": 3,
+        "total": 13,
+        "perf": {
+          "w1": 2.74,
+          "w1_days": 5,
+          "m1": 16.63,
+          "m1_days": 20,
+          "m3": 22.99,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "제약",
+        "change_pct": 0.29,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 71,
+        "declining": 83,
+        "unchanged": 20,
+        "total": 174,
+        "perf": {
+          "w1": 3.05,
+          "w1_days": 5,
+          "m1": 2.99,
+          "m1_days": 20,
+          "m3": 4.91,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "생물공학",
+        "change_pct": 0.29,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 29,
+        "declining": 24,
+        "unchanged": 7,
+        "total": 60,
+        "perf": {
+          "w1": -6.58,
+          "w1_days": 5,
+          "m1": 4.8,
+          "m1_days": 20,
+          "m3": -21.87,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "포장재",
+        "change_pct": 0.27,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 17,
+        "declining": 10,
+        "unchanged": 0,
+        "total": 27,
+        "perf": {
+          "w1": 0.88,
+          "w1_days": 5,
+          "m1": -2.38,
+          "m1_days": 20,
+          "m3": 2.16,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "운송인프라",
+        "change_pct": 0.2,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 5,
+        "declining": 2,
+        "unchanged": 1,
+        "total": 8,
+        "perf": {
+          "w1": 1.19,
+          "w1_days": 5,
+          "m1": 0.7,
+          "m1_days": 20,
+          "m3": 1.83,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "담배",
+        "change_pct": 0.18,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 1,
+        "declining": 0,
+        "unchanged": 0,
+        "total": 1,
+        "perf": {
+          "w1": 0.06,
+          "w1_days": 5,
+          "m1": 1.5,
+          "m1_days": 20,
+          "m3": 4.66,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "건강관리업체및서비스",
+        "change_pct": 0.15,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 15,
+        "declining": 15,
+        "unchanged": 1,
+        "total": 31,
+        "perf": {
+          "w1": -3.67,
+          "w1_days": 5,
+          "m1": 3.76,
+          "m1_days": 20,
+          "m3": -20.64,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "디스플레이장비및부품",
+        "change_pct": 0.13,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 44,
+        "declining": 20,
+        "unchanged": 8,
+        "total": 72,
+        "perf": {
+          "w1": -0.87,
+          "w1_days": 5,
+          "m1": 1.21,
+          "m1_days": 20,
+          "m3": 1.24,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "건축제품",
+        "change_pct": 0.11,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 5,
+        "declining": 3,
+        "unchanged": 3,
+        "total": 11,
+        "perf": {
+          "w1": 0.25,
+          "w1_days": 5,
+          "m1": -0.41,
+          "m1_days": 20,
+          "m3": -7.76,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "건설",
+        "change_pct": 0.1,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 28,
+        "declining": 39,
+        "unchanged": 9,
+        "total": 76,
+        "perf": {
+          "w1": 1.46,
+          "w1_days": 5,
+          "m1": 0.84,
+          "m1_days": 20,
+          "m3": -16.78,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "건강관리장비와용품",
+        "change_pct": 0.09,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 55,
+        "declining": 33,
+        "unchanged": 17,
+        "total": 105,
+        "perf": {
+          "w1": -3.88,
+          "w1_days": 5,
+          "m1": 4.47,
+          "m1_days": 20,
+          "m3": -0.42,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "조선",
+        "change_pct": 0.06,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 13,
+        "declining": 12,
+        "unchanged": 6,
+        "total": 31,
+        "perf": {
+          "w1": 2.19,
+          "w1_days": 5,
+          "m1": 4.12,
+          "m1_days": 20,
+          "m3": -36.23,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "에너지장비및서비스",
+        "change_pct": 0.04,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 15,
+        "declining": 17,
+        "unchanged": 3,
+        "total": 35,
+        "perf": {
+          "w1": -4.48,
+          "w1_days": 5,
+          "m1": -0.19,
+          "m1_days": 20,
+          "m3": -25.1,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "도로와철도운송",
+        "change_pct": -0.05,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 2,
+        "declining": 5,
+        "unchanged": 1,
+        "total": 8,
+        "perf": {
+          "w1": 1.54,
+          "w1_days": 5,
+          "m1": 2.42,
+          "m1_days": 20,
+          "m3": 9.54,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "출판",
+        "change_pct": -0.14,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 5,
+        "declining": 2,
+        "unchanged": 0,
+        "total": 7,
+        "perf": {
+          "w1": 7.29,
+          "w1_days": 5,
+          "m1": 12.88,
+          "m1_days": 20,
+          "m3": 14.81,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "다각화된통신서비스",
+        "change_pct": -0.18,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 2,
+        "declining": 1,
+        "unchanged": 0,
+        "total": 3,
+        "perf": {
+          "w1": 7.57,
+          "w1_days": 5,
+          "m1": -2.65,
+          "m1_days": 20,
+          "m3": -3.68,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "섬유,의류,신발,호화품",
+        "change_pct": -0.4,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 40,
+        "declining": 37,
+        "unchanged": 5,
+        "total": 82,
+        "perf": {
+          "w1": 5.21,
+          "w1_days": 5,
+          "m1": 6.68,
+          "m1_days": 20,
+          "m3": 8.15,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "해운사",
+        "change_pct": -0.4,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 4,
+        "declining": 7,
+        "unchanged": 0,
+        "total": 11,
+        "perf": {
+          "w1": 6.46,
+          "w1_days": 5,
+          "m1": 10.14,
+          "m1_days": 20,
+          "m3": 7.2,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "인터넷과카탈로그소매",
+        "change_pct": -0.46,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 3,
+        "declining": 2,
+        "unchanged": 1,
+        "total": 6,
+        "perf": {
+          "w1": -5.99,
+          "w1_days": 5,
+          "m1": 19.28,
+          "m1_days": 20,
+          "m3": -21.43,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "다각화된소비자서비스",
+        "change_pct": -0.46,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 0,
+        "declining": 1,
+        "unchanged": 0,
+        "total": 1,
+        "perf": {
+          "w1": -3.67,
+          "w1_days": 5,
+          "m1": -0.85,
+          "m1_days": 20,
+          "m3": -10.26,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "교육서비스",
+        "change_pct": -0.47,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 10,
+        "declining": 9,
+        "unchanged": 5,
+        "total": 24,
+        "perf": {
+          "w1": 2.38,
+          "w1_days": 5,
+          "m1": 8.03,
+          "m1_days": 20,
+          "m3": 17.0,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "백화점과일반상점",
+        "change_pct": -0.5,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 5,
+        "declining": 8,
+        "unchanged": 1,
+        "total": 14,
+        "perf": {
+          "w1": 2.77,
+          "w1_days": 5,
+          "m1": 6.41,
+          "m1_days": 20,
+          "m3": -14.11,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "항공사",
+        "change_pct": -0.54,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 6,
+        "declining": 3,
+        "unchanged": 0,
+        "total": 9,
+        "perf": {
+          "w1": -12.7,
+          "w1_days": 5,
+          "m1": -0.86,
+          "m1_days": 20,
+          "m3": 26.59,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "기타금융",
+        "change_pct": -0.55,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 3,
+        "declining": 3,
+        "unchanged": 0,
+        "total": 6,
+        "perf": {
+          "w1": -1.04,
+          "w1_days": 5,
+          "m1": 12.32,
+          "m1_days": 20,
+          "m3": 23.56,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "식품",
+        "change_pct": -0.56,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 40,
+        "declining": 45,
+        "unchanged": 5,
+        "total": 90,
+        "perf": {
+          "w1": 3.5,
+          "w1_days": 5,
+          "m1": 0.53,
+          "m1_days": 20,
+          "m3": -4.44,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "철강",
+        "change_pct": -0.6,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 18,
+        "declining": 32,
+        "unchanged": 6,
+        "total": 56,
+        "perf": {
+          "w1": 7.9,
+          "w1_days": 5,
+          "m1": 7.31,
+          "m1_days": 20,
+          "m3": -8.7,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "가스유틸리티",
+        "change_pct": -0.66,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 4,
+        "declining": 8,
+        "unchanged": 0,
+        "total": 12,
+        "perf": {
+          "w1": 2.67,
+          "w1_days": 5,
+          "m1": -4.53,
+          "m1_days": 20,
+          "m3": -12.7,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "상업서비스와공급품",
+        "change_pct": -0.68,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 14,
+        "declining": 13,
+        "unchanged": 4,
+        "total": 31,
+        "perf": {
+          "w1": 2.11,
+          "w1_days": 5,
+          "m1": 8.0,
+          "m1_days": 20,
+          "m3": 28.75,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "호텔,레스토랑,레저",
+        "change_pct": -0.72,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 5,
+        "declining": 14,
+        "unchanged": 1,
+        "total": 20,
+        "perf": {
+          "w1": -0.35,
+          "w1_days": 5,
+          "m1": 3.56,
+          "m1_days": 20,
+          "m3": -3.17,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "건축자재",
+        "change_pct": -0.82,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 15,
+        "declining": 35,
+        "unchanged": 1,
+        "total": 51,
+        "perf": {
+          "w1": 8.87,
+          "w1_days": 5,
+          "m1": 9.95,
+          "m1_days": 20,
+          "m3": -3.33,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "전문소매",
+        "change_pct": -0.82,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 1,
+        "declining": 3,
+        "unchanged": 1,
+        "total": 5,
+        "perf": {
+          "w1": -2.64,
+          "w1_days": 5,
+          "m1": 6.76,
+          "m1_days": 20,
+          "m3": 24.71,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "항공화물운송과물류",
+        "change_pct": -0.87,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 6,
+        "declining": 6,
+        "unchanged": 1,
+        "total": 13,
+        "perf": {
+          "w1": 2.9,
+          "w1_days": 5,
+          "m1": -4.72,
+          "m1_days": 20,
+          "m3": -12.71,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "은행",
+        "change_pct": -0.94,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 0,
+        "declining": 10,
+        "unchanged": 1,
+        "total": 11,
+        "perf": {
+          "w1": 3.1,
+          "w1_days": 5,
+          "m1": 5.34,
+          "m1_days": 20,
+          "m3": -2.19,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "부동산",
+        "change_pct": -1.01,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 12,
+        "declining": 13,
+        "unchanged": 4,
+        "total": 29,
+        "perf": {
+          "w1": 1.28,
+          "w1_days": 5,
+          "m1": 1.14,
+          "m1_days": 20,
+          "m3": -12.28,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "음료",
+        "change_pct": -1.02,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 6,
+        "declining": 7,
+        "unchanged": 3,
+        "total": 16,
+        "perf": {
+          "w1": 0.57,
+          "w1_days": 5,
+          "m1": 0.89,
+          "m1_days": 20,
+          "m3": 1.19,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "종이와목재",
+        "change_pct": -1.03,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 7,
+        "declining": 7,
+        "unchanged": 0,
+        "total": 14,
+        "perf": {
+          "w1": 4.46,
+          "w1_days": 5,
+          "m1": 0.94,
+          "m1_days": 20,
+          "m3": -0.25,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "가정용기기와용품",
+        "change_pct": -1.09,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 11,
+        "declining": 8,
+        "unchanged": 1,
+        "total": 20,
+        "perf": {
+          "w1": 7.51,
+          "w1_days": 5,
+          "m1": 8.7,
+          "m1_days": 20,
+          "m3": 18.75,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "카드",
+        "change_pct": -1.15,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 0,
+        "declining": 1,
+        "unchanged": 0,
+        "total": 1,
+        "perf": {
+          "w1": 1.51,
+          "w1_days": 5,
+          "m1": 10.48,
+          "m1_days": 20,
+          "m3": 8.2,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "가구",
+        "change_pct": -1.21,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 6,
+        "declining": 4,
+        "unchanged": 1,
+        "total": 11,
+        "perf": {
+          "w1": 0.16,
+          "w1_days": 5,
+          "m1": -6.43,
+          "m1_days": 20,
+          "m3": -15.02,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "무역회사와판매업체",
+        "change_pct": -1.24,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 1,
+        "declining": 6,
+        "unchanged": 1,
+        "total": 8,
+        "perf": {
+          "w1": 6.92,
+          "w1_days": 5,
+          "m1": 7.53,
+          "m1_days": 20,
+          "m3": -6.83,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "문구류",
+        "change_pct": -1.27,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 0,
+        "declining": 1,
+        "unchanged": 0,
+        "total": 1,
+        "perf": {
+          "w1": -2.24,
+          "w1_days": 5,
+          "m1": 12.63,
+          "m1_days": 20,
+          "m3": -22.67,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "손해보험",
+        "change_pct": -1.32,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 2,
+        "declining": 9,
+        "unchanged": 1,
+        "total": 12,
+        "perf": {
+          "w1": 1.92,
+          "w1_days": 5,
+          "m1": 2.14,
+          "m1_days": 20,
+          "m3": -14.87,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      }
+    ],
+    "top5": [
+      {
+        "name": "창업투자",
+        "change_pct": 5.78,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 28,
+        "declining": 38,
+        "unchanged": 19,
+        "total": 85,
+        "perf": {
+          "w1": -0.09,
+          "w1_days": 5,
+          "m1": 24.84,
+          "m1_days": 20,
+          "m3": 11.0,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "소프트웨어",
+        "change_pct": 4.78,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 44,
+        "declining": 19,
+        "unchanged": 13,
+        "total": 76,
+        "perf": {
+          "w1": 19.9,
+          "w1_days": 5,
+          "m1": 58.55,
+          "m1_days": 20,
+          "m3": 111.96,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "IT서비스",
+        "change_pct": 3.95,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 81,
+        "declining": 34,
+        "unchanged": 4,
+        "total": 119,
+        "perf": {
+          "w1": 13.96,
+          "w1_days": 5,
+          "m1": 28.08,
+          "m1_days": 20,
+          "m3": 17.57,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "건강관리기술",
+        "change_pct": 3.54,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 10,
+        "declining": 3,
+        "unchanged": 0,
+        "total": 13,
+        "perf": {
+          "w1": 0.51,
+          "w1_days": 5,
+          "m1": 21.2,
+          "m1_days": 20,
+          "m3": 28.95,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "통신장비",
+        "change_pct": 3.4,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 34,
+        "declining": 17,
+        "unchanged": 5,
+        "total": 56,
+        "perf": {
+          "w1": 5.57,
+          "w1_days": 5,
+          "m1": 27.34,
+          "m1_days": 20,
+          "m3": 32.84,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      }
+    ],
+    "bottom5": [
+      {
+        "name": "카드",
+        "change_pct": -1.15,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 0,
+        "declining": 1,
+        "unchanged": 0,
+        "total": 1,
+        "perf": {
+          "w1": 1.51,
+          "w1_days": 5,
+          "m1": 10.48,
+          "m1_days": 20,
+          "m3": 8.2,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "가구",
+        "change_pct": -1.21,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 6,
+        "declining": 4,
+        "unchanged": 1,
+        "total": 11,
+        "perf": {
+          "w1": 0.16,
+          "w1_days": 5,
+          "m1": -6.43,
+          "m1_days": 20,
+          "m3": -15.02,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "무역회사와판매업체",
+        "change_pct": -1.24,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 1,
+        "declining": 6,
+        "unchanged": 1,
+        "total": 8,
+        "perf": {
+          "w1": 6.92,
+          "w1_days": 5,
+          "m1": 7.53,
+          "m1_days": 20,
+          "m3": -6.83,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "문구류",
+        "change_pct": -1.27,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 0,
+        "declining": 1,
+        "unchanged": 0,
+        "total": 1,
+        "perf": {
+          "w1": -2.24,
+          "w1_days": 5,
+          "m1": 12.63,
+          "m1_days": 20,
+          "m3": -22.67,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      },
+      {
+        "name": "손해보험",
+        "change_pct": -1.32,
+        "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+        "advancing": 2,
+        "declining": 9,
+        "unchanged": 1,
+        "total": 12,
+        "perf": {
+          "w1": 1.92,
+          "w1_days": 5,
+          "m1": 2.14,
+          "m1_days": 20,
+          "m3": -14.87,
+          "m3_days": 60,
+          "unit": "%",
+          "basis": "일간 등락률 누적(지수 계열이 아님). 쌓인 날수만큼만 낸다"
+        }
+      }
+    ],
+    "carried_from": "20261210",
+    "carried_note": "개장 전이라 20261210 마감분을 이어 붙였다"
   },
   "rates_kr": {
     "call": 3.244,
@@ -9149,7 +9177,7 @@
     }
   },
   "usdkrw_naver": {
-    "rate": 1332.5,
+    "rate": 1331.0,
     "source_url": "https://stock.naver.com/api/securityService/marketindex/majors/exchange",
     "note": "매매기준율"
   },
@@ -9476,24 +9504,23 @@
     "source": "한국은행 ECOS 817Y002 (샘플 인증키)"
   },
   "futures": {
-    "bizdate": "20261210",
+    "bizdate": "20261211",
     "month": "26.12.",
     "investors": {
-      "retail": -16.0,
-      "foreign": -3519.0,
-      "institution": 3421.0
+      "retail": 0.0,
+      "foreign": 0.0,
+      "institution": 0.0
     },
     "investor_unit": "억원",
-    "prev_close": 810.1,
-    "open": 835.15,
-    "high": 840.95,
-    "low": 813.9,
-    "volume_contracts": 84783.0,
-    "value_mn_krw": 17518755.0,
+    "prev_close": 827.25,
+    "open": null,
+    "high": null,
+    "low": null,
+    "volume_contracts": null,
+    "value_mn_krw": null,
     "source_url": "https://m.stock.naver.com/api/index/FUT/integration",
     "close_note": "이 응답에는 현재가 필드가 없다. 지수 코스피200(indices.kospi200)으로 대신 보십시오",
-    "perf_note": "이 응답에는 일별 계열이 없어 기간 수익률을 낼 수 없다. 현물 코스피200 지수(indices.kospi200)로 대신 보십시오",
-    "implied_multiplier": 255068
+    "perf_note": "이 응답에는 일별 계열이 없어 기간 수익률을 낼 수 없다. 현물 코스피200 지수(indices.kospi200)로 대신 보십시오"
   },
   "money_flow": {
     "latest": {
@@ -9862,71 +9889,22 @@
   },
   "limit_names": {
     "upper": {
-      "names": [
-        {
-          "code": "950160",
-          "name": "코오롱티슈진",
-          "change_pct": 30.0,
-          "price": 13260.0,
-          "market": "코스닥",
-          "continual": 0.0
-        },
-        {
-          "code": "289220",
-          "name": "자이언트스텝",
-          "change_pct": 29.99,
-          "price": 1994.0,
-          "market": "코스닥",
-          "continual": 1.0
-        },
-        {
-          "code": "066910",
-          "name": "손오공",
-          "change_pct": 29.94,
-          "price": 1697.0,
-          "market": "코스닥",
-          "continual": 0.0
-        },
-        {
-          "code": "126640",
-          "name": "화신정공",
-          "change_pct": 29.94,
-          "price": 3450.0,
-          "market": "코스닥",
-          "continual": 0.0
-        },
-        {
-          "code": "004545",
-          "name": "깨끗한나라우",
-          "change_pct": 29.87,
-          "price": 6370.0,
-          "market": "코스피",
-          "continual": 1.0
-        },
-        {
-          "code": "239340",
-          "name": "이스트에이드",
-          "change_pct": 29.8,
-          "price": 2500.0,
-          "market": "코스닥",
-          "continual": 0.0
-        }
-      ],
-      "count": 6,
-      "scanned": 100,
+      "names": [],
+      "count": 0,
+      "scanned": 0,
       "source_url": "https://stock.naver.com/api/domestic/market/stock/default?tradeType=KRX&marketType=ALL&orderType=up&startIdx=0&pageSize=100",
-      "market_status": "CLOSE",
-      "session": "AFTER_MARKET",
+      "market_status": null,
+      "session": null,
       "basis": "화면이 부르는 API 에서 upDownGb=1(상한) 로 골라냈다 — 등락률 문턱이 아니라 거래소가 매긴 구분이다",
-      "note": null
+      "note": "해당 종목 없음"
     },
     "lower": {
       "names": [],
       "count": 0,
-      "scanned": 100,
+      "scanned": 0,
       "source_url": "https://stock.naver.com/api/domestic/market/stock/default?tradeType=KRX&marketType=ALL&orderType=down&startIdx=0&pageSize=100",
-      "market_status": "CLOSE",
-      "session": "AFTER_MARKET",
+      "market_status": null,
+      "session": null,
       "basis": "화면이 부르는 API 에서 upDownGb=4(하한) 로 골라냈다 — 등락률 문턱이 아니라 거래소가 매긴 구분이다",
       "note": "해당 종목 없음"
     }
@@ -9939,18 +9917,18 @@
         "name_en": "KRW/USD",
         "symbol": "KRW=X",
         "date": "2026-12-10",
-        "close": 1330.24,
+        "close": 1327.75,
         "prev_close": 1317.26,
-        "change": 12.98,
-        "change_pct": 0.9854,
+        "change": 10.49,
+        "change_pct": 0.7963,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.35,
-          "m1": -1.01,
-          "m3": -1.33,
-          "m6": -12.77,
-          "y1": -9.38,
-          "ytd": -7.49,
+          "w1": 0.16,
+          "m1": -1.2,
+          "m3": -1.51,
+          "m6": -12.94,
+          "y1": -9.55,
+          "ytd": -7.66,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -9963,18 +9941,18 @@
         "name_en": "KRW/100JPY",
         "symbol": "KRW=X ÷ JPY=X",
         "date": "2026-12-10",
-        "close": 823.55,
+        "close": 821.74,
         "prev_close": 819.53,
-        "change": 4.02,
-        "change_pct": 0.4908,
+        "change": 2.21,
+        "change_pct": 0.2698,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": -0.24,
-          "m1": -3.18,
-          "m3": -5.63,
-          "m6": -13.31,
-          "y1": -12.01,
-          "ytd": -10.42,
+          "w1": -0.46,
+          "m1": -3.4,
+          "m3": -5.83,
+          "m6": -13.5,
+          "y1": -12.2,
+          "ytd": -10.61,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -9989,18 +9967,18 @@
         "name_en": "KRW/CNY",
         "symbol": "KRW=X ÷ CNY=X",
         "date": "2026-12-10",
-        "close": 199.4811,
+        "close": 198.8364,
         "prev_close": 197.363,
-        "change": 2.1181,
-        "change_pct": 1.0732,
+        "change": 1.4734,
+        "change_pct": 0.7465,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.23,
-          "m1": -0.95,
-          "m3": -0.77,
-          "m6": -11.41,
-          "y1": -4.01,
-          "ytd": -2.95,
+          "w1": -0.1,
+          "m1": -1.27,
+          "m3": -1.09,
+          "m6": -11.7,
+          "y1": -4.33,
+          "ytd": -3.26,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10013,18 +9991,18 @@
         "name_en": "KRW/EUR",
         "symbol": "KRW=X × EURUSD=X",
         "date": "2026-12-10",
-        "close": 1432.4024,
+        "close": 1429.5884,
         "prev_close": 1431.3347,
-        "change": 1.0677,
-        "change_pct": 0.0746,
+        "change": -1.7463,
+        "change_pct": -0.122,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": -0.35,
-          "m1": -5.02,
-          "m3": -8.48,
-          "m6": -18.58,
-          "y1": -16.09,
-          "ytd": -15.21,
+          "w1": -0.55,
+          "m1": -5.21,
+          "m3": -8.66,
+          "m6": -18.75,
+          "y1": -16.25,
+          "ytd": -15.37,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10037,18 +10015,18 @@
         "name_en": "KRW/BRL",
         "symbol": "KRW=X ÷ BRL=X",
         "date": "2026-12-10",
-        "close": 230.8122,
+        "close": 230.3802,
         "prev_close": 230.6652,
-        "change": 0.147,
-        "change_pct": 0.0637,
+        "change": -0.2851,
+        "change_pct": -0.1236,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": -2.7,
-          "m1": -5.38,
-          "m3": -12.64,
-          "m6": -21.41,
-          "y1": -14.6,
-          "ytd": -12.1,
+          "w1": -2.88,
+          "m1": -5.56,
+          "m3": -12.79,
+          "m6": -21.57,
+          "y1": -14.76,
+          "ytd": -12.26,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10061,18 +10039,18 @@
         "name_en": "KRW/AUD",
         "symbol": "KRW=X × AUDUSD=X",
         "date": "2026-12-10",
-        "close": 865.1881,
+        "close": 863.7014,
         "prev_close": 866.3619,
-        "change": -1.1738,
-        "change_pct": -0.1355,
+        "change": -2.6605,
+        "change_pct": -0.3071,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": -1.65,
-          "m1": -6.98,
-          "m3": -10.32,
-          "m6": -18.88,
-          "y1": -11.25,
-          "ytd": -10.17,
+          "w1": -1.81,
+          "m1": -7.14,
+          "m3": -10.46,
+          "m6": -19.03,
+          "y1": -11.4,
+          "ytd": -10.32,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10085,18 +10063,18 @@
         "name_en": "Dollar Index",
         "symbol": "DX-Y.NYB",
         "date": "2026-12-10",
-        "close": 105.664,
+        "close": 105.697,
         "prev_close": 104.65,
-        "change": 1.014,
-        "change_pct": 0.9689,
+        "change": 1.047,
+        "change_pct": 1.0005,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.59,
-          "m1": 3.36,
-          "m3": 6.6,
-          "m6": 5.81,
-          "y1": 6.96,
-          "ytd": 7.51,
+          "w1": 0.63,
+          "m1": 3.39,
+          "m3": 6.64,
+          "m6": 5.85,
+          "y1": 6.99,
+          "ytd": 7.55,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10109,18 +10087,18 @@
         "name_en": "EUR/USD",
         "symbol": "EURUSD=X",
         "date": "2026-12-10",
-        "close": 1.0768,
+        "close": 1.0767,
         "prev_close": 1.0866,
-        "change": -0.0098,
-        "change_pct": -0.9045,
+        "change": -0.0099,
+        "change_pct": -0.9152,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.7,
-          "m1": -4.05,
-          "m3": -7.25,
-          "m6": -6.66,
-          "y1": -7.4,
-          "ytd": -8.34,
+          "w1": -0.71,
+          "m1": -4.06,
+          "m3": -7.26,
+          "m6": -6.67,
+          "y1": -7.41,
+          "ytd": -8.35,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10133,18 +10111,18 @@
         "name_en": "USD/JPY",
         "symbol": "JPY=X",
         "date": "2026-12-10",
-        "close": 161.525,
+        "close": 161.578,
         "prev_close": 160.734,
-        "change": 0.791,
-        "change_pct": 0.4921,
+        "change": 0.844,
+        "change_pct": 0.5251,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.59,
-          "m1": 2.24,
-          "m3": 4.56,
-          "m6": 0.62,
-          "y1": 2.99,
-          "ytd": 3.27,
+          "w1": 0.62,
+          "m1": 2.28,
+          "m3": 4.59,
+          "m6": 0.65,
+          "y1": 3.02,
+          "ytd": 3.3,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10157,18 +10135,18 @@
         "name_en": "USD/CNY",
         "symbol": "CNY=X",
         "date": "2026-12-10",
-        "close": 6.6685,
+        "close": 6.6776,
         "prev_close": 6.6743,
-        "change": -0.0058,
-        "change_pct": -0.0869,
+        "change": 0.0033,
+        "change_pct": 0.0494,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.12,
-          "m1": -0.06,
-          "m3": -0.56,
-          "m6": -1.54,
-          "y1": -5.59,
-          "ytd": -4.68,
+          "w1": 0.26,
+          "m1": 0.07,
+          "m3": -0.42,
+          "m6": -1.4,
+          "y1": -5.46,
+          "ytd": -4.55,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10207,16 +10185,16 @@
         "date": "2026-12-10",
         "close": 1.2913,
         "prev_close": 1.3016,
-        "change": -0.0103,
-        "change_pct": -0.7929,
+        "change": -0.0104,
+        "change_pct": -0.7954,
         "basis": "야후 직접",
         "perf": {
           "w1": -0.8,
           "m1": -3.93,
           "m3": -4.41,
           "m6": -3.36,
-          "y1": -2.93,
-          "ytd": -4.11,
+          "y1": -2.94,
+          "ytd": -4.12,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10229,18 +10207,18 @@
         "name_en": "USD/CHF",
         "symbol": "CHF=X",
         "date": "2026-12-10",
-        "close": 0.8648,
+        "close": 0.8655,
         "prev_close": 0.8558,
-        "change": 0.009,
-        "change_pct": 1.0481,
+        "change": 0.0096,
+        "change_pct": 1.1276,
         "basis": "야후 직접",
         "perf": {
-          "w1": 1.94,
-          "m1": 5.52,
-          "m3": 6.34,
-          "m6": 8.1,
-          "y1": 7.31,
-          "ytd": 9.23,
+          "w1": 2.02,
+          "m1": 5.61,
+          "m3": 6.42,
+          "m6": 8.19,
+          "y1": 7.39,
+          "ytd": 9.32,
           "unit": "%",
           "from": "2024-12-10"
         },
@@ -10448,7 +10426,7 @@
     "basis": "그날 수집한 기사 본문에서 회사 이름과 실적 표현이 같은 문장에 있는 대목만 뽑았다. 문장은 원문 그대로다"
   },
   "summary": {
-    "sources_tried": 220,
+    "sources_tried": 221,
     "sources_ok": 212
   }
 }
