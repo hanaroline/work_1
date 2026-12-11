@@ -501,14 +501,16 @@ if (A.plan.hasCooling) {
   const NUMW = ['한 가지', '두 가지', '세 가지'];
   const y0 = head(s, '그래서 어디서 갈라지나',
     `수익률과 손실 확률이 어긋나는 이유는 이번 회차에서 ${NUMW[cards.length - 1] || `${cards.length}가지`}입니다. 이번 회차 데이터에서 그대로 확인됩니다.`);
+  // 민감도 표(CS)가 없는 주에는 아래가 비므로 상자를 늘린다 — 2026-12-11 ① 상자 글이 테두리 밖으로 넘쳤다
+  const cardH = CS ? 2.30 : 3.40;
   cards.forEach((c, i) => {
     const x = M + i * (cw + 0.3);
-    s.addShape(pres.ShapeType.rect, { x, y: y0, w: cw, h: 2.30, fill: { color: WHITE }, line: { color: HAIR, width: 1 } });
+    s.addShape(pres.ShapeType.rect, { x, y: y0, w: cw, h: cardH, fill: { color: WHITE }, line: { color: HAIR, width: 1 } });
     s.addText([
       { text: `${c.n} `, options: { bold: true, color: c.c, fontSize: 13 } },
       { text: c.k, options: { bold: true, color: INK, fontSize: 13 } },
     ], { x: x + 0.22, y: y0 + 0.14, w: cw - 0.44, h: 0.28, fontFace: F, margin: 0 });
-    s.addText(c.t, { x: x + 0.22, y: y0 + 0.48, w: cw - 0.44, h: 1.76, fontFace: F, fontSize: 10, color: BODY, valign: 'top', lineSpacing: 13, margin: 0 });
+    s.addText(c.t, { x: x + 0.22, y: y0 + 0.48, w: cw - 0.44, h: cardH - 0.54, fontFace: F, fontSize: 10, color: BODY, valign: 'top', lineSpacing: 13, margin: 0 });
   });
 
   if (CS) {
