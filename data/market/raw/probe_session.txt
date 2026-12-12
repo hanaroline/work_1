@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-12 20:31:51 KST
+세션을 지닌 채 API 부르기 2026-12-12 20:49:21 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 101148 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89364 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8907 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004692169","title":"여기 미국인데...사이버캡, 한국어로 답했다 [김기혁의 테슬라월드]","datetime":"2026-12-12 20:01:06","type":"1","subcontent":"최근 유튜브에서 조회수 260만
+        HTTP 200 · 8924 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002736185","title":"‘19년 집권’ 네타냐후 실각…“유가·금리·증시 나비효과 주목” [투자360]","datetime":"2026-12-12 20:40:17","type":"1","subcontent":"베냐민 네타냐후 이
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8907 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004692169","title":"여기 미국인데...사이버캡, 한국어로 답했다 [김기혁의 테슬라월드]","datetime":"2026-12-12 20:01:06","type":"1","subcontent":"최근 유튜브에서 조회수 260만
+        HTTP 200 · 8924 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002736185","title":"‘19년 집권’ 네타냐후 실각…“유가·금리·증시 나비효과 주목” [투자360]","datetime":"2026-12-12 20:40:17","type":"1","subcontent":"베냐민 네타냐후 이
         남김: data/market/raw/session_list.json
 
 ### 시장지표
