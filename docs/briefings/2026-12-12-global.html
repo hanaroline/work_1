@@ -231,6 +231,9 @@ html[lang="en"] .expand-all,html[lang="en"] .print-btn{font-family:var(--font-en
 .stat-chg{font-size:14px;line-height:1.4;margin-top:10px;font-family:var(--font-num)}
 .stat-chg.up{color:var(--up)} .stat-chg.down{color:var(--down)} .stat-chg.flat{color:var(--muted-soft)}
 .stat-note{font-size:13px;line-height:1.4;color:var(--muted-soft);margin-top:8px;font-family:var(--font-kr)}
+.stat-note .flow{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:14px;row-gap:1px}
+.stat-note .fl-k{white-space:nowrap}
+.stat-note .fl-v{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .stat-note .down{color:var(--down)} .stat-note .up{color:var(--up)}
 .stat-value .down{color:var(--down)} .stat-value .up{color:var(--up)}
 html[lang="en"] .stat-note{font-family:var(--font-en)}
@@ -946,7 +949,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   <p class="stat-label"><span data-lang-ko>외국인 순매수</span><span data-lang-en>Foreign net</span></p>
   <p class="stat-value"><span class="down">&minus;2.66조</span></p>
   <p class="stat-chg"></p>
-  <p class="stat-note"><span data-lang-ko>기관 <span class="down">&minus;5,203억</span> &middot; 개인 <span class="up">+2.31조</span><br>연기금 <span class="up">+2,684억</span> &middot; 기타법인 <span class="up">+8,758억</span></span><span data-lang-en>Institutions <span class="down">&minus;5,203억</span>, retail <span class="up">+2.31조</span><br>pensions <span class="up">+2,684억</span>, other corporates <span class="up">+8,758억</span></span></p>
+  <p class="stat-note"><span data-lang-ko><span class="flow"><span class="fl-k">기관</span><span class="fl-v"><span class="down">&minus;5,203억</span></span><span class="fl-k">개인</span><span class="fl-v"><span class="up">+2.31조</span></span><span class="fl-k">연기금</span><span class="fl-v"><span class="up">+2,684억</span></span><span class="fl-k">기타법인</span><span class="fl-v"><span class="up">+8,758억</span></span></span></span><span data-lang-en><span class="flow"><span class="fl-k">Institutions</span><span class="fl-v"><span class="down">&minus;5,203억</span></span><span class="fl-k">Retail</span><span class="fl-v"><span class="up">+2.31조</span></span><span class="fl-k">Pensions</span><span class="fl-v"><span class="up">+2,684억</span></span><span class="fl-k">Other corp.</span><span class="fl-v"><span class="up">+8,758억</span></span></span></span></p>
 </div>
 <div class="stat">
   <p class="stat-label"><span data-lang-ko>미 10년물</span><span data-lang-en>US 10-year</span></p>

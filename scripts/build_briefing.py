@@ -164,6 +164,9 @@ p.lede{font-size:15.5px;line-height:1.5;margin:0 0 11px}
 .stat-value{font-size:23px;line-height:1.05;margin:0}
 .stat-chg{font-size:13px;margin:1px 0 0}
 .stat-note{font-size:11.5px;line-height:1.35;margin:4px 0 0}
+.stat-note .flow{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:14px;row-gap:1px}
+.stat-note .fl-k{white-space:nowrap}
+.stat-note .fl-v{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .callout{padding:16px 18px;margin:0}
 .callout-title{font-size:16.5px;margin:0 0 7px}
 .callout p{font-size:15px;line-height:1.55;margin:0 0 8px}
@@ -380,6 +383,16 @@ def sec_regions(C):
     return '<div class="views">\n' + "\n".join(cards) + '\n</div>'
 
 
+def _flow(rows):
+    """외국인 순매수 칸 아래 주체별 금액 — 이름과 금액을 두 열로 맞춘다."""
+    out = []
+    for r in rows:
+        if len(r) == 3 and r[1] is None:
+            continue
+        out.append('<span class="fl-k">' + r[0] + '</span><span class="fl-v">' + eokc(r[1]) + '</span>')
+    return '<span class="flow">' + "".join(out) + '</span>'
+
+
 def sec_today(C):
     """01 오늘의 결론 — 카드 여섯 + 세 줄.
 
@@ -407,13 +420,13 @@ def sec_today(C):
         stat("거래대금", "Turnover", C["turnover_now"], C["turnover_word"],
              C["turnover_trail"], C["turnover_trail_en"]),
         stat("외국인 순매수", "Foreign net", eokc(kf.get("foreign")), "",
-             "기관 " + eokc(kf.get("institution")) + " &middot; 개인 " + eokc(kf.get("retail"))
-             # 연기금·기타법인은 자료에 있을 때만 붙인다 — 없는 값을 「—」로 채우지 않는다.
-             + ("<br>연기금 " + eokc(kf["pension"]) if kf.get("pension") is not None else "")
-             + (" &middot; 기타법인 " + eokc(kf["corp"]) if kf.get("corp") is not None else ""),
-             "Institutions " + eokc(kf.get("institution")) + ", retail " + eokc(kf.get("retail"))
-             + ("<br>pensions " + eokc(kf["pension"]) if kf.get("pension") is not None else "")
-             + (", other corporates " + eokc(kf["corp"]) if kf.get("corp") is not None else "")),
+             # 주체별 금액은 이름 왼쪽 · 금액 오른쪽 끝 정렬로 한 줄에 하나씩 싣는다(좁은 폭에서
+             # 「기타법/인」처럼 이름이 끊기지 않게). 연기금·기타법인은 자료에 있을 때만 붙인다 —
+             # 없는 값을 「—」로 채우지 않는다.
+             _flow([("기관", kf.get("institution")), ("개인", kf.get("retail")),
+                    ("연기금", kf.get("pension"), True), ("기타법인", kf.get("corp"), True)]),
+             _flow([("Institutions", kf.get("institution")), ("Retail", kf.get("retail")),
+                    ("Pensions", kf.get("pension"), True), ("Other corp.", kf.get("corp"), True)])),
         stat("미 10년물", "US 10-year", (n(ru["curve"]["ust10y"], 3) + "%" if ru["curve"]["ust10y"] is not None else n(None)),
              bp(ru["change_bp"]["ust10y"]),
              "2년 " + bp(ru["change_bp"].get("ust2y")) + " &middot; 30년 " + bp(ru["change_bp"]["ust30y"]),
