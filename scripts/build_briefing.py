@@ -166,6 +166,7 @@ p.lede{font-size:15.5px;line-height:1.5;margin:0 0 11px}
 .stat-note{font-size:11.5px;line-height:1.35;margin:4px 0 0}
 .stat-note .flow{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:14px;row-gap:1px}
 .stat-note .fl-k{white-space:nowrap}
+.stat-note .fl-x{grid-column:1/-1;font-size:.92em}
 .stat-note .fl-v{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .callout{padding:16px 18px;margin:0}
 .callout-title{font-size:16.5px;margin:0 0 7px}
@@ -384,13 +385,42 @@ def sec_regions(C):
 
 
 def _flow(rows):
-    """외국인 순매수 칸 아래 주체별 금액 — 이름과 금액을 두 열로 맞춘다."""
+    """카드 아래 보조 숫자 — 이름 왼쪽 · 값 오른쪽 끝 두 열로 맞춘다.
+
+    rows 의 항목: (이름, 금액) → 금액을 억/조로 적는다 · (이름, 값, True) → 값이
+    None 이면 줄을 뺀다(없는 값을 「—」로 채우지 않는다) · (이름, "html", "raw") →
+    이미 만든 값을 그대로 싣는다 · ("", 문구, "note") → 두 열을 가로지르는 덧말.
+    """
     out = []
     for r in rows:
-        if len(r) == 3 and r[1] is None:
+        kind = r[2] if len(r) == 3 else None
+        if kind == "note":
+            out.append('<span class="fl-x mut">' + r[1] + '</span>')
             continue
-        out.append('<span class="fl-k">' + r[0] + '</span><span class="fl-v">' + eokc(r[1]) + '</span>')
+        if kind is True and r[1] is None:
+            continue
+        v = r[1] if kind == "raw" else eokc(r[1])
+        out.append('<span class="fl-k">' + r[0] + '</span><span class="fl-v">' + v + '</span>')
     return '<span class="flow">' + "".join(out) + '</span>'
+
+
+def _breadth(b, ko, ten=None):
+    """상승·하락 종목 수와 배수 — 두 열."""
+    adv, dec = n(b.get("advancing"), 0), n(b.get("declining"), 0)
+    if ko:
+        rows = [("상승", adv, "raw"), ("하락", dec, "raw"), ("상승÷하락", _adr(b) + "배", "raw")]
+        if ten is not None:
+            rows.append(("10종목 중 상승", n(ten, 0), "raw"))
+    else:
+        rows = [("Up", adv, "raw"), ("Down", dec, "raw"), ("Up/down", _adr(b) + "x", "raw")]
+    return _flow(rows)
+
+
+def _turnover(C, ko):
+    rows = C.get("turnover_rows") or []
+    if not rows:
+        return C["turnover_trail"] if ko else C["turnover_trail_en"]
+    return _flow([(d[5:7] + "/" + d[8:10], n(v) + ("조" if ko else "tn"), "raw") for d, v in rows])
 
 
 def sec_today(C):
@@ -408,17 +438,11 @@ def sec_today(C):
              n(KS["close"]), pct(KS["change_pct"]),
              # 배수를 함께 싣는다. 핵심본에는 「시장의 폭」 표가 없어서
              # 여기가 상승/하락 배수가 실리는 유일한 자리다.
-             "상승 " + n(ksb.get("advancing"), 0) + " 대 하락 " + n(ksb.get("declining"), 0)
-             + " (" + _adr(ksb) + "배) &mdash; 열에 " + n(ten, 0),
-             n(ksb.get("advancing"), 0) + " up, " + n(ksb.get("declining"), 0) + " down ("
-             + _adr(ksb) + "x)"),
+             _breadth(ksb, True, ten), _breadth(ksb, False)),
         stat("코스닥", "KOSDAQ", n(KQ["close"]), pct(KQ["change_pct"]),
-             "상승 " + n(kqb.get("advancing"), 0) + " 대 하락 " + n(kqb.get("declining"), 0)
-             + " (" + _adr(kqb) + "배)",
-             n(kqb.get("advancing"), 0) + " up, " + n(kqb.get("declining"), 0) + " down ("
-             + _adr(kqb) + "x)"),
+             _breadth(kqb, True), _breadth(kqb, False)),
         stat("거래대금", "Turnover", C["turnover_now"], C["turnover_word"],
-             C["turnover_trail"], C["turnover_trail_en"]),
+             _turnover(C, True), _turnover(C, False)),
         stat("외국인 순매수", "Foreign net", eokc(kf.get("foreign")), "",
              # 주체별 금액은 이름 왼쪽 · 금액 오른쪽 끝 정렬로 한 줄에 하나씩 싣는다(좁은 폭에서
              # 「기타법/인」처럼 이름이 끊기지 않게). 연기금·기타법인은 자료에 있을 때만 붙인다 —
@@ -429,13 +453,13 @@ def sec_today(C):
                     ("Pensions", kf.get("pension"), True), ("Other corp.", kf.get("corp"), True)])),
         stat("미 10년물", "US 10-year", (n(ru["curve"]["ust10y"], 3) + "%" if ru["curve"]["ust10y"] is not None else n(None)),
              bp(ru["change_bp"]["ust10y"]),
-             "2년 " + bp(ru["change_bp"].get("ust2y")) + " &middot; 30년 " + bp(ru["change_bp"]["ust30y"]),
-             "2y " + bp(ru["change_bp"].get("ust2y")) + ", 30y " + bp(ru["change_bp"]["ust30y"])),
+             _flow([("2년", bp(ru["change_bp"].get("ust2y")), "raw"), ("30년", bp(ru["change_bp"]["ust30y"]), "raw")]),
+             _flow([("2y", bp(ru["change_bp"].get("ust2y")), "raw"), ("30y", bp(ru["change_bp"]["ust30y"]), "raw")])),
         stat("원/달러", "USD/KRW", n(C["usdkrw"]["close"], 2), pct(C["usdkrw"]["change_pct"]),
              # 달러인덱스는 미국 장중에만 갱신된다. 전체 판은 환율표 주석이
              # 그 사실을 달지만 핵심본에는 그 표가 없어, 카드에 한 마디 붙인다.
-             "달러인덱스 " + pct(I["dxy"]["change_pct"]) + " <span class=\"mut\">(미 장중 기준)</span>",
-             "Dollar index " + pct(I["dxy"]["change_pct"])),
+             _flow([("달러인덱스", pct(I["dxy"]["change_pct"]), "raw"), ("", "미 장중 기준", "note")]),
+             _flow([("Dollar index", pct(I["dxy"]["change_pct"]), "raw")])),
     ]
 
     paras = []

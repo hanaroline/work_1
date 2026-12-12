@@ -233,6 +233,7 @@ html[lang="en"] .expand-all,html[lang="en"] .print-btn{font-family:var(--font-en
 .stat-note{font-size:13px;line-height:1.4;color:var(--muted-soft);margin-top:8px;font-family:var(--font-kr)}
 .stat-note .flow{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:14px;row-gap:1px}
 .stat-note .fl-k{white-space:nowrap}
+.stat-note .fl-x{grid-column:1/-1;font-size:.92em}
 .stat-note .fl-v{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .stat-note .down{color:var(--down)} .stat-note .up{color:var(--up)}
 .stat-value .down{color:var(--down)} .stat-value .up{color:var(--up)}
@@ -1088,19 +1089,19 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   <p class="stat-label"><span data-lang-ko>코스피 (12/11)</span><span data-lang-en>KOSPI (11 December)</span></p>
   <p class="stat-value">5,064.32</p>
   <p class="stat-chg"><span class="down">&minus;5.36%</span></p>
-  <p class="stat-note"><span data-lang-ko>상승 118 대 하락 765 (0.15배) &mdash; 열에 1</span><span data-lang-en>118 up, 765 down (0.15x)</span></p>
+  <p class="stat-note"><span data-lang-ko><span class="flow"><span class="fl-k">상승</span><span class="fl-v">118</span><span class="fl-k">하락</span><span class="fl-v">765</span><span class="fl-k">상승÷하락</span><span class="fl-v">0.15배</span><span class="fl-k">10종목 중 상승</span><span class="fl-v">1</span></span></span><span data-lang-en><span class="flow"><span class="fl-k">Up</span><span class="fl-v">118</span><span class="fl-k">Down</span><span class="fl-v">765</span><span class="fl-k">Up/down</span><span class="fl-v">0.15x</span></span></span></p>
 </div>
 <div class="stat">
   <p class="stat-label"><span data-lang-ko>코스닥</span><span data-lang-en>KOSDAQ</span></p>
   <p class="stat-value">707.88</p>
   <p class="stat-chg"><span class="down">&minus;3.53%</span></p>
-  <p class="stat-note"><span data-lang-ko>상승 326 대 하락 1,351 (0.24배)</span><span data-lang-en>326 up, 1,351 down (0.24x)</span></p>
+  <p class="stat-note"><span data-lang-ko><span class="flow"><span class="fl-k">상승</span><span class="fl-v">326</span><span class="fl-k">하락</span><span class="fl-v">1,351</span><span class="fl-k">상승÷하락</span><span class="fl-v">0.24배</span></span></span><span data-lang-en><span class="flow"><span class="fl-k">Up</span><span class="fl-v">326</span><span class="fl-k">Down</span><span class="fl-v">1,351</span><span class="fl-k">Up/down</span><span class="fl-v">0.24x</span></span></span></p>
 </div>
 <div class="stat">
   <p class="stat-label"><span data-lang-ko>거래대금</span><span data-lang-en>Turnover</span></p>
   <p class="stat-value">15.23조</p>
   <p class="stat-chg"><span class="down">전일 대비 감소</span></p>
-  <p class="stat-note"><span data-lang-ko>15.01 &rarr; 12.69 &rarr; 20.65 &rarr; 15.23</span><span data-lang-en>KRW 15.23tn</span></p>
+  <p class="stat-note"><span data-lang-ko><span class="flow"><span class="fl-k">12/08</span><span class="fl-v">15.01조</span><span class="fl-k">12/09</span><span class="fl-v">12.69조</span><span class="fl-k">12/10</span><span class="fl-v">20.65조</span><span class="fl-k">12/11</span><span class="fl-v">15.23조</span></span></span><span data-lang-en><span class="flow"><span class="fl-k">12/08</span><span class="fl-v">15.01tn</span><span class="fl-k">12/09</span><span class="fl-v">12.69tn</span><span class="fl-k">12/10</span><span class="fl-v">20.65tn</span><span class="fl-k">12/11</span><span class="fl-v">15.23tn</span></span></span></p>
 </div>
 <div class="stat">
   <p class="stat-label"><span data-lang-ko>외국인 순매수</span><span data-lang-en>Foreign net</span></p>
@@ -1112,13 +1113,13 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   <p class="stat-label"><span data-lang-ko>미 10년물</span><span data-lang-en>US 10-year</span></p>
   <p class="stat-value">4.880%</p>
   <p class="stat-chg"><span class="down">&minus;5.0bp</span></p>
-  <p class="stat-note"><span data-lang-ko>2년 <span class="down">&minus;4.0bp</span> &middot; 30년 <span class="down">&minus;4.0bp</span></span><span data-lang-en>2y <span class="down">&minus;4.0bp</span>, 30y <span class="down">&minus;4.0bp</span></span></p>
+  <p class="stat-note"><span data-lang-ko><span class="flow"><span class="fl-k">2년</span><span class="fl-v"><span class="down">&minus;4.0bp</span></span><span class="fl-k">30년</span><span class="fl-v"><span class="down">&minus;4.0bp</span></span></span></span><span data-lang-en><span class="flow"><span class="fl-k">2y</span><span class="fl-v"><span class="down">&minus;4.0bp</span></span><span class="fl-k">30y</span><span class="fl-v"><span class="down">&minus;4.0bp</span></span></span></span></p>
 </div>
 <div class="stat">
   <p class="stat-label"><span data-lang-ko>원/달러</span><span data-lang-en>USD/KRW</span></p>
   <p class="stat-value">1,324.97</p>
   <p class="stat-chg"><span class="up">+0.60%</span></p>
-  <p class="stat-note"><span data-lang-ko>달러인덱스 <span class="down">&minus;0.17%</span> <span class="mut">(미 장중 기준)</span></span><span data-lang-en>Dollar index <span class="down">&minus;0.17%</span></span></p>
+  <p class="stat-note"><span data-lang-ko><span class="flow"><span class="fl-k">달러인덱스</span><span class="fl-v"><span class="down">&minus;0.17%</span></span><span class="fl-x mut">미 장중 기준</span></span></span><span data-lang-en><span class="flow"><span class="fl-k">Dollar index</span><span class="fl-v"><span class="down">&minus;0.17%</span></span></span></span></p>
 </div>
 </div>
 <div class="views flow">

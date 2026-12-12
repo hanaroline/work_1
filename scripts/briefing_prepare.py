@@ -316,6 +316,8 @@ def prepare(D, H, N, today, now, kind):
         "turnover_trail": (" &rarr; ".join(n(x[1]) for x in reversed(tv[:4]))
                            if tv else "&mdash;"),
         "turnover_trail_en": ("KRW " + n(tv[0][1]) + "tn") if tv else "&mdash;",
+        # 카드에서 「날짜 · 금액」 두 열로 싣는 원재료(오래된 날 → 최근).
+        "turnover_rows": list(reversed(tv[:4])),
         "adv_per_ten": adv10, "adv_per_ten_q": adv10q,
         "fgn1": fgn1, "fgn2": fgn2,
         "kr_top": kr_top, "kr_bot": kr_bot, "us_top": us_top, "us_bot": us_bot,
