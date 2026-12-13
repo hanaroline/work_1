@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-13 18:18:42 KST
+세션을 지닌 채 API 부르기 2026-12-13 18:35:17 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 101148 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89364 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8790 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004692345","title":"산업 대전환엔 수천조 필요…“싱가포르식 모델로 빅머니 잡아야” [시그널]","datetime":"2026-12-13 17:58:15","type":"1","subcontent":"지난달 찾은 싱가포르 마리
+        HTTP 200 · 8771 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004692359","title":"되살아났던 CFD, 반년새 28% 급감","datetime":"2026-12-13 18:21:06","type":"1","subcontent":"증시 상승세와 해외주식 절세 수요를 타고 되살아났던 차액결제
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8790 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004692345","title":"산업 대전환엔 수천조 필요…“싱가포르식 모델로 빅머니 잡아야” [시그널]","datetime":"2026-12-13 17:58:15","type":"1","subcontent":"지난달 찾은 싱가포르 마리
+        HTTP 200 · 8771 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004692359","title":"되살아났던 CFD, 반년새 28% 급감","datetime":"2026-12-13 18:21:06","type":"1","subcontent":"증시 상승세와 해외주식 절세 수요를 타고 되살아났던 차액결제
         남김: data/market/raw/session_list.json
 
 ### 시장지표
