@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-12 20:49:21 KST
+세션을 지닌 채 API 부르기 2026-12-13 18:08:55 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 101148 bytes
@@ -16,24 +16,24 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89364 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8924 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002736185","title":"‘19년 집권’ 네타냐후 실각…“유가·금리·증시 나비효과 주목” [투자360]","datetime":"2026-12-12 20:40:17","type":"1","subcontent":"베냐민 네타냐후 이
+        HTTP 200 · 8793 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004692345","title":"산업 대전환엔 수천조 필요…“싱가포르식 모델로 빅머니 잡아야” [시그널]","datetime":"2026-12-13 17:58:15","type":"1","subcontent":"지난달 찾은 싱가포르 마리
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8924 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002736185","title":"‘19년 집권’ 네타냐후 실각…“유가·금리·증시 나비효과 주목” [투자360]","datetime":"2026-12-12 20:40:17","type":"1","subcontent":"베냐민 네타냐후 이
+        HTTP 200 · 8793 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004692345","title":"산업 대전환엔 수천조 필요…“싱가포르식 모델로 빅머니 잡아야” [시그널]","datetime":"2026-12-13 17:58:15","type":"1","subcontent":"지난달 찾은 싱가포르 마리
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99182 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26553 bytes · JSON!
+        HTTP 200 · 26569 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
         HTTP 200 · 2415 bytes · JSON!
-        앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
+        앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","s
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
         HTTP 200 · 5053 bytes · JSON!
