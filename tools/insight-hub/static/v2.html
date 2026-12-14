@@ -297,6 +297,8 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
 .installbar .x{border:0;background:none;color:var(--faint);font-size:18px;cursor:pointer;padding:4px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:10px;font-size:13.5px;z-index:50;max-width:90vw}
 .quick{display:flex;gap:6px;margin:0 0 8px}
+.quick{flex-wrap:wrap}
+.quick #qRumor{flex:1 1 100%;text-align:left;padding:9px 12px;overflow:hidden;text-overflow:ellipsis}
 .quick #qCheck{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800;box-shadow:0 2px 8px rgba(14,159,154,.35)}
 .quick #qCheck:active{filter:brightness(.92)}
 .quick #qCheck.fresh{animation:qpulse 1.8s ease-out infinite}
@@ -542,7 +544,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
       <div class="bcard" id="brief" aria-live="polite"><div class="t">✦ 오늘의 브리핑</div><div class="wait">불러오는 중…</div></div>
       <button class="askbar" type="button" id="askOpen"><span>💬 <b>룸 자료로 물어보기</b> — 「요즘 반도체 의견 어때?」</span><span class="ar">›</span></button>
     </div>
-    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qCheck" hidden>🏛 종목 점검</button></div>
+    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qRumor">🗞 풍문 정리</button><button type="button" id="qCheck" hidden>🏛 종목 점검</button></div>
     <div class="pins" id="pins"></div><!--/quick-->
     <div class="tabs2" id="fKind" role="group" aria-label="자료 종류">
       <button type="button" data-k="" aria-pressed="true">전체</button>
@@ -718,6 +720,8 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
     <div id="aiStatus" class="note"></div>
     <div class="sec">새 기능 켜기·끄기</div>
     <div class="feat" id="featBox"></div>
+    <div class="sec">🗞 증시 풍문 정리 (고정 자리)</div>
+    <div id="rumorBox" class="feat"></div>
     <div class="sec">저장 공간</div>
     <div id="dbUsage"></div>
     <div class="sec">직원 초대</div>
@@ -891,7 +895,7 @@ async function boot() {
   if (!r.user) { showAuth(); if (location.hash.startsWith("#join")) setTab(true); return; }
   state.me = r.user; state.cats = r.categories || [];
   state.shelves = r.shelves || []; state.eventKinds = r.event_kinds || [];
-  state.features = r.features || {}; applyFeatures(); setTimeout(gurusCheck, 0);
+  state.features = r.features || {}; applyFeatures(); setTimeout(gurusCheck, 0); setTimeout(rumorCheck, 0);
   shelfFill($("#shelfIn"), "자료실에 넣지 않음", "");
   $("#shelfIn").onchange = () => { const s = $("#shelfIn"); if (s.value === SHELF_NEW) { const v = askShelf(); shelfFill(s, "자료실에 넣지 않음", v || ""); } };
   $("#evKind").replaceChildren(...state.eventKinds.map(v => h("option", { value: v, text: v })));
@@ -990,10 +994,10 @@ async function loadFeed(more = false) {
 $("#loadMore").onclick = () => loadFeed(true);
 
 // ── 새 기능 켜기·끄기(관리자가 끄면 기존 화면으로) ──
-const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)" };
+const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", rumor: "🗞 증시 풍문 정리", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)" };
 const featOn = k => !state.features || state.features[k] !== false;
 function applyFeatures() {
-  $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus");
+  $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus"); $("#qRumor").hidden = !featOn("rumor");
   $("#qCheck").hidden = !(state.features && state.features.checklist === true);  // 시험 기능: 켜야만 보인다
   checkFresh();
   $(".quick").hidden = !Object.keys(FEAT).some(featOn);
@@ -1010,8 +1014,8 @@ function featBox() {
     catch (e) { toast(e.message); featBox(); }
   };
   box.replaceChildren(...Object.entries(FEAT).filter(([k]) => !state.features || k in state.features).map(([k, t]) => h("label", {}, h("input", { type: "checkbox", checked: featOn(k), onchange: e => save({ [k]: e.target.checked }) }), t)),
-    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, checklist: false }); } }),
-      h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true }) })),
+    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가·풍문 정리를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, rumor: false, checklist: false }); } }),
+      h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true, rumor: true }) })),
     h("div", { class: "hint2", text: "끄면 그 기능의 단추·창이 사라져 기존 화면으로 돌아갑니다. 써 둔 내용은 지우지 않으니 언제든 다시 켤 수 있습니다." }));
 }
 
@@ -1624,6 +1628,47 @@ function checkFresh() {
   if (!b.querySelector(".new")) b.append(h("span", { class: "new", text: "NEW" }));
 }
 $("#qCheck").onclick = () => { location.href = "/checklist"; };
+// 증시 풍문 정리 — 고정 자리. 관리자가 판을 손으로 올린다(저절로 바뀌지 않음). 단추에 판 날짜, 새 판이면 NEW
+const RV_KEY = "rumorSeen";
+let rumorVer = "";
+const rumorEd = m => m ? (m.date ? `${+m.date.slice(5, 7)}/${+m.date.slice(8, 10)} 판` : "판 날짜 미확인") : "";
+async function rumorCheck() {
+  if (!featOn("rumor") || !state.me) return;
+  let m = null;
+  try { m = (await api("/api/rumor")).rumor; } catch { return; }
+  state.rumor = m;
+  const b = $("#qRumor");
+  b.replaceChildren("🗞 풍문 정리" + (m ? ` · ${rumorEd(m)}` : ""));
+  rumorVer = m ? String(m.at) : "";
+  if (rumorVer && lsGet(RV_KEY) !== rumorVer) b.append(h("span", { class: "new", text: "NEW" }));
+  if ($("#rumorBox") && state.me.role === "admin") rumorBox();
+}
+$("#qRumor").onclick = () => { if (rumorVer) try { localStorage.setItem(RV_KEY, rumorVer); } catch {} location.href = "/rumor"; };
+function rumorBox() {
+  const box = $("#rumorBox"); if (!box) return;
+  if (!featOn("rumor")) { box.replaceChildren(h("div", { class: "hint2", text: "위에서 「🗞 증시 풍문 정리」를 켜면 여기서 판을 올립니다." })); return; }
+  const m = state.rumor, inp = h("input", { type: "file", accept: ".html,.htm,text/html" }), st = h("div", { class: "hint2", role: "status" });
+  const say2 = t => { st.textContent = t; toast(t); };
+  const go = h("button", { class: "btn small", type: "button", text: "이 파일로 갈아 끼우기", onclick: async () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return say2("올릴 판 HTML 파일을 고르세요");
+    if (!/\.html?$/i.test(f.name)) return say2("HTML 파일(.html)만 올릴 수 있습니다");
+    go.disabled = true; st.textContent = "올리는 중…";
+    try {
+      const up = await uploadFile(f, true); up.type = "text/html";
+      state.rumor = (await api("/api/rumor", { method: "POST", body: { file: up } })).rumor;
+      toast(`올렸습니다 — ${rumorEd(state.rumor)}`); rumorCheck();
+    } catch (e) { say2(e.message); go.disabled = false; }
+  } });
+  const del = m ? h("button", { class: "btn small", type: "button", text: "판 내리기", onclick: async () => {
+    if (!confirm("걸려 있는 풍문 정리 판을 내릴까요?\n고정 자리는 남고, 직원 화면에는 「아직 올린 판이 없습니다」가 보입니다.")) return;
+    try { state.rumor = (await api("/api/rumor", { method: "DELETE" })).rumor; toast("내렸습니다"); rumorCheck(); } catch (e) { say2(e.message); }
+  } }) : null;
+  box.replaceChildren(
+    h("div", { class: "hint2", text: m ? `지금 걸린 판: ${rumorEd(m)} · 올린 시각 ${new Date(m.at * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} · ${m.by} · ${(m.size / 1048576).toFixed(2)}MB` : "아직 올린 판이 없습니다." }),
+    h("div", { class: "row" }, inp, go, ...(del ? [del] : [])), st,
+    h("div", { class: "hint2", text: "받은 판(한미-주요기업-풍문정리-YYYY-MM-DD.html)을 그대로 올리면 직전 판과 바뀝니다. 판 날짜는 파일 이름에서 읽습니다. 저절로 바뀌지 않으니, 새 판을 받을 때마다 손으로 올려 주십시오. 로그인한 직원만 열 수 있습니다." }));
+}
 $("#qGurus").onclick = () => { try { localStorage.setItem(GV_KEY, gurusVer || "1"); } catch {} gurusBadge(false); location.href = "/gurus"; };
 $("#nForm").onsubmit = async e => {
   e.preventDefault();
@@ -2077,7 +2122,7 @@ function showUsage(s) {
 async function loadAdmin() {
   const r = await api("/api/admin/users"), ai = r.ai;
   $("#aiStatus").textContent = `Claude: ${ai.claude ? "연결됨" : "키 없음"} (${ai.claude_model}) · Gemini: ${ai.gemini ? "연결됨" : "키 없음"} (${ai.gemini_model}) · 대기 ${r.queue}건 · 🔔 알림 켠 사람 ${r.users.filter(u => u.push && u.active).length}명`;
-  showUsage(r.storage); featBox();
+  showUsage(r.storage); featBox(); rumorBox();
   const il = $("#invList"); il.textContent = "";
   if (!r.invites.length) il.append(h("div", { class: "caution", text: "없음" }));
   else il.append(h("table", {}, h("tbody", {}, r.invites.map(i => h("tr", {}, h("td", { text: i.name }), h("td", { text: i.role === "admin" ? "관리자" : "직원" }),
