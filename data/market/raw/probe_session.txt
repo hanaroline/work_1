@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-14 18:32:21 KST
+세션을 지닌 채 API 부르기 2026-12-14 18:43:41 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 101148 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89364 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8761 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005618999","title":"오전장 오르더니 하락 마감 되풀이…'뒷심' 부족한 코스피","datetime":"2026-12-14 18:18:26","type":"1","subcontent":"코스피가 상승 출발하고도 장중 상승분을
+        HTTP 200 · 8709 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"015","officeHname":"한국경제","articleId":"0005365595","title":"AI 해킹 공포에 급등한 보안주…반짝 상승인가, 새 먹거리 인가","datetime":"2026-12-14 18:26:12","type":"1","subcontent":"한국경제신문의 투자 전문 유료 플랫
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8761 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005618999","title":"오전장 오르더니 하락 마감 되풀이…'뒷심' 부족한 코스피","datetime":"2026-12-14 18:18:26","type":"1","subcontent":"코스피가 상승 출발하고도 장중 상승분을
+        HTTP 200 · 8709 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"015","officeHname":"한국경제","articleId":"0005365595","title":"AI 해킹 공포에 급등한 보안주…반짝 상승인가, 새 먹거리 인가","datetime":"2026-12-14 18:26:12","type":"1","subcontent":"한국경제신문의 투자 전문 유료 플랫
         남김: data/market/raw/session_list.json
 
 ### 시장지표
@@ -33,7 +33,7 @@
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
         HTTP 200 · 2414 bytes · JSON!
-        앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
+        앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","s
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
         HTTP 200 · 5045 bytes · JSON!
