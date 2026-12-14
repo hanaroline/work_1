@@ -2519,6 +2519,12 @@ def post_row(r: sqlite3.Row, me: int, full: bool = False, admin: bool = False) -
     if full and r["kind"] != "notice" and (r["pasted_text"] or "").strip():
         d["pasted"] = r["pasted_text"]  # 직원이 붙여 넣은 원문 — 자세히 창에서만 보낸다(목록은 가볍게)
     if full:
+        er = cache_get(f"edit:{r['id']}")
+        if er:
+            try:
+                d["edited"] = json.loads(er["body"])
+            except ValueError:
+                pass
         d["comment_list"] = [dict(c) | {"mine": c["user_id"] == me} for c in q(
             "SELECT c.id, c.body, c.created_at, c.user_id, u.name AS author FROM comments c JOIN users u ON u.id=c.user_id "
             "WHERE c.post_id=? ORDER BY c.id", (r["id"],))]
@@ -3068,11 +3074,10 @@ class Handler(BaseHTTPRequestHandler):
             raise HTTPError_(404, "글이 없습니다")
         self.send_json(200, post_row(r, u["id"], full=True, admin=u["role"] == "admin"))
 
-    def api_post_create(self, qs):
-        u = self.need_user()
-        d = self.body_json()
+    def read_source(self, d: dict, u, pid=None, keep=None) -> dict:
+        """올릴 자료(링크·본문·파일)를 읽어 글 칸 값으로 돌려준다 — 새로 올리기와 고쳐 올리기가 함께 쓴다.
+        keep: 고쳐 올릴 때 새 파일이 없으면 그대로 쓸 원래 글(파일 칸)."""
         url = (d.get("url") or "").strip()
-        note = (d.get("note") or "").strip()[:1000]
         pasted = (d.get("text") or "").strip()[:400_000]
         f = d.get("file")
         fl = d.get("files")
@@ -3091,7 +3096,7 @@ class Handler(BaseHTTPRequestHandler):
             if url not in pasted:
                 pasted = (url + "\n\n" + pasted).strip()[:400_000]
             url = ""
-        if not url and not f and not pasted:
+        if not url and not f and not pasted and not keep:
             raise HTTPError_(400, "링크, 파일, 본문 중 하나는 있어야 합니다")
         kind, engine, title, site = "article", text_engine(), "", ""
         file_name = file_path = file_type = None
@@ -3114,7 +3119,7 @@ class Handler(BaseHTTPRequestHandler):
                 kind = "pdf"
             # 같은 링크가 최근 30일 안에 올라와 있으면 그 글로 안내한다
             dup = q("SELECT p.id, u.name FROM posts p JOIN users u ON u.id=p.user_id WHERE p.url=? AND p.created_at>? "
-                    "AND p.status!='failed' ORDER BY p.id DESC LIMIT 1", (url, now() - 30 * 86400), one=True)
+                    "AND p.status!='failed' AND p.id<>? ORDER BY p.id DESC LIMIT 1", (url, now() - 30 * 86400, pid or 0), one=True)
             if dup and not d.get("force"):
                 raise HTTPError_(409, f"{dup['name']} 님이 이미 올린 링크입니다", {"existing": dup["id"]})
         if f:
@@ -3132,12 +3137,30 @@ class Handler(BaseHTTPRequestHandler):
             more = saved[1:]
             kind = "pdf" if file_type == "application/pdf" else "image"
             title = title or re.sub(r"\.[^.]+$", "", file_name)
+        elif keep:  # 고쳐 올리기: 새 파일 없이 전에 올린 파일을 그대로 쓴다
+            if kind == "video":
+                raise HTTPError_(400, "영상 링크와 파일은 따로 올려 주세요")
+            file_path, file_type, file_name = keep["file_path"], keep["file_type"], keep["file_name"]
+            more = more_files(keep)
+            kind = "pdf" if file_type == "application/pdf" else "image"
+            title = title or keep["source_title"] or re.sub(r"\.[^.]+$", "", file_name or "")
         elif pasted and not url:
             kind = "text"
             title = re.sub(r"\s+", " ", (d.get("title") or "")).strip()[:200]
         if kind == "video" and pasted:
             engine = text_engine()  # 영상 대본을 붙여넣었으면 글로 정리한다
             kind = "text"
+        return {"url": url or None, "kind": kind, "engine": engine, "pasted": pasted or None, "file_name": file_name,
+                "file_path": file_path, "file_type": file_type, "title": title, "site": site, "more": more}
+
+    def api_post_create(self, qs):
+        u = self.need_user()
+        d = self.body_json()
+        note = (d.get("note") or "").strip()[:1000]
+        sr = self.read_source(d, u)
+        url, kind, engine, pasted = sr["url"], sr["kind"], sr["engine"], sr["pasted"]
+        file_name, file_path, file_type, title, site, more = (sr["file_name"], sr["file_path"], sr["file_type"],
+                                                              sr["title"], sr["site"], sr["more"])
         t = now()
         pid = x("""INSERT INTO posts(user_id, url, kind, engine, note, pasted_text, file_name, file_path, file_type,
                    source_title, source_site, status, created_at, updated_at)
@@ -3273,6 +3296,7 @@ class Handler(BaseHTTPRequestHandler):
             x("DELETE FROM comments WHERE post_id=?", (pid,))
             x("DELETE FROM post_views WHERE post_id=?", (pid,))
             x("DELETE FROM posts WHERE id=?", (pid,))
+            x("DELETE FROM ai_cache WHERE key=?", (f"edit:{pid}",))
             video_state_put(pid, None)
         self.send_json(200, {"ok": True})
 
@@ -3298,6 +3322,48 @@ class Handler(BaseHTTPRequestHandler):
         set_status(pid, "queued", "")
         enqueue(pid)
         self.send_json(200, {"ok": True})
+
+    def api_post_edit(self, qs, pid):
+        """올린 사람이나 관리자가 글의 자료(링크·본문·파일·코멘트)를 고쳐 다시 올린다.
+        같은 글 번호에 덮어 써서 좋아요·댓글·본 사람은 남기고, AI 정리는 새 자료로 다시 한다(알림은 다시 보내지 않음)."""
+        u = self.need_user()
+        p = q("SELECT * FROM posts WHERE id=?", (pid,), one=True)
+        if not p:
+            raise HTTPError_(404, "글이 없습니다")
+        if p["user_id"] != u["id"] and u["role"] != "admin":
+            raise HTTPError_(403, "올린 사람이나 관리자만 고칠 수 있습니다")
+        if p["kind"] == "notice":
+            raise HTTPError_(400, "공지는 공지 고치기로 바꿔 주세요")
+        if p["status"] in ("queued", "working"):
+            raise HTTPError_(409, "AI가 정리하는 중입니다. 끝난 뒤에 고쳐 주세요")
+        d = self.body_json()
+        keep = p if (d.get("keep_files") and p["file_path"] and not d.get("file") and not d.get("files")) else None
+        sr = self.read_source(d, u, pid=int(pid), keep=keep)
+        note = (d.get("note") or "").strip()[:1000]
+        old = [p["file_path"]] + [m["path"] for m in more_files(p)] if p["file_path"] else []
+        x("""UPDATE posts SET url=?, kind=?, engine=?, note=?, pasted_text=?, file_name=?, file_path=?, file_type=?, more_files=?,
+             source_title=?, source_site=?, source_published=NULL, title_edit=NULL, summary_json=NULL, category=NULL,
+             sentiment=NULL, tags=NULL, model=NULL WHERE id=?""",
+          (sr["url"], sr["kind"], sr["engine"], note, sr["pasted"], sr["file_name"], sr["file_path"], sr["file_type"],
+           json.dumps(sr["more"], ensure_ascii=False) if sr["more"] else None, sr["title"], sr["site"], pid))
+        if features()["lib"] and "shelf" in d:
+            x("UPDATE posts SET shelf=? WHERE id=?", (clean_shelf(d.get("shelf")), pid))
+        if not keep:  # 새 파일로 바꿨거나 파일을 뺐으면 옛 파일은 지운다
+            for path in old:
+                blob_del(path)
+        prev = cache_get(f"edit:{pid}")
+        n = 1
+        if prev:
+            try:
+                n = int(json.loads(prev["body"]).get("n", 0)) + 1
+            except (ValueError, AttributeError):
+                n = 1
+        cache_put(f"edit:{pid}", "", {"n": n, "by": u["name"], "at": now()})
+        video_state_put(int(pid), None)
+        set_status(int(pid), "queued", "")
+        enqueue(int(pid))
+        print(f"[edit] post={pid} by={u['id']} kind={sr['kind']} keep={bool(keep)}", file=sys.stderr)
+        self.send_json(200, {"ok": True, "id": int(pid)})
 
     def api_post_notify(self, qs, pid):
         """관리자가 요약이 끝난 글의 알림을 손으로 보낸다(지난 글, 다시 보내기)."""
@@ -3768,6 +3834,7 @@ ROUTES = {
     ("DELETE", r"/api/posts/(\d+)"): Handler.api_post_delete,
     ("POST", r"/api/posts/(\d+)/retry"): Handler.api_post_update,
     ("POST", r"/api/posts/(\d+)/title"): Handler.api_post_title,
+    ("POST", r"/api/posts/(\d+)/edit"): Handler.api_post_edit,
     ("POST", r"/api/posts/(\d+)/notify"): Handler.api_post_notify,
     ("POST", r"/api/posts/(\d+)/run"): Handler.api_post_run,
     ("POST", r"/api/notices"): Handler.api_notice_create,
