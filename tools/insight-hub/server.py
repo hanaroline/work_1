@@ -2556,6 +2556,12 @@ STATIC_FILES = {
     "/icon.svg": ("icon.svg", "image/svg+xml"),
     "/icon-192.png": ("icon-192.png", "image/png"),
     "/icon-512.png": ("icon-512.png", "image/png"),
+    # AI 자동 요약(/quick)만의 바탕화면 아이콘·이름
+    "/quick.webmanifest": ("quick.webmanifest", "application/manifest+json"),
+    "/quick-icon.svg": ("quick-icon.svg", "image/svg+xml"),
+    "/quick-icon-180.png": ("quick-icon-180.png", "image/png"),
+    "/quick-icon-192.png": ("quick-icon-192.png", "image/png"),
+    "/quick-icon-512.png": ("quick-icon-512.png", "image/png"),
 }
 
 

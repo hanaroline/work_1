@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3d70"/>
+      <stop offset="1" stop-color="#0a1c3d"/>
+    </linearGradient>
+    <linearGradient id="sp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb15c"/>
+      <stop offset="1" stop-color="#ff5a00"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- 말풍선 -->
+  <path d="M136 150a40 40 0 0 1 40-40h168a40 40 0 0 1 40 40v128a40 40 0 0 1-40 40H244l-62 52v-52h-6a40 40 0 0 1-40-40z" fill="#ffffff"/>
+  <!-- 요약 줄 — 짧아지는 세 줄 -->
+  <rect x="178" y="160" width="156" height="22" rx="11" fill="#13294b"/>
+  <rect x="178" y="203" width="118" height="22" rx="11" fill="#13294b" opacity=".7"/>
+  <rect x="178" y="246" width="76" height="22" rx="11" fill="#13294b" opacity=".45"/>
+  <!-- AI 반짝임 -->
+  <path d="M372 300c6 34 20 48 54 54-34 6-48 20-54 54-6-34-20-48-54-54 34-6 48-20 54-54z" fill="url(#sp)"/>
+  <path d="M410 238c3 16 9 22 25 25-16 3-22 9-25 25-3-16-9-22-25-25 16-3 22-9 25-25z" fill="#ffb15c"/>
+</svg>
