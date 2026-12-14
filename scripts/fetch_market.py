@@ -142,42 +142,56 @@ YAHOO_US_SECTORS = {
     "유틸리티": "XLU", "부동산": "XLRE", "커뮤니케이션": "XLC",
 }
 
-# 국내 반도체·수출주와 직접 엮이는 미국 종목
+# ── 지역별 종목 표본 ─────────────────────────────────────────────
+# 지역 카드의 「오른 쪽/내린 쪽」과 종목표가 이 표본에서 나온다. 표본이 낡으면
+# 지수를 실제로 움직인 종목이 빠지고 이미 작아진 종목이 남는다.
+# 고르는 규칙 (2026-12-15 기준으로 다시 맞춤, 시가총액은 companiesmarketcap.com):
+#   ① 그 지역 시가총액 상위 — 지수를 움직이는 종목
+#   ② 국내 반도체·배터리와 직접 엮이는 종목 — 상위 밖이라도 넣는다
+#   ③ 같은 성격이 겹치면 하나만 (중국 4대 은행은 둘만)
+#   ④ Yahoo 일봉이 실제로 오는 심볼만 (로슈는 ROG.SW 가 안 오고 RO.SW 가 온다)
+# 반년에 한 번쯤, 또는 상위 종목에 큰 상장·탈락이 있으면 다시 맞춘다.
+# 새로 상장한 종목은 1개월·3개월·연초 수익률이 비는 것이 정상이다(_perf 가 생략).
+
+# 미국 — 시총 상위 10 + 마이크론·AMD(국내 메모리·AI 칩과 직결) + TSMC ADR.
+# ASML 은 유럽 표본에 있으므로 여기서 뺐다(같은 회사가 두 번 세어지지 않게).
 YAHOO_US_STOCKS = {
-    "엔비디아": "NVDA", "애플": "AAPL", "마이크로소프트": "MSFT",
-    "브로드컴": "AVGO", "AMD": "AMD", "마이크론": "MU", "TSMC": "TSM",
-    "알파벳": "GOOGL", "아마존": "AMZN", "메타": "META", "테슬라": "TSLA",
-    "ASML": "ASML",
+    "애플": "AAPL", "알파벳": "GOOGL", "마이크로소프트": "MSFT",
+    "엔비디아": "NVDA", "아마존": "AMZN", "스페이스X": "SPCX",
+    "메타": "META", "브로드컴": "AVGO", "앤트로픽": "ANT",
+    "테슬라": "TSLA", "마이크론": "MU", "AMD": "AMD", "TSMC": "TSM",
 }
 
-# 유럽 대형주 — 유럽 증시가 왜 올랐는지/내렸는지를 종목으로 설명하려면 필요하다.
+# 유럽(EU·영국·스위스) — 유럽 상장 시총 상위 12. 린데는 미국에만 상장이라 뺐다.
 # 접미사가 거래소를 가리킨다: .DE 프랑크푸르트, .PA 파리, .AS 암스테르담,
-# .L 런던, .SW 취리히, .MI 밀라노, .CO 코펜하겐.
+# .L 런던, .SW 취리히, .MC 마드리드.
 YAHOO_EU_STOCKS = {
-    "SAP": "SAP.DE", "인피니언": "IFX.DE", "지멘스": "SIE.DE",
-    "ASML": "ASML.AS", "LVMH": "MC.PA", "로레알": "OR.PA",
-    "네슬레": "NESN.SW", "노보노디스크": "NOVO-B.CO",
-    "쉘": "SHEL.L", "아스트라제네카": "AZN.L", "HSBC": "HSBA.L",
-    "노바티스": "NOVN.SW",
+    "ASML": "ASML.AS", "로슈": "RO.SW", "노바티스": "NOVN.SW",
+    "아스트라제네카": "AZN.L", "로레알": "OR.PA", "HSBC": "HSBA.L",
+    "네슬레": "NESN.SW", "쉘": "SHEL.L", "SAP": "SAP.DE",
+    "지멘스": "SIE.DE", "LVMH": "MC.PA", "인디텍스": "ITX.MC",
 }
 
-# 일본 대형주 — 접미사 .T 는 도쿄증권거래소다. 통화는 엔.
-# 도쿄일렉트론·어드반테스트·신에쓰화학은 국내 반도체 장비·소재와 직접 겹치는
-# 비교군이라 반도체 얘기를 할 때 같이 봐야 한다.
+# 일본 — 시총 상위 10 + 도쿄일렉트론(국내 장비주 비교군) + 키옥시아(낸드, 국내
+# 메모리와 직결). 접미사 .T 는 도쿄증권거래소다. 통화는 엔.
 YAHOO_JP_STOCKS = {
-    "도요타": "7203.T", "소니": "6758.T", "도쿄일렉트론": "8035.T",
-    "어드반테스트": "6857.T", "소프트뱅크그룹": "9984.T", "키엔스": "6861.T",
-    "미쓰비시UFJ": "8306.T", "패스트리테일링": "9983.T",
-    "히타치": "6501.T", "신에쓰화학": "4063.T",
+    "도요타": "7203.T", "미쓰비시UFJ": "8306.T", "소니": "6758.T",
+    "히타치": "6501.T", "패스트리테일링": "9983.T", "리크루트": "6098.T",
+    "미쓰이스미토모": "8316.T", "소프트뱅크그룹": "9984.T",
+    "어드반테스트": "6857.T", "미쓰비시상사": "8058.T",
+    "도쿄일렉트론": "8035.T", "키옥시아": "285A.T",
 }
 
-# 중국 대형주 — 홍콩 상장은 .HK(통화 HKD), 본토는 상하이 .SS / 선전 .SZ(통화 CNY).
+# 중화권(본토·홍콩) — 시총 상위에서 은행은 둘만 + CATL·BYD(배터리) ·
+# 샤오미 · 캠브리콘(AI 칩). 창신메모리(CXMT)는 국내 D램과 직접 경쟁한다.
+# 홍콩 상장은 .HK(통화 HKD), 본토는 상하이 .SS / 선전 .SZ(통화 CNY).
 # 같은 회사가 양쪽에 상장된 경우가 있어 어느 시장 값인지 반드시 밝혀야 한다.
 YAHOO_CN_STOCKS = {
-    "텐센트": "0700.HK", "알리바바": "9988.HK", "BYD": "1211.HK",
-    "샤오미": "1810.HK", "메이투안": "3690.HK", "SMIC": "0981.HK",
-    "중국건설은행": "0939.HK", "중국해양석유": "0883.HK",
-    "귀주모태": "600519.SS", "CATL": "300750.SZ",
+    "중국건설은행": "0939.HK", "창신메모리": "688825.SS", "텐센트": "0700.HK",
+    "중국공상은행": "1398.HK", "귀주모태": "600519.SS",
+    "차이나모바일": "0941.HK", "알리바바": "9988.HK",
+    "페트로차이나": "0857.HK", "CATL": "300750.SZ", "BYD": "1211.HK",
+    "샤오미": "1810.HK", "캠브리콘": "688256.SS",
 }
 
 # 종목 한 줄 설명 — 표에 이름만 있으면 고객 응대에서 "이 회사가 뭐 하는 곳이냐"
@@ -326,6 +340,10 @@ STOCK_NOTES = {
             "E-commerce plus AWS cloud"),
     "메타": ("페이스북·인스타그램. AI 인프라 투자 확대",
            "Facebook and Instagram; scaling AI infrastructure"),
+    "스페이스X": ("로켓 발사·스타링크 위성통신",
+              "Rocket launches and Starlink satellite internet"),
+    "앤트로픽": ("AI 모델 Claude 개발사",
+             "Developer of the Claude AI models"),
     "테슬라": ("전기차·에너지저장. 자율주행 기대가 밸류에이션에 반영",
             "EVs and energy storage; valuation carries autonomy expectations"),
     "ASML": ("EUV 노광장비 독점. 첨단 반도체 생산의 병목",
@@ -333,18 +351,18 @@ STOCK_NOTES = {
     # --- 유럽 ---
     "SAP": ("기업용 소프트웨어(ERP). 유럽 최대 IT 기업",
             "Enterprise software (ERP); Europe's largest tech company"),
-    "인피니언": ("차량용·전력 반도체",
-             "Automotive and power semiconductors"),
     "지멘스": ("산업 자동화·전력 설비",
             "Industrial automation and power equipment"),
+    "로슈": ("스위스 제약·진단. 항암제 강세",
+           "Swiss pharma and diagnostics; strong in oncology"),
+    "인디텍스": ("자라(ZARA) 모회사. 세계 최대 의류 소매",
+             "Owner of Zara; the world's largest fashion retailer"),
     "LVMH": ("루이비통·디올 등 명품. 중국 소비에 민감",
              "Louis Vuitton and Dior; sensitive to Chinese consumption"),
     "로레알": ("화장품 세계 1위",
             "The world's largest cosmetics group"),
     "네슬레": ("세계 최대 식품기업",
             "The world's largest food company"),
-    "노보노디스크": ("비만·당뇨 치료제(위고비·오젬픽)",
-                "Obesity and diabetes drugs (Wegovy, Ozempic)"),
     "쉘": ("석유·가스 메이저. 유가에 연동",
           "Oil and gas major; moves with crude"),
     "아스트라제네카": ("항암제 중심 제약",
@@ -364,16 +382,20 @@ STOCK_NOTES = {
                 "Chip test equipment; sensitive to HBM demand"),
     "소프트뱅크그룹": ("투자지주. 암(Arm) 최대 주주",
                   "Investment holding company; Arm's largest shareholder"),
-    "키엔스": ("공장 자동화 센서. 높은 이익률로 유명",
-            "Factory-automation sensors, known for very high margins"),
     "미쓰비시UFJ": ("일본 최대 금융그룹. 금리 인상 수혜",
                  "Japan's largest banking group; benefits from higher rates"),
     "패스트리테일링": ("유니클로 모회사",
                  "Owner of Uniqlo"),
+    "리크루트": ("인디드(Indeed) 등 채용 플랫폼·인력 서비스",
+             "Job platforms led by Indeed, plus staffing services"),
+    "미쓰이스미토모": ("일본 3대 금융그룹의 하나(SMFG). 금리 인상 수혜",
+                 "One of Japan's three megabanks (SMFG); benefits from higher rates"),
+    "미쓰비시상사": ("일본 최대 종합상사. 자원·에너지 비중이 큼",
+               "Japan's largest trading house; heavy in resources and energy"),
+    "키옥시아": ("낸드 플래시 메모리. 국내 메모리 업체와 직접 경쟁",
+             "NAND flash memory; competes directly with Korean memory makers"),
     "히타치": ("전력·철도·IT 인프라",
             "Power, rail and IT infrastructure"),
-    "신에쓰화학": ("반도체 웨이퍼 세계 1위",
-               "The world's largest supplier of silicon wafers"),
     # --- 중국 ---
     "텐센트": ("위챗·게임. 중국 최대 인터넷 기업",
             "WeChat and games; China's largest internet company"),
@@ -383,14 +405,18 @@ STOCK_NOTES = {
             "Among the world's largest EV sellers; makes its own batteries"),
     "샤오미": ("스마트폰·가전에서 전기차로 확장",
             "Phones and appliances, expanding into EVs"),
-    "메이투안": ("배달·생활 서비스 플랫폼",
-             "Food delivery and local-services platform"),
-    "SMIC": ("중국 최대 파운드리. 미국 수출규제 대상",
-             "China's largest foundry; subject to US export controls"),
+    "창신메모리": ("중국 최대 D램 업체(CXMT). 국내 D램의 직접 경쟁자",
+              "China's largest DRAM maker (CXMT); a direct rival to Korean DRAM"),
+    "중국공상은행": ("4대 국유은행의 하나. 자산 기준 세계 최대 은행",
+                "One of the big four state banks; the world's largest bank by assets"),
+    "차이나모바일": ("중국 최대 이동통신사",
+                "China's largest mobile carrier"),
+    "페트로차이나": ("중국 최대 석유·가스 회사. 유가에 연동",
+                "China's largest oil and gas producer; moves with crude"),
+    "캠브리콘": ("중국 AI 가속기 칩 설계사",
+             "Chinese designer of AI accelerator chips"),
     "중국건설은행": ("4대 국유은행의 하나. 부동산 대출 비중이 큼",
                 "One of the big four state banks; large property loan book"),
-    "중국해양석유": ("해양 원유·가스 개발",
-                "Offshore oil and gas exploration and production"),
     "귀주모태": ("백주(마오타이) 1위. 중국 소비심리의 대표 지표",
              "The top baijiu maker; a bellwether for Chinese consumption"),
     "CATL": ("세계 1위 배터리 제조사. 국내 배터리사의 최대 경쟁자",
