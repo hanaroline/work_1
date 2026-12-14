@@ -1,6 +1,6 @@
 {
   "deliverable": "제38350~38367회 ELS 세일즈 제안서 (8p PPT) + 분석자료 (HTML/PDF)",
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-14",
   "series_policy": {
     "연 수익률": "일괄신고추가서류 공시 원문",
     "공정가격(원)": "일괄신고추가서류 공시 원문 (액면 1만원 기준)",
@@ -10196,18 +10196,37 @@
       "kind": "data_quality",
       "metric": "온라인 전용 확인",
       "text": "홈페이지에서 확인된 이번 회차 상품 수",
-      "value": 0,
+      "value": 8,
       "unit": "종",
-      "series": "미래에셋증권 ELS/DLS 캘린더 (자체 수집)",
-      "as_of": "2026-12-11",
+      "series": "미래에셋증권 ELS/DLS 캘린더 목록 API (자체 수집)",
+      "as_of": "2026-12-13",
       "tier": 1,
       "source_url": "https://securities.miraeasset.com/hks/hks4022/n01.do",
-      "verdict": "unverified",
-      "render": "marked",
-      "note": "수집 시점에 홈페이지가 이번 회차를 아직 싣지 않았다. 온라인 전용 여부를 단정할 수 없어 자료에 미확인으로 적는다",
+      "verdict": "confirmed",
+      "render": "assert",
+      "note": "상품명 끝의 e 로 온라인 전용을 판정했다. 18종 중 8종이 목록에서 확인되었고 그중 0종이 온라인 전용이다",
       "printed_on": [
         "p2-note",
         "p8-basis"
+      ]
+    },
+    {
+      "id": "ONLINE_COUNT",
+      "kind": "data_quality",
+      "metric": "온라인 전용 확인",
+      "text": "영업점 창구 청약이 안 되는(온라인 전용) 상품 수",
+      "value": 0,
+      "unit": "종",
+      "series": "미래에셋증권 ELS/DLS 캘린더 목록 API (자체 수집)",
+      "as_of": "2026-12-13",
+      "tier": 1,
+      "source_url": "https://securities.miraeasset.com/hks/hks4022/n01.do",
+      "verdict": "confirmed",
+      "render": "assert",
+      "note": "제회",
+      "printed_on": [
+        "p2-row",
+        "p4-row"
       ]
     },
     {
