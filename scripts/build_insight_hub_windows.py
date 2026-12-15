@@ -123,6 +123,7 @@ def build(nupkg: bytes, out: Path, cloudflared: bytes | None = None) -> Path:
             raise SystemExit("NuGet 패키지에서 python.exe 를 찾지 못했다")
         z.write(APP / "server.py", f"{TOP}/app/server.py")
         z.write(APP / "launcher.py", f"{TOP}/app/launcher.py")
+        z.write(APP / "checklist.py", f"{TOP}/app/checklist.py")   # 매수 전 체크리스트(시험 기능)
         for f in sorted((APP / "static").iterdir()):
             if f.is_file():
                 z.write(f, f"{TOP}/app/static/{f.name}")

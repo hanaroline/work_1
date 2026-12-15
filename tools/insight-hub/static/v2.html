@@ -107,12 +107,23 @@ header.top h1{font-size:21px;margin:0;flex:1;display:flex;align-items:center;gap
 .hero .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
 .hero .ph{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;opacity:.85}
 .strip{display:block;width:100%;border:0;padding:12px 12px 0;background:var(--seg);height:200px;overflow:hidden;cursor:zoom-in}
+.strip{position:relative}
+.strip .nb{position:absolute;right:20px;top:20px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.gal{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 0;background:var(--seg)}
+.gal button{flex:none;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:zoom-in}
+.gal img{width:64px;height:64px;object-fit:cover;border-radius:6px;display:block;background:var(--card)}
 .strip img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;background:var(--card);display:block}
-.head{display:flex;align-items:center;gap:10px}
+.head{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.head .ops{display:flex;gap:2px;margin-left:auto;white-space:nowrap}
 .avatar{width:36px;height:36px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;font-size:15px}
 .head .nm{font-weight:700;font-size:15px;white-space:nowrap}
 .head .tm{color:var(--sub);font-size:14px;white-space:nowrap}
 .head .sp{flex:1}
+.head .edt{border:0;background:none;color:var(--accent,#2a6df4);cursor:pointer;font-size:14px;font-weight:600;padding:4px 6px;white-space:nowrap}
+.editbar{display:flex;gap:8px;align-items:center;background:#fff6e5;color:#7a4b00;border:1px solid #f2d39a;border-radius:12px;padding:10px 12px;margin:4px 0 8px;font-size:14px;line-height:1.4}
+.editbar b{display:block}
+.editbar button{margin-left:auto;flex:none;border:1px solid #e0b860;background:#fff;color:#7a4b00;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.edited{font-size:13px;color:var(--sub);margin:2px 0 4px}
 .head .del{border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px;white-space:nowrap}
 .kb{border-radius:10px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap}
 .golink{display:inline-flex;align-items:center;gap:7px;max-width:100%;margin:2px 0 12px;padding:8px 14px 8px 10px;border:1.5px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-size:14.5px;line-height:1.2}
@@ -222,7 +233,9 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.55}
 .pick2 label.main{border-color:var(--accent);color:var(--accent)}
 .pick2 svg{width:20px;height:20px}
 .drop.tap{cursor:pointer;display:block}
-.preview{margin-top:12px;display:flex;justify-content:center}
+.preview{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px 12px}
+.preview .cnt{flex-basis:100%;text-align:center;font-size:13px;color:var(--sub)}
+.preview.many img{max-width:88px;max-height:88px}
 .preview .thumb{position:relative}
 .preview img{max-width:160px;max-height:160px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 .preview button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--card);font-size:12px;cursor:pointer;line-height:1}
@@ -243,8 +256,23 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.55}
 .lb .top{display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;color:#fff}
 .lb .top span{flex:1}
 .lb .top a,.lb .top button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;padding:6px 12px;text-decoration:none;cursor:pointer;font-size:14px}
-.lb .pic{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 8px 16px}
+.lb .stage{flex:1;min-height:0;position:relative}
+.lb .track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.lb .track::-webkit-scrollbar{display:none}
+.lb .pic{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 8px 16px}
 .lb .pic img{max-width:100%;height:auto;border-radius:6px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lb .nav.l{left:6px}.lb .nav.r{right:6px}.lb .nav:disabled{opacity:0;pointer-events:none}
+@media (hover:none){.lb .nav{display:none}}
+.lb .pt{display:flex;gap:8px;align-items:center;padding:0 14px 10px;color:#fff}
+.lb .pt button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;padding:6px 12px;font-size:15px;cursor:pointer;min-width:40px}
+.lb .pt button:last-child{margin-left:auto}
+.lb .pt .zl{min-width:48px;text-align:center;font-weight:600}
+.lb .pdfv{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 8px 24px}
+.lb .pages{min-width:100%;display:flex;flex-direction:column;gap:10px}
+.lb .pg{width:100%;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#666;font-size:14px}
+.lb .pg canvas{width:100%;height:100%;display:block;border-radius:4px}
+.lb .pmsg{color:#ddd;text-align:center;padding:40px 16px;line-height:1.6}
 
 /* 대화상자 */
 dialog{border:0;border-radius:20px;padding:0;max-width:min(600px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink)}
@@ -275,7 +303,13 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
 .installbar .x{border:0;background:none;color:var(--faint);font-size:18px;cursor:pointer;padding:4px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:10px;font-size:13.5px;z-index:50;max-width:90vw}
 .quick{display:flex;gap:6px;margin:0 0 8px}
-.quick button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 4px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+.quick #qCheck{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800;box-shadow:0 2px 8px rgba(14,159,154,.35)}
+.quick #qCheck:active{filter:brightness(.92)}
+.quick #qCheck.fresh{animation:qpulse 1.8s ease-out infinite}
+@keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(14,159,154,.55)}70%{box-shadow:0 0 0 9px rgba(14,159,154,0)}100%{box-shadow:0 0 0 0 rgba(14,159,154,0)}}
+@media(prefers-reduced-motion:reduce){.quick #qCheck.fresh{animation:none}}
+.quick .new{position:absolute;top:-7px;right:-4px;background:#e5322d;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;line-height:1;padding:3px 6px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
+.quick button{position:relative;flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 4px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
 .pins{display:flex;flex-direction:column;gap:5px;margin:0 0 8px}
 .pins button{display:flex;align-items:center;gap:7px;text-align:left;border:1px solid var(--warn);background:var(--warn-bg);border-radius:12px;padding:8px 11px;font-size:14px;cursor:pointer;color:var(--ink)}
 .pins button b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
@@ -514,7 +548,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
       <div class="bcard" id="brief" aria-live="polite"><div class="t">✦ 오늘의 브리핑</div><div class="wait">불러오는 중…</div></div>
       <button class="askbar" type="button" id="askOpen"><span>💬 <b>룸 자료로 물어보기</b> — 「요즘 반도체 의견 어때?」</span><span class="ar">›</span></button>
     </div>
-    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button></div>
+    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qCheck" hidden>🏛 종목 점검</button></div>
     <div class="pins" id="pins"></div><!--/quick-->
     <div class="tabs2" id="fKind" role="group" aria-label="자료 종류">
       <button type="button" data-k="" aria-pressed="true">전체</button>
@@ -568,6 +602,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="grab"></div>
     <div class="sheet-head"><h2 id="sheetTitle">자료 공유</h2><button class="close" id="closeSheet" type="button">닫기 ✕</button></div>
+    <div class="editbar hidden" id="editBar"><div><b>✏️ 올린 글을 고치는 중입니다</b>고쳐 올리면 AI가 새 자료로 다시 정리합니다 · 좋아요·댓글·본 사람은 그대로 남습니다</div><button type="button" id="editCancel">그만두기</button></div>
 
     <div class="lbl">작성자</div>
     <div class="author"><div class="avatar" id="myAvatar">?</div><div class="nm" id="myName"></div><div class="lock">로그인 계정으로 자동 기록</div></div>
@@ -607,12 +642,13 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
       <div class="drop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
         <div class="big">스크린샷 · 사진 올리기</div>
-        <div class="s">이미지 1장 · 용량은 자동으로 줄여 올려요</div>
+        <div class="s">여러 장 고를 수 있어요(최대 10장) · 용량은 자동으로 줄여 올려요</div>
         <div class="pick2">
-          <label class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg>사진에서 선택<input type="file" id="imgPhoto" accept="image/*" hidden></label>
-          <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>파일에서 찾기<input type="file" id="imgFile" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" hidden></label>
+          <label class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg>사진에서 선택<input type="file" id="imgPhoto" accept="image/*" multiple hidden></label>
+          <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>파일에서 찾기<input type="file" id="imgFile" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" multiple hidden></label>
         </div>
         <div class="s" style="margin-top:10px">사진에 없으면 ‘파일에서 찾기’ (다운로드 · 카톡 받은 파일)</div>
+        <div class="fileline hidden" id="keepImg"></div>
         <div class="preview" id="preview"></div>
       </div>
     </div>
@@ -624,6 +660,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
         <div class="s" id="pdfLimit">리포트·자료 PDF 1개</div>
         <input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden>
         <div class="fileline hidden" id="pdfLine"></div>
+        <div class="fileline hidden" id="keepPdf"></div>
       </label>
     </div>
 
@@ -863,7 +900,7 @@ async function boot() {
   if (!r.user) { showAuth(); if (location.hash.startsWith("#join")) setTab(true); return; }
   state.me = r.user; state.cats = r.categories || [];
   state.shelves = r.shelves || []; state.eventKinds = r.event_kinds || [];
-  state.features = r.features || {}; applyFeatures();
+  state.features = r.features || {}; applyFeatures(); setTimeout(gurusCheck, 0);
   shelfFill($("#shelfIn"), "자료실에 넣지 않음", "");
   $("#shelfIn").onchange = () => { const s = $("#shelfIn"); if (s.value === SHELF_NEW) { const v = askShelf(); shelfFill(s, "자료실에 넣지 않음", v || ""); } };
   $("#evKind").replaceChildren(...state.eventKinds.map(v => h("option", { value: v, text: v })));
@@ -962,10 +999,12 @@ async function loadFeed(more = false) {
 $("#loadMore").onclick = () => loadFeed(true);
 
 // ── 새 기능 켜기·끄기(관리자가 끄면 기존 화면으로) ──
-const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트" };
+const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)" };
 const featOn = k => !state.features || state.features[k] !== false;
 function applyFeatures() {
   $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus");
+  $("#qCheck").hidden = !(state.features && state.features.checklist === true);  // 시험 기능: 켜야만 보인다
+  checkFresh();
   $(".quick").hidden = !Object.keys(FEAT).some(featOn);
   $("#pins").hidden = !featOn("notice");
   const nb = $('#fKind [data-k="notice"]'); if (nb) nb.hidden = !featOn("notice");
@@ -979,8 +1018,8 @@ function featBox() {
     try { const r = await api("/api/admin/features", { method: "POST", body }); state.features = r.features; applyFeatures(); featBox(); loadFeed(); toast("바꿨습니다 — 직원 화면에는 새로 열 때 반영됩니다"); }
     catch (e) { toast(e.message); featBox(); }
   };
-  box.replaceChildren(...Object.entries(FEAT).map(([k, t]) => h("label", {}, h("input", { type: "checkbox", checked: featOn(k), onchange: e => save({ [k]: e.target.checked }) }), t)),
-    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false }); } }),
+  box.replaceChildren(...Object.entries(FEAT).filter(([k]) => !state.features || k in state.features).map(([k, t]) => h("label", {}, h("input", { type: "checkbox", checked: featOn(k), onchange: e => save({ [k]: e.target.checked }) }), t)),
+    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, checklist: false }); } }),
       h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true }) })),
     h("div", { class: "hint2", text: "끄면 그 기능의 단추·창이 사라져 기존 화면으로 돌아갑니다. 써 둔 내용은 지우지 않으니 언제든 다시 켤 수 있습니다." }));
 }
@@ -1045,7 +1084,7 @@ function ytId(u) {
   } catch (_) {}
   return null;
 }
-function heroOf(p) {
+function heroOf(p, inDialog) {
   const url = safeUrl(p.url);
   if (p.kind === "video" && url) {
     const id = ytId(url);
@@ -1054,20 +1093,35 @@ function heroOf(p) {
       h("span", { class: "play" }), h("span", { class: "ph", text: "유튜브에서 보기" }));
   }
   if (p.kind === "image" && p.has_file) {
-    const src = "/api/files/" + p.id;
-    return h("button", { class: "strip", type: "button", "aria-label": "이미지 크게 보기", onclick: () => lightbox(src, p.file_name) },
-      h("img", { src, alt: p.file_name || "첨부 이미지", loading: "lazy" }));
+    const n = p.files_n || 1, srcOf = i => imgSrc(p, i);
+    const strip = h("button", { class: "strip", type: "button", "aria-label": "이미지 크게 보기", onclick: () => lightbox(p, 0) },
+      h("img", { src: srcOf(0), alt: p.file_name || "첨부 이미지", loading: "lazy" }), n > 1 ? h("span", { class: "nb", text: `📷 ${n}장` }) : null);
+    if (n < 2 || !inDialog) return strip;
+    const gal = h("div", { class: "gal" }, Array.from({ length: n }, (_, i) =>
+      h("button", { type: "button", "aria-label": `${i + 1}번째 이미지 크게 보기`, onclick: () => lightbox(p, i) },
+        h("img", { src: srcOf(i), alt: "", loading: "lazy" }))));
+    return h("div", {}, strip, gal);
   }
   return null;
 }
-function lightbox(src, name) {
-  // 자료 자세히 창(모달) 위에서도 보이도록 뷰어 자체를 최상위 모달로 연다
-  const x = h("button", { type: "button", text: "닫기 ✕", onclick: () => ov.close() });
-  const ov = h("dialog", { class: "lb" },
-    h("div", { class: "top" }, h("span", { text: name || "첨부 이미지" }), x),
-    h("div", { class: "pic" }, h("img", { src, alt: name || "첨부 이미지" })));
+const imgSrc = (p, i) => "/api/files/" + p.id + (i ? "?n=" + i : "");
+// 이미지 뷰어 — 여러 장이면 손가락으로 옆으로 밀어 넘긴다(가로 스냅). 자료 자세히 창 위에서도 보이도록 최상위 모달로 연다
+function lightbox(p, start = 0) {
+  const n = Math.max(1, p.files_n || 1), base = p.file_name || "첨부 이미지";
+  const cap = h("span"), x = h("button", { type: "button", text: "닫기 ✕", onclick: () => ov.close() });
+  const track = h("div", { class: "track" }, Array.from({ length: n }, (_, i) =>
+    h("div", { class: "pic" }, h("img", { src: imgSrc(p, i), alt: `${base} ${i + 1}/${n}`, loading: Math.abs(i - start) < 2 ? "eager" : "lazy" }))));
+  let cur = start;
+  const show = i => { cur = i; cap.textContent = n > 1 ? `${base} (${i + 1}/${n})` : base; if (prev) { prev.disabled = i === 0; next.disabled = i === n - 1; } };
+  const go = i => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); show(i); };
+  const prev = n > 1 ? h("button", { type: "button", class: "nav l", "aria-label": "이전 이미지", text: "‹", onclick: () => go(cur - 1) }) : null;
+  const next = n > 1 ? h("button", { type: "button", class: "nav r", "aria-label": "다음 이미지", text: "›", onclick: () => go(cur + 1) }) : null;
+  track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== cur) show(i); }, { passive: true });
+  const ov = h("dialog", { class: "lb" }, h("div", { class: "top" }, cap, x), h("div", { class: "stage" }, track, prev, next));
+  ov.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } else if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } });
   ov.addEventListener("close", () => ov.remove());
   document.body.append(ov); ov.showModal(); x.focus();
+  track.scrollLeft = start * track.clientWidth; show(start);
 }
 function aiLine(p) {
   const who = p.kind === "video" ? "Gemini" : (p.engine === "gemini" ? "Gemini" : "Claude");
@@ -1102,7 +1156,7 @@ function sourceLink(p, url) {
   } else if (p.kind === "pdf" && p.has_file) { href = "/api/files/" + p.id; label = "PDF 보기"; icon = "📄"; site = ""; }
   else return null;
   return h("a", { class: "golink" + (label === "영상 보기" ? " yt" : ""), href, target: "_blank", rel: "noopener noreferrer",
-      onclick: !url ? e => openFile(e, p.id) : null },  // 올린 PDF 는 첨부 보기와 같은 길로 연다(새 탭 직접 열기는 로그인이 안 따라감)
+      onclick: !url ? e => openFile(e, p) : null },  // 올린 PDF 는 첨부 보기와 같은 길로 연다(새 탭 직접 열기는 로그인이 안 따라감)
     h("span", { class: "gi", text: icon }), h("b", { text: label }), site ? h("span", { class: "gs", text: site }) : null);
 }
 const canEdit = p => p.mine || (state.me && state.me.role === "admin");
@@ -1110,7 +1164,7 @@ const canEdit = p => p.mine || (state.me && state.me.role === "admin");
 function postCard(p, inDialog = false) {
   const s = p.summary || {}, isN = p.kind === "notice", done = p.status === "done" && p.summary && !isN, url = safeUrl(p.url);
   const card = h("article", { class: "card post" + (done || isN ? "" : " pending"), "data-id": p.id });
-  const hero = heroOf(p); if (hero) card.append(hero);
+  const hero = heroOf(p, inDialog); if (hero) card.append(hero);
   const body = h("div", { class: "body" }); card.append(body);
 
   // 작성자 줄
@@ -1118,6 +1172,9 @@ function postCard(p, inDialog = false) {
     h("div", { class: "avatar", style: "background:" + colorOf(p.author_id), text: (p.author || "?").slice(0, 1) }),
     h("span", { class: "nm", text: p.author }), h("span", { class: "tm", text: timeOf(p.created_at), title: ago(p.created_at) }),
     h("span", { class: "kb " + p.kind, text: KIND[p.kind] || p.kind }), h("span", { class: "sp" }));
+  const ops = h("span", { class: "ops" });
+  if (canEdit(p) && !isN && p.status !== "queued" && p.status !== "working")
+    ops.append(h("button", { class: "edt", type: "button", text: "✏️ 수정", title: "링크·본문·파일·코멘트를 고쳐 다시 올립니다(올린 사람·관리자)", onclick: () => startEdit(p.id) }));
   if (canEdit(p)) {
     const d = h("button", { class: "del", type: "button", text: "삭제" });
     d.onclick = async () => {
@@ -1126,8 +1183,9 @@ function postCard(p, inDialog = false) {
       try { await api("/api/posts/" + p.id, { method: "DELETE" }); $("#postDlg").open && $("#postDlg").close(); loadFeed(); toast("지웠습니다"); }
       catch (e) { d.disabled = false; d.textContent = "삭제 실패"; toast(e.message); }
     };
-    head.append(d);
+    ops.append(d);
   }
+  if (ops.childNodes.length) head.append(ops);
   body.append(head);
 
   // AI 표시
@@ -1140,7 +1198,9 @@ function postCard(p, inDialog = false) {
   else { ai.innerHTML = SPARK; ai.append(document.createTextNode(aiLine(p))); }
   body.append(ai);
   if (busy) body.append(h("div", { class: "prog" }, h("i")));
+  if (inDialog && p.edited && p.edited.at) body.append(h("div", { class: "edited", text: `✏️ 고쳐 올림 · ${p.edited.by || ""} · ${timeOf(p.edited.at)}${p.edited.n > 1 ? ` (${p.edited.n}번째)` : ""}` }));
 
+  const open0 = inDialog || openMore.has(p.id);
   const h3 = h("h3", { text: titleOf(p, s) });
   if (canEdit(p)) h3.append(h("button", { type: "button", class: "ttl-ed", title: "제목 고치기(올린 사람·관리자)", "aria-label": "제목 고치기", text: "✎",
     onclick: e => { e.stopPropagation(); h3.replaceWith(titleEditor(p, s, h3)); } }));
@@ -1149,7 +1209,8 @@ function postCard(p, inDialog = false) {
     const src = [p.source_site, p.source_published && p.source_published.slice(0, 10)].filter(Boolean).join(" · ");
     body.append(h("div", { class: "meta" }, h("span", { class: "chip cat", text: p.category || s.category || "기타" }),
       p.sentiment ? h("span", { class: "chip" + (p.sentiment === "긍정" ? " pos" : p.sentiment === "부정" ? " neg" : ""), text: "논조 " + p.sentiment }) : null,
-      src ? h("span", { text: src }) : null));
+      src ? h("span", { text: src }) : null,
+      open0 && (s.one_line || (s.key_points || []).length) ? copyBtn("요약 복사", () => sumText(p, s, false), "요약을") : null));
   }
 
   if (p.shelf && featOn("lib")) body.append(h("div", { class: "meta" }, h("span", { class: "chip cat", text: "📁 " + p.shelf })));
@@ -1170,7 +1231,6 @@ function postCard(p, inDialog = false) {
     if (kp.length) pd.append(h("ul", {}, kp.slice(0, open ? 99 : 3).map(k => h("li", {}, k.at ? h("span", { class: "at", text: k.at }) : null, k.point))));
     if (!s.one_line && !kp.length && s.readable === false) pd.append(h("p", { text: "자료에서 정리할 내용을 찾지 못했습니다." }));
     body.append(pd);
-    if (open && (s.one_line || kp.length)) body.append(h("div", { class: "cprow" }, copyBtn("요약 복사", () => sumText(p, s, false), "요약을")));
   }
   if (p.note) body.append(h("div", { class: "wm" }, h("b", { text: "WM 한마디 코멘트 · " + p.author }), p.note));
   if (done && inDialog && s.readable !== false && (s.client_talk || s.extras_at)) body.append(extrasBox(p));   // 이미 만들어 둔 것만 보여 준다(새로 AI를 부르지 않는다)
@@ -1189,7 +1249,8 @@ function postCard(p, inDialog = false) {
     sec("위험 요인", s.risks);
     sec("근거가 약하거나 확인되지 않은 주장", s.unverified);
     if (url) det.append(h("a", { class: "src", href: url, target: "_blank", rel: "noopener noreferrer", text: "원문: " + url }));
-    if (p.has_file) det.append(h("a", { class: "src", href: "/api/files/" + p.id, target: "_blank", rel: "noopener", onclick: e => openFile(e, p.id), text: "📄 첨부 보기: " + (p.file_name || "파일") }));
+    if (p.has_file) det.append(h("a", { class: "src", href: "/api/files/" + p.id, target: "_blank", rel: "noopener", onclick: e => openFile(e, p),
+      text: (p.kind === "image" ? "🖼 " : "📄 ") + "첨부 보기: " + (p.file_name || "파일") + ((p.files_n || 1) > 1 ? ` 외 ${p.files_n - 1}장` : "") }));
     if (p.pasted) det.append(pastedBox(p.pasted));
     det.append(h("div", { class: "caution" }, ...(s.notes || []).map(n => h("div", { text: "· " + n })),
       h("div", { text: "· AI 정리입니다. 고객에게 전달하기 전에 원문과 숫자를 꼭 확인하세요." }),
@@ -1197,7 +1258,7 @@ function postCard(p, inDialog = false) {
     body.append(det);
   } else if (!done && !isN) {
     if (url) body.append(h("a", { class: "src", href: url, target: "_blank", rel: "noopener noreferrer", text: "원문: " + url }));
-    else if (p.has_file && p.kind !== "image") body.append(h("a", { class: "src", href: "/api/files/" + p.id, target: "_blank", rel: "noopener", onclick: e => openFile(e, p.id), text: "📄 " + (p.file_name || "첨부") }));
+    else if (p.has_file && p.kind !== "image") body.append(h("a", { class: "src", href: "/api/files/" + p.id, target: "_blank", rel: "noopener", onclick: e => openFile(e, p), text: "📄 " + (p.file_name || "첨부") }));
   }
   if (done && s.tags && s.tags.length) body.append(h("div", { class: "tags" }, s.tags.map(t => h("button", { type: "button", text: "#" + t, onclick: () => { $("#postDlg").open && $("#postDlg").close(); setTag(t); } }))));
   if (done && !inDialog) body.append(h("button", { class: "more", type: "button", text: open ? "접기 ⌃" : "더보기 ⌄", onclick: () => { open ? openMore.delete(p.id) : openMore.add(p.id); renderFeed(); } }));
@@ -1532,8 +1593,10 @@ async function openPost(id) {
   try {
     const p = await api("/api/posts/" + id + "?view=1"); full[id] = p;
     const pin = (state.pins || []).find(x => x.id === id); if (pin && !pin.read) { pin.read = true; renderPins(); }
-    $(".db", postDlg).replaceChildren(postCard(p, true));
+    const db = $(".db", postDlg), fresh = !postDlg.open || postDlg.dataset.id !== String(id);
+    db.replaceChildren(postCard(p, true)); postDlg.dataset.id = id;
     if (!postDlg.open) postDlg.showModal();
+    if (fresh) db.scrollTop = 0;  // 새로 연 글은 맨 위부터(앞 글을 내려 본 자리가 남지 않게) — 같은 글 새로고침은 자리 유지
     if (location.hash !== "#p" + id) history.replaceState(null, "", "#p" + id);
   } catch (e) { toast(e.message); }
 }
@@ -1554,7 +1617,28 @@ async function openNotices() {
   } catch (e) { box.textContent = e.message; }
 }
 $("#qNotice").onclick = openNotices;
-$("#qGurus").onclick = () => { location.href = "/gurus"; };
+// 투자 대가 NEW — 한 번도 안 눌렀거나, 마지막으로 본 뒤 새 발언·공시가 들어왔으면(판 값이 바뀌면) 빨간 NEW
+const GV_KEY = "gurusSeen";
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+let gurusVer = "";
+function gurusBadge(on) {
+  const b = $("#qGurus"); let n = b.querySelector(".new");
+  if (on && !n) b.append(h("span", { class: "new", text: "NEW" })); else if (!on && n) n.remove();
+}
+async function gurusCheck() {
+  if (!featOn("gurus") || !state.me) return;
+  const seen = lsGet(GV_KEY); gurusBadge(!seen);
+  try { gurusVer = (await api("/api/gurus/ver")).ver || ""; } catch { return; }
+  gurusBadge(!seen || (gurusVer && seen !== gurusVer && seen !== "1"));
+  if (seen === "1" && gurusVer) try { localStorage.setItem(GV_KEY, gurusVer); } catch {}
+}
+// 종목 점검 — 늘 강조한다: 청록 바탕 + NEW 배지 + 맥박 테두리(누른 뒤에도 그대로)
+function checkFresh() {
+  const b = $("#qCheck"); b.classList.add("fresh");
+  if (!b.querySelector(".new")) b.append(h("span", { class: "new", text: "NEW" }));
+}
+$("#qCheck").onclick = () => { location.href = "/checklist"; };
+$("#qGurus").onclick = () => { try { localStorage.setItem(GV_KEY, gurusVer || "1"); } catch {} gurusBadge(false); location.href = "/gurus"; };
 $("#nForm").onsubmit = async e => {
   e.preventDefault();
   const b = $("#nGo"); b.disabled = true;
@@ -1703,7 +1787,8 @@ function stopPolling() { clearTimeout(state.polling); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && state.me) loadFeed(); });
 
 // ── 자료 공유 시트 ──
-let kind = "article", imgFile = null, imgUrl = null, pdf = null, sending = false;
+let kind = "article", imgs = [], pdf = null, sending = false, editing = null;  // imgs: [{file, url}] · editing: 고치는 중인 글
+const MAX_IMGS = 10;
 // 팝업(dialog)이 열려 있는 동안 뒤의 목록이 같이 스크롤되지 않게 페이지를 잠근다
 (() => {
   const sync = () => document.documentElement.classList.toggle("modal-open", !!document.querySelector("dialog[open]"));
@@ -1711,7 +1796,7 @@ let kind = "article", imgFile = null, imgUrl = null, pdf = null, sending = false
   sync();
 })();
 function openSheet() { $("#scrim").classList.remove("hidden"); document.body.style.overflow = "hidden"; say(""); validate(); }
-function closeSheet(force) { if (sending && !force) return; $("#scrim").classList.add("hidden"); document.body.style.overflow = ""; setTimeout(() => window.applyUpdate && applyUpdate(), 800); }
+function closeSheet(force) { if (sending && !force) return; if (editing) resetForm(); $("#scrim").classList.add("hidden"); document.body.style.overflow = ""; setTimeout(() => window.applyUpdate && applyUpdate(), 800); }
 $("#openSheet").onclick = openSheet; $("#openSheet2").onclick = openSheet;
 $("#closeSheet").onclick = () => closeSheet();
 $("#scrim").addEventListener("click", e => { if (e.target === $("#scrim")) closeSheet(); });
@@ -1720,9 +1805,35 @@ function setKind(k) {
   kind = k;
   for (const b of $("#seg").children) b.setAttribute("aria-pressed", String(b.dataset.k === k));
   for (const d of document.querySelectorAll("[data-for]")) d.classList.toggle("hidden", d.dataset.for !== k);
-  say(""); validate();
-  try { localStorage.setItem("ih_kind", k); } catch (_) {}
+  say(""); keepLines(); validate();
+  if (!editing) try { localStorage.setItem("ih_kind", k); } catch (_) {}
 }
+// ── 올린 글 고치기: 시트를 그 글의 자료로 채워 연다 ──
+const keepKind = () => editing && editing.has_file && (editing.kind === "image" || editing.kind === "pdf") ? editing.kind : "";
+function keepLines() {
+  const k = keepKind(), n = editing ? editing.files_n || 1 : 0;
+  $("#keepImg").classList.toggle("hidden", !(k === "image" && !imgs.length));
+  $("#keepImg").textContent = k === "image" ? `🖼 지금 올라가 있는 이미지 ${n}장을 그대로 둡니다 · 새로 고르면 그것으로 바뀝니다` : "";
+  $("#keepPdf").classList.toggle("hidden", !(k === "pdf" && !pdf));
+  $("#keepPdf").textContent = k === "pdf" ? `📄 지금 파일 그대로: ${editing.file_name || "PDF"} · 새로 고르면 바뀝니다` : "";
+}
+async function startEdit(id) {
+  let p;
+  try { p = await api("/api/posts/" + id); } catch (e) { toast(e.message); return; }
+  if (p.status === "queued" || p.status === "working") { toast("AI가 정리하는 중입니다. 끝난 뒤에 고쳐 주세요"); return; }
+  if (postDlg.open) postDlg.close();
+  resetForm(); editing = p;
+  const k = p.kind === "video" ? "youtube" : p.kind === "text" ? "text" : p.has_file && (p.kind === "image" || p.kind === "pdf") ? p.kind : "article";
+  if (k === "youtube") { $("#yUrl").value = p.url || ""; $("#yText").value = p.pasted || ""; }
+  else if (k === "text") { $("#tTitle").value = p.title_edit || p.source_title || ""; $("#tText").value = p.pasted || ""; $("#tText").dispatchEvent(new Event("input")); }
+  else if (k === "article") { $("#aUrl").value = p.url || ""; $("#aText").value = p.pasted || ""; }
+  $("#wm").value = p.note || "";
+  if (featOn("lib")) shelfFill($("#shelfIn"), "자료실에 넣지 않음", p.shelf || "");
+  $("#editBar").classList.remove("hidden"); $("#sheetTitle").textContent = "올린 글 고치기";
+  $("#submit span").textContent = "고쳐서 다시 올리기";
+  setKind(k); openSheet();
+}
+$("#editCancel").onclick = () => closeSheet();
 for (const b of $("#seg").children) b.onclick = () => setKind(b.dataset.k);
 
 async function shrink(file, maxSide = 1800, maxBytes) {
@@ -1740,39 +1851,51 @@ async function shrink(file, maxSide = 1800, maxBytes) {
   if (!blob) return file;
   return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
 }
-async function pickImage(f) {
-  if (!f) return;
-  if (!/^image\//.test(f.type)) { say("이미지 파일이 아닙니다. (아이폰 HEIC는 ‘사진에서 선택’으로 골라 주세요)", true); return; }
-  say("사진 준비 중…");
-  const s = await shrink(f);
-  if (!/^image\/(png|jpeg|webp|gif)$/.test(s.type)) { say("이 형식의 사진은 올릴 수 없습니다. 캡처(PNG·JPG)로 올려 주세요.", true); return; }
-  if (imgUrl) URL.revokeObjectURL(imgUrl);
-  imgFile = s; imgUrl = URL.createObjectURL(s); say("");
+async function pickImages(list) {
+  const fs = [...(list || [])];
+  if (!fs.length) return;
+  const room = MAX_IMGS - imgs.length;
+  if (room <= 0) { say(`이미지는 ${MAX_IMGS}장까지 올릴 수 있습니다.`, true); return; }
+  let skipped = Math.max(0, fs.length - room), bad = 0;
+  for (const f of fs.slice(0, room)) {
+    if (!/^image\//.test(f.type)) { bad++; continue; }
+    say(fs.length > 1 ? `사진 준비 중… ${imgs.length + 1}장째` : "사진 준비 중…");
+    // 여러 장이면 장마다 조금 더 줄인다(합쳐서 AI 한 번에 읽혀야 한다)
+    const s = await shrink(f, 1800, (imgs.length || fs.length > 1) ? 1.4e6 : undefined);
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(s.type)) { bad++; continue; }
+    imgs.push({ file: s, url: URL.createObjectURL(s) });
+  }
+  const msg = [skipped ? `${MAX_IMGS}장을 넘는 ${skipped}장은 빼었습니다.` : "", bad ? `이미지가 아니거나 올릴 수 없는 형식 ${bad}개는 빼었습니다(아이폰 HEIC는 ‘사진에서 선택’으로 골라 주세요).` : ""].filter(Boolean).join(" ");
+  say(msg, !!msg);
   drawPreview(); validate();
 }
+function dropImg(i) { URL.revokeObjectURL(imgs[i].url); imgs.splice(i, 1); drawPreview(); validate(); }
+function clearImgs() { for (const m of imgs) URL.revokeObjectURL(m.url); imgs = []; drawPreview(); }
 function drawPreview() {
+  keepLines();
   const box = $("#preview"); box.textContent = "";
-  if (!imgFile) return;
-  box.append(h("div", { class: "thumb" }, h("img", { src: imgUrl, alt: "고른 이미지" }),
-    h("button", { type: "button", "aria-label": "이미지 빼기", text: "✕", onclick: () => { URL.revokeObjectURL(imgUrl); imgFile = imgUrl = null; drawPreview(); validate(); } })));
+  box.classList.toggle("many", imgs.length > 1);
+  imgs.forEach((m, i) => box.append(h("div", { class: "thumb" }, h("img", { src: m.url, alt: `고른 이미지 ${i + 1}` }),
+    h("button", { type: "button", "aria-label": `${i + 1}번째 이미지 빼기`, text: "✕", onclick: () => dropImg(i) }))));
+  if (imgs.length > 1) box.append(h("div", { class: "cnt", text: `${imgs.length}장 · 이 순서대로 한 자료로 정리합니다` }));
 }
-$("#imgPhoto").onchange = e => { pickImage(e.target.files[0]); e.target.value = ""; };
-$("#imgFile").onchange = e => { pickImage(e.target.files[0]); e.target.value = ""; };
+$("#imgPhoto").onchange = e => { pickImages(e.target.files); e.target.value = ""; };
+$("#imgFile").onchange = e => { pickImages(e.target.files); e.target.value = ""; };
 $("#pdfFile").onchange = e => {
   const f = e.target.files[0], lim = state.maxUpload || 3e6;
   if (f && f.size > lim) { pdf = null; say(`PDF가 ${Math.round(lim / 1048576)}MB를 넘습니다. 필요한 쪽만 캡처해 ‘스크린샷’으로 올리거나 PDF 주소를 ‘기사 URL’에 넣어 주세요.`, true); }
   else { pdf = f || null; say(""); }
   $("#pdfLine").classList.toggle("hidden", !pdf);
   $("#pdfLine").textContent = pdf ? `📄 ${pdf.name} · ${(pdf.size / 1048576).toFixed(1)}MB` : "";
-  validate();
+  keepLines(); validate();
 };
 
 function hasMaterial() {
   if (kind === "article") return !!($("#aUrl").value.trim() || $("#aText").value.trim());
   if (kind === "youtube") return !!$("#yUrl").value.trim();
-  if (kind === "image") return !!imgFile;
+  if (kind === "image") return imgs.length > 0 || keepKind() === "image";
   if (kind === "text") return $("#tText").value.trim().length > 0;
-  return !!pdf;
+  return !!pdf || keepKind() === "pdf";
 }
 function validate() { $("#submit").disabled = sending || !$("#agree").checked || !hasMaterial(); }
 for (const id of ["#aUrl", "#yUrl", "#aText", "#yText", "#tText"]) $(id).addEventListener("input", validate);
@@ -1792,32 +1915,106 @@ function readFile(f) {
   return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => no(new Error("파일을 읽지 못했습니다")); r.readAsDataURL(f); });
 }
 // 서버가 요청 한 번에 받는 크기가 정해져 있어 파일을 조각으로 나눠 올린다
-async function uploadFile(f) {
+async function uploadFile(f, quiet) {
   const CH = state.chunk || 2560000, n = Math.max(1, Math.ceil(f.size / CH));
   let id = null;
   for (let i = 0; i < n; i++) {
-    say(n > 1 ? `파일 올리는 중… ${Math.round(i / n * 100)}%` : "파일 올리는 중…");
+    if (!quiet) say(n > 1 ? `파일 올리는 중… ${Math.round(i / n * 100)}%` : "파일 올리는 중…");
     const data = await readFile(f.slice(i * CH, (i + 1) * CH));
     id = (await api("/api/uploads", { method: "POST", body: { i, id, data } })).id;
   }
   return { name: f.name, type: f.type, upload: id, parts: n };
 }
 // 첨부 열기 — 클라우드 서버는 응답 한 번 크기도 정해져 있어 조각으로 받아 이어 붙인다
-async function openFile(e, id) {
+// 첨부 받아 오기 — 클라우드 서버는 응답 한 번 크기도 정해져 있어 조각으로 받아 이어 붙인다
+async function fetchFile(id) {
+  if (!state.serverless) {
+    const r = await fetch(`/api/files/${id}`, { credentials: "same-origin" });
+    if (!r.ok) throw new Error("첨부를 열지 못했습니다");
+    return await r.blob();
+  }
+  const parts = []; let n = 1, type = "";
+  for (let i = 0; i < n; i++) {
+    const r = await fetch(`/api/files/${id}?part=${i}`, { credentials: "same-origin" });
+    if (!r.ok) throw new Error("첨부를 열지 못했습니다");
+    n = +r.headers.get("X-File-Parts") || 1; type = r.headers.get("X-File-Type") || "";
+    parts.push(await r.blob());
+  }
+  return new Blob(parts, { type });
+}
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob), a = h("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+// 첨부 열기 — 이미지는 여러 장 뷰어, PDF 는 앱 안의 PDF 뷰어(휴대폰 크롬은 PDF 를 탭에서 못 띄운다), 그 밖은 새 탭
+async function openFile(e, p) {
+  const id = p.id;
+  if (p.kind === "image") { e.preventDefault(); return lightbox(p, 0); }
+  if (p.kind === "pdf") { e.preventDefault(); return pdfViewer(p); }
   if (!state.serverless) return;
   e.preventDefault();
   const w = window.open("", "_blank");
   try {
-    const parts = []; let n = 1, type = "";
-    for (let i = 0; i < n; i++) {
-      const r = await fetch(`/api/files/${id}?part=${i}`, { credentials: "same-origin" });
-      if (!r.ok) throw new Error("첨부를 열지 못했습니다");
-      n = +r.headers.get("X-File-Parts") || 1; type = r.headers.get("X-File-Type") || "";
-      parts.push(await r.blob());
-    }
-    const url = URL.createObjectURL(new Blob(parts, { type }));
+    const url = URL.createObjectURL(await fetchFile(id));
     if (w) w.location.href = url; else location.href = url;
   } catch (err) { if (w) w.close(); toast(err.message); }
+}
+// PDF 뷰어 — 함께 싣고 다니는 pdf.js 로 쪽마다 그림을 그려 위아래로 넘겨 본다(바깥 주소로 나가지 않는다)
+const PDFJS = "/vendor/pdfjs-4.10.38/";
+async function pdfViewer(p) {
+  const name = p.file_name || "자료.pdf";
+  let blob = null, doc = null, zoom = 1, closed = false, io = null;
+  const cap = h("span", { text: name }), x = h("button", { type: "button", text: "닫기 ✕", onclick: () => ov.close() });
+  const zl = h("b", { class: "zl", text: "100%" });
+  const setZoom = z => { zoom = Math.max(1, Math.min(3, z)); zl.textContent = Math.round(zoom * 100) + "%"; pages.style.width = zoom * 100 + "%"; redraw(); };
+  const tools = h("div", { class: "pt" },
+    h("button", { type: "button", "aria-label": "작게", text: "−", onclick: () => setZoom(zoom - .5) }), zl,
+    h("button", { type: "button", "aria-label": "크게", text: "+", onclick: () => setZoom(zoom + .5) }),
+    h("button", { type: "button", text: "⤓ 내려받기", onclick: () => blob ? saveBlob(blob, name) : toast("아직 받는 중입니다") }));
+  const msg = h("div", { class: "pmsg", text: "PDF 불러오는 중…" });
+  const pages = h("div", { class: "pages" });
+  const scroller = h("div", { class: "pdfv" }, msg, pages);
+  const ov = h("dialog", { class: "lb" }, h("div", { class: "top" }, cap, x), tools, scroller);
+  ov.addEventListener("close", () => { closed = true; io && io.disconnect(); doc && doc.destroy(); ov.remove(); });
+  document.body.append(ov); ov.showModal(); x.focus();
+  const slots = [];
+  const draw = async slot => {
+    if (slot.busy) { slot.again = true; return; }
+    slot.busy = true;
+    try {
+      const pg = await doc.getPage(slot.no);
+      const base = pg.getViewport({ scale: 1 }), cssW = slot.el.clientWidth || pages.clientWidth;
+      const vp = pg.getViewport({ scale: cssW / base.width * Math.min(window.devicePixelRatio || 1, 2) });
+      const cv = document.createElement("canvas"); cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+      await pg.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+      if (closed) return;
+      slot.el.replaceChildren(cv); slot.done = zoom;
+    } catch (err) { slot.el.textContent = `${slot.no}쪽을 그리지 못했습니다`; }
+    finally { slot.busy = false; if (slot.again) { slot.again = false; draw(slot); } }
+  };
+  io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
+    const slot = slots[+en.target.dataset.i]; slot.seen = en.isIntersecting;
+    if (en.isIntersecting && slot.done !== zoom) draw(slot);
+  }), { root: scroller, rootMargin: "800px 0px" }) : null;
+  function redraw() { slots.forEach(s => { if (s.seen || !io) draw(s); }); }
+  try {
+    const [lib, b] = await Promise.all([import(PDFJS + "pdf.min.mjs"), fetchFile(p.id)]);
+    blob = b; if (closed) return;
+    lib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+    doc = await lib.getDocument({ data: new Uint8Array(await b.arrayBuffer()), cMapUrl: PDFJS + "cmaps/", cMapPacked: true,
+      standardFontDataUrl: PDFJS + "standard_fonts/", isEvalSupported: false }).promise;
+    if (closed) { doc.destroy(); return; }
+    msg.remove(); cap.textContent = `${name} · ${doc.numPages}쪽`;
+    const r0 = (await doc.getPage(1)).getViewport({ scale: 1 }), ratio = r0.height / r0.width;
+    for (let i = 0; i < doc.numPages; i++) {
+      const el = h("div", { class: "pg", "data-i": i, style: `aspect-ratio:1/${ratio.toFixed(4)}` });
+      slots.push({ no: i + 1, el }); pages.append(el); io && io.observe(el);
+    }
+    if (!io) redraw();
+  } catch (err) {
+    msg.textContent = "PDF를 화면에 띄우지 못했습니다. 「⤓ 내려받기」로 받아서 여세요.";
+    console.warn(err);
+  }
 }
 const isYT = u => /(?:youtube\.com\/(?:watch|shorts|live|embed)|youtu\.be\/)/i.test(u);
 
@@ -1825,34 +2022,51 @@ $("#submit").onclick = async () => {
   if (sending) return;
   const body = { note: $("#wm").value.trim() };
   if ($("#shelfIn").value && $("#shelfIn").value !== SHELF_NEW) body.shelf = $("#shelfIn").value;
+  else if (editing) body.shelf = "";  // 고칠 때 비워 두면 자료실에서 뺀다
   if (kind === "article") { body.url = $("#aUrl").value.trim(); body.text = $("#aText").value.trim(); }
   else if (kind === "text") { body.text = $("#tText").value.trim(); body.title = $("#tTitle").value.trim(); }
   else if (kind === "youtube") {
     body.url = $("#yUrl").value.trim(); body.text = $("#yText").value.trim();
     if (!isYT(body.url)) { say("유튜브 주소가 아닙니다. (youtube.com/watch?v=… 또는 youtu.be/…)", true); return; }
+  } else if (kind === "image" && !imgs.length && keepKind() === "image") body.keep_files = true;
+  else if (kind === "pdf" && !pdf && keepKind() === "pdf") body.keep_files = true;
+  else if (kind === "image") {
+    const tot = imgs.reduce((a, m) => a + m.file.size, 0);
+    if (imgs.length > 1 && tot > 15.5e6) { say("이미지를 합친 크기가 너무 큽니다. 장수를 줄여 주세요.", true); return; }
+    sending = true; validate();
+    try {
+      body.files = [];
+      for (let i = 0; i < imgs.length; i++) {
+        if (imgs.length > 1) say(`사진 올리는 중… ${i + 1}/${imgs.length}`);
+        body.files.push(await uploadFile(imgs[i].file, imgs.length > 1));
+      }
+    } catch (e) { say(e.message, true); sending = false; validate(); return; }
   } else {
-    const f = kind === "image" ? imgFile : pdf;
+    const f = pdf;
     if (f.size > (state.maxUpload || 3e6)) { say(`파일이 ${Math.round(state.maxUpload / 1048576)}MB를 넘습니다.`, true); return; }
     sending = true; validate();
     try { body.file = await uploadFile(f); }
     catch (e) { say(e.message, true); sending = false; validate(); return; }
   }
   if (body.url && /translate\.goog/i.test(body.url)) { say("번역 프록시 주소(translate.goog)는 쓸 수 없습니다. 원문 주소를 넣어 주세요.", true); return; }
-  sending = true; validate(); say("공유하는 중…");
+  sending = true; validate(); say(editing ? "고쳐 올리는 중…" : "공유하는 중…");
   try { await submitPost(body); }
   finally { sending = false; validate(); }
 };
 async function submitPost(body) {
   try {
-    const r = await api("/api/posts", { method: "POST", body });
+    const ed = editing;
+    const r = await api(ed ? `/api/posts/${ed.id}/edit` : "/api/posts", { method: "POST", body });
     if (r && r.id) runPost(r.id);
-    resetForm(); sending = false; closeSheet(); if (!$("#tagView").classList.contains("hidden")) closeTag();
+    resetForm(); sending = false; closeSheet();
+    if (ed) { toast("고쳐 올렸습니다. AI가 새 자료로 다시 정리합니다."); loadFeed(); return; }
+    if (!$("#tagView").classList.contains("hidden")) closeTag();
     toast("공유했습니다. AI가 정리하는 동안 잠시 기다려 주세요.");
     window.scrollTo({ top: 0, behavior: "smooth" });
     loadFeed();
   } catch (e) {
     if (e.status === 409 && e.data.existing) {
-      if (confirm(e.message + ". 그 자료로 가 볼까요?\n(취소를 누르면 그래도 새로 공유합니다)")) { sending = false; closeSheet(); openPost(e.data.existing); say(""); }
+      if (confirm(e.message + ". 그 자료로 가 볼까요?\n(취소를 누르면 그래도 " + (editing ? "이 주소로 고칩니다)" : "새로 공유합니다)"))) { sending = false; closeSheet(); openPost(e.data.existing); say(""); }
       else { body.force = true; return submitPost(body); }
     } else say(e.message, true);
   }
@@ -1860,9 +2074,15 @@ async function submitPost(body) {
 function resetForm() {
   for (const id of ["#aUrl", "#aText", "#yUrl", "#yText", "#tTitle", "#tText", "#wm", "#shelfIn"]) $(id).value = "";
   $("#tCount").textContent = "";
-  if (imgUrl) URL.revokeObjectURL(imgUrl); imgFile = imgUrl = null; drawPreview();
+  clearImgs();
   pdf = null; $("#pdfFile").value = ""; $("#pdfLine").classList.add("hidden");
-  $("#agree").checked = false; say(""); validate();
+  $("#agree").checked = false; say("");
+  if (editing) {
+    editing = null; $("#editBar").classList.add("hidden"); $("#sheetTitle").textContent = "자료 공유";
+    $("#submit span").textContent = "공유하고 AI 정리 받기";
+    if (state.shelves) shelfFill($("#shelfIn"), "자료실에 넣지 않음", "");
+  }
+  keepLines(); validate();
 }
 try { const k = localStorage.getItem("ih_kind"); if (["article", "youtube", "image", "pdf", "text"].includes(k)) setKind(k); } catch (_) {}
 

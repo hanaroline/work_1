@@ -11,7 +11,7 @@
     "filings": "13F 분기별 변화 요약. verified=true 는 원본 정보표(Form13FInfoTable.xml)를 직전 분기와 직접 견준 것, false 는 기사 보도 기준",
     "who": "druckenmiller · tudor_jones · marks · dalio · tepper (people 에 이름·회사·13F CIK)"
   },
-  "baseline_date": "2026-11-29",
+  "baseline_date": "2026-12-07",
   "next_13f_due": "2027-02-16 전후 (2026Q4분, 분기 말 뒤 45일) — 정확한 제출일은 EDGAR 에서 확인",
   "sources_to_check": [
     "CNBC·Bloomberg·FT·WSJ·Reuters 인터뷰/기사, 한국어 기사",
@@ -22,6 +22,32 @@
     "본인 기고문·SNS 계정이 확인되면 그것"
   ],
   "seen": [
+    {
+      "id": "dalio-2026-12-05-hexun",
+      "who": "dalio",
+      "date": "2026-12-05",
+      "kind": "발언",
+      "direct": false,
+      "venue": "和讯财经中国2026年会 대담 (진행 주닝 상하이교통대 고급금융학원 교수)",
+      "headline": "수익이 목적이면 금을 오래 들고 있지 않겠다 — 분산용 금은 그대로, 미국 거품은 이미 뚜렷",
+      "points": [
+        "\"If the purpose is to earn returns, I would not hold gold over the long term\" · \"I bought gold at a much lower price than it is now\" (중국어 발언의 영어 옮김)",
+        "\"I would hold some additional gold in the portfolio, roughly the proportion I mentioned before, to diversify risk\" — 보도: 대담에서 제시한 금 비중은 5~15%",
+        "보도: 장기 수익이 우선이면 금보다 주식에 더 무게를 둔다",
+        "보도: 그의 잣대(밸류에이션·보유 구조·소수 기업 쏠림)로 미국 시장 거품은 이미 뚜렷 — 크기 숫자는 없음",
+        "\"AI will substantially raise productivity over the long run... But the question is when\" — 보도: 현금흐름이 지금의 자금 수요를 맞출 만큼 빨리 오지 않을 수 있다",
+        "보도: 기술·AI 주식은 지금 적게 들고 있고, AI로 자기 사업을 바꿀 수 있는 회사에 투자"
+      ],
+      "full_text": null,
+      "full_text_note": "和讯 원문 기사·영상을 찾지 못함(2026-12-07 확인). 인용은 OrientInk 글에 실린 영어 옮김이고, 그 글도 원 출처 주소를 밝히지 않음",
+      "coverage": [
+        {
+          "name": "OrientInk (12/5, 인용 수록·원 출처 미표기)",
+          "url": "https://orientink.substack.com/p/dalio-i-wouldnt-hold-gold-long-term"
+        }
+      ],
+      "disputed": "이 대담을 다룬 곳이 OrientInk 한 곳뿐이라 행사·날짜·발언을 독립적으로 확인하지 못함. 금 5~15%는 직접 인용이 아니라 글쓴이 요약"
+    },
     {
       "id": "druck-2026-11-17-tomorrowx",
       "who": "druckenmiller",
@@ -234,6 +260,30 @@
     }
   ],
   "stances": [
+    {
+      "who": "dalio",
+      "date": "2026-12-05",
+      "source_id": "dalio-2026-12-05-hexun",
+      "asset": "금",
+      "view": "watch",
+      "horizon": "long",
+      "basis": "보도(원문 미확인)",
+      "text": "수익이 목적이면 장기 보유 안 함 — 분산용으로는 계속 들고 감(보도: 5~15%)"
+    },
+    {
+      "who": "dalio",
+      "date": "2026-12-05",
+      "source_id": "dalio-2026-12-05-hexun",
+      "asset": "미국 주식",
+      "view": "watch",
+      "horizon": "long",
+      "basis": "보도(원문 미확인)",
+      "text": "미국 거품은 이미 뚜렷 — 다만 장기 수익이 우선이면 금보다 주식에 무게",
+      "check": {
+        "key": "sp500",
+        "from": "2026-12-05"
+      }
+    },
     {
       "who": "tudor_jones",
       "date": "2026-10-13",
