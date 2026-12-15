@@ -862,6 +862,7 @@ function ago(ts) {
   return `${dt.getMonth() + 1}/${dt.getDate()} ${p(dt.getHours())}:${p(dt.getMinutes())}`;
 }
 function timeOf(ts) { const d = new Date(ts * 1000), hh = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); return (hh < 12 ? "오전 " : "오후 ") + ((hh % 12) || 12) + ":" + m; }
+function dateTimeOf(ts) { const d = new Date(ts * 1000); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ` + timeOf(ts); }
 function safeUrl(u) { try { const x = new URL(u); return (x.protocol === "http:" || x.protocol === "https:") ? x.href : null; } catch (_) { return null; } }
 const COLORS = ["#ff5a00", "#16315f", "#2f7a3a", "#8a4fd8", "#d62424", "#0a7a8a", "#b8860b", "#5b6577"];
 function colorOf(id) { return COLORS[Math.abs(+id || 0) % COLORS.length]; }
@@ -1679,7 +1680,7 @@ async function libLoad(more = false) {
     lib.rows = more ? lib.rows.concat(r.posts) : r.posts;
     box.replaceChildren(...(lib.rows.length ? lib.rows.map(x => h("button", { class: "lrow", type: "button", onclick: () => { libDlg.close(); openPost(x.id); } },
       h("b", { text: titleOf(x, x.summary || {}) }),
-      h("span", { class: "s", text: [lib.shelf === "*" ? "📁 " + x.shelf : null, KIND[x.kind], x.file_name, x.author, timeOf(x.created_at)].filter(Boolean).join(" · ") })))
+      h("span", { class: "s", text: [lib.shelf === "*" ? "📁 " + x.shelf : null, KIND[x.kind], x.file_name, x.author, dateTimeOf(x.created_at)].filter(Boolean).join(" · ") })))
       : [h("div", { class: "empty", text: lib.q ? "찾는 자료가 없습니다." : "이 칸에는 아직 자료가 없습니다." })]));
     $("#libMore").classList.toggle("hidden", r.posts.length < 30);
   } catch (e) { box.textContent = e.message; }
