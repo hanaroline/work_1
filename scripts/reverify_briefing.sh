@@ -11,7 +11,9 @@
 #   ① 폭 훑기 340~1920px (scripts/sweep.mjs) — 넘침·열 불일치·JS 오류
 #   ② recheck.py (둘 다)  ③ audit_numbers.py  ④ dupcheck.py (직전 같은 종류 판과)
 #   ⑤ stale.py (직전 같은 종류 판의 날짜)  ⑥ out/ 에 PDF 가 있으면 빈 띠
-#   ⑦ 매번 지킬 것(2026-11-12) — 특별판(deep) 절, 고객 응대 문항 수(전체 8+·핵심 5+),
+#   ⑦ 매번 지킬 것(2026-11-12, 2026-12-15 질 우선으로 바꿈) — 특별판(deep) 절과
+#      블록 4개 이하, 고객 응대 문항 수(전체 5~6·핵심 3)와 문항마다 근거·판단이 바뀌는
+#      신호·「지금은」, 서술 파일에 6문항 넘게 쓰지 않았는지,
 #      첫 줄 <meta charset="utf-8">, <style id="readability">, out/ 단독 HTML 의 BOM
 # 끝 상태: 0 = 오류 없음(경고는 있을 수 있음) · 1 = 오류 있음 · 2 = 판이 없음.
 # 이 스크립트는 **재기만 합니다.** 고치는 것은 사람이(예약이) 판단해서 합니다.
@@ -104,25 +106,46 @@ else
 fi
 
 echo; echo "== ⑦ 매번 지킬 것 — 특별판 · 고객 응대 깊이 · 인코딩 · 가독성"
-MUST=$(python3 - "$F" "$C" "$YMD" <<'PY'
-import glob, re, sys
-f, c, ymd = sys.argv[1], sys.argv[2], sys.argv[3]
+MUST=$(python3 - "$F" "$C" "$YMD" "$DAY" "$SESS" <<'PY'
+import glob, json, os, re, sys
+f, c, ymd, day, sess = sys.argv[1:6]
 bad = 0
 def say(ok, msg):
     global bad
     print(("   ok  " if ok else "   !!  ") + msg)
     bad += 0 if ok else 1
-for path, need in ((f, 8), (c, 5)):
+# 고객 응대·특별판은 양이 아니라 질(2026-12-15 사용자 지시). 문항 수는 범위로 보고,
+# 문항마다 세 가지 — 근거((표)·(기사)·SOURCE), 판단이 바뀌는 신호, 「지금은」 — 를 본다.
+for path, lo, hi in ((f, 5, 6), (c, 3, 3)):
     if not path:
         continue
     h = open(path, encoding="utf-8").read()
     name = path.split("/")[-1]
     say(h.lstrip().startswith('<meta charset="utf-8">'), f"{name}: 첫 줄 utf-8 선언")
     say('<style id="readability">' in h, f"{name}: 가독성 층(readability)")
-    say('<section class="section" id="deep">' in h, f"{name}: 특별판(deep) 절")
+    d = re.search(r'<section class="section" id="deep">(.*?)</section>', h, re.S)
+    say(bool(d), f"{name}: 특별판(deep) 절")
+    if d:
+        nb = d.group(1).count('<p class="q">')
+        say(1 <= nb <= 4, f"{name}: 특별판 블록 {nb}개 (기준 4 이하 — 늘리지 말고 깊게)")
     m = re.search(r'<section class="section" id="talking">(.*?)</section>', h, re.S)
-    n = m.group(1).count('<p class="q">') if m else 0
-    say(n >= need, f"{name}: 고객 응대 {n}문항 (기준 {need}+)")
+    cards = re.split(r'<p class="q">', m.group(1))[1:] if m else []
+    n = len(cards)
+    say(lo <= n <= hi, f"{name}: 고객 응대 {n}문항 (기준 {lo}~{hi})" if lo != hi
+        else f"{name}: 고객 응대 {n}문항 (기준 {lo})")
+    for i, card in enumerate(cards, 1):
+        t = card.split("<span data-lang-en>")[0] + card  # 한국어 쪽을 기준으로
+        miss = [k for k, ok in (
+            ("근거", re.search(r'\((표|기사|공시|발표)\)|SOURCE', t)),
+            ("판단이 바뀌는 신호", "판단이 바뀌는 신호" in t),
+            ("지금은", "<strong>지금은</strong>" in t)) if not ok]
+        say(not miss, f"{name}: 응대 {i}번 — " + ("근거·신호·지금은 갖춤" if not miss
+            else "빠짐: " + ", ".join(miss)))
+# 6문항 넘게 써 두면 빌더가 조용히 자른다 — 무엇을 뺄지는 쓰는 쪽이 고르게 막는다.
+nf = f"data/briefing/narrative-{day}-{sess}.json"
+if os.path.exists(nf):
+    tk = json.load(open(nf, encoding="utf-8")).get("talking") or []
+    say(len(tk) <= 6, f"{os.path.basename(nf)}: talking {len(tk)}문항 써 둠 (6 넘으면 잘림 — 직접 고르십시오)")
 for o in sorted(glob.glob(f"out/*{ymd}*.html")):
     say(open(o, "rb").read(3) == b"\xef\xbb\xbf", f"{o}: UTF-8 BOM")
 print(f"MUSTBAD={bad}")
