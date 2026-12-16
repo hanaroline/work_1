@@ -3869,6 +3869,13 @@ try:
     _checklist.install(sys.modules[__name__])
 except ImportError as _e:  # 파일이 없는 꾸러미(예: 옛 윈도우 판)에서는 기능만 빠지고 나머지는 그대로 돈다
     print(f"[체크리스트] 붙이지 못함: {_e}", file=sys.stderr)
+else:
+    # ── 심층 리서치(Gemini, 시험 기능) — 종목 점검 화면의 두 번째 탭. 빼려면 이 블록과 research.py 를 지우면 된다 ──
+    try:
+        import research as _research  # noqa: E402
+        _research.install(sys.modules[__name__])
+    except ImportError as _e:
+        print(f"[리서치] 붙이지 못함: {_e}", file=sys.stderr)
 
 
 # ───────────────────────────── 실행 ─────────────────────────────
