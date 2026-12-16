@@ -37,6 +37,8 @@ form.ask input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;
 .s{color:var(--sub);font-size:13px;margin:8px 0 0}
 h2{font-size:15px;margin:0 0 8px}
 h3{font-size:14.5px;margin:16px 0 6px}
+.lq{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:var(--field);color:inherit}
+.old{color:var(--warn);font-weight:700}
 .list{list-style:none;margin:0;padding:0}
 .list li{border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
@@ -105,8 +107,9 @@ ul.b li{margin:3px 0}
   <section class="card hidden" id="detail" aria-live="polite"></section>
 
   <section class="card" id="listCard">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">최근 분석 <span class="s">(센터 공유 · 30일 보관)</span></h2>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">최근 분석 <span class="s">(센터 공유)</span></h2>
       <button class="btn small" type="button" id="reload">새로 고침</button></div>
+    <input type="search" id="lq" class="lq" placeholder="종목명으로 지난 분석 찾기 (예: 삼성전자, NVDA)" aria-label="지난 분석 검색" maxlength="40" autocomplete="off">
     <ul class="list" id="list"><li class="s">불러오는 중…</li></ul>
   </section>
 
@@ -144,7 +147,14 @@ function badge(it) {
   if (it.status === "failed") return h("span", { class: "badge b-fail", text: "실패" });
   return h("span", { class: "badge b-wait", text: it.stage === 2 ? "2/2 작성 중" : "1/2 자료 찾는 중" });
 }
-function when(ts) { if (!ts) return ""; const d = new Date(ts * 1000), p = n => String(n).padStart(2, "0"); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function when(ts) { if (!ts) return ""; const d = new Date(ts * 1000), p = n => String(n).padStart(2, "0"); return `'${p(d.getFullYear() % 100)}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+const OLD_DAYS = 7;   // 이보다 오래된 분석은 숫자가 지금과 다를 수 있다고 알린다
+function ageDays(it) {  // 분석한 날(KST 날짜)부터 오늘까지 지난 날수
+  const day = it.day || "", t = Date.parse(day + "T00:00:00+09:00");
+  if (!isFinite(t)) return 0;
+  const today = Date.parse(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + "T00:00:00+09:00");
+  return Math.max(0, Math.round((today - t) / 86400e3));
+}
 function n(v, dg = 0) { return (v == null || !isFinite(v)) ? "—" : Number(v).toLocaleString("ko-KR", { minimumFractionDigits: dg, maximumFractionDigits: dg }); }
 function money(v, unit) {
   if (v == null || !isFinite(v)) return "—";
@@ -158,7 +168,9 @@ function safeUrl(u) { try { const x = new URL(u); return x.protocol === "https:"
 
 async function loadList() {
   try {
-    const r = await api("/api/checklist");
+    const term = $("#lq").value.trim();
+    const r = await api("/api/checklist" + (term ? "?q=" + encodeURIComponent(term) : ""));
+    if (term !== $("#lq").value.trim()) return;   // 그 사이 검색어가 바뀌었으면 버린다
     st.items = r.items; st.me = r.me; st.admin = r.admin; st.stale = r.stale_sec || 320;
     const q = r.quota;
     $("#quota").textContent = `오늘 남은 새 분석: 나 ${q.user_left}/${q.per_user}건 · 센터 ${q.day_left}/${q.per_day}건 · 모델 ${r.model}`;
@@ -174,9 +186,9 @@ async function loadList() {
 }
 function renderList() {
   const ul = $("#list");
-  if (!st.items.length) { ul.replaceChildren(h("li", { class: "s", text: "아직 분석이 없습니다. 위에 종목을 넣어 보십시오." })); return; }
+  if (!st.items.length) { ul.replaceChildren(h("li", { class: "s", text: $("#lq").value.trim() ? "그 이름으로 남은 분석이 없습니다." : "아직 분석이 없습니다. 위에 종목을 넣어 보십시오." })); return; }
   ul.replaceChildren(...st.items.map(it => h("li", {}, h("button", { type: "button", onclick: () => openItem(it.key) },
-    h("div", { class: "grow" }, h("div", {}, h("span", { class: "nm", text: it.name }), " ", h("span", { class: "mt", text: `${when(it.created)} · ${it.by_name || ""}` })),
+    h("div", { class: "grow" }, h("div", {}, h("span", { class: "nm", text: it.name }), " ", h("span", { class: "mt", text: `${when(it.created)} · ${it.by_name || ""}` }), ageDays(it) >= OLD_DAYS ? h("span", { class: "mt old", text: ` · ${ageDays(it)}일 전` }) : null),
       it.one_line ? h("div", { class: "ol", text: it.one_line }) : (it.status === "failed" ? h("div", { class: "ol", text: it.msg }) : null)),
     badge(it)))));
 }
@@ -195,6 +207,8 @@ $("#askForm").onsubmit = async e => {
   finally { $("#askBtn").disabled = false; }
 };
 $("#reload").onclick = loadList;
+let lqT = 0;
+$("#lq").addEventListener("input", () => { clearTimeout(lqT); lqT = setTimeout(loadList, 300); });
 
 async function drive(key) {
   if (st.driving.has(key)) return;
@@ -276,6 +290,8 @@ function render(it) {
   const kids = [];
   kids.push(h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
     h("div", { class: "acts head" }, copyBtn(it), closeBtn()));
+  const age = ageDays(it);
+  if (age >= OLD_DAYS) kids.push(h("div", { class: "warn", style: "margin:8px 0" }, `⚠ ${age}일 전(${it.day}) 분석입니다. 주가·PER·PBR·배당 같은 숫자는 그날 기준이라 지금과 다를 수 있습니다. 쓰기 전에 다시 확인하고, 필요하면 위 「종목 넣기」로 오늘 새로 분석하십시오.`));
   kids.push(h("p", { class: "s", style: "margin:0", text: `${C.exchange || ""} · ${it.day} 분석 · 요청 ${it.by_name || ""} · 정보 풍부도 ${D.info_grade || "?"}등급` }));
   if (it.renamed && it.orig_name && it.orig_name !== it.name) kids.push(h("p", { class: "s", style: "margin:2px 0 0", text: `✏️ 종목명 고침: 「${it.orig_name}」 → 「${it.name}」 · ${it.renamed.by_name || ""} ${when(it.renamed.at)}` }));
   kids.push(h("div", { class: "verdict" }, h("span", { class: "badge " + v[1], text: v[0] }), h("b", { text: A.one_line || "" })));
