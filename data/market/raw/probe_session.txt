@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-16 11:53:34 KST
+세션을 지닌 채 API 부르기 2026-12-16 18:32:54 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 101148 bytes
@@ -16,19 +16,19 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89364 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8821 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002737743","title":"“GPU 100만대 동원해도 ‘비트코인 탈취’ 279조년 걸릴 것”…AI·양자컴 위협 대응 현실성은? [크립토360]","datetime":"2026-12-16 11:31:09","type":"1","s
+        HTTP 200 · 8767 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"009","officeHname":"매일경제","articleId":"0005778920","title":"“200만닉스 와도 본전 택도 없습니다”…레버리지 개미 ‘전원손실’","datetime":"2026-12-16 18:01:10","type":"1","subcontent":"NH투자·토스증권 투자자 수익률
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8821 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002737743","title":"“GPU 100만대 동원해도 ‘비트코인 탈취’ 279조년 걸릴 것”…AI·양자컴 위협 대응 현실성은? [크립토360]","datetime":"2026-12-16 11:31:09","type":"1","s
+        HTTP 200 · 8767 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"009","officeHname":"매일경제","articleId":"0005778920","title":"“200만닉스 와도 본전 택도 없습니다”…레버리지 개미 ‘전원손실’","datetime":"2026-12-16 18:01:10","type":"1","subcontent":"NH투자·토스증권 투자자 수익률
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99182 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26530 bytes · JSON!
+        HTTP 200 · 26536 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
@@ -36,11 +36,11 @@
         앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5034 bytes · JSON!
+        HTTP 200 · 5035 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
-        HTTP 200 · 7374 bytes · JSON!
+        HTTP 200 · 7376 bytes · JSON!
         앞머리: [{"categoryType":"bond","stockExchangeType":null,"reutersCode":"US10YT=RR","symbolCode":null,"name":"미국 국채 10년","fullName":null,"nameEng":null,"itemLogoUrl":null,"itemLogoPngUrl":null,"delayTime":0,"d
         남김: data/market/raw/session_bond.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dminte
