@@ -1,4 +1,4 @@
-네이버 API 탐색 2026-12-16 18:32:32 KST
+네이버 API 탐색 2026-12-16 18:39:19 KST
 (원천이 실패한 날에만 돈다. 수집 결과는 바꾸지 않는다.)
 
 [internals] https://m.stock.naver.com/api/index/KOSPI/basic
@@ -29,16 +29,16 @@
 [sectors] https://m.stock.naver.com/api/stocks/industry
     쓸모 · 2267 bytes · 걸린 낱말 ['반도체', 'changeRate']
     남김: data/market/raw/probe_05_sectors.txt
-    앞머리: {"stockListSortType":"INDUSTRY","groups":[{"no":282,"name":"전자장비와기기","totalCount":104,"changeRate":"3.36","riseCount":52,"fallCount":47,"steadyCount":5},{"no":306,"name":"전기장비","totalCount":37,"changeRate":"2.62","riseCount":22,"fallCount":
+    앞머리: {"stockListSortType":"INDUSTRY","groups":[{"no":282,"name":"전자장비와기기","totalCount":104,"changeRate":"3.53","riseCount":53,"fallCount":47,"steadyCount":4},{"no":306,"name":"전기장비","totalCount":37,"changeRate":"2.79","riseCount":23,"fallCount":
 
 [sectors] https://api.stock.naver.com/industry
     실패 · 36 bytes · 걸린 낱말 없음
     응답 앞머리: HTTPError: HTTP Error 404: Not Found
 
 [sectors] https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100
-    쓸모 · 8662 bytes · 걸린 낱말 ['반도체', 'changeRate']
+    쓸모 · 8660 bytes · 걸린 낱말 ['반도체', 'changeRate']
     남김: data/market/raw/probe_07_sectors.txt
-    앞머리: {"stockListSortType":"INDUSTRY","groups":[{"no":282,"name":"전자장비와기기","totalCount":104,"changeRate":"3.38","riseCount":53,"fallCount":47,"steadyCount":4},{"no":306,"name":"전기장비","totalCount":37,"changeRate":"2.70","riseCount":22,"fallCount":
+    앞머리: {"stockListSortType":"INDUSTRY","groups":[{"no":282,"name":"전자장비와기기","totalCount":104,"changeRate":"3.53","riseCount":53,"fallCount":47,"steadyCount":4},{"no":306,"name":"전기장비","totalCount":37,"changeRate":"2.79","riseCount":23,"fallCount":
 
 [money_flow] https://m.stock.naver.com/api/domestic/market/trendDeposit?startIdx=0&pageSize=20
     실패 · 30 bytes · 걸린 낱말 없음
