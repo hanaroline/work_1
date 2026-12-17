@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-17 10:58:20 KST
+세션을 지닌 채 API 부르기 2026-12-17 11:14:13 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 101148 bytes
@@ -16,19 +16,19 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89364 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8780 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004693808","title":"“내년 1분기 큰 기회 온대” 서학개미들 레버리지 쓸어담았는데…아직 바닥 아니라고?","datetime":"2026-12-17 10:44:19","type":"1","subcontent":"내년 미국 증시
+        HTTP 200 · 8772 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"215","officeHname":"한국경제TV","articleId":"0001276537","title":"\"디지털 금이라더니\"…올해 최악의 성적표에 '한숨'","datetime":"2026-12-17 10:50:27","type":"1","subcontent":"한때 '디지털 금'으로 불리며 안전자산의
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8780 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004693808","title":"“내년 1분기 큰 기회 온대” 서학개미들 레버리지 쓸어담았는데…아직 바닥 아니라고?","datetime":"2026-12-17 10:44:19","type":"1","subcontent":"내년 미국 증시
+        HTTP 200 · 8772 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"215","officeHname":"한국경제TV","articleId":"0001276537","title":"\"디지털 금이라더니\"…올해 최악의 성적표에 '한숨'","datetime":"2026-12-17 10:50:27","type":"1","subcontent":"한때 '디지털 금'으로 불리며 안전자산의
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99182 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26517 bytes · JSON!
+        HTTP 200 · 26516 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
