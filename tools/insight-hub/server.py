@@ -2795,8 +2795,16 @@ class Handler(BaseHTTPRequestHandler):
         else:
             note = "<span style='opacity:.75'> · 원본을 새로 받지 못해 직전 판을 보여 줍니다</span>" if stale else ""
             bar = ("<div style='position:sticky;top:0;z-index:9;background:var(--sheet,#fff);border-bottom:1px solid var(--rule,#ddd);"
-                   "padding:10px max(16px,env(safe-area-inset-left,0px));font-size:15px'>"
-                   f"<a href='/' style='font-weight:600'>← {html.escape(APP_NAME)}</a>{note}</div>").encode()
+                   "padding:10px max(16px,env(safe-area-inset-left,0px));font-size:15px;"
+                   "display:flex;align-items:center;gap:12px'>"
+                   f"<span style='flex:1;min-width:0'><a href='/' style='font-weight:600'>← {html.escape(APP_NAME)}</a>{note}</span>"
+                   # 닫기 — 브리핑룸에서 들어왔으면 뒤로(보던 자리 그대로), 링크로 바로 왔으면 첫 화면으로.
+                   # (Referrer-Policy 가 no-referrer 라 referrer 대신 Navigation API — 같은 사이트 앞 기록이 있을 때만 뒤로.)
+                   "<a href='/' aria-label='닫기' onclick=\"try{var n=window.navigation;"
+                   "if(n&&n.currentEntry&&n.currentEntry.index>0){history.back();return false}}catch(e){}\" "
+                   "style='flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;"
+                   "border:1px solid var(--rule,#ccc);border-radius:20px;text-decoration:none;color:inherit;font-weight:600'>"
+                   "✕ 닫기</a></div>").encode()
             msg = re.sub(rb"(<body[^>]*>)", lambda m: m.group(1) + bar, body, count=1)
             code = 200
         self.send_response(code)
