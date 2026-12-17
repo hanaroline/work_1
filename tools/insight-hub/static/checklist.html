@@ -37,6 +37,8 @@ form.ask input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;
 .s{color:var(--sub);font-size:13px;margin:8px 0 0}
 h2{font-size:15px;margin:0 0 8px}
 h3{font-size:14.5px;margin:16px 0 6px}
+.lq{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:var(--field);color:inherit}
+.old{color:var(--warn);font-weight:700}
 .list{list-style:none;margin:0;padding:0}
 .list li{border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
@@ -81,41 +83,63 @@ ul.b li{margin:3px 0}
 .btn.danger{color:#c62828;border-color:#f0b4b4;background:transparent}
 .copying .acts{display:none!important}
 .srcs a{word-break:break-all}
+.tabs{display:flex;gap:6px;margin:0 0 12px}.tabs button{flex:1;font:inherit;font-weight:700;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--sub);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:var(--card)}
+.b-buy{background:var(--pos-bg);color:var(--pos)}.b-avoid{background:var(--neg-bg);color:var(--neg)}.b-watch{background:var(--gray-bg);color:var(--gray)}
+.zone{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px;font-size:13.5px}.zone div{border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;gap:8px}
+.zone span{font-variant-numeric:tabular-nums}
+.zone .on{outline:2px solid var(--ink);font-weight:800}
+.lens{border-left:3px solid var(--accent);padding:2px 0 2px 10px;margin:8px 0}.lens .q{color:var(--sub);font-size:13px;margin:6px 0 0}
 </style>
 </head>
 <body>
 <header class="top">
   <a href="/" aria-label="처음 화면으로">← 브리핑룸</a>
   <h1>🏛 종목 점검</h1>
-  <span class="tag">매수 전 · Gemini · 시험</span>
+  <span class="tag" id="tag">매수 전 · Gemini · 시험</span>
 </header>
 <main class="wrap">
   <div class="warn">⚠ 내부 참고용 · 투자 권유 아님 · 고객 배포 금지. AI(Gemini)가 공개 웹 검색으로 만든 1차 점검이라 틀릴 수 있습니다 — 숫자는 원문(공시)으로 확인한 뒤 쓰십시오.</div>
 
+  <div class="tabs hidden" id="tabs" role="tablist">
+    <button type="button" role="tab" data-m="checklist" aria-selected="true">🏛 매수 전 체크리스트</button>
+    <button type="button" role="tab" data-m="research" aria-selected="false">🔬 심층 리서치</button>
+  </div>
+
   <section class="card" id="askCard">
-    <h2>종목 넣기</h2>
+    <h2 id="askH">종목 넣기</h2>
     <form class="ask" id="askForm" autocomplete="off">
       <input type="text" id="askName" maxlength="40" placeholder="예: SK하이닉스, 삼성전자, NVDA" aria-label="종목명 또는 티커" required>
-      <button class="btn primary" type="submit" id="askBtn">분석</button>
+      <button class="btn primary" type="submit" id="askBtn">점검</button>
     </form>
     <p class="s" id="quota"></p>
-    <p class="s">오늘 이미 누가 분석한 종목은 새로 돌리지 않고 그 결과를 보여 줍니다(한도를 쓰지 않음). 한 건에 2~5분 걸립니다.</p>
+    <p class="s" id="askHelp"></p>
   </section>
 
   <section class="card hidden" id="detail" aria-live="polite"></section>
 
   <section class="card" id="listCard">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">최근 분석 <span class="s">(센터 공유 · 30일 보관)</span></h2>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0"><span id="listH">최근 분석</span> <span class="s">(센터 공유)</span></h2>
       <button class="btn small" type="button" id="reload">새로 고침</button></div>
+    <input type="search" id="lq" class="lq" placeholder="종목명으로 지난 분석 찾기 (예: 삼성전자, NVDA)" aria-label="지난 분석 검색" maxlength="40" autocomplete="off">
     <ul class="list" id="list"><li class="s">불러오는 중…</li></ul>
   </section>
 
-  <p class="foot">원본: AI 버크셔 investment-checklist(MIT 라이선스)를 한국어로 옮긴 절차. 비율·시가총액·시나리오 가치는 AI가 아니라 서버가 계산합니다.</p>
+  <p class="foot" id="foot"></p>
 </main>
 <script>
 "use strict";
 const $ = s => document.querySelector(s);
-const st = { items: [], me: null, admin: false, driving: new Set(), open: null, stale: 320 };
+const st = { items: [], me: null, admin: false, driving: new Set(), open: null, stale: 320, mode: "checklist" };
+const MODES = {
+  checklist: { tag: "매수 전 · Gemini · 시험", btn: "점검", h: "종목 넣기 — 매수 전 체크리스트", list: "최근 체크리스트",
+    help: "6관문 별점으로 통과·미통과·회색지대를 가립니다. 오늘 이미 누가 점검한 종목은 새로 돌리지 않고 그 결과를 보여 줍니다(한도를 쓰지 않음). 한 건에 2~5분 걸립니다.",
+    foot: "원본: AI 버크셔 investment-checklist(MIT 라이선스)를 한국어로 옮긴 절차. 비율·시가총액·시나리오 가치는 AI가 아니라 서버가 계산합니다." },
+  research: { tag: "4대가 관점 · Gemini · 시험", btn: "리서치", h: "종목 넣기 — 심층 리서치", list: "최근 리서치",
+    help: "버핏·멍거·돤융핑·리루 네 관점으로 깊이 보고 매수·관망·회피와 가격 범위를 냅니다. 체크리스트보다 한도가 적습니다. 오늘 이미 누가 한 종목은 그 결과를 보여 줍니다(한도를 쓰지 않음). 한 건에 3~6분 걸립니다.",
+    foot: "원본: AI 버크셔 investment-research(MIT 라이선스)를 한국어로 옮긴 절차. 대가의 말은 인용하지 않고 관점만 빌립니다. 가격 범위·할인·역DCF·터미널 PER 은 AI가 아니라 서버가 계산합니다." } };
+const modeOf = key => String(key || "").startsWith("rs:") ? "research" : "checklist";
+const base = key => "/api/" + modeOf(key);
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -139,12 +163,22 @@ async function api(path, body) {
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const VERD = { pass: ["✅ 통과", "b-pass"], fail: ["❌ 미통과", "b-fail"], gray: ["❓ 회색지대", "b-gray"], na: ["N/A 비상장·매수 불가", "b-na"] };
+const DECI = { buy: ["🟢 매수", "b-buy"], watch: ["🟡 관망", "b-watch"], avoid: ["🔴 회피", "b-avoid"], na: ["N/A 비상장·매수 불가", "b-na"] };
+const verdOf = it => modeOf(it.key) === "research" ? (DECI[it.verdict] || DECI.watch) : (VERD[it.verdict] || VERD.gray);
 function badge(it) {
-  if (it.status === "done") { const v = VERD[it.verdict] || VERD.gray; return h("span", { class: "badge " + v[1], text: v[0] }); }
+  if (it.status === "done") { const v = verdOf(it); return h("span", { class: "badge " + v[1], text: v[0] }); }
   if (it.status === "failed") return h("span", { class: "badge b-fail", text: "실패" });
-  return h("span", { class: "badge b-wait", text: it.stage === 2 ? "2/2 작성 중" : "1/2 자료 찾는 중" });
+  const n = it.stages || 2, k = it.stage || 1;
+  return h("span", { class: "badge b-wait", text: k === 1 ? `1/${n} 자료 찾는 중` : `${k}/${n} 작성 중` });
 }
-function when(ts) { if (!ts) return ""; const d = new Date(ts * 1000), p = n => String(n).padStart(2, "0"); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function when(ts) { if (!ts) return ""; const d = new Date(ts * 1000), p = n => String(n).padStart(2, "0"); return `'${p(d.getFullYear() % 100)}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+const OLD_DAYS = 7;   // 이보다 오래된 분석은 숫자가 지금과 다를 수 있다고 알린다
+function ageDays(it) {  // 분석한 날(KST 날짜)부터 오늘까지 지난 날수
+  const day = it.day || "", t = Date.parse(day + "T00:00:00+09:00");
+  if (!isFinite(t)) return 0;
+  const today = Date.parse(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + "T00:00:00+09:00");
+  return Math.max(0, Math.round((today - t) / 86400e3));
+}
 function n(v, dg = 0) { return (v == null || !isFinite(v)) ? "—" : Number(v).toLocaleString("ko-KR", { minimumFractionDigits: dg, maximumFractionDigits: dg }); }
 function money(v, unit) {
   if (v == null || !isFinite(v)) return "—";
@@ -158,10 +192,13 @@ function safeUrl(u) { try { const x = new URL(u); return x.protocol === "https:"
 
 async function loadList() {
   try {
-    const r = await api("/api/checklist");
+    const term = $("#lq").value.trim();
+    const mode = st.mode;
+    const r = await api("/api/" + mode + (term ? "?q=" + encodeURIComponent(term) : ""));
+    if (term !== $("#lq").value.trim() || mode !== st.mode) return;   // 그 사이 검색어가 바뀌었으면 버린다
     st.items = r.items; st.me = r.me; st.admin = r.admin; st.stale = r.stale_sec || 320;
     const q = r.quota;
-    $("#quota").textContent = `오늘 남은 새 분석: 나 ${q.user_left}/${q.per_user}건 · 센터 ${q.day_left}/${q.per_day}건 · 모델 ${r.model}`;
+    $("#quota").textContent = `오늘 남은 새 ${MODES[st.mode].btn}: 나 ${q.user_left}/${q.per_user}건 · 센터 ${q.day_left}/${q.per_day}건 · 모델 ${r.model}`;
     renderList();
     // 내가 요청했는데 화면을 닫아 멈춘 분석은 이어서 돌린다
     const now = Date.now() / 1000;
@@ -169,14 +206,14 @@ async function loadList() {
       if (it.by === st.me && (it.status === "queued" || (it.status === "running" && now - (it.updated || 0) > st.stale))) drive(it.key);
   } catch (e) {
     $("#list").replaceChildren(h("li", { class: "err", text: e.status === 403 ? e.message + " — 관리자에게 「관리 → 새 기능」에서 켜 달라고 요청하십시오." : e.message }));
-    if (e.status === 403) $("#askCard").classList.add("hidden");
+    $("#askCard").classList.toggle("hidden", e.status === 403);
   }
 }
 function renderList() {
   const ul = $("#list");
-  if (!st.items.length) { ul.replaceChildren(h("li", { class: "s", text: "아직 분석이 없습니다. 위에 종목을 넣어 보십시오." })); return; }
+  if (!st.items.length) { ul.replaceChildren(h("li", { class: "s", text: $("#lq").value.trim() ? "그 이름으로 남은 분석이 없습니다." : "아직 분석이 없습니다. 위에 종목을 넣어 보십시오." })); return; }
   ul.replaceChildren(...st.items.map(it => h("li", {}, h("button", { type: "button", onclick: () => openItem(it.key) },
-    h("div", { class: "grow" }, h("div", {}, h("span", { class: "nm", text: it.name }), " ", h("span", { class: "mt", text: `${when(it.created)} · ${it.by_name || ""}` })),
+    h("div", { class: "grow" }, h("div", {}, h("span", { class: "nm", text: it.name }), " ", h("span", { class: "mt", text: `${when(it.created)} · ${it.by_name || ""}` }), ageDays(it) >= OLD_DAYS ? h("span", { class: "mt old", text: ` · ${ageDays(it)}일 전` }) : null),
       it.one_line ? h("div", { class: "ol", text: it.one_line }) : (it.status === "failed" ? h("div", { class: "ol", text: it.msg }) : null)),
     badge(it)))));
 }
@@ -186,7 +223,7 @@ $("#askForm").onsubmit = async e => {
   const name = $("#askName").value.trim(); if (!name) return;
   $("#askBtn").disabled = true;
   try {
-    const r = await api("/api/checklist", { name });
+    const r = await api("/api/" + st.mode, { name });
     $("#askName").value = "";
     await loadList();
     openItem(r.key);
@@ -195,6 +232,8 @@ $("#askForm").onsubmit = async e => {
   finally { $("#askBtn").disabled = false; }
 };
 $("#reload").onclick = loadList;
+let lqT = 0;
+$("#lq").addEventListener("input", () => { clearTimeout(lqT); lqT = setTimeout(loadList, 300); });
 
 async function drive(key) {
   if (st.driving.has(key)) return;
@@ -202,7 +241,7 @@ async function drive(key) {
   try {
     for (let i = 0; i < 12; i++) {
       let r;
-      try { r = await api("/api/checklist/run", { key }); }
+      try { r = await api(base(key) + "/run", { key }); }
       catch (e) { if (e.status >= 500 || !e.status) { await sleep(8000); continue; } throw e; }
       const it = r.item;
       patch(it);
@@ -219,7 +258,9 @@ function patch(it) {
 }
 function showProgress(it) {
   const d = $("#detail"); d.classList.remove("hidden");
-  const txt = it.status === "failed" ? null : (it.stage === 2 ? "2/2 체크리스트 작성 중… (검색 없이 모은 자료만으로)" : "1/2 자료 찾는 중… (Google 검색 · 1~3분)");
+  const rs = modeOf(it.key) === "research", N = rs ? 3 : 2, k = it.stage || 1;
+  const step = k === 1 ? "자료 찾는 중… (Google 검색 · 1~3분)" : rs ? (k === 2 ? "4대가 관점 정리 중… (검색 없이 모은 자료만으로)" : "밸류에이션·결론 작성 중… (가격 범위는 서버가 계산)") : "체크리스트 작성 중… (검색 없이 모은 자료만으로)";
+  const txt = it.status === "failed" ? null : `${k}/${N} ${step}`;
   d.replaceChildren(h("div", { class: "row", style: "justify-content:space-between" }, h("p", { class: "big", text: it.name }), h("div", { class: "acts" }, closeBtn())),
     txt ? h("div", { class: "prog" }, h("span", { class: "spin" }), h("span", { text: txt })) : null,
     it.status === "failed" ? failBox(it) : h("p", { class: "s", text: "이 화면을 닫아도 됩니다 — 다시 열면 이어서 정리합니다." }));
@@ -227,7 +268,7 @@ function showProgress(it) {
 function failBox(it) {
   return h("div", {}, h("div", { class: "err", text: it.msg || "분석하지 못했습니다" }),
     h("button", { class: "btn", type: "button", text: "다시 시도 (한도를 쓰지 않음)", onclick: async () => {
-      try { await api("/api/checklist", { name: it.name }); drive(it.key); showProgress({ ...it, status: "queued", stage: it.stage }); } catch (e) { alert(e.message); }
+      try { await api(base(it.key), { name: it.name }); drive(it.key); showProgress({ ...it, status: "queued", stage: it.stage }); } catch (e) { alert(e.message); }
     } }));
 }
 function showErr(m) { const d = $("#detail"); d.classList.remove("hidden"); d.append(h("div", { class: "err", text: m })); }
@@ -253,7 +294,7 @@ function copyBtn(it) {
     d.classList.add("copying"); let t = d.innerText; d.classList.remove("copying");
     const urls = (it.sources || []).map(s => safeUrl(s.url)).filter(Boolean);
     if (urls.length) t += "\n\n출처 링크\n" + urls.join("\n");
-    t = "[종목 점검] 내부 참고용 · 투자 권유 아님 · 고객 배포 금지\n\n" + t.replace(/\n{3,}/g, "\n\n").trim() + "\n";
+    t = (modeOf(it.key) === "research" ? "[심층 리서치]" : "[종목 점검]") + " 내부 참고용 · 투자 권유 아님 · 고객 배포 금지\n\n" + t.replace(/\n{3,}/g, "\n\n").trim() + "\n";
     const ok = await copyText(t); b.textContent = ok ? "✔ 복사됨" : "복사 실패"; setTimeout(() => { b.textContent = "📋 복사"; }, 1800);
   } });
 }
@@ -263,27 +304,15 @@ async function openItem(key, quiet) {
   const d = $("#detail"); d.classList.remove("hidden");
   if (!quiet) { d.replaceChildren(h("p", { class: "s", text: "불러오는 중…" })); d.scrollIntoView({ behavior: "smooth", block: "start" }); }
   try {
-    const it = (await api("/api/checklist?key=" + encodeURIComponent(key) + (quiet ? "" : "&seen=1"))).item;
+    const it = (await api(base(key) + "?key=" + encodeURIComponent(key) + (quiet ? "" : "&seen=1"))).item;
     if (it.status !== "done") { showProgress(it); if (it.status !== "failed" && it.by === st.me) drive(key); return; }
-    render(it);
+    (modeOf(key) === "research" ? renderResearch : render)(it);
   } catch (e) { d.replaceChildren(h("div", { class: "err", text: e.message })); }
 }
 
-function render(it) {
-  const d = $("#detail"), D = it.data || {}, M = it.metrics || {}, A = it.analysis || {}, U = M.unit || D.money_unit || "";
-  const C = D.company || {}, v = VERD[A.verdict] || VERD.gray;
-  const cur = { KRW: "원", USD: "달러", JPY: "엔", EUR: "유로", HKD: "홍콩달러", CNY: "위안", TWD: "대만달러" }[(C.currency || "").toUpperCase()] || "";
+function curOf(D) { return { KRW: "원", USD: "달러", JPY: "엔", EUR: "유로", HKD: "홍콩달러", CNY: "위안", TWD: "대만달러" }[((D.company || {}).currency || "").toUpperCase()] || ""; }
+function numParts(D, M, U, cur) {
   const kids = [];
-  kids.push(h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
-    h("div", { class: "acts head" }, copyBtn(it), closeBtn()));
-  kids.push(h("p", { class: "s", style: "margin:0", text: `${C.exchange || ""} · ${it.day} 분석 · 요청 ${it.by_name || ""} · 정보 풍부도 ${D.info_grade || "?"}등급` }));
-  if (it.renamed && it.orig_name && it.orig_name !== it.name) kids.push(h("p", { class: "s", style: "margin:2px 0 0", text: `✏️ 종목명 고침: 「${it.orig_name}」 → 「${it.name}」 · ${it.renamed.by_name || ""} ${when(it.renamed.at)}` }));
-  kids.push(h("div", { class: "verdict" }, h("span", { class: "badge " + v[1], text: v[0] }), h("b", { text: A.one_line || "" })));
-  if (A.verdict_why) kids.push(h("p", { style: "margin:4px 0", text: A.verdict_why }));
-  if (A.forced) kids.push(h("div", { class: "chk", text: "⚙ " + A.forced }));
-  if (A.grade_note) kids.push(h("p", { class: "s", text: "정보 풍부도: " + A.grade_note }));
-  if (C.business) kids.push(h("p", { class: "s", text: "사업: " + C.business }));
-
   // 핵심 숫자(서버 계산)
   const P = D.per_share || {}, R = D.reported_multiples || {};
   const rows = [
@@ -303,6 +332,42 @@ function render(it) {
     h("div", { class: "scroll" }, h("table", { class: "kv" }, h("tbody", {}, rows.map(r => h("tr", {}, h("th", { text: r[0] }), h("td", { class: "n" }, r[1], r[2] ? h("div", { class: "src", text: r[2] }) : null)))))));
   if ((M.checks || []).length) kids.push(...M.checks.map(c => h("div", { class: "chk", text: "검산: " + c })));
 
+  return kids;
+}
+function tailParts(it) {
+  const kids = [];
+  kids.push(h("div", { class: "acts bottom" }, copyBtn(it), closeBtn("✕ 닫고 목록으로")));
+  if (st.admin && Array.isArray(it.viewers)) kids.push(h("div", { class: "viewers" },
+    h("b", { text: `👁 조회한 사람 ${it.viewers.length}명 · 관리자만 보임` }),
+    it.viewers.length ? h("ul", {}, ...it.viewers.map(r => h("li", { text: `${r.name || "?"} · 마지막 ${when(r.last)}${r.n > 1 ? ` · ${r.n}회` : ""}` })))
+      : h("span", { class: "s", text: "아직 없습니다" })));
+  if (it.by === st.me || st.admin) kids.push(h("div", { class: "acts del" }, h("button", { class: "btn small", type: "button", text: "✏️ 종목명 고치기", onclick: async () => {
+    const nm = (prompt("목록에 보일 종목명을 바로잡아 주십시오.\n분석은 다시 돌리지 않고 이름만 바뀝니다(한도를 쓰지 않음).", it.name || "") || "").trim();
+    if (!nm || nm === it.name) return;
+    try { await api(base(it.key) + "/rename", { key: it.key, name: nm }); await loadList(); openItem(it.key, true); } catch (e) { alert(e.message); } } }),
+    h("button", { class: "btn small danger", type: "button", text: "🗑 이 분석 지우기", onclick: async () => {
+    if (!confirm("이 분석을 센터 목록에서 완전히 지울까요? 되돌릴 수 없습니다.")) return;
+    try { await api(base(it.key) + "/delete", { key: it.key }); closeDetail(); loadList(); } catch (e) { alert(e.message); } } })));
+  return kids;
+}
+function render(it) {
+  const d = $("#detail"), D = it.data || {}, M = it.metrics || {}, A = it.analysis || {}, U = M.unit || D.money_unit || "";
+  const C = D.company || {}, v = VERD[A.verdict] || VERD.gray;
+  const cur = { KRW: "원", USD: "달러", JPY: "엔", EUR: "유로", HKD: "홍콩달러", CNY: "위안", TWD: "대만달러" }[(C.currency || "").toUpperCase()] || "";
+  const kids = [];
+  kids.push(h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
+    h("div", { class: "acts head" }, copyBtn(it), closeBtn()));
+  const age = ageDays(it);
+  if (age >= OLD_DAYS) kids.push(h("div", { class: "warn", style: "margin:8px 0" }, `⚠ ${age}일 전(${it.day}) 분석입니다. 주가·PER·PBR·배당 같은 숫자는 그날 기준이라 지금과 다를 수 있습니다. 쓰기 전에 다시 확인하고, 필요하면 위 「종목 넣기」로 오늘 새로 분석하십시오.`));
+  kids.push(h("p", { class: "s", style: "margin:0", text: `${C.exchange || ""} · ${it.day} 분석 · 요청 ${it.by_name || ""} · 정보 풍부도 ${D.info_grade || "?"}등급` }));
+  if (it.renamed && it.orig_name && it.orig_name !== it.name) kids.push(h("p", { class: "s", style: "margin:2px 0 0", text: `✏️ 종목명 고침: 「${it.orig_name}」 → 「${it.name}」 · ${it.renamed.by_name || ""} ${when(it.renamed.at)}` }));
+  kids.push(h("div", { class: "verdict" }, h("span", { class: "badge " + v[1], text: v[0] }), h("b", { text: A.one_line || "" })));
+  if (A.verdict_why) kids.push(h("p", { style: "margin:4px 0", text: A.verdict_why }));
+  if (A.forced) kids.push(h("div", { class: "chk", text: "⚙ " + A.forced }));
+  if (A.grade_note) kids.push(h("p", { class: "s", text: "정보 풍부도: " + A.grade_note }));
+  if (C.business) kids.push(h("p", { class: "s", text: "사업: " + C.business }));
+
+  kids.push(...numParts(D, M, U, cur));
   const ann = (D.annual || []).filter(a => a && typeof a === "object");
   if (ann.length) kids.push(h("h3", { text: `연간 실적 (${U})` }), h("div", { class: "scroll" }, h("table", {},
     h("thead", {}, h("tr", {}, ["연도", "매출", "영업이익", "순이익", "FCF", "ROE"].map(t => h("th", { text: t })))),
@@ -337,21 +402,138 @@ function render(it) {
   if (srcs.length) kids.push(h("h3", { text: "검색 근거 (Google 검색 결과)" }), h("ul", { class: "b srcs" }, srcs.map(([s, u]) => h("li", {}, h("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.title || u })))));
   const tm = it.timing || {};
   kids.push(h("p", { class: "foot", text: `모델 ${it.model || ""} · 자료 찾기 ${tm.stage1 || "?"}초 · 작성 ${tm.stage2 || "?"}초 · 수치의 기준 시점과 출처는 각 줄에 적었습니다. 내부 참고용 · 투자 권유 아님.` }));
-  kids.push(h("div", { class: "acts bottom" }, copyBtn(it), closeBtn("✕ 닫고 목록으로")));
-  if (st.admin && Array.isArray(it.viewers)) kids.push(h("div", { class: "viewers" },
-    h("b", { text: `👁 조회한 사람 ${it.viewers.length}명 · 관리자만 보임` }),
-    it.viewers.length ? h("ul", {}, ...it.viewers.map(r => h("li", { text: `${r.name || "?"} · 마지막 ${when(r.last)}${r.n > 1 ? ` · ${r.n}회` : ""}` })))
-      : h("span", { class: "s", text: "아직 없습니다" })));
-  if (it.by === st.me || st.admin) kids.push(h("div", { class: "acts del" }, h("button", { class: "btn small", type: "button", text: "✏️ 종목명 고치기", onclick: async () => {
-    const nm = (prompt("목록에 보일 종목명을 바로잡아 주십시오.\n분석은 다시 돌리지 않고 이름만 바뀝니다(한도를 쓰지 않음).", it.name || "") || "").trim();
-    if (!nm || nm === it.name) return;
-    try { await api("/api/checklist/rename", { key: it.key, name: nm }); await loadList(); openItem(it.key, true); } catch (e) { alert(e.message); } } }),
-    h("button", { class: "btn small danger", type: "button", text: "🗑 이 분석 지우기", onclick: async () => {
-    if (!confirm("이 분석을 센터 목록에서 완전히 지울까요? 되돌릴 수 없습니다.")) return;
-    try { await api("/api/checklist/delete", { key: it.key }); closeDetail(); loadList(); } catch (e) { alert(e.message); } } })));
+  kids.push(...tailParts(it));
   d.replaceChildren(...kids.filter(Boolean));
 }
-loadList();
+
+// ── 심층 리서치 결과 ──
+const txt = v => (v == null ? "" : String(v));
+const arr = v => Array.isArray(v) ? v.filter(x => x != null && x !== "") : [];
+function lensBox(title, q, parts, answer) {
+  const body = parts.filter(Boolean);
+  if (!body.length && !answer) return null;
+  return h("div", { class: "lens" }, h("h3", { style: "margin:4px 0", text: title }), ...body,
+    answer ? h("p", { class: "q" }, h("b", { text: "추궁 · " + q + " → " }), txt(answer)) : null);
+}
+function ul(xs, cls) { const a = arr(xs); return a.length ? h("ul", { class: "b" }, a.map(x => h("li", { class: cls || "", text: txt(x) }))) : null; }
+function mini(head, rows) {
+  if (!rows.length) return null;
+  return h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, head.map(t => h("th", { text: t })))),
+    h("tbody", {}, rows.map(r => h("tr", {}, r.map(c => h("td", { text: txt(c) })))))));
+}
+function renderResearch(it) {
+  const d = $("#detail"), D = it.data || {}, M = it.metrics || {}, L = it.lens || {}, A = it.decision || {}, V = it.valuation || {};
+  const U = M.unit || D.money_unit || "", C = D.company || {}, cur = curOf(D), v = DECI[A.decision] || DECI.watch;
+  const kids = [];
+  kids.push(h("p", { class: "big", text: `${C.name || it.name}${C.ticker ? " (" + C.ticker + ")" : ""}` }),
+    h("div", { class: "acts head" }, copyBtn(it), closeBtn()));
+  const age = ageDays(it);
+  if (age >= OLD_DAYS) kids.push(h("div", { class: "warn", style: "margin:8px 0" }, `⚠ ${age}일 전(${it.day}) 리서치입니다. 주가와 가격 범위는 그날 기준이라 지금과 다를 수 있습니다. 쓰기 전에 다시 확인하십시오.`));
+  kids.push(h("p", { class: "s", style: "margin:0", text: `${C.exchange || ""} · ${it.day} 리서치 · 요청 ${it.by_name || ""} · 정보 풍부도 ${D.info_grade || "?"}등급` }));
+  if (it.renamed && it.orig_name && it.orig_name !== it.name) kids.push(h("p", { class: "s", style: "margin:2px 0 0", text: `✏️ 종목명 고침: 「${it.orig_name}」 → 「${it.name}」 · ${it.renamed.by_name || ""} ${when(it.renamed.at)}` }));
+  kids.push(h("div", { class: "verdict" }, h("span", { class: "badge " + v[1], text: v[0] }), h("b", { text: A.one_line || "" })));
+  if (A.decision_why) kids.push(h("p", { style: "margin:4px 0", text: A.decision_why }));
+  if (A.forced) kids.push(h("div", { class: "chk", text: "⚙ " + A.forced }));
+  if (L.grade_note) kids.push(h("p", { class: "s", text: "정보 풍부도: " + L.grade_note }));
+
+  // 가격 범위(서버 계산)
+  const B = V.bands, px = v2 => v2 != null && isFinite(v2) ? n(v2, v2 < 1000 ? 2 : 0) + cur : "—";
+  kids.push(h("h3", { text: "가격 범위 (서버가 계산)" }));
+  if (B) {
+    kids.push(h("div", { class: "zone" },
+      h("div", { class: "b-buy" + (V.zone === "buy" ? " on" : "") }, h("b", { text: (V.zone === "buy" ? "▶ " : "") + "매수 검토" }), h("span", { text: `${px(B.buy_max)} 이하` })),
+      h("div", { class: "b-watch" + (V.zone === "watch" ? " on" : "") }, h("b", { text: (V.zone === "watch" ? "▶ " : "") + "관망" }), h("span", { text: `${px(B.buy_max)} ~ ${px(B.fair)}` })),
+      h("div", { class: "b-avoid" + (V.zone === "avoid" ? " on" : "") }, h("b", { text: (V.zone === "avoid" ? "▶ " : "") + "회피" }), h("span", { text: `${px(B.fair)} 초과` }))),
+      h("p", { class: "s", text: `현재가 ${px(V.price)} → ${({ buy: "매수 검토 구간", watch: "관망 구간", avoid: "회피 구간" })[V.zone] || "?"}. 오늘 가치(중립) = 3년 뒤 중립 가치 ÷ (1+r)³, r ${n(V.long && V.long.r, 1)}%. 매수 검토 상한은 여기서 안전마진 30%를 뺀 값. 오늘 가치 범위(비관~낙관) ${px(B.bear)} ~ ${px(B.bull)}.` }));
+    if (V.rate_sensitive) kids.push(h("div", { class: "chk", text: `⚠ 할인율 민감 — r 을 ±2%p 바꾸면 구간이 달라집니다(−2%p: ${({ buy: "매수 검토", watch: "관망", avoid: "회피" })[(V.zone_alt || {})["-2"]] || "?"}, +2%p: ${({ buy: "매수 검토", watch: "관망", avoid: "회피" })[(V.zone_alt || {})["+2"]] || "?"}). 비중을 낮춰 보십시오.` }));
+  } else kids.push(h("p", { class: "s", text: "시나리오나 할인율 가정이 모자라 가격 범위를 계산하지 못했습니다." }));
+  for (const w of arr(V.notes)) kids.push(h("div", { class: "chk", text: "검산: " + w }));
+
+  const sc = V.scenarios || [], sw = it.scenario_warnings || [];
+  if (sc.length) kids.push(h("h3", { text: "3년 시나리오 (가정은 AI, 계산은 서버)" }),
+    it.scenario_retry ? h("p", { class: "s", text: "서버 검산에서 시나리오가 최근 실적과 어긋나 AI에게 한 번 고쳐 쓰게 했습니다." }) : null,
+    ...sw.map(w => h("div", { class: "chk", text: "⚠ 시나리오 검산: " + w + " — 아래 표는 참고만 하십시오" })),
+    h("div", { class: "scroll" }, h("table", {},
+      h("thead", {}, h("tr", {}, ["", "순이익", "PER", "3년 뒤 주당", "오늘 가치", "현재 대비"].map(t => h("th", { text: t })))),
+      h("tbody", {}, sc.flatMap(s => [h("tr", {}, h("th", { text: s.label }), h("td", { class: "n", text: money(s.net_income, U) }), h("td", { class: "n", text: s.per != null ? n(s.per, 1) + "배" : "—" }),
+        h("td", { class: "n", text: px(s.per_share) }), h("td", { class: "n", text: px(s.today) }), h("td", { class: "n", text: pct(s.vs_now_pct, 0) })),
+        s.why ? h("tr", {}, h("td", { class: "src", colspan: "6", text: "가정: " + s.why })) : null])))));
+
+  const LP = V.long || {};
+  if (LP.r != null) {
+    const tp = V.terminal_per || {}, ig = V.implied_growth || {};
+    const f = x => x != null && isFinite(x) ? n(x, 1) : "—";
+    kids.push(h("h3", { text: "10년 스트레스 테스트 (비중 참고용 · 서버 계산)" }),
+      mini(["", "r −2%p", `r ${f(LP.r)}%`, "r +2%p"], [
+        ["터미널 PER", f(tp["-2"]) + "배", f(tp["+0"]) + "배", f(tp["+2"]) + "배"],
+        ["역DCF: 지금 가격이 요구하는 10년 이익 성장률", f(ig["-2"]) + "%", f(ig["+0"]) + "%", f(ig["+2"]) + "%"]]),
+      h("p", { class: "s", text: `g ${f(LP.g)}% · ROIC ${f(LP.roic)}% · r−g ${f(V.r_minus_g)}%p. 터미널 PER = (1 − g/ROIC) ÷ (r − g). 역DCF 는 ${V.implied_basis || "최근 이익"}에서 시작해 이익 × (1 − g/ROIC)를 해마다 돌려준다고 본 값입니다. 사이클 업종이 정점 이익이면 요구 성장률이 낮아 보이는 착시가 있습니다.` }),
+      ul([LP.r_why && "r 근거: " + LP.r_why, LP.g_why && "g 근거: " + LP.g_why, LP.roic_why && "ROIC 근거: " + LP.roic_why], "src"));
+  }
+  if (arr(A.tail_risks).length) kids.push(h("h3", { text: "꼬리 위험 (할인율에 넣지 않음)" }), ul(A.tail_risks));
+
+  kids.push(...numParts(D, M, U, cur));
+
+  // 4대가 관점
+  kids.push(h("h3", { text: "4대가 관점" }), h("p", { class: "s", text: "대가의 말을 인용하지 않고 질문의 틀만 빌렸습니다." }));
+  const Bz = L.business || {}, Mo = L.moat || {}, In = L.inversion || {}, Mg = L.management || {}, Cv = L.civilization || {}, Bi = L.bias || {};
+  kids.push(
+    lensBox("① 사업 본질 — 돤융핑 「옳은 사업」", "이 사업은 무엇이 좋은가", [Bz.one_line ? h("p", { style: "margin:4px 0", text: txt(Bz.one_line) }) : null, ul(Bz.points)], Bz.answer),
+    lensBox("② 해자 — 버핏", "10년 뒤에도 이 해자가 있을까", [
+      mini(["해자", "보유", "넓어짐/좁아짐", "증거"], arr(Mo.rows).map(r => [r.type, r.has, r.trend, r.evidence])),
+      Mo.outlook ? h("p", { class: "s", text: "5년 전망: " + txt(Mo.outlook) }) : null], Mo.answer),
+    lensBox("③ 뒤집어 생각하기 — 멍거", "내가 가장 틀리기 쉬운 지점은", [
+      mini(["실패 경로", "확률", "영향"], arr(In.fail_paths).map(r => [r.path, r.prob, r.impact])),
+      arr(In.analogs).length ? h("p", { class: "s", text: "비슷했던 기업: " + arr(In.analogs).map(a => `${txt(a.company)} → ${txt(a.outcome)}`).join(" / ") }) : null,
+      arr(In.bear_case).length ? h("div", {}, h("b", { text: "약세 측 논거" }), ul(In.bear_case)) : null,
+      arr(In.biases).length ? h("div", {}, h("b", { text: "편향 점검" }), ul(In.biases, "src")) : null], In.answer),
+    lensBox("④ 경영진 — 돤융핑 「옳은 사람」 + 버핏 정직성", "CEO 가 떠나도 경쟁력이 유지되나", [
+      mini(["시기", "결정", "결과", "점수"], arr(Mg.decisions).map(r => [r.when, r.decision, r.result, r.score != null ? r.score + "/5" : ""])),
+      Mg.alignment ? h("p", { class: "s", text: "주주 이해 일치: " + txt(Mg.alignment) }) : null,
+      Mg.key_person_risk ? h("p", { class: "s", text: "핵심 인재 리스크: " + txt(Mg.key_person_risk) }) : null], Mg.answer),
+    lensBox("⑤ 문명 추세 — 리루", "스탠더드 오일인가, 3Com 인가", [ul([Cv.paradigm && "패러다임: " + Cv.paradigm, Cv.tam && "TAM: " + Cv.tam,
+      Cv.position && "가치사슬 위치: " + Cv.position, Cv.tech_risk && "기술 경로 리스크: " + Cv.tech_risk, Cv.concentration && "집중도: " + Cv.concentration])], Cv.answer),
+    lensBox("⓪ 편향 점검", "결론이 컨센서스와 같다면 내 정보 우위는", [ul([Bi.source && "확신의 근원: " + Bi.source, Bi.half_data && "자료가 절반이면: " + Bi.half_data])], Bi.vs_consensus));
+
+  // 종합 메모
+  if (arr(A.memo).length) kids.push(h("h3", { text: "종합 의사결정 메모" }), mini(["차원", "결론", "신뢰도"], arr(A.memo).map(r => [r.dim, r.conclusion, r.confidence])));
+  const Sg = A.strategy || {};
+  if (Object.values(Sg).some(Boolean)) kids.push(mini(["상황", "제안"], [["미보유자", Sg.no_position], ["보유자", Sg.holder], ["매도 신호", Sg.sell_signal], ["추가 매수 신호", Sg.add_signal]].filter(r => r[1])));
+  const Cf = A.confidence || {};
+  if (Cf.ai_reliability || Cf.investment_certainty) kids.push(h("h3", { text: "신뢰도 구분" }), ul([Cf.ai_reliability && "AI 분석 신뢰도(자료량): " + Cf.ai_reliability, Cf.investment_certainty && "투자 확실성(사업 본질): " + Cf.investment_certainty]));
+  if (arr(A.primary_questions).length && D.info_grade === "C") kids.push(h("h3", { text: "1차 검증이 필요한 질문" }), ul(A.primary_questions));
+  if (arr(A.watch).length) kids.push(h("h3", { text: "다음 확인할 것" }), ul(A.watch));
+  const unv = arr(D.unverified);
+  if (unv.length) kids.push(h("h3", { text: "확인하지 못한 것" }), ul(unv, "src"));
+  const srcs = (it.sources || []).map(s => [s, safeUrl(s.url)]).filter(x => x[1]);
+  if (srcs.length) kids.push(h("h3", { text: "검색 근거 (Google 검색 결과)" }), h("ul", { class: "b srcs" }, srcs.map(([s, u]) => h("li", {}, h("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.title || u })))));
+  const tm = it.timing || {};
+  kids.push(h("p", { class: "foot", text: `모델 ${it.model || ""} · 자료 찾기 ${tm.stage1 || "?"}초 · 관점 ${tm.stage2 || "?"}초 · 결론 ${tm.stage3 || "?"}초 · 판단 보조 자료이며 투자 권유가 아닙니다.` }));
+  kids.push(...tailParts(it));
+  d.replaceChildren(...kids.filter(Boolean));
+}
+
+// ── 탭 ──
+function setMode(m, push) {
+  st.mode = m;
+  for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", String(b.dataset.m === m));
+  const M = MODES[m];
+  $("#tag").textContent = M.tag; $("#askBtn").textContent = M.btn; $("#askH").textContent = M.h; $("#askHelp").textContent = M.help;
+  $("#listH").textContent = M.list; $("#foot").textContent = M.foot; $("#quota").textContent = "";
+  $("#list").replaceChildren(h("li", { class: "s", text: "불러오는 중…" }));
+  if (st.open && modeOf(st.open) !== m) closeDetail();
+  if (push) { const u = new URL(location.href); if (m === "research") u.searchParams.set("tab", "research"); else u.searchParams.delete("tab"); history.replaceState(history.state, "", u); }
+  loadList();
+}
+for (const b of document.querySelectorAll("#tabs button")) b.onclick = () => { if (b.dataset.m !== st.mode) setMode(b.dataset.m, true); };
+(async () => {
+  let f = {};
+  try { f = (await api("/api/me")).features || {}; } catch (_) {}
+  const on = { checklist: f.checklist === true, research: f.research === true };
+  $("#tabs").classList.toggle("hidden", !(on.checklist && on.research));
+  const want = new URLSearchParams(location.search).get("tab") === "research" ? "research" : "checklist";
+  setMode(on[want] || !(on.checklist || on.research) ? want : (on.checklist ? "checklist" : "research"));
+})();
 </script>
 </body>
 </html>

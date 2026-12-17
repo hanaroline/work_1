@@ -35,7 +35,8 @@ FEATURE_LABEL = "🏛 종목 점검 (매수 전 체크리스트 · Gemini)"
 PER_USER = max(1, int(os.environ.get("INSIGHT_CHECKLIST_PER_USER", "5")))     # 관리자 1명 하루 새 분석 수
 PER_MEMBER = max(0, int(os.environ.get("INSIGHT_CHECKLIST_PER_MEMBER", "2")))  # 일반 직원 1명 하루 새 분석 수
 PER_DAY = max(1, int(os.environ.get("INSIGHT_CHECKLIST_PER_DAY", "20")))      # 센터 전체 하루 새 분석 수
-KEEP_DAYS = 30                 # 이보다 오래된 분석은 지운다
+QUOTA_KEEP_DAYS = 30           # 하루 한도 기록(ckq:)만 이만큼 두고 지운다 — 분석 자체는 지우지 않는다
+SEARCH_MAX = 80                # 검색 결과 최대 건수
 STALE_SEC = 320                # 이보다 오래 '진행 중' 이면 멈춘 것으로 보고 다시 돌린다
 NAME_MAX = 40
 LICENSE_NOTE = "AI 버크셔 investment-checklist(MIT) 한국어판"
@@ -568,11 +569,10 @@ def brief(key: str, job: dict) -> dict:
 
 
 def cleanup() -> None:
-    cut = S.now() - KEEP_DAYS * 86400
+    """지난 날의 한도 기록만 지운다. 분석(ck:)·조회 기록(ckv:)·이름 고침(cka:)은 계속 둔다."""
+    cut = S.now() - QUOTA_KEEP_DAYS * 86400
     try:
-        S.xn("DELETE FROM ai_cache WHERE (key LIKE ? OR key LIKE ? OR key LIKE ?) AND created_at<?",
-             ("ck:%", "ckq:%", "ckv:%", cut))
-        S.xn("DELETE FROM ai_cache WHERE key LIKE ? AND created_at<?", ("cka:%", cut))
+        S.xn("DELETE FROM ai_cache WHERE key LIKE ? AND created_at<?", ("ckq:%", cut))
     except Exception:
         traceback.print_exc()
 
@@ -620,20 +620,34 @@ def api_list(h, qs):
             raise S.HTTPError_(400, "잘못된 주소입니다")
         job = load(key)
         if not job:
-            raise S.HTTPError_(404, "분석을 찾지 못했습니다(30일이 지나 지워졌을 수 있습니다)")
+            raise S.HTTPError_(404, "분석을 찾지 못했습니다(누가 지웠을 수 있습니다)")
         viewers = _viewed(key, u, (qs.get("seen") or [""])[0] == "1")
         item = {**job, "key": key}
         if u["role"] == "admin":          # 조회한 사람은 관리자에게만 보낸다
             item["viewers"] = viewers
         return h.send_json(200, {"item": item})
     cleanup()
-    rows = S.q("SELECT key, body FROM ai_cache WHERE key LIKE ? ORDER BY created_at DESC LIMIT 80", ("ck:%",))
+    term = " ".join((qs.get("q") or [""])[0].split())[:NAME_MAX].lower()
+    if term:   # 종목명 검색 — 지난 분석 전체에서 찾는다
+        like = "%" + term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        rows = S.q("SELECT key, body FROM ai_cache WHERE key LIKE ? AND LOWER(body) LIKE ? ESCAPE '\\' "
+                   "ORDER BY created_at DESC LIMIT 400", ("ck:%", like))
+    else:
+        rows = S.q("SELECT key, body FROM ai_cache WHERE key LIKE ? ORDER BY created_at DESC LIMIT 80", ("ck:%",))
     items = []
     for r in rows:
         try:
-            items.append(brief(r["key"], json.loads(r["body"])))
+            job = json.loads(r["body"])
         except ValueError:
             continue
+        if term:   # 본문 아무 데나 걸린 것은 빼고 종목명·티커에 든 것만
+            co = ((job.get("data") or {}).get("company") or {})
+            names = [job.get("name"), job.get("orig_name"), co.get("name"), co.get("ticker")]
+            if not any(term in str(x).lower() for x in names if x):
+                continue
+        items.append(brief(r["key"], job))
+        if len(items) >= SEARCH_MAX:
+            break
     items.sort(key=lambda i: i.get("created") or 0, reverse=True)
     day = S.kst_day(S.now())
     h.send_json(200, {"items": items, "quota": quota(u, day), "model": model(), "me": u["id"],
