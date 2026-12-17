@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-17 10:48:49 KST
+세션을 지닌 채 API 부르기 2026-12-17 10:58:20 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 101148 bytes
@@ -16,19 +16,19 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89364 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8774 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"018","officeHname":"이데일리","articleId":"0006426855","title":"엔비디아 하락 외치던 '빅쇼트' 버리…돌연 상승 베팅한 이유는","datetime":"2026-12-17 10:22:15","type":"1","subcontent":"2008년 글로벌 금융위기를 예측한 
+        HTTP 200 · 8780 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004693808","title":"“내년 1분기 큰 기회 온대” 서학개미들 레버리지 쓸어담았는데…아직 바닥 아니라고?","datetime":"2026-12-17 10:44:19","type":"1","subcontent":"내년 미국 증시
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8774 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"018","officeHname":"이데일리","articleId":"0006426855","title":"엔비디아 하락 외치던 '빅쇼트' 버리…돌연 상승 베팅한 이유는","datetime":"2026-12-17 10:22:15","type":"1","subcontent":"2008년 글로벌 금융위기를 예측한 
+        HTTP 200 · 8780 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"011","officeHname":"서울경제","articleId":"0004693808","title":"“내년 1분기 큰 기회 온대” 서학개미들 레버리지 쓸어담았는데…아직 바닥 아니라고?","datetime":"2026-12-17 10:44:19","type":"1","subcontent":"내년 미국 증시
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99182 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 26516 bytes · JSON!
+        HTTP 200 · 26517 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
@@ -36,7 +36,7 @@
         앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5048 bytes · JSON!
+        HTTP 200 · 5049 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
