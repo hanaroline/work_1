@@ -53,6 +53,13 @@ const rangeText = (arr, d, unit) => {
 // 공정가격은 상품 통화 그대로 적는다. 달러청약 상품(액면 USD 10,000)을 "원"으로
 // 찍으면 환위험이 있는 상품을 원화 상품으로 읽게 만든다.
 const fv = (it) => `${won(it.fairValue)}${it.currency === 'KRW' ? '원' : unitOf(it)}`;
+// 공정가격 범위도 통화별로 나눠 적는다. 원화와 달러 상품이 섞인 주(2026-12-18)에
+// "6,886~7,510원" 으로 찍혀 달러 값이 원으로 읽혔다.
+const fvGroups = (list) => [...new Set(list.map((c) => c.currency))]
+  .map((cur) => list.filter((c) => c.currency === cur))
+  .map((g) => ({ vals: g.map((c) => c.fairValue), unit: g[0].currency === 'KRW' ? '원' : unitOf(g[0]) }));
+const fvRange = (list) => fvGroups(list).map((g) => rangeText(g.vals, 0, g.unit)).join(' · ');
+const fvMax = (list) => fvGroups(list).map((g) => `${won(Math.max(...g.vals))}${g.unit}`).join('·');
 const byNo = (n) => A.items.find((i) => i.no === n);
 // 배리어 수열은 12차 상품에서 35자가 넘는다. 같은 값이 이어지면 묶어 적는다
 // (85-85-85-80-75-70 -> 85x3-80-75-70). 정보는 그대로고 폭은 절반이다.
@@ -238,7 +245,7 @@ const perRisk = perRiskOf;   // 정의는 분석층 한 곳에만 둔다
     // 깎인 것처럼 읽힌다. 사유별로 나눠 적는다.
     ['권하지 않음', `제${CAU.map((c) => c.no).join('·')}회 — ${CAU.length}종`,
       [
-        cauGap.length ? `공정가격 미달 ${cauGap.length}종 (${rangeText(cauGap.map((c) => c.fairValue), 0, '원')})` : null,
+        cauGap.length ? `공정가격 미달 ${cauGap.length}종 (${fvRange(cauGap)})` : null,
         cauTier.length ? `손실 확률 과다 ${cauTier.length}종 (${rangeText(cauTier.map((c) => c.mcLoss), 1, '%')})` : null,
         cauShort.length ? `검증 표본 부족 ${cauShort.length}종` : null,
       ].filter(Boolean).join(' · '), BAD],
@@ -372,7 +379,7 @@ const perRisk = perRiskOf;   // 정의는 분석층 한 곳에만 둔다
     { text: `주황 줄이 추천 ${REC.length}종, 붉은 줄이 권하지 않는 ${CAU.length}종. `, options: { color: BODY } },
     { text: '‘출발 가치’는 발행사가 공시한 공정가격', options: { color: BODY } },
     { text: cauGap.length
-        ? `으로, 액면 1만 단위를 넣는 순간의 이론 값어치입니다 — 제${cauGap.map((c) => c.no).join('·')}회만 ${won(Math.max(...cauGap.map((c) => c.fairValue)))}원 이하로 크게 깎였습니다.  `
+        ? `으로, 액면 1만 단위를 넣는 순간의 이론 값어치입니다 — 제${cauGap.map((c) => c.no).join('·')}회만 ${fvMax(cauGap)} 이하로 크게 깎였습니다.  `
         : '으로, 액면 1만 단위를 넣는 순간의 이론 값어치입니다.  ', options: { color: BODY } },
     ...(ONLINE_KNOWN
       ? [{ text: '온라인', options: { color: BLUE, bold: true } },
@@ -775,7 +782,7 @@ const perRisk = perRiskOf;   // 정의는 분석층 한 곳에만 둔다
   const why = [
     gapBad.length ? [
       `넣는 순간 ${Math.abs(Math.round(Math.min(...gapBad.map((c) => c.fairValueGap))))}%까지 깎입니다 — ${nos(gapBad)}`,
-      `발행사가 공시한 공정가격이 ${won(Math.min(...gapBad.map((c) => c.fairValue)))}~${won(Math.max(...gapBad.map((c) => c.fairValue)))}원입니다. 액면 1만원을 내고 사는 시점의 이론 값어치가 그것뿐이라는 뜻입니다. 나머지 원화 ${restKrw.length}종은 ${won(Math.min(...restKrw.map((i2) => i2.fairValue)))}원 이상입니다.`] : null,
+      `발행사가 공시한 공정가격이 ${fvRange(gapBad)}입니다. 액면 1만원을 내고 사는 시점의 이론 값어치가 그것뿐이라는 뜻입니다. 나머지 원화 ${restKrw.length}종은 ${won(Math.min(...restKrw.map((i2) => i2.fairValue)))}원 이상입니다.`] : null,
     tierBad.length ? [
       `손실 확률이 ${f1(avgOf(tierBad, (c) => c.mcLoss) / restLossAvg, 1)}배입니다 — ${nos(tierBad)}`,
       `${f1(Math.min(...tierBad.map((c) => c.mcLoss)))}~${f1(Math.max(...tierBad.map((c) => c.mcLoss)))}%. 나머지 ${REST.length}종 평균은 ${f1(restLossAvg)}%입니다. 손실이 나면 평균 ${f1(Math.abs(avgOf(tierBad, (c) => c.mcAvgLoss)))}%를 잃습니다.`] : null,
@@ -785,10 +792,15 @@ const perRisk = perRiskOf;   // 정의는 분석층 한 곳에만 둔다
     [`변동성이 감당 밖입니다 — ${nos(CAU.filter((c) => c.vmax >= 60))}`,
       `${volTop.map((v) => `${v.asset} ${f1(v.vol, 2)}%`).join(', ')} — 공시된 적용 변동성입니다. ${idxVols.length ? `이번 회차 지수형은 ${f1(Math.min(...idxVols), 1)}~${f1(Math.max(...idxVols), 1)}%로, 그 두 배를 넘습니다. ` : ''}이 변동성이 그대로 손실 확률로 돌아옵니다.`],
   ].filter(Boolean).slice(0, 3).map(([t, b], k) => [`${k + 1}. ${t}`, b]);
+  // 제목에 회차 번호가 여럿 붙으면 두세 줄로 꺾인다. 본문 자리를 고정해 두면
+  // 꺾인 줄이 본문을 덮는다(2026-12-18, 여덟 종). 글자 폭으로 줄 수를 어림해 내린다.
+  const emOf = (t) => [...t].reduce((a, ch) => a + (/[가-힣]/.test(ch) ? 1 : ch === ' ' ? 0.3 : 0.6), 0);
+  const perLine = (rw * 72) / 11.5 * 0.95;
   why.forEach(([t, b], i) => {
     const y = y0 + i * 1.34;
-    s.addText(t, { x: rx, y, w: rw, h: 0.28, fontFace: F, fontSize: 11.5, bold: true, color: INK, margin: 0 });
-    s.addText(b, { x: rx, y: y + 0.3, w: rw, h: 0.92, fontFace: F, fontSize: 9.5, color: BODY, margin: 0, lineSpacing: 14, valign: 'top' });
+    const tl = Math.max(1, Math.ceil(emOf(t) / perLine));
+    s.addText(t, { x: rx, y, w: rw, h: 0.06 + 0.22 * tl, fontFace: F, fontSize: 11.5, bold: true, color: INK, margin: 0, valign: 'top' });
+    s.addText(b, { x: rx, y: y + 0.08 + 0.22 * tl, w: rw, h: 0.92, fontFace: F, fontSize: 9.5, color: BODY, margin: 0, lineSpacing: 14, valign: 'top' });
   });
 
   // 카드는 SHOW 만큼만 그리고 나머지는 한 줄로 적는다. 전체 수로 재면 여덟 종인 주에

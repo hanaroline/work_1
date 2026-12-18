@@ -360,7 +360,8 @@ if (A.plan.hasCooling) {
     rowH: 0.4, valign: 'middle', margin: 5,
   });
   s.addText(`숫자가 1에 가까울수록 "수익률 높은 상품이 손실 확률도 높다"가 잘 들어맞고, 0이면 아무 관계가 없다는 뜻입니다(순서를 견주는 방식으로 쟀습니다).  `
-    + `값어치 멀쩡한 ${C.nFair}종 = 넣는 순간의 값어치가 제값보다 5% 넘게 깎이지는 않은 상품 — 나머지 ${C.n - C.nFair}종은 높은 수익률이 위험의 대가가 아니라 비용으로 빠져나간 상품이라 이 법칙 자체가 통하지 않습니다.`, {
+    + `값어치 멀쩡한 ${C.nFair}종 = 넣는 순간의 값어치가 제값보다 5% 넘게 깎이지는 않은 상품 — 나머지 ${C.n - C.nFair}종은 넣는 순간 값어치 일부가 비용으로 빠져나간 상품입니다.`, {
+    // "이 법칙 자체가 통하지 않는다" 는 멀쩡한 쪽 관계가 더 셀 때만 맞는 말이라 뺐다(2026-12-18: 전체 0.93 > 멀쩡한 4종 0.60).
     x: M, y: y0 + 1.78, w: CW, h: 0.44, fontFace: F, fontSize: 10, color: FAINT, valign: 'top', lineSpacing: 14, margin: 0,
   });
 
@@ -491,7 +492,10 @@ if (A.plan.hasCooling) {
     { n: '②', k: '값어치가 깎여서', c: BAD,
       t: `제${CW2.priced.no}회는 연 ${f1(CW2.priced.annualRate)}%인데 손실 확률이 ${f1(CW2.priced.mcLoss)}%나 됩니다 — 손실 확률 1%당 ${f1(CE.ratio(CW2.priced), 2)}%${CW2.priced.no === CE.worst.no ? '로 이번 회차 꼴찌입니다' : '뿐입니다'}. 넣는 순간의 값어치가 제값보다 ${f1(Math.abs(CW2.priced.fairValueGap))}%나 깎여 있기 때문입니다.\n\n`
         + `높은 수익률이 위험을 진 대가로 돌아오는 게 아니라 비용으로 새어나간 경우입니다.\n\n`
-        + `많이 깎인 ${C.n - C.nFair}종만 빼도 수익률과 변동성의 관계가 ${f1(C.rho.vol.all.r, 2)} → ${f1(C.rho.vol.fair.r, 2)}로 올라갑니다. 이 법칙은 제값 받는 상품에서만 통합니다.` },
+        // 관계가 실제로 오를 때만 "올라갑니다" 라고 쓴다(2026-12-18: 0.91 → 0.00).
+        + (+f1(C.rho.vol.fair.r, 2) > +f1(C.rho.vol.all.r, 2)
+          ? `많이 깎인 ${C.n - C.nFair}종만 빼도 수익률과 변동성의 관계가 ${f1(C.rho.vol.all.r, 2)} → ${f1(C.rho.vol.fair.r, 2)}로 올라갑니다. 이 법칙은 제값 받는 상품에서만 통합니다.`
+          : `많이 깎인 ${C.n - C.nFair}종을 빼면 수익률과 변동성의 관계는 ${f1(C.rho.vol.all.r, 2)} → ${f1(C.rho.vol.fair.r, 2)}로 오히려 내려갑니다. 남는 상품이 너무 적어 이번 주에는 결론을 내리지 않습니다.`) },
     CW2.fx && { n: '③', k: '돈의 종류가 달라서', c: ACTIVE,
       t: `제${CW2.fx.fx.no}회(${CW2.fx.fx.currency})는 연 ${f1(CW2.fx.fx.annualRate)}%에 손실 확률이 ${f1(CW2.fx.fx.mcLoss)}%로, 기초자산이 똑같은 원화 제${CW2.fx.krw.no}회(${f1(CW2.fx.krw.annualRate)}% · ${f1(CW2.fx.krw.mcLoss)}%)보다 더 주면서 덜 위험해 보입니다.\n\n`
         + `${CW2.fx.fx.currency} 이자가 수익률에 섞여 들어간 것이고, 대신 이 손실 확률에 잡히지 않는 환율 위험이 따로 붙기 때문입니다.\n\n`
@@ -718,16 +722,20 @@ function defence(it) {
   };
   // 다섯 종까지 칸으로 그리고 나머지는 기준 상자 위에 한 줄로 적는다(2026-11-02 첫 다섯 종).
   const SHOW = A.caution.slice(0, 5), MORE = A.caution.slice(5);
-  const n = Math.max(4, SHOW.length), five = SHOW.length >= 5, fs5 = five ? 9 : 10.5;
+  // 여섯 종 이상이면 카드 밑에 한 줄이 더 붙는다. 카드를 그대로 두면 그 줄이 카드에 깔리고
+  // 긴 사유는 카드 밖으로 샌다(2026-12-18, 여덟 종) — 카드를 줄이고 사유 글씨를 한 단계 낮춘다.
+  const more = MORE.length > 0;
+  const n = Math.max(4, SHOW.length), five = SHOW.length >= 5, fs5 = five ? (more ? 8 : 9) : 10.5;
+  const cardH = five ? (more ? 3.42 : 3.62) : 3.5;
   const cw = (CW - 0.26 * (n - 1)) / n;
   if (MORE.length) {
     s.addText(`그 밖에 제${MORE.map((c) => c.no).join('·')}회도 같은 기준으로 권하지 않습니다.`, {
-      x: M, y: y0 + 3.52, w: CW, h: 0.22, fontFace: F, fontSize: 10, bold: true, color: BAD, margin: 0,
+      x: M, y: y0 + 3.48, w: CW, h: 0.22, fontFace: F, fontSize: 10, bold: true, color: BAD, margin: 0,
     });
   }
   SHOW.forEach((it, i) => {
     const x = M + i * (cw + 0.26);
-    s.addShape(pres.ShapeType.rect, { x, y: y0, w: cw, h: five ? 3.62 : 3.5, fill: { color: WHITE }, line: { color: HAIR, width: 1 } });
+    s.addShape(pres.ShapeType.rect, { x, y: y0, w: cw, h: cardH, fill: { color: WHITE }, line: { color: HAIR, width: 1 } });
     s.addText(`제${it.no}회`, { x: x + 0.2, y: y0 + 0.22, w: cw - 0.4, h: 0.34, fontFace: F, fontSize: 17, bold: true, color: INK, margin: 0 });
     s.addText(it.underlyings.join(' · '), { x: x + 0.2, y: y0 + 0.58, w: cw - 0.4, h: 0.52, fontFace: F, fontSize: 11, color: MUTED, lineSpacing: 15, margin: 0 });
     // 다섯 칸이면 폭이 좁아 "연 … 손해 …" 가 두 줄로 꺾여 아래 글을 덮었다 — 글씨를 줄이고 사이를 좁힌다.
@@ -736,7 +744,7 @@ function defence(it) {
       { x: x + 0.2, y: y0 + 1.12, w: cw - 0.4, h: five ? 0.42 : 0.3, fontFace: F, fontSize: five ? 11.5 : 13, lineSpacing: five ? 15 : undefined, valign: 'top', margin: 0 });
     const rs = reasons(it);
     s.addText(rs.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < rs.length - 1 } })), {
-      x: x + 0.2, y: y0 + (five ? 1.6 : 1.5), w: cw - 0.4, h: five ? 1.96 : 1.94, fontFace: F, fontSize: fs5, color: BODY, valign: 'top', lineSpacing: fs5 + 3.5, paraSpaceAfter: five ? 3 : 7, margin: 0,
+      x: x + 0.2, y: y0 + (five ? 1.6 : 1.5), w: cw - 0.4, h: cardH - (five ? 1.66 : 1.56), fontFace: F, fontSize: fs5, color: BODY, valign: 'top', lineSpacing: fs5 + (more ? 3 : 3.5), paraSpaceAfter: five ? 3 : 7, margin: 0,
     });
   });
   s.addShape(pres.ShapeType.rect, { x: M, y: y0 + 3.76, w: CW, h: 0.88, fill: { color: SURF }, line: { color: HAIR, width: 1 } });
