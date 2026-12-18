@@ -248,7 +248,9 @@ const perRisk = perRiskOf;   // 정의는 분석층 한 곳에만 둔다
     const y = 3.56 + i * 1.02;
     s.addShape(pres.ShapeType.rect, { x: M + 0.26, y: y + 0.03, w: 1.16, h: 0.28, fill: { color: tagColor }, line: { width: 0 } });
     s.addText(tag, { x: M + 0.26, y: y + 0.03, w: 1.16, h: 0.28, fontFace: F, fontSize: 10, bold: true, color: WHITE, align: 'center', valign: 'middle', margin: 0 });
-    s.addText(name, { x: M + 1.56, y: y - 0.02, w: 5.7, h: 0.34, fontFace: F, fontSize: 14.5, bold: true, color: INK, margin: 0 });
+    // 권하지 않는 회차가 여덟 종인 주(2026-12-18)에 번호 줄이 칸을 넘쳐 글자가 뭉개졌다.
+    // 번호를 빼면 표지에서 어느 회차인지 사라지므로, 길면 글씨를 줄여 한 줄에 담는다.
+    s.addText(name, { x: M + 1.56, y: y - 0.02, w: 5.7, h: 0.34, fontFace: F, fontSize: name.length > 34 ? 11 : 14.5, bold: true, color: INK, margin: 0, valign: 'middle' });
     s.addText(why, { x: M + 1.56, y: y + 0.32, w: 5.7, h: 0.46, fontFace: F, fontSize: 10.5, color: BODY, margin: 0, lineSpacing: 14 });
   });
 
@@ -789,7 +791,9 @@ const perRisk = perRiskOf;   // 정의는 분석층 한 곳에만 둔다
     s.addText(b, { x: rx, y: y + 0.3, w: rw, h: 0.92, fontFace: F, fontSize: 9.5, color: BODY, margin: 0, lineSpacing: 14, valign: 'top' });
   });
 
-  const yN = y0 + Math.max(CAU.length * CH, 3 * 1.34) + 0.14;
+  // 카드는 SHOW 만큼만 그리고 나머지는 한 줄로 적는다. 전체 수로 재면 여덟 종인 주에
+  // 파란 상자가 장 밖으로 밀려난다(2026-12-18).
+  const yN = y0 + Math.max(SHOW.length * CH + (MORE.length ? 0.30 : 0), 3 * 1.34) + 0.14;
   s.addShape(pres.ShapeType.rect, { x: M, y: yN, w: CW, h: 0.62, fill: { color: BLUE }, line: { width: 0 } });
   s.addText([
     { text: '상담에서 이렇게 말씀하세요  ', options: { bold: true, color: WHITE } },
