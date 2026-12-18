@@ -11,7 +11,7 @@
     "filings": "13F 분기별 변화 요약. verified=true 는 원본 정보표(Form13FInfoTable.xml)를 직전 분기와 직접 견준 것, false 는 기사 보도 기준",
     "who": "druckenmiller · tudor_jones · marks · dalio · tepper (people 에 이름·회사·13F CIK)"
   },
-  "baseline_date": "2026-12-18",
+  "baseline_date": "2026-12-19",
   "next_13f_due": "2027-02-16 전후 (2026Q4분, 분기 말 뒤 45일) — 정확한 제출일은 EDGAR 에서 확인",
   "sources_to_check": [
     "CNBC·Bloomberg·FT·WSJ·Reuters 인터뷰/기사, 한국어 기사",
@@ -261,6 +261,66 @@
         }
       ],
       "disputed": "영어 매체 보도는 찾지 못했고, 인용은 중국어 번역 실록 기준이다(원 발언은 영어). 실록에 「有删减」(일부 생략)이라 적혀 있다"
+    },
+    {
+      "id": "dalio-2026-10-06-greenwich",
+      "who": "dalio",
+      "date": "2026-10-06",
+      "kind": "발언",
+      "direct": false,
+      "venue": "2026 그리니치 경제포럼(Greenwich Economic Forum, 미 코네티컷) 첫날 — 화상 연결",
+      "headline": "보도: 부채 수급이 깨지고 있어 2년쯤 안에 부채 위기 위험 — 채권(부채)은 숏, 금은 분산 포트폴리오의 5~15%",
+      "points": [
+        "보도: 국채를 찍는 정부와 AI 인프라에 돈을 대는 대형 기술기업 탓에 공급은 느는데, 중국·일본 등 전통적 매수자의 수요는 예전만 못하다 — 「未来两年左右」 부채 위기로 번질 위험",
+        "\"我们毫无疑问处于一个风险时期。\" (21世纪经济报道 인용, 중국어 번역)",
+        "보도: 자신은 채권(부채)을 숏하고 있다(「正在做空债券」/「做空债务」)",
+        "보도: 잘 분산된 포트폴리오라면 금을 5~15% — 본인 보유 비중이 아니라 권고",
+        "보도: 비트코인은 약 1% 갖고 있으나 지지자는 아니라고 함; 미국 밖으로는 싱가포르·UAE 같은 흑자국과 일부 유럽 시장, 물가연동채를 선호 (金融界 보도)",
+        "\"你不知道的东西，远比你知道的多。但我确实认为，我们存在债务问题。\" (金融界 인용, 중국어 번역)"
+      ],
+      "full_text": null,
+      "full_text_note": "포럼 영상·실록을 찾지 못함. 중국어 보도 두 건(현장 특파원 기사 포함)으로만 확인",
+      "coverage": [
+        {
+          "name": "21世纪经济报道 via 东方财富 (10/8, 그리니치 현장 특파원)",
+          "url": "https://fund.eastmoney.com/a/202610083889741392.html"
+        },
+        {
+          "name": "金融界 via 新浪财经 (10/7)",
+          "url": "https://cj.sina.com.cn/articles/view/1704103183/65928d0f0200beavo"
+        }
+      ],
+      "disputed": "영어 매체 보도는 찾지 못했다(영어 검색에는 2025년 10월 같은 포럼 기사만 나와 연도를 헷갈리기 쉽다 — 2025년 발언은 금 15%). 인용은 중국어 번역. 金融界는 같은 날 블룸버그 TV 인터뷰의 「三年内」 위기 발언도 함께 적었으니 포럼 발언과 섞지 말 것. 비트코인 1%·미국 밖 선호는 金融界 한 곳에만 있다"
+    },
+    {
+      "id": "dalio-2026-11-23-sourcery",
+      "who": "dalio",
+      "date": "2026-11-23",
+      "kind": "발언",
+      "direct": false,
+      "venue": "팟캐스트 Sourcery (진행 Molly O'Shea) 51분 인터뷰",
+      "headline": "보도: 위대한 기술이 곧 위대한 투자는 아니다 — AI에 쏠린 시장, 약한 손이 쥔 부는 팔아야 할 때 거품이 터진다",
+      "points": [
+        "보도: 부(wealth)는 돈(money)이 아니다 — 10억 달러 가치평가는 부를 만들 뿐 돈을 만들지 않으며, 쓰려면 팔아야 한다",
+        "보도: 거품은 보유자가 돈이 필요해 팔아야 할 때(금리 상승으로 빚을 갚거나 부유세를 낼 때) 터진다",
+        "보도: 1920년대 전기·자동차·라디오처럼 사람들은 위대한 새 기술을 위대한 투자로 착각한다(흔히 빚을 내서) — 지금 시장과 경제는 AI에 쏠려 있고 약한 손이 쥐고 있어 변동성이 크고 위험하다",
+        "보도: 부채·정치·지정학·자연·기술 다섯 힘의 순환 — 1945년에 시작된 지금 질서의 끝 무렵",
+        "보도: 미국 정권이 바뀌어도 문제(부채, 빈부·가치관 격차, 기후, 지정학 충돌)는 그대로이며 큰 갈등을 예상",
+        "보도: 자신의 판단 원칙을 코드로 옮겨 AI로 넘겨주는 작업 중; 코네티컷 고교생 22%가 중퇴하거나 낙제 수준"
+      ],
+      "full_text": "https://www.youtube.com/watch?v=X5FuYnLtB6k",
+      "full_text_note": "인터뷰 영상(51분). 이 기록은 영상을 직접 듣지 않고 아래 요약 기사로 정리했다",
+      "coverage": [
+        {
+          "name": "Odaily (11/23~25, 인터뷰 정리)",
+          "url": "https://www.odaily.news/en/post/5214113"
+        },
+        {
+          "name": "Dealroom (11/25, 핵심 정리)",
+          "url": "https://dealroom.co/news/talk-X5FuYnLtB6k-ray-dalio-great-technologies-arent-always-great-investments/"
+        }
+      ],
+      "disputed": "방송일을 확인하지 못했다. Dealroom은 「November 2026」이라고만 적었고, 날짜 11/23은 가장 이른 정리 기사(Odaily) 시각이다 — 실제 녹화·공개는 그보다 앞설 수 있다. 구체적 자산 배분 숫자는 없다"
     }
   ],
   "stances": [
@@ -538,6 +598,49 @@
       "check": {
         "key": "gold",
         "from": "2026-12-05"
+      }
+    },
+    {
+      "who": "dalio",
+      "date": "2026-10-06",
+      "source_id": "dalio-2026-10-06-greenwich",
+      "asset": "채권",
+      "view": "short",
+      "horizon": "long",
+      "basis": "보도",
+      "text": "부채 수급 불균형 — 2년쯤 안에 부채 위기 위험, 채권(부채)을 숏하고 있다",
+      "check": {
+        "key": "ust10y",
+        "from": "2026-10-06",
+        "higher_is": "short"
+      }
+    },
+    {
+      "who": "dalio",
+      "date": "2026-10-06",
+      "source_id": "dalio-2026-10-06-greenwich",
+      "asset": "금",
+      "view": "long",
+      "horizon": "long",
+      "basis": "보도",
+      "text": "잘 분산된 포트폴리오는 금 5~15%",
+      "check": {
+        "key": "gold",
+        "from": "2026-10-06"
+      }
+    },
+    {
+      "who": "dalio",
+      "date": "2026-11-23",
+      "source_id": "dalio-2026-11-23-sourcery",
+      "asset": "미국 주식 (AI 쏠림)",
+      "view": "watch",
+      "horizon": "long",
+      "basis": "보도",
+      "text": "위대한 기술이 곧 위대한 투자는 아니다 — AI에 쏠린 시장은 약한 손이 쥐고 있어 위험",
+      "check": {
+        "key": "sp500",
+        "from": "2026-11-23"
       }
     }
   ],
