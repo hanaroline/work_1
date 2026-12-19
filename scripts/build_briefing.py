@@ -874,7 +874,9 @@ def sec_macro(C):
     h = [TH("항목", "Item", "wrap"), TH("읽는 법", "How to read it", "note wrap"),
          TH("현재", "Level", "n"), TH("전일 대비", "Change", "n"),
          TH("검증", "Verified", "n opt")]
-    rows = [
+    # 핵심본에서는 2년·10년을 바로 아래 「핵심 만기」 곡선표가 기간 변화와 함께
+    # 싣는다 &mdash; 금리표에도 두면 같은 숫자가 한 칸에 두 번 선다(2026-12-19).
+    ust_rows = [
         _brow("미 국채 2년", "US 2-year",
               "<strong>정책금리 기대</strong>가 가장 먼저 붙는 만기입니다",
               "Where policy expectations show up first",
@@ -883,6 +885,8 @@ def sec_macro(C):
               "국내 성장주&middot;반도체의 <strong>할인율</strong>입니다",
               "The discount rate on Korean growth and semis",
               (n(ru["curve"]["ust10y"], 3) + "%" if ru["curve"]["ust10y"] is not None else n(None)), bp(ru["change_bp"]["ust10y"]), True),
+    ]
+    rows = ([] if CORE[0] else ust_rows) + [
         # 30년은 바로 아래(핵심본)·상세(전체 판)의 곡선표에 있다 &mdash; 여기선 뺀다
         # (2026-12-19 「중복 줄이기」). 2년·10년은 기울기를 읽는 자리라 남긴다.
         _brow("10년 &minus; 2년", "10s minus 2s",
@@ -910,11 +914,13 @@ def sec_macro(C):
                 cls="data compact",
                 foot_ko="미 국채는 <strong>재무부 확정 고시</strong>이고 " + VF_OK + ", 국고채는 한국은행 "
                         "ECOS 입니다. <strong>한미 금리차는 같은 만기끼리 뺀 값</strong>입니다 " + VF_C + ". "
-                        + ("만기 열한 개 전부는 <strong>바로 아래 곡선표</strong>에 있습니다."
+                        + ("미 국채 2년&middot;10년을 비롯한 <strong>핵심 만기는 바로 아래 곡선표</strong>에, "
+                           "만기 열한 개 전부는 전체 판에 있습니다."
                            if CORE[0] else "만기 열한 개 전부는 아래 상세에 있습니다."),
                 foot_en="US yields are <strong>Treasury official fixings</strong> " + VF_OK + "; Korean yields come "
                         "from ECOS. <strong>The gap is same-maturity subtraction</strong> " + VF_C + ". "
-                        + ("The full eleven-point curve is <strong>just below</strong>."
+                        + ("The <strong>key US maturities, 2- and 10-year included, are just below</strong>; "
+                           "all eleven are in the full edition."
                            if CORE[0] else "The full eleven-point curve is in the detail below."))
 
     a, b = N.get("macro_lede", C["fb_macro"][0], C["fb_macro"][1])
@@ -1385,10 +1391,12 @@ def _curve_core(C):
     만기&middot;수익률&middot;전일 대비 셋으로 줄여 그 자리에 세운다.
     """
     ru = C["ru"]
-    LAB = [("ust1m", "1개월", "1M"), ("ust3m", "3개월", "3M"), ("ust6m", "6개월", "6M"),
-           ("ust1y", "1년", "1Y"), ("ust2y", "2년", "2Y"), ("ust3y", "3년", "3Y"),
-           ("ust5y", "5년", "5Y"), ("ust7y", "7년", "7Y"), ("ust10y", "10년", "10Y"),
-           ("ust20y", "20년", "20Y"), ("ust30y", "30년", "30Y")]
+    # 열한 만기 전부는 전체 판 상세에 있다. 핵심본은 **읽는 자리가 다른 넷**만
+    # 싣는다(2026-12-19 「핵심적인 것 위주로」) &mdash; 3개월(기준금리 바로 옆),
+    # 2년(정책 기대), 10년(할인율), 30년(장기 물가&middot;재정). 1·6개월·1·3·5·7·20년은
+    # 이웃 만기와 거의 같이 움직여 핵심본에서 따로 읽을 것이 없다.
+    LAB = [("ust3m", "3개월", "3M"), ("ust2y", "2년", "2Y"),
+           ("ust10y", "10년", "10Y"), ("ust30y", "30년", "30Y")]
     rows = []
     for k, ko, en in LAB:
         if k not in ru["curve"]:
@@ -1400,14 +1408,18 @@ def _curve_core(C):
                     '<td class="n">' + bp(ru["change_bp"].get(k)) + '</td></tr>')
     if not rows:
         return ""
-    return tbl("미 재무부 확정 곡선 &mdash; 만기 " + str(len(rows)) + "개",
-               "US Treasury official curve &mdash; " + str(len(rows)) + " maturities",
+    return tbl("미 국채 핵심 만기 &mdash; 재무부 확정",
+               "Key US Treasury maturities &mdash; official fixings",
                [TH("만기", "Maturity", "wrap"), TH("수익률", "Yield", "n"),
                 TH("전일 대비", "Change", "n")], rows, cls="data compact",
-               foot_ko="<strong>짧은 쪽이 더 움직였으면 정책 기대</strong>, 장기물까지 같이 움직였으면 "
-                       "<strong>성장&middot;물가 전망</strong>이 움직인 것입니다 " + VF_OK + ".",
-               foot_en="<strong>The front end moving means policy expectations</strong>; the long end moving "
-                       "means the growth and inflation view " + VF_OK + ".")
+               foot_ko="3개월은 기준금리 바로 옆, <strong>2년은 정책금리 기대</strong>, "
+                       "<strong>10년은 국내 성장주&middot;반도체의 할인율</strong>, 30년은 장기 물가&middot;재정 걱정이 "
+                       "붙는 자리입니다. <strong>짧은 쪽이 더 움직였으면 정책 기대</strong>, 장기물까지 같이 "
+                       "움직였으면 성장&middot;물가 전망이 움직인 것입니다 " + VF_OK + ".",
+               foot_en="3M sits next to the policy rate, <strong>2Y carries policy expectations</strong>, "
+                       "<strong>10Y is the discount rate on Korean growth and semis</strong>, and 30Y carries "
+                       "long-run inflation and fiscal worry. <strong>The front end moving means policy "
+                       "expectations</strong>; the long end moving means the growth and inflation view " + VF_OK + ".")
 
 
 def _kr_snapshot_core(C, kr_idx, breadth):
