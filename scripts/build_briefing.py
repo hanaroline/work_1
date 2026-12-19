@@ -164,6 +164,10 @@ p.lede{font-size:15.5px;line-height:1.5;margin:0 0 11px}
 .stat-value{font-size:23px;line-height:1.05;margin:0}
 .stat-chg{font-size:13px;margin:1px 0 0}
 .stat-note{font-size:11.5px;line-height:1.35;margin:4px 0 0}
+.stat-note .flow{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:14px;row-gap:1px}
+.stat-note .fl-k{white-space:nowrap}
+.stat-note .fl-x{grid-column:1/-1;font-size:.92em}
+.stat-note .fl-v{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .callout{padding:16px 18px;margin:0}
 .callout-title{font-size:16.5px;margin:0 0 7px}
 .callout p{font-size:15px;line-height:1.55;margin:0 0 8px}
@@ -380,6 +384,45 @@ def sec_regions(C):
     return '<div class="views">\n' + "\n".join(cards) + '\n</div>'
 
 
+def _flow(rows):
+    """카드 아래 보조 숫자 — 이름 왼쪽 · 값 오른쪽 끝 두 열로 맞춘다.
+
+    rows 의 항목: (이름, 금액) → 금액을 억/조로 적는다 · (이름, 값, True) → 값이
+    None 이면 줄을 뺀다(없는 값을 「—」로 채우지 않는다) · (이름, "html", "raw") →
+    이미 만든 값을 그대로 싣는다 · ("", 문구, "note") → 두 열을 가로지르는 덧말.
+    """
+    out = []
+    for r in rows:
+        kind = r[2] if len(r) == 3 else None
+        if kind == "note":
+            out.append('<span class="fl-x mut">' + r[1] + '</span>')
+            continue
+        if kind is True and r[1] is None:
+            continue
+        v = r[1] if kind == "raw" else eokc(r[1])
+        out.append('<span class="fl-k">' + r[0] + '</span><span class="fl-v">' + v + '</span>')
+    return '<span class="flow">' + "".join(out) + '</span>'
+
+
+def _breadth(b, ko, ten=None):
+    """상승·하락 종목 수와 배수 — 두 열."""
+    adv, dec = n(b.get("advancing"), 0), n(b.get("declining"), 0)
+    if ko:
+        rows = [("상승", adv, "raw"), ("하락", dec, "raw"), ("상승÷하락", _adr(b) + "배", "raw")]
+        if ten is not None:
+            rows.append(("10종목 중 상승", n(ten, 0), "raw"))
+    else:
+        rows = [("Up", adv, "raw"), ("Down", dec, "raw"), ("Up/down", _adr(b) + "x", "raw")]
+    return _flow(rows)
+
+
+def _turnover(C, ko):
+    rows = C.get("turnover_rows") or []
+    if not rows:
+        return C["turnover_trail"] if ko else C["turnover_trail_en"]
+    return _flow([(d[5:7] + "/" + d[8:10], n(v) + ("조" if ko else "tn"), "raw") for d, v in rows])
+
+
 def sec_today(C):
     """01 오늘의 결론 — 카드 여섯 + 세 줄.
 
@@ -395,29 +438,28 @@ def sec_today(C):
              n(KS["close"]), pct(KS["change_pct"]),
              # 배수를 함께 싣는다. 핵심본에는 「시장의 폭」 표가 없어서
              # 여기가 상승/하락 배수가 실리는 유일한 자리다.
-             "상승 " + n(ksb.get("advancing"), 0) + " 대 하락 " + n(ksb.get("declining"), 0)
-             + " (" + _adr(ksb) + "배) &mdash; 열에 " + n(ten, 0),
-             n(ksb.get("advancing"), 0) + " up, " + n(ksb.get("declining"), 0) + " down ("
-             + _adr(ksb) + "x)"),
+             _breadth(ksb, True, ten), _breadth(ksb, False)),
         stat("코스닥", "KOSDAQ", n(KQ["close"]), pct(KQ["change_pct"]),
-             "상승 " + n(kqb.get("advancing"), 0) + " 대 하락 " + n(kqb.get("declining"), 0)
-             + " (" + _adr(kqb) + "배)",
-             n(kqb.get("advancing"), 0) + " up, " + n(kqb.get("declining"), 0) + " down ("
-             + _adr(kqb) + "x)"),
+             _breadth(kqb, True), _breadth(kqb, False)),
         stat("거래대금", "Turnover", C["turnover_now"], C["turnover_word"],
-             C["turnover_trail"], C["turnover_trail_en"]),
+             _turnover(C, True), _turnover(C, False)),
         stat("외국인 순매수", "Foreign net", eokc(kf.get("foreign")), "",
-             "기관 " + eokc(kf.get("institution")) + " &middot; 개인 " + eokc(kf.get("retail")),
-             "Institutions " + eokc(kf.get("institution")) + ", retail " + eokc(kf.get("retail"))),
-        stat("미 10년물", "US 10-year", n(ru["curve"]["ust10y"], 3) + "%",
+             # 주체별 금액은 이름 왼쪽 · 금액 오른쪽 끝 정렬로 한 줄에 하나씩 싣는다(좁은 폭에서
+             # 「기타법/인」처럼 이름이 끊기지 않게). 연기금·기타법인은 자료에 있을 때만 붙인다 —
+             # 없는 값을 「—」로 채우지 않는다.
+             _flow([("기관", kf.get("institution")), ("개인", kf.get("retail")),
+                    ("연기금", kf.get("pension"), True), ("기타법인", kf.get("corp"), True)]),
+             _flow([("Institutions", kf.get("institution")), ("Retail", kf.get("retail")),
+                    ("Pensions", kf.get("pension"), True), ("Other corp.", kf.get("corp"), True)])),
+        stat("미 10년물", "US 10-year", (n(ru["curve"]["ust10y"], 3) + "%" if ru["curve"]["ust10y"] is not None else n(None)),
              bp(ru["change_bp"]["ust10y"]),
-             "2년 " + bp(ru["change_bp"]["ust2y"]) + " &middot; 30년 " + bp(ru["change_bp"]["ust30y"]),
-             "2y " + bp(ru["change_bp"]["ust2y"]) + ", 30y " + bp(ru["change_bp"]["ust30y"])),
+             _flow([("2년", bp(ru["change_bp"].get("ust2y")), "raw"), ("30년", bp(ru["change_bp"]["ust30y"]), "raw")]),
+             _flow([("2y", bp(ru["change_bp"].get("ust2y")), "raw"), ("30y", bp(ru["change_bp"]["ust30y"]), "raw")])),
         stat("원/달러", "USD/KRW", n(C["usdkrw"]["close"], 2), pct(C["usdkrw"]["change_pct"]),
              # 달러인덱스는 미국 장중에만 갱신된다. 전체 판은 환율표 주석이
              # 그 사실을 달지만 핵심본에는 그 표가 없어, 카드에 한 마디 붙인다.
-             "달러인덱스 " + pct(I["dxy"]["change_pct"]) + " <span class=\"mut\">(미 장중 기준)</span>",
-             "Dollar index " + pct(I["dxy"]["change_pct"])),
+             _flow([("달러인덱스", pct(I["dxy"]["change_pct"]), "raw"), ("", "미 장중 기준", "note")]),
+             _flow([("Dollar index", pct(I["dxy"]["change_pct"]), "raw")])),
     ]
 
     paras = []
@@ -543,6 +585,19 @@ def sec_flows(C):
               eokc(kf.get("foreign")), eokc(qf.get("foreign")), True),
         _brow("기관 순매수", "Institutions", "연기금·투신·보험", "Pensions, funds, insurers",
               eokc(kf.get("institution")), eokc(qf.get("institution"))),
+        _brow("&nbsp;&nbsp;└ 연기금", "&nbsp;&nbsp;of which pensions",
+              "국민연금 등 &mdash; 하락장에서 받치는 손인지 보십시오", "NPS and other pension funds",
+              eokc(kf.get("pension")), eokc(qf.get("pension"))),
+        _brow("&nbsp;&nbsp;└ 금융투자", "&nbsp;&nbsp;of which broker-dealers",
+              "증권사 자기매매 &mdash; ETF 설정·차익거래가 섞여 방향 해석은 조심",
+              "Prop desks; ETF creation and arbitrage blur the signal",
+              eokc(kf.get("fin_invest")), eokc(qf.get("fin_invest"))),
+        _brow("&nbsp;&nbsp;└ 투신", "&nbsp;&nbsp;of which asset managers", "공모펀드 자금",
+              "Mutual-fund money", eokc(kf.get("trust")), eokc(qf.get("trust"))),
+        _brow("기타법인", "Other corporates",
+              "일반 법인 &mdash; 자사주 매입·지분 취득이 여기 잡힙니다",
+              "Non-financial companies; buybacks and stake purchases land here",
+              eokc(kf.get("corp")), eokc(qf.get("corp"))),
         _brow("개인 순매수", "Retail", "외국인·기관이 판 것을 누가 받았는지",
               "Who absorbed what the others sold", eokc(kf.get("retail")), eokc(qf.get("retail"))),
         _brow("프로그램 비차익", "Non-arb programme",
@@ -794,14 +849,14 @@ def sec_macro(C):
         _brow("미 국채 2년", "US 2-year",
               "<strong>정책금리 기대</strong>가 가장 먼저 붙는 만기입니다",
               "Where policy expectations show up first",
-              n(ru["curve"]["ust2y"], 3) + "%", bp(ru["change_bp"]["ust2y"]), True),
+              (n(ru["curve"].get("ust2y"), 3) + "%" if ru["curve"].get("ust2y") is not None else n(None)), bp(ru["change_bp"].get("ust2y")), True),
         _brow("미 국채 10년", "US 10-year",
               "국내 성장주&middot;반도체의 <strong>할인율</strong>입니다",
               "The discount rate on Korean growth and semis",
-              n(ru["curve"]["ust10y"], 3) + "%", bp(ru["change_bp"]["ust10y"]), True),
+              (n(ru["curve"]["ust10y"], 3) + "%" if ru["curve"]["ust10y"] is not None else n(None)), bp(ru["change_bp"]["ust10y"]), True),
         _brow("미 국채 30년", "US 30-year", "재정과 기간 프리미엄이 붙는 자리",
               "Where fiscal risk and term premium sit",
-              n(ru["curve"]["ust30y"], 3) + "%", bp(ru["change_bp"]["ust30y"])),
+              (n(ru["curve"]["ust30y"], 3) + "%" if ru["curve"]["ust30y"] is not None else n(None)), bp(ru["change_bp"]["ust30y"])),
         _brow("10년 &minus; 2년", "10s minus 2s",
               "<strong>기울기</strong>. 가팔라지면 성장&middot;물가 쪽, 눌리면 정책 쪽입니다",
               "The slope &mdash; steepening is growth, flattening is policy",
@@ -949,14 +1004,17 @@ def sec_calendar(C):
     return body
 
 
-# 고객 응대는 심층 분석 수준으로 — 전체 판은 써 둔 문항을 모두(최대 10),
-# 핵심본은 앞의 5문항까지 싣는다. 예전에는 4·3 으로 잘려 9문항을 써도
-# 절반이 버려졌다(2026-11-12).
-TALK_FULL, TALK_CORE = 10, 5
+# 고객 응대는 **양이 아니라 질**(2026-12-15 사용자 지시 「양으로 승부하지 말고
+# 질로 승부해줘」) — 전체 판 5~6문항, 핵심본은 앞 3문항. 문항마다 근거·판단이
+# 바뀌는 신호·「지금은」(고객이 할 일)을 갖춘다(지침 「매번 지킬 것」 2번).
+# 6문항을 넘게 써 오면 여기서 잘리지만, 재검증 ⑦ 이 오류로 먼저 막는다 —
+# 무엇을 뺄지는 빌더가 아니라 쓰는 쪽이 고른다.
+# (예전: 2026-11-12 10·5 → 2026-12-15 6·3)
+TALK_FULL, TALK_CORE = 6, 3
 
 
 def sec_talking(C):
-    """09 고객 응대 — 서술 파일의 `talking` 을 전체 판 10·핵심본 5문항까지 싣는다.
+    """09 고객 응대 — 서술 파일의 `talking` 을 전체 판 6·핵심본 3문항까지 싣는다.
     **이 판의 표와 기사에서 나온 숫자로만** 답한다."""
     N = C["N"]
     qs = N.d.get("talking") or []

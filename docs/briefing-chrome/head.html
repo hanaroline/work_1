@@ -494,6 +494,9 @@ table.data .sub{display:block;margin-top:3px;font-size:13px;font-weight:400;
 @media (max-width:360px){ table.data th,table.data td,
   table.data.compact th,table.data.compact td{padding-left:4px;padding-right:4px}
   table.data .sub{max-width:120px} }
+/* 투자자별 추이(숫자 다섯 칸)는 340px 에서 15px 넘쳤다(2026-12-10 핵심본). 이 폭에서만 글자를 한 단계 줄인다. */
+@media (max-width:360px){ table.data.compact.flows{font-size:12px}
+  table.data.compact.flows th,table.data.compact.flows td{padding-left:3px;padding-right:3px} }
 @media print{ table.data .sub{display:block!important;font-size:7.5pt;max-width:none} }
 
 /* 기간 수익률은 860px 아래에서 열이 접힌다. 접힌 자리를 이름 밑의 줄이 받는다

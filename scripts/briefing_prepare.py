@@ -37,6 +37,12 @@ AI_NOTICE = ('<div class="ai-notice">\n'
              '</div>')
 
 
+
+class _Blank(dict):
+    """없는 열쇠에 None 을 돌려주는 빈 사전 — 빠진 원천을 `—` 로 내보낸다."""
+    def __missing__(self, k):
+        return None
+
 def cm_foot(I, lang, short=False):
     """원자재 표 꼬리말 &mdash; 브렌트가 보도된 정산가로 바뀌어 있으면 그 사실을 적는다.
 
@@ -206,7 +212,32 @@ def prepare(D, H, N, today, now, kind):
     qf = KQI.get("investor_flows") or {}
     KSI.setdefault("investor_flows", kf)
     KQI.setdefault("investor_flows", qf)
-    ru, ec, rk = D["rates_us"], D.get("rates_ecos", {}), D.get("rates_kr", {})
+    # 연기금·기타법인 — 투자자별 일별 API(investors_kospi/kosdaq)에서 **같은 날**
+    # 줄만 가져온다. 외국인 값이 지수 화면 값과 어긋나면 다른 날·다른 집계이므로
+    # 붙이지 않고 빈칸으로 둔다(틀린 값보다 빈칸).
+    _d8 = str(KS.get("date") or "").replace("-", "")
+
+    def _flow_extra(rows, flows):
+        r = next((x for x in rows or []
+                  if "20" + str(x.get("date") or "").replace(".", "") == _d8), None)
+        if not r:
+            return
+        a, b = flows.get("foreign"), r.get("foreign")
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) \
+                and abs(a - b) > max(5, abs(b) * 0.01):
+            return
+        for k in ("pension", "corp", "fin_invest", "trust"):
+            if isinstance(r.get(k), (int, float)):
+                flows.setdefault(k, r[k])
+
+    _flow_extra(D.get("investors_kospi"), kf)
+    _flow_extra(D.get("investors_kosdaq"), qf)
+    # 미 재무부 곡선이 빠진 날(2026-12-02 재무부 CSV HTTP 404) 판이 통째로 멈추지
+    # 않게 한다. 빈 칸은 `—` 로 나가고 곡선 표는 「받지 못함」 한 줄로 나간다.
+    # **전날 곡선을 끌어오지 않습니다** — 묵은 수를 오늘 값처럼 적게 됩니다.
+    ru = D.get("rates_us") or {"curve": _Blank(), "change_bp": _Blank(), "perf": {},
+                               "missing": True}
+    ec, rk = D.get("rates_ecos", {}), D.get("rates_kr", {})
     S = D["stocks"]
     US = D["us_stocks"]
     mfl = (D.get("money_flow") or {}).get("latest") or {}
@@ -263,7 +294,7 @@ def prepare(D, H, N, today, now, kind):
     sec_top, sec_bot, sec_dropped = _sectors(D.get("sectors") or {})
 
     ktb10 = (ec.get("ktb10y") or {}).get("value")
-    gap = (ktb10 - ru["curve"]["ust10y"]) * 100 if ktb10 else None
+    gap = (ktb10 - ru["curve"]["ust10y"]) * 100 if ktb10 and ru["curve"].get("ust10y") is not None else None
 
     usdkrw = byk.get("usdkrw") or {"close": None, "change_pct": None}
 
@@ -285,6 +316,8 @@ def prepare(D, H, N, today, now, kind):
         "turnover_trail": (" &rarr; ".join(n(x[1]) for x in reversed(tv[:4]))
                            if tv else "&mdash;"),
         "turnover_trail_en": ("KRW " + n(tv[0][1]) + "tn") if tv else "&mdash;",
+        # 카드에서 「날짜 · 금액」 두 열로 싣는 원재료(오래된 날 → 최근).
+        "turnover_rows": list(reversed(tv[:4])),
         "adv_per_ten": adv10, "adv_per_ten_q": adv10q,
         "fgn1": fgn1, "fgn2": fgn2,
         "kr_top": kr_top, "kr_bot": kr_bot, "us_top": us_top, "us_bot": us_bot,
@@ -374,16 +407,29 @@ def _tables(C):
 
     # 투자자별 추이
     ih = [TH("날짜", "Date", "wrap"), TH("개인", "Retail", "n"), TH("외국인", "Foreign", "n"),
-          TH("기관", "Institution", "n"), TH("검증", "Verified", "n opt")]
+          TH("기관", "Inst.", "n"), TH("연기금", "Pension", "n"),
+          TH("기타법인", "Corp.", "n")] + ([] if CORE[0] else [TH("검증", "Verified", "n opt")])
+    # 핵심본은 이 표를 반 칸에 세운다. 검증 배지 칸(120px)까지 두면 940~1340px 에서
+    # 20px 남짓 넘쳐, 핵심본에서만 뺀다 — 같은 표가 전체 판에는 배지와 함께 있다.
+    # 이 표는 제목에 「단위 억원」을 달고 칸에는 숫자만 둔다. 연기금·기타법인 두 칸이
+    # 늘면서 칸마다 「억/조」가 붙으면 340~440px 과 핵심본 반 칸(940~1220px)에서
+    # 30~67px 넘쳤다(2026-12-10). 조 단위로 바꾸지 않아 줄끼리 자릿수도 맞는다.
+    def _ek(v):
+        if v is None:
+            return '<span class="mut">&mdash;</span>'
+        cls = "up" if v > 0 else ("down" if v < 0 else "flat")
+        return '<span class="%s">%s%s</span>' % (cls, "&minus;" if v < 0 else "+", n(abs(v), 0))
     irows = ['      <tr><th class="wrap">' + _md(r["date"]) + '</th>'
-             '<td class="n">' + eokc(r["retail"]) + '</td>'
-             '<td class="n">' + eokc(r["foreign"]) + '</td>'
-             '<td class="n">' + eokc(r["institution"]) + '</td>'
-             '<td class="n opt">' + VF_MD + '</td></tr>'
+             '<td class="n">' + _ek(r["retail"]) + '</td>'
+             '<td class="n">' + _ek(r["foreign"]) + '</td>'
+             '<td class="n">' + _ek(r["institution"]) + '</td>'
+             '<td class="n">' + _ek(r.get("pension")) + '</td>'
+             '<td class="n">' + _ek(r.get("corp")) + '</td>'
+             + ('' if CORE[0] else '<td class="n opt">' + VF_MD + '</td>') + '</tr>'
              for r in (D.get("investors_kospi") or [])[:10]]
     C["inv_trend"] = tbl("코스피 투자자별 순매수 &mdash; 최근 10거래일, 단위 억원",
                          "KOSPI net buying by investor type &mdash; last 10 sessions",
-                         ih, irows, cls="data compact",
+                         ih, irows, cls="data compact flows",
                          foot_ko=FLOW_LEGEND_KO + " <strong>하루치가 아니라 방향이 언제 바뀌었는지를 보십시오.</strong> 외국인이 "
                                  "며칠째 같은 쪽인지, 그 흐름이 끊긴 날이 언제인지가 위 표의 하루치보다 "
                                  "오래 갑니다 " + VF_MD + ". 개인과 외국인이 <strong>거울처럼 반대</strong>인 "
@@ -512,6 +558,11 @@ def _tables(C):
                       '<td class="n">' + n(ru["curve"][k], 3) + '%</td>'
                       '<td class="n">' + bp(ru["change_bp"].get(k)) + '</td>'
                       + perf_cells(p, "bp") + '<td class="n opt">' + VF_OK + '</td></tr>')
+    if not curows:
+        curows.append('      <tr><td colspan="8" class="wrap">'
+                      + L("오늘은 미 재무부 곡선을 받지 못했습니다(원천 응답 없음). 전날 값을 옮겨 적지 않았습니다.",
+                          "The US Treasury curve was not received today; prior-day values were not carried over.")
+                      + '</td></tr>')
     C["curve_tbl"] = tbl("미 재무부 확정 곡선 &mdash; " + DK(C["prev_us"]),
                          "US Treasury official curve &mdash; " + DE(C["prev_us"]),
                          [TH("만기", "Maturity", "wrap"), TH("수익률", "Yield", "n"),
@@ -661,11 +712,11 @@ def _fallbacks(C):
         + pct(I["nasdaq"]["change_pct"]) + ", SOX " + pct(I["sox"]["change_pct"]) + " " + VF_MD + ".")
 
     C["fb_macro"] = (
-        "미 국채는 2년 " + bp(ru["change_bp"]["ust2y"]) + ", 10년 " + bp(ru["change_bp"]["ust10y"])
+        "미 국채는 2년 " + bp(ru["change_bp"].get("ust2y")) + ", 10년 " + bp(ru["change_bp"]["ust10y"])
         + ", 30년 " + bp(ru["change_bp"]["ust30y"]) + " 입니다 " + VF_OK + ". 원/달러는 "
         + n(C["usdkrw"]["close"], 2) + "원(" + pct(C["usdkrw"]["change_pct"]) + "), 브렌트는 "
         + pct(I["brent"]["change_pct"]) + " 입니다.",
-        "The 2-year " + bp(ru["change_bp"]["ust2y"]) + ", 10-year " + bp(ru["change_bp"]["ust10y"])
+        "The 2-year " + bp(ru["change_bp"].get("ust2y")) + ", 10-year " + bp(ru["change_bp"]["ust10y"])
         + ", 30-year " + bp(ru["change_bp"]["ust30y"]) + " " + VF_OK + ".")
 
     # 표 꼬리말도 자료에서
@@ -699,10 +750,12 @@ def _fallbacks(C):
         _fut_en = ("<strong>Foreign futures " + ("+" if _fut["foreign"] >= 0 else "&minus;")
                    + format(abs(int(round(_fut["foreign"]))), ",") + "억 KRW</strong> (not in the table) &mdash; "
                    "read with non-arb programme trading ")
-    C["flow_foot_ko"] = (FLOW_LEGEND_KO + " 세 주체 합이 0 이 아닌 것은 <strong>기타법인이 빠져 있기 때문</strong>입니다. "
+    C["flow_foot_ko"] = (FLOW_LEGEND_KO + " <strong>연기금·금융투자·투신은 기관 안에 든 몫</strong>이라 기관과 따로 더하지 않습니다. "
+                         "개인+외국인+기관+기타법인을 더하면 0 에 가깝습니다. "
                          + (_fut_ko if _fut else
                             "<strong>선물 외국인은 받지 못하므로 프로그램 비차익을 대용</strong>으로 봅니다 ") + VF_1 + ".")
-    C["flow_foot_en"] = (FLOW_LEGEND_EN + " The columns do not sum to zero because <strong>other corporates are excluded</strong>. "
+    C["flow_foot_en"] = (FLOW_LEGEND_EN + " <strong>Pensions, broker-dealers and asset managers are part of institutions</strong>, not additional to them. "
+                         "Retail + foreign + institutions + other corporates sum to roughly zero. "
                          + (_fut_en if _fut else
                             "<strong>Foreign futures flow is unavailable; non-arb programme trading stands in</strong> ")
                          + VF_1 + ".")

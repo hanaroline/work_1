@@ -113,11 +113,17 @@ header.top h1{font-size:21px;margin:0;flex:1;display:flex;align-items:center;gap
 .gal button{flex:none;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:zoom-in}
 .gal img{width:64px;height:64px;object-fit:cover;border-radius:6px;display:block;background:var(--card)}
 .strip img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;background:var(--card);display:block}
-.head{display:flex;align-items:center;gap:10px}
+.head{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.head .ops{display:flex;gap:2px;margin-left:auto;white-space:nowrap}
 .avatar{width:36px;height:36px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;font-size:15px}
 .head .nm{font-weight:700;font-size:15px;white-space:nowrap}
 .head .tm{color:var(--sub);font-size:14px;white-space:nowrap}
 .head .sp{flex:1}
+.head .edt{border:0;background:none;color:var(--accent,#2a6df4);cursor:pointer;font-size:14px;font-weight:600;padding:4px 6px;white-space:nowrap}
+.editbar{display:flex;gap:8px;align-items:center;background:#fff6e5;color:#7a4b00;border:1px solid #f2d39a;border-radius:12px;padding:10px 12px;margin:4px 0 8px;font-size:14px;line-height:1.4}
+.editbar b{display:block}
+.editbar button{margin-left:auto;flex:none;border:1px solid #e0b860;background:#fff;color:#7a4b00;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.edited{font-size:13px;color:var(--sub);margin:2px 0 4px}
 .head .del{border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px;white-space:nowrap}
 .kb{border-radius:10px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap}
 .golink{display:inline-flex;align-items:center;gap:7px;max-width:100%;margin:2px 0 12px;padding:8px 14px 8px 10px;border:1.5px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-size:14.5px;line-height:1.2}
@@ -598,6 +604,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="grab"></div>
     <div class="sheet-head"><h2 id="sheetTitle">자료 공유</h2><button class="close" id="closeSheet" type="button">닫기 ✕</button></div>
+    <div class="editbar hidden" id="editBar"><div><b>✏️ 올린 글을 고치는 중입니다</b>고쳐 올리면 AI가 새 자료로 다시 정리합니다 · 좋아요·댓글·본 사람은 그대로 남습니다</div><button type="button" id="editCancel">그만두기</button></div>
 
     <div class="lbl">작성자</div>
     <div class="author"><div class="avatar" id="myAvatar">?</div><div class="nm" id="myName"></div><div class="lock">로그인 계정으로 자동 기록</div></div>
@@ -643,6 +650,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
           <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>파일에서 찾기<input type="file" id="imgFile" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" multiple hidden></label>
         </div>
         <div class="s" style="margin-top:10px">사진에 없으면 ‘파일에서 찾기’ (다운로드 · 카톡 받은 파일)</div>
+        <div class="fileline hidden" id="keepImg"></div>
         <div class="preview" id="preview"></div>
       </div>
     </div>
@@ -654,6 +662,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
         <div class="s" id="pdfLimit">리포트·자료 PDF 1개</div>
         <input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden>
         <div class="fileline hidden" id="pdfLine"></div>
+        <div class="fileline hidden" id="keepPdf"></div>
       </label>
     </div>
 
@@ -856,7 +865,7 @@ function ago(ts) {
   const dt = new Date(ts * 1000), p = n => String(n).padStart(2, "0");
   return `${dt.getMonth() + 1}/${dt.getDate()} ${p(dt.getHours())}:${p(dt.getMinutes())}`;
 }
-function timeOf(ts) { const d = new Date(ts * 1000), hh = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); return (hh < 12 ? "오전 " : "오후 ") + ((hh % 12) || 12) + ":" + m; }
+function timeOf(ts) { const d = new Date(ts * 1000), p = n => String(n).padStart(2, "0"); return `'${p(d.getFullYear() % 100)}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 function safeUrl(u) { try { const x = new URL(u); return (x.protocol === "http:" || x.protocol === "https:") ? x.href : null; } catch (_) { return null; } }
 const COLORS = ["#ff5a00", "#16315f", "#2f7a3a", "#8a4fd8", "#d62424", "#0a7a8a", "#b8860b", "#5b6577"];
 function colorOf(id) { return COLORS[Math.abs(+id || 0) % COLORS.length]; }
@@ -994,11 +1003,11 @@ async function loadFeed(more = false) {
 $("#loadMore").onclick = () => loadFeed(true);
 
 // ── 새 기능 켜기·끄기(관리자가 끄면 기존 화면으로) ──
-const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", rumor: "🗞 증시 풍문 정리", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)" };
+const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", rumor: "🗞 증시 풍문 정리", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)", research: "🔬 종목 점검 · 심층 리서치 탭 (4대가 관점 · Gemini · 시험)" };
 const featOn = k => !state.features || state.features[k] !== false;
 function applyFeatures() {
   $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus"); $("#qRumor").hidden = !featOn("rumor");
-  $("#qCheck").hidden = !(state.features && state.features.checklist === true);  // 시험 기능: 켜야만 보인다
+  $("#qCheck").hidden = !(state.features && (state.features.checklist === true || state.features.research === true));  // 시험 기능: 켜야만 보인다
   checkFresh();
   $(".quick").hidden = !Object.keys(FEAT).some(featOn);
   $("#pins").hidden = !featOn("notice");
@@ -1014,7 +1023,7 @@ function featBox() {
     catch (e) { toast(e.message); featBox(); }
   };
   box.replaceChildren(...Object.entries(FEAT).filter(([k]) => !state.features || k in state.features).map(([k, t]) => h("label", {}, h("input", { type: "checkbox", checked: featOn(k), onchange: e => save({ [k]: e.target.checked }) }), t)),
-    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가·풍문 정리를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, rumor: false, checklist: false }); } }),
+    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가·풍문 정리를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, rumor: false, checklist: false, research: false }); } }),
       h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true, rumor: true }) })),
     h("div", { class: "hint2", text: "끄면 그 기능의 단추·창이 사라져 기존 화면으로 돌아갑니다. 써 둔 내용은 지우지 않으니 언제든 다시 켤 수 있습니다." }));
 }
@@ -1167,6 +1176,9 @@ function postCard(p, inDialog = false) {
     h("div", { class: "avatar", style: "background:" + colorOf(p.author_id), text: (p.author || "?").slice(0, 1) }),
     h("span", { class: "nm", text: p.author }), h("span", { class: "tm", text: timeOf(p.created_at), title: ago(p.created_at) }),
     h("span", { class: "kb " + p.kind, text: KIND[p.kind] || p.kind }), h("span", { class: "sp" }));
+  const ops = h("span", { class: "ops" });
+  if (canEdit(p) && !isN && p.status !== "queued" && p.status !== "working")
+    ops.append(h("button", { class: "edt", type: "button", text: "✏️ 수정", title: "링크·본문·파일·코멘트를 고쳐 다시 올립니다(올린 사람·관리자)", onclick: () => startEdit(p.id) }));
   if (canEdit(p)) {
     const d = h("button", { class: "del", type: "button", text: "삭제" });
     d.onclick = async () => {
@@ -1175,8 +1187,9 @@ function postCard(p, inDialog = false) {
       try { await api("/api/posts/" + p.id, { method: "DELETE" }); $("#postDlg").open && $("#postDlg").close(); loadFeed(); toast("지웠습니다"); }
       catch (e) { d.disabled = false; d.textContent = "삭제 실패"; toast(e.message); }
     };
-    head.append(d);
+    ops.append(d);
   }
+  if (ops.childNodes.length) head.append(ops);
   body.append(head);
 
   // AI 표시
@@ -1189,6 +1202,7 @@ function postCard(p, inDialog = false) {
   else { ai.innerHTML = SPARK; ai.append(document.createTextNode(aiLine(p))); }
   body.append(ai);
   if (busy) body.append(h("div", { class: "prog" }, h("i")));
+  if (inDialog && p.edited && p.edited.at) body.append(h("div", { class: "edited", text: `✏️ 고쳐 올림 · ${p.edited.by || ""} · ${timeOf(p.edited.at)}${p.edited.n > 1 ? ` (${p.edited.n}번째)` : ""}` }));
 
   const open0 = inDialog || openMore.has(p.id);
   const h3 = h("h3", { text: titleOf(p, s) });
@@ -1818,7 +1832,7 @@ function stopPolling() { clearTimeout(state.polling); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && state.me) loadFeed(); });
 
 // ── 자료 공유 시트 ──
-let kind = "article", imgs = [], pdf = null, sending = false;  // imgs: [{file, url}]
+let kind = "article", imgs = [], pdf = null, sending = false, editing = null;  // imgs: [{file, url}] · editing: 고치는 중인 글
 const MAX_IMGS = 10;
 // 팝업(dialog)이 열려 있는 동안 뒤의 목록이 같이 스크롤되지 않게 페이지를 잠근다
 (() => {
@@ -1827,7 +1841,7 @@ const MAX_IMGS = 10;
   sync();
 })();
 function openSheet() { $("#scrim").classList.remove("hidden"); document.body.style.overflow = "hidden"; say(""); validate(); }
-function closeSheet(force) { if (sending && !force) return; $("#scrim").classList.add("hidden"); document.body.style.overflow = ""; setTimeout(() => window.applyUpdate && applyUpdate(), 800); }
+function closeSheet(force) { if (sending && !force) return; if (editing) resetForm(); $("#scrim").classList.add("hidden"); document.body.style.overflow = ""; setTimeout(() => window.applyUpdate && applyUpdate(), 800); }
 $("#openSheet").onclick = openSheet; $("#openSheet2").onclick = openSheet;
 $("#closeSheet").onclick = () => closeSheet();
 $("#scrim").addEventListener("click", e => { if (e.target === $("#scrim")) closeSheet(); });
@@ -1836,9 +1850,35 @@ function setKind(k) {
   kind = k;
   for (const b of $("#seg").children) b.setAttribute("aria-pressed", String(b.dataset.k === k));
   for (const d of document.querySelectorAll("[data-for]")) d.classList.toggle("hidden", d.dataset.for !== k);
-  say(""); validate();
-  try { localStorage.setItem("ih_kind", k); } catch (_) {}
+  say(""); keepLines(); validate();
+  if (!editing) try { localStorage.setItem("ih_kind", k); } catch (_) {}
 }
+// ── 올린 글 고치기: 시트를 그 글의 자료로 채워 연다 ──
+const keepKind = () => editing && editing.has_file && (editing.kind === "image" || editing.kind === "pdf") ? editing.kind : "";
+function keepLines() {
+  const k = keepKind(), n = editing ? editing.files_n || 1 : 0;
+  $("#keepImg").classList.toggle("hidden", !(k === "image" && !imgs.length));
+  $("#keepImg").textContent = k === "image" ? `🖼 지금 올라가 있는 이미지 ${n}장을 그대로 둡니다 · 새로 고르면 그것으로 바뀝니다` : "";
+  $("#keepPdf").classList.toggle("hidden", !(k === "pdf" && !pdf));
+  $("#keepPdf").textContent = k === "pdf" ? `📄 지금 파일 그대로: ${editing.file_name || "PDF"} · 새로 고르면 바뀝니다` : "";
+}
+async function startEdit(id) {
+  let p;
+  try { p = await api("/api/posts/" + id); } catch (e) { toast(e.message); return; }
+  if (p.status === "queued" || p.status === "working") { toast("AI가 정리하는 중입니다. 끝난 뒤에 고쳐 주세요"); return; }
+  if (postDlg.open) postDlg.close();
+  resetForm(); editing = p;
+  const k = p.kind === "video" ? "youtube" : p.kind === "text" ? "text" : p.has_file && (p.kind === "image" || p.kind === "pdf") ? p.kind : "article";
+  if (k === "youtube") { $("#yUrl").value = p.url || ""; $("#yText").value = p.pasted || ""; }
+  else if (k === "text") { $("#tTitle").value = p.title_edit || p.source_title || ""; $("#tText").value = p.pasted || ""; $("#tText").dispatchEvent(new Event("input")); }
+  else if (k === "article") { $("#aUrl").value = p.url || ""; $("#aText").value = p.pasted || ""; }
+  $("#wm").value = p.note || "";
+  if (featOn("lib")) shelfFill($("#shelfIn"), "자료실에 넣지 않음", p.shelf || "");
+  $("#editBar").classList.remove("hidden"); $("#sheetTitle").textContent = "올린 글 고치기";
+  $("#submit span").textContent = "고쳐서 다시 올리기";
+  setKind(k); openSheet();
+}
+$("#editCancel").onclick = () => closeSheet();
 for (const b of $("#seg").children) b.onclick = () => setKind(b.dataset.k);
 
 async function shrink(file, maxSide = 1800, maxBytes) {
@@ -1877,6 +1917,7 @@ async function pickImages(list) {
 function dropImg(i) { URL.revokeObjectURL(imgs[i].url); imgs.splice(i, 1); drawPreview(); validate(); }
 function clearImgs() { for (const m of imgs) URL.revokeObjectURL(m.url); imgs = []; drawPreview(); }
 function drawPreview() {
+  keepLines();
   const box = $("#preview"); box.textContent = "";
   box.classList.toggle("many", imgs.length > 1);
   imgs.forEach((m, i) => box.append(h("div", { class: "thumb" }, h("img", { src: m.url, alt: `고른 이미지 ${i + 1}` }),
@@ -1891,15 +1932,15 @@ $("#pdfFile").onchange = e => {
   else { pdf = f || null; say(""); }
   $("#pdfLine").classList.toggle("hidden", !pdf);
   $("#pdfLine").textContent = pdf ? `📄 ${pdf.name} · ${(pdf.size / 1048576).toFixed(1)}MB` : "";
-  validate();
+  keepLines(); validate();
 };
 
 function hasMaterial() {
   if (kind === "article") return !!($("#aUrl").value.trim() || $("#aText").value.trim());
   if (kind === "youtube") return !!$("#yUrl").value.trim();
-  if (kind === "image") return imgs.length > 0;
+  if (kind === "image") return imgs.length > 0 || keepKind() === "image";
   if (kind === "text") return $("#tText").value.trim().length > 0;
-  return !!pdf;
+  return !!pdf || keepKind() === "pdf";
 }
 function validate() { $("#submit").disabled = sending || !$("#agree").checked || !hasMaterial(); }
 for (const id of ["#aUrl", "#yUrl", "#aText", "#yText", "#tText"]) $(id).addEventListener("input", validate);
@@ -2026,12 +2067,15 @@ $("#submit").onclick = async () => {
   if (sending) return;
   const body = { note: $("#wm").value.trim() };
   if ($("#shelfIn").value && $("#shelfIn").value !== SHELF_NEW) body.shelf = $("#shelfIn").value;
+  else if (editing) body.shelf = "";  // 고칠 때 비워 두면 자료실에서 뺀다
   if (kind === "article") { body.url = $("#aUrl").value.trim(); body.text = $("#aText").value.trim(); }
   else if (kind === "text") { body.text = $("#tText").value.trim(); body.title = $("#tTitle").value.trim(); }
   else if (kind === "youtube") {
     body.url = $("#yUrl").value.trim(); body.text = $("#yText").value.trim();
     if (!isYT(body.url)) { say("유튜브 주소가 아닙니다. (youtube.com/watch?v=… 또는 youtu.be/…)", true); return; }
-  } else if (kind === "image") {
+  } else if (kind === "image" && !imgs.length && keepKind() === "image") body.keep_files = true;
+  else if (kind === "pdf" && !pdf && keepKind() === "pdf") body.keep_files = true;
+  else if (kind === "image") {
     const tot = imgs.reduce((a, m) => a + m.file.size, 0);
     if (imgs.length > 1 && tot > 15.5e6) { say("이미지를 합친 크기가 너무 큽니다. 장수를 줄여 주세요.", true); return; }
     sending = true; validate();
@@ -2050,21 +2094,24 @@ $("#submit").onclick = async () => {
     catch (e) { say(e.message, true); sending = false; validate(); return; }
   }
   if (body.url && /translate\.goog/i.test(body.url)) { say("번역 프록시 주소(translate.goog)는 쓸 수 없습니다. 원문 주소를 넣어 주세요.", true); return; }
-  sending = true; validate(); say("공유하는 중…");
+  sending = true; validate(); say(editing ? "고쳐 올리는 중…" : "공유하는 중…");
   try { await submitPost(body); }
   finally { sending = false; validate(); }
 };
 async function submitPost(body) {
   try {
-    const r = await api("/api/posts", { method: "POST", body });
+    const ed = editing;
+    const r = await api(ed ? `/api/posts/${ed.id}/edit` : "/api/posts", { method: "POST", body });
     if (r && r.id) runPost(r.id);
-    resetForm(); sending = false; closeSheet(); if (!$("#tagView").classList.contains("hidden")) closeTag();
+    resetForm(); sending = false; closeSheet();
+    if (ed) { toast("고쳐 올렸습니다. AI가 새 자료로 다시 정리합니다."); loadFeed(); return; }
+    if (!$("#tagView").classList.contains("hidden")) closeTag();
     toast("공유했습니다. AI가 정리하는 동안 잠시 기다려 주세요.");
     window.scrollTo({ top: 0, behavior: "smooth" });
     loadFeed();
   } catch (e) {
     if (e.status === 409 && e.data.existing) {
-      if (confirm(e.message + ". 그 자료로 가 볼까요?\n(취소를 누르면 그래도 새로 공유합니다)")) { sending = false; closeSheet(); openPost(e.data.existing); say(""); }
+      if (confirm(e.message + ". 그 자료로 가 볼까요?\n(취소를 누르면 그래도 " + (editing ? "이 주소로 고칩니다)" : "새로 공유합니다)"))) { sending = false; closeSheet(); openPost(e.data.existing); say(""); }
       else { body.force = true; return submitPost(body); }
     } else say(e.message, true);
   }
@@ -2074,7 +2121,13 @@ function resetForm() {
   $("#tCount").textContent = "";
   clearImgs();
   pdf = null; $("#pdfFile").value = ""; $("#pdfLine").classList.add("hidden");
-  $("#agree").checked = false; say(""); validate();
+  $("#agree").checked = false; say("");
+  if (editing) {
+    editing = null; $("#editBar").classList.add("hidden"); $("#sheetTitle").textContent = "자료 공유";
+    $("#submit span").textContent = "공유하고 AI 정리 받기";
+    if (state.shelves) shelfFill($("#shelfIn"), "자료실에 넣지 않음", "");
+  }
+  keepLines(); validate();
 }
 try { const k = localStorage.getItem("ih_kind"); if (["article", "youtube", "image", "pdf", "text"].includes(k)) setKind(k); } catch (_) {}
 
@@ -2159,7 +2212,7 @@ async function toggleActivity(u, tr) {
       h("td", { text: hm(v.first_at) }), h("td", { text: hm(v.last_at) }), h("td", { text: v.device || "-" }))))));
   td.append(h("div", { style: "font-weight:700;margin:4px 0", text: `열어 본 글 ${r.nviews}건` + (r.nviews > r.views.length ? ` (최근 ${r.views.length}건)` : "") }));
   if (!r.views.length) td.append(h("div", { class: "caution", text: "열어 본 글이 없습니다." }));
-  else td.append(h("ul", { style: "margin:0;padding-left:18px;font-size:13px" }, r.views.map(v => h("li", {}, h("span", { text: v.title }), h("span", { class: "caution", text: " · " + new Date(v.at * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) })))));
+  else td.append(h("ul", { style: "margin:0;padding-left:18px;font-size:13px" }, r.views.map(v => h("li", {}, h("span", { text: v.title }), h("span", { class: "caution", text: " · " + timeOf(v.at) })))));
   td.append(h("div", { class: "caution", style: "margin-top:6px", text: "앱을 쓴 날만 남깁니다(같은 날은 한 줄). 시각은 10분 단위로 대략입니다. 기록은 180일 보관합니다." }));
 }
 
