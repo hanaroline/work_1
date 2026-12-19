@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T15:10:39.227Z",
+  "at": "2026-12-19T01:08:47.298Z",
   "attempts": [
     {
       "label": "전자공시 첫 화면",
@@ -7,7 +7,7 @@
       "method": "GET",
       "ok": false,
       "error": "TypeError: fetch failed",
-      "ms": 10538
+      "ms": 10527
     },
     {
       "label": "전자공시 펀드공시",
@@ -15,7 +15,7 @@
       "method": "GET",
       "ok": false,
       "error": "TypeError: fetch failed",
-      "ms": 10495
+      "ms": 10492
     },
     {
       "label": "펀드다모아 첫 화면",
@@ -31,7 +31,7 @@
       "method": "GET",
       "ok": false,
       "error": "TypeError: fetch failed",
-      "ms": 10494
+      "ms": 10495
     },
     {
       "label": "금투협 본사이트",
@@ -39,7 +39,7 @@
       "method": "GET",
       "ok": false,
       "error": "TypeError: fetch failed",
-      "ms": 10492
+      "ms": 10493
     },
     {
       "label": "전자공시 조회 API(추정, POST)",
@@ -60,7 +60,7 @@
       "encoding": "utf8",
       "head": "<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>안내</title><style>html,body{height:100%;margin:0}body{display:flex;align-items:center;justify-content:center;background:#f5f6f8;color:#1f2733;font-family:\"Malgun Gothic\",\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;text-align:center}main{padding:48px 24px;max-width:560px}.t{font-size:20px;font-weight:700;margin:0 0 8px}.d{font-size:15px;color:#5a6473;margin:0}hr{border:0;border-top:1px solid #dde1e6;margin:28px auto;width:120px}</style></head><body><main><p class=\"t\">요청하신 페이지를 표시할 수 없습니다.</p><p class=\"d\">잠시 후 다시 시도해 주세요.</p><hr><p class=\"t\">The requested page cannot be displayed.</p><p class=\"d\">Please try again later.</p></main></body></html>",
       "ok": false,
-      "ms": 429
+      "ms": 589
     },
     {
       "label": "삼성자산운용",
@@ -69,11 +69,11 @@
       "status": 403,
       "finalUrl": "https://www.samsungfund.com/fund/main.do",
       "contentType": "text/html; charset=UTF-8",
-      "bytes": 4550,
+      "bytes": 4549,
       "encoding": "utf8",
       "head": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/cf.errors.css\" />\n<!--[if lt IE 9]><link rel=\"stylesheet\" id='cf_styles-ie-css' href=\"/cdn-cgi/styles/cf.errors.ie.css\" /><![endif]-->\n<style>body{margin:0;padding:0}</style>\n\n\n<!--[if gte IE 10",
       "ok": false,
-      "ms": 1634
+      "ms": 821
     },
     {
       "label": "네이버 펀드 화면(원천 자체)",
@@ -82,11 +82,11 @@
       "status": 200,
       "finalUrl": "https://stock.naver.com/domestic/fund/KR5234472706/total",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 105908,
+      "bytes": 106935,
       "encoding": "utf8",
-      "head": "<!DOCTYPE html><html lang=\"ko\" class=\"\" data-theme=\"light\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><meta name=\"viewport\" content=\"width=1366, initial-scale=1.0, user-scalable=yes\"/><link rel=\"preload\" as=\"image\" href=\"https://ssl.pstatic.net/imgstock/fn/real/logo/brand/domestic/StockCommonFUND.svg\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261210-280fb30/_next/static/chunks/1i-ho3qtj4q6c.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261210-280fb30/_next/static/chunks/3vajd44eih8g4.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261210-280fb30/_next/static/chunks/3r-scq-wdwz7k.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261210-280fb30/_next/st",
+      "head": "<!DOCTYPE html><html lang=\"ko\" class=\"\" data-theme=\"light\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><meta name=\"viewport\" content=\"width=1366, initial-scale=1.0, user-scalable=yes\"/><link rel=\"preload\" as=\"image\" href=\"https://ssl.pstatic.net/imgstock/fn/real/logo/brand/domestic/StockCommonFUND.svg\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261217-8fc49b5/_next/static/chunks/0ddedx51w41xk.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261217-8fc49b5/_next/static/chunks/18u5neo2kykt4.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261217-8fc49b5/_next/static/chunks/1wk0oix5loxus.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261217-8fc49b5/_next/st",
       "ok": true,
-      "ms": 1374
+      "ms": 1233
     },
     {
       "label": "FnGuide 펀드",
@@ -95,24 +95,19 @@
       "status": 200,
       "finalUrl": "https://www.fnguide.com/",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 120685,
+      "bytes": 119542,
       "encoding": "utf8",
       "head": "\r\n<!DOCTYPE html>\r\n<html lang=\"ko\">\r\n<head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <!--Str : favicon -->\r\n    <link rel=\"icon\" href=\"/favicon.ico?v=20251020\">\r\n    <!--End : favicon -->\r\n    <!--Str : apple-touch-icon -->\r\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon-180.png\">\r\n    <link rel=\"apple-touch-icon\" sizes=\"167x167\" href=\"/apple-touch-icon-167.png\">\r\n    <link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"/apple-touch-icon-152.png\">\r\n    <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\"> <!-- fallback -->\r\n    <!--End : apple-touch-icon -->\r\n    <!--Str : og Setting-->\r\n    <meta property=\"og:title\" content=\"FnGuide\">\r\n    <meta property=\"og:description\" content=\"FnGuide\">\r\n    <meta property=\"og:image\" content=\"https://www.fnguide.com/images/img/og-img.png\">\r\n    <meta ",
       "ok": true,
-      "ms": 1903
+      "ms": 1403
     },
     {
       "label": "에프앤가이드 펀드닥터",
       "url": "http://www.funddoctor.co.kr/",
       "method": "GET",
-      "status": 200,
-      "finalUrl": "https://www.funddoctor.co.kr/",
-      "contentType": "text/html;charset=utf-8",
-      "bytes": 42171,
-      "encoding": "utf8",
-      "head": "\r\n<!DOCTYPE html>\r\n<html>\r\n<body>\r\n<!-- Google Tag Manager -->\r\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\r\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\r\n})(window,document,'script','dataLayer','GTM-WSBDNCL');</script>\r\n<!-- End Google Tag Manager -->\r\n<!-- 2019.12.26 김사랑 추가 Google Tag Manager >\r\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\r\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\r\n})(window,document,'script','dataLayer','GTM-KQP52TQ');</script>\r\n<End Google Tag Manager -->\r\n\r",
-      "ok": true,
-      "ms": 4314
+      "ok": false,
+      "error": "TypeError: fetch failed",
+      "ms": 10190
     }
   ],
   "errors": [],
@@ -122,9 +117,9 @@
       "name": "IBK그랑프리국공채MMF법인투자신탁 1[국공채]",
       "company": "아이비케이자산운용",
       "type": "MMF",
-      "basePrice": 1027.26,
-      "aum": 11427903516842,
-      "nav": 11739412273267,
+      "basePrice": 1027.88,
+      "aum": 12241353239796,
+      "nav": 12582646191477,
       "feeMin": 0.093,
       "feeMax": 0.168,
       "classSample": [
@@ -150,9 +145,9 @@
       "name": "우리큰만족법인MMF 1(국공채)",
       "company": "우리자산운용",
       "type": "MMF",
-      "basePrice": 1002.82,
-      "aum": 10229432619437,
-      "nav": 10258299351380,
+      "basePrice": 1003.42,
+      "aum": 10800978043507,
+      "nav": 10837957914298,
       "feeMin": 0.078,
       "feeMax": 0.098,
       "classSample": [
@@ -173,9 +168,9 @@
       "name": "삼성MMF법인 1",
       "company": "삼성자산운용",
       "type": "MMF",
-      "basePrice": 1029.81,
-      "aum": 9931489266730,
-      "nav": 10227503303983,
+      "basePrice": 1030.42,
+      "aum": 10136858765039,
+      "nav": 10445255490529,
       "feeMin": 0.05,
       "feeMax": 0.09,
       "classSample": [
@@ -197,41 +192,13 @@
       ]
     },
     {
-      "code": "KR5209365653",
-      "name": "신영법인용MMF4-26_운용",
-      "company": "신영자산운용",
-      "type": "MMF",
-      "basePrice": 1011.51,
-      "aum": 7396811609449,
-      "nav": 7481948466114,
-      "feeMin": 0.095,
-      "feeMax": 0.15,
-      "classSample": [
-        {
-          "code": "K55209DM7989",
-          "name": "신영법인용MMF4-26C형",
-          "fee": 0.15
-        },
-        {
-          "code": "K55209DM7997",
-          "name": "신영법인용MMF4-26C-I형",
-          "fee": 0.095
-        },
-        {
-          "code": "K55209ED5439",
-          "name": "신영법인용MMF4-26C-F형",
-          "fee": 0.095
-        }
-      ]
-    },
-    {
       "code": "KR5102161936",
       "name": "하나신종MMF(S-29)",
       "company": "하나자산운용",
       "type": "MMF",
-      "basePrice": 1023.18,
-      "aum": 7177451629171,
-      "nav": 7343791300510,
+      "basePrice": 1023.81,
+      "aum": 7772350708697,
+      "nav": 7957371522276,
       "feeMin": 0.094,
       "feeMax": 0.132,
       "classSample": [
@@ -246,17 +213,39 @@
           "fee": 0.1136
         },
         {
-          "code": "KR5102AG6370",
-          "name": "하나신종MMF(S-29)ClassC",
-          "fee": 0.132
+          "code": "K55102EW8701",
+          "name": "하나신종MMF(S-29)ClassC-e"
+        }
+      ]
+    },
+    {
+      "code": "KR5103373936",
+      "name": "한화골드법인MMF-KM3(국공채)",
+      "company": "한화자산운용",
+      "type": "MMF",
+      "basePrice": 1016.14,
+      "aum": 7409975833826,
+      "nav": 7529574857490,
+      "feeMin": 0.06,
+      "feeMax": 0.1,
+      "classSample": [
+        {
+          "code": "K55213D38804",
+          "name": "한화골드법인MMF-KM3(국공채)종류C",
+          "fee": 0.1
+        },
+        {
+          "code": "K55213D38812",
+          "name": "한화골드법인MMF-KM3(국공채)종류C-W",
+          "fee": 0.06
         }
       ]
     }
   ],
   "summary": {
     "attempted": 11,
-    "reached": 3,
-    "blocked": 8,
+    "reached": 2,
+    "blocked": 9,
     "usableForComparison": 0,
     "usableLabels": []
   },
