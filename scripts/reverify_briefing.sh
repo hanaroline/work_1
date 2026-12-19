@@ -15,6 +15,7 @@
 #      블록 4개 이하, 고객 응대 문항 수(전체 5~6·핵심 3)와 문항마다 근거·판단이 바뀌는
 #      신호·「지금은」, 서술 파일에 6문항 넘게 쓰지 않았는지,
 #      첫 줄 <meta charset="utf-8">, <style id="readability">, out/ 단독 HTML 의 BOM
+#      2026-12-20 판부터 고도화 블록(v2) — 3분 요약·신호 점검·내 계좌·위험 신호판·개장 전
 # 끝 상태: 0 = 오류 없음(경고는 있을 수 있음) · 1 = 오류 있음 · 2 = 판이 없음.
 # 이 스크립트는 **재기만 합니다.** 고치는 것은 사람이(예약이) 판단해서 합니다.
 set -u
@@ -146,6 +147,33 @@ nf = f"data/briefing/narrative-{day}-{sess}.json"
 if os.path.exists(nf):
     tk = json.load(open(nf, encoding="utf-8")).get("talking") or []
     say(len(tk) <= 6, f"{os.path.basename(nf)}: talking {len(tk)}문항 써 둠 (6 넘으면 잘림 — 직접 고르십시오)")
+# 고도화 블록(v2, 2026-12-19 도입) — 2026-12-20 판부터. 지난 판은 그대로 두므로 재지 않는다.
+# 구형식으로 되돌렸다면(BRIEFING_LEGACY=1 또는 빌더 --legacy) 이 점검도 건너뛴다.
+V2_START = "2026-12-20"
+legacy = os.environ.get("BRIEFING_LEGACY", "").lower() in ("1", "true", "yes")
+if day >= V2_START and not legacy:
+    nd = json.load(open(nf, encoding="utf-8")) if os.path.exists(nf) else {}
+    need = [("summary3", "v2-summary3", "3분 요약"),
+            ("signal_check", "v2-signal", "어제 짚은 신호 점검"),
+            ("accounts", "v2-accounts", "그래서 내 계좌는")]
+    for key, cls, label in need:
+        say(bool(nd.get(key)), f"{os.path.basename(nf)}: {key}({label}) 써 둠")
+    for path in (f, c):
+        if not path:
+            continue
+        h = open(path, encoding="utf-8").read()
+        name = path.split("/")[-1]
+        for key, cls, label in need:
+            if nd.get(key):
+                say(f'class="{cls}"' in h, f"{name}: {label} 블록 실림")
+        say('class="v2-risk"' in h, f"{name}: 위험 신호판 실림")
+        if sess == "morning":
+            say('class="v2-preopen"' in h, f"{name}: 개장 전 지표 실림")
+        if nd.get("valuation") and any(r.get("src") for r in nd["valuation"] if isinstance(r, dict)):
+            say('class="v2-valuation"' in h, f"{name}: 밸류에이션 실림")
+    if isinstance(nd.get("valuation"), list):
+        nosrc = [r for r in nd["valuation"] if isinstance(r, dict) and not r.get("src")]
+        say(not nosrc, f"{os.path.basename(nf)}: 밸류에이션 행마다 출처(src) — 빠진 {len(nosrc)}행은 싣지 않음")
 for o in sorted(glob.glob(f"out/*{ymd}*.html")):
     say(open(o, "rb").read(3) == b"\xef\xbb\xbf", f"{o}: UTF-8 BOM")
 print(f"MUSTBAD={bad}")

@@ -39,6 +39,7 @@ from briefing_lib import (  # noqa: E402
     L, TH, THP, perf_cells, perf_line, tbl, exp as _exp, P, lede, stat, card, callout,
     sparkline, bar, Doc, Narrative, assemble)
 import briefing_lib as _lib  # noqa: E402
+import briefing_v2 as V2  # noqa: E402  고도화 블록 — --legacy 로 끈다
 from briefing_prepare import prepare, KIND_NAME, RANK_NOTE_KO, RANK_NOTE_EN, cm_foot  # noqa: E402
 
 
@@ -471,7 +472,11 @@ def sec_today(C):
     grid = "stat-grid six"
     # 해외판은 카드 바로 아래에 지역별 요약 넉 장이 온다(지침 7-3절).
     regions = (sec_regions(C) + "\n") if C["kind"] == "global" else ""
-    return ('<div class="' + grid + '">\n' + "\n".join(cards) + '\n</div>\n' + regions
+    # 고도화 블록(v2) — 서술·자료가 있을 때만 서고, --legacy 면 하나도 서지 않는다.
+    v2_head = V2.summary3(N)
+    v2_tail = "".join("\n" + x for x in (V2.preopen(C), V2.signal_check(N), V2.risk_board(C)) if x)
+    return ((v2_head + "\n" if v2_head else "")
+            + '<div class="' + grid + '">\n' + "\n".join(cards) + '\n</div>\n' + regions
             # 장마감 판에 「09시 개장에 들고 갈 것」은 맞지 않는다. **주말·휴장일
             # 판도 마찬가지다** — 오늘 09시에는 열리지 않는다(2026-09-13 에
             # 일요일 판이 그대로 「오늘 09시 개장」을 달고 나갈 뻔했다).
@@ -481,7 +486,8 @@ def sec_today(C):
                       {"close": "What to carry from today&rsquo;s close",
                        "global": "What to carry into the next open"}.get(
                           C["kind"], "What to carry into the 09:00 open"),
-                      paras))
+                      paras)
+            + v2_tail)
 
 
 def sec_korea(C):
@@ -924,6 +930,8 @@ def sec_macro(C):
                            if CORE[0] else "The full eleven-point curve is in the detail below."))
 
     a, b = N.get("macro_lede", C["fb_macro"][0], C["fb_macro"][1])
+    val = V2.valuation(N)                 # 밸류에이션 위치(v2) — 공식 출처가 있을 때만
+    val = ("\n" + val) if val else ""
     if CORE[0]:
         # 원자재를 한 줄로 깔면 표 하나가 쪽 폭을 통째로 먹는다. 열이 여덟인
         # 준비 단계 표(cm_tbl)는 반 칸에 넣으면 넘치므로(700~1600px 에서 최대
@@ -948,11 +956,12 @@ def sec_macro(C):
         return (lede(a, b) + '\n<div class="duo">\n'
                 + '<div>\n' + rates + "\n" + (_curve_core(C) or "") + "\n"
                 + (_cm_core(C) or "") + '\n</div>\n'
-                + '<div>\n' + C["fx_tbl"] + "\n" + C["usdfx_tbl"] + '\n</div>\n</div>')
+                + '<div>\n' + C["fx_tbl"] + "\n" + C["usdfx_tbl"] + '\n</div>\n</div>'
+                + val)
     return (lede(a, b) + "\n" + rates + "\n" + C["fx_tbl"] + "\n" + C["cm_tbl"] + "\n"
             + exp("미 재무부 곡선 만기 11개 &middot; 달러 상대 통화",
                   "The full US curve and the dollar crosses",
-                  C["curve_tbl"] + "\n" + C["usdfx_tbl"]))
+                  C["curve_tbl"] + "\n" + C["usdfx_tbl"]) + val)
 
 
 def sec_deep(C):
@@ -966,7 +975,10 @@ def sec_deep(C):
     # 「앞으로 핵심본에도 특별판 블록 전부 넣어줘」). 예전에 핵심판을 줄이던
     # full_only · core_all · core_blocks2 · table2_full_only 는 이제 읽지 않는다 —
     # 옛 서술 파일에 남아 있어도 무시된다.
-    blocks = [lede(dp.get("lede_ko", ""), dp.get("lede_en", ""))]
+    # 고정 다섯 칸(v2) — 쓰면 lede 바로 밑에 한눈 표로 서고, 깊은 블록(4개 이하)은
+    # 그 밑에 그대로 남는다. 칸이 블록을 대신하지 않는다(블록이 빠지면 ⑦ 이 막는다).
+    slots = V2.deep_slots(dp)
+    blocks = [lede(dp.get("lede_ko", ""), dp.get("lede_en", "")) + ("\n" + slots if slots else "")]
     for row in dp.get("blocks", []):
         blocks.append(card(row.get("q_ko", ""), row.get("q_en", ""),
                            row.get("a_ko", ""), row.get("a_en", "")))
@@ -1028,9 +1040,10 @@ def sec_calendar(C):
                 and re.search(r"휴장|폐장|조기\s*마감", re.sub(r"<[^>]+>", "", r.get("what_ko", "")))):
             hol_dup += 1
             continue
+        xk, xe = V2.cal_extra(r)
         kept.append('      <tr' + (' class="hl"' if r.get("hl") else '') + '>'
                     '<th class="wrap">' + r.get("when_ko", "") + '</th>'
-                    '<td class="n note">' + L(r.get("why_ko", "&nbsp;"), r.get("why_en", "&nbsp;")) + '</td>'
+                    '<td class="n note">' + L(r.get("why_ko", "&nbsp;") + xk, r.get("why_en", "&nbsp;") + xe) + '</td>'
                     '<td class="wrap">' + L(r.get("type_ko", ""), r.get("type_en", "")) + '</td>'
                     '<td class="wrap">' + L(r.get("what_ko", ""), r.get("what_en", "")) + '</td>'
                     '<td class="n opt">' + VF_1 + '</td></tr>')
@@ -1097,9 +1110,11 @@ def sec_talking(C):
                  "<strong>확정된 투자 판단이 아닙니다.</strong>",
                  "Every answer below is built only from the tables in this edition. "
                  "<strong>None of it is a settled investment judgement.</strong>")
+    acc = V2.accounts(N)
+    acc = (acc + "\n") if acc else ""
     if CORE[0]:
-        return '<div class="soft-grid">\n' + cards + '\n</div>'
-    return lede(a, b) + '\n<div class="soft-grid">\n' + cards + '\n</div>'
+        return acc + '<div class="soft-grid">\n' + cards + '\n</div>'
+    return acc + lede(a, b) + '\n<div class="soft-grid">\n' + cards + '\n</div>'
 
 
 # 서술 슬롯 개수는 **판을 다 짓고 나서** 채운다. 검증 절 안에서 바로 세면
@@ -1689,8 +1704,12 @@ def main():
                     help="시세 파일 경로 — 판을 다시 지을 때 그 시각의 스냅샷을 박는다")
     ap.add_argument("--core", action="store_true",
                     help="핵심본 — 같은 자료·같은 서술을 다섯 쪽으로")
+    ap.add_argument("--legacy", action="store_true",
+                    help="고도화 블록(v2)을 하나도 세우지 않는다 — 2026-12-19 이전 모양(커밋 22d412908)")
     a = ap.parse_args()
     CORE[0] = a.core
+    if a.legacy:
+        V2.ON[0] = False
     MARKET[0] = a.market
 
     now = datetime.datetime.now(KST)
