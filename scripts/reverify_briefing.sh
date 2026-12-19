@@ -89,7 +89,7 @@ python3 scripts/audit_numbers.py "$F" | tail -30
 
 if [ -n "$PREV" ]; then
   echo; echo "== ④ dupcheck (직전 $PREV 과)"
-  python3 scripts/dupcheck.py "$F" "docs/briefings/$PREV" | head -40
+  python3 scripts/dupcheck.py "$F" "docs/briefings/$PREV" | head -70
   echo; echo "== ⑤ stale ($DAY · 직전 $PREVD)"
   python3 scripts/stale.py "$F" "$DAY" "$PREVD"
 else

@@ -692,6 +692,38 @@ def _flows_body(C, N, flow_tbl, money_tbl):
     return body
 
 
+# 순위 유의 문구(RANK_NOTE)는 **한 판에 한 번만** 온문장으로 둔다(2026-12-19 사용자
+# 요청 「중복되는 게 있으면 줄이고」). 국내 종목 표 꼬리말이 이미 그 문장을 실었으면
+# 해외 쪽은 짧은 가리킴으로 바꾼다 &mdash; 같은 마흔 자짜리 문장이 국내·해외에 두 번
+# 서던 것을 걷는다. 국내 표가 그 문장을 싣지 않은 날(주말 판 등)은 해외에 온문장을 둔다.
+RANK_PTR_KO = ("<strong>「상위&middot;하위」는 순위</strong>라 하위에도 오른 종목이 들 수 있습니다 "
+               "&mdash; 국내 종목 표와 같습니다.")
+RANK_PTR_EN = ("<strong>Top and bottom are ranks</strong> &mdash; read the sign, as in the Korean table.")
+
+
+def _kr_has_rank(C):
+    return RANK_NOTE_KO in (C.get("kr_stk_foot_ko") or "")
+
+
+def _rank_note_ko(C):
+    return RANK_PTR_KO if _kr_has_rank(C) else RANK_NOTE_KO
+
+
+def _rank_note_en(C):
+    return RANK_PTR_EN if _kr_has_rank(C) else RANK_NOTE_EN
+
+
+def _us_foot(C, strip=False):
+    """미국 종목 표 꼬리말. strip=True 면(핵심본 3단 표가 있는 날) 순위 문구를 아예
+    빼고 3단 꼬리말에 맡긴다. 아니면 국내 표에 이미 있을 때 짧은 가리킴으로 바꾼다."""
+    ko, en = C["us_stk_foot_ko"], C["us_stk_foot_en"]
+    if strip:
+        return ko.replace(" " + RANK_NOTE_KO, ""), en.replace(" " + RANK_NOTE_EN, "")
+    if _kr_has_rank(C):
+        return ko.replace(RANK_NOTE_KO, RANK_PTR_KO), en.replace(RANK_NOTE_EN, RANK_PTR_EN)
+    return ko, en
+
+
 def sec_global(C):
     """04 간밤 해외 — 미국·유럽·아시아를 **한 절에** 넣는다(지침 7절 압축)."""
     I, N = C["I"], C["N"]
@@ -738,7 +770,7 @@ def sec_global(C):
     us_stk = _stock_table("미국 주요 종목 &mdash; " + DK(C["prev_us"]) + ", 단위 달러",
                           "US stocks &mdash; " + DE(C["prev_us"]) + ", in dollars",
                           C["us_top"], C["us_bot"], C["why"],
-                          foot_ko=C["us_stk_foot_ko"], foot_en=C["us_stk_foot_en"])
+                          foot_ko=_us_foot(C)[0], foot_en=_us_foot(C)[1])
 
     a, b = N.get("global_lede", C["fb_global"][0], C["fb_global"][1])
     if CORE[0]:
@@ -752,18 +784,15 @@ def sec_global(C):
             "세 표는 <strong>통화가 다 다릅니다</strong>(EUR&middot;GBp&middot;CHF&middot;JPY&middot;CNY"
             "&middot;HKD) &mdash; <strong>종가는 견주지 말고 등락률로 견주십시오.</strong> 도쿄와 홍콩은 "
             "국내 오후에 닫으므로 <strong>미국 장중 소식을 모르는 값</strong>입니다 " + VF_MD + ". "
-            "<strong>위 미국 표까지 네 표 모두</strong> &mdash; " + RANK_NOTE_KO,
+            "<strong>위 미국 표까지 네 표 모두</strong> &mdash; " + _rank_note_ko(C),
             "The three tables are in <strong>different currencies</strong> (EUR, GBp, CHF, JPY, CNY, HKD) "
             "&mdash; <strong>compare percentages, not price levels.</strong> Tokyo and Hong Kong close "
             "before the US session " + VF_MD + ". <strong>For all four tables, the US one above "
-            "included</strong> &mdash; " + RANK_NOTE_EN) + '</p>')
+            "included</strong> &mdash; " + _rank_note_en(C)) + '</p>')
         # 순위 유의 문구는 바로 아래 3단 표 꼬리말에 한 번만 둔다 &mdash; 미국 표에도
         # 달면 같은 절에 같은 문장이 두 번 선다(2026-10-27 요청). 3단 표가 없는 날만
         # 미국 표에 남긴다.
-        us_foot_ko, us_foot_en = C["us_stk_foot_ko"], C["us_stk_foot_en"]
-        if trio:
-            us_foot_ko = us_foot_ko.replace(" " + RANK_NOTE_KO, "")
-            us_foot_en = us_foot_en.replace(" " + RANK_NOTE_EN, "")
+        us_foot_ko, us_foot_en = _us_foot(C, strip=bool(trio))
         # 업종 ETF 는 「어느 업종에 돈이 붙었나」를 한 표로 말한다 &mdash; 금리가
         # 움직인 날에는 이것이 지수보다 많은 것을 설명한다(은행↑ 유틸리티↓).
         # 해외 지수와 업종 ETF 는 둘 다 열이 적어 나란히 세운다 &mdash; 「어디가
@@ -854,9 +883,8 @@ def sec_macro(C):
               "국내 성장주&middot;반도체의 <strong>할인율</strong>입니다",
               "The discount rate on Korean growth and semis",
               (n(ru["curve"]["ust10y"], 3) + "%" if ru["curve"]["ust10y"] is not None else n(None)), bp(ru["change_bp"]["ust10y"]), True),
-        _brow("미 국채 30년", "US 30-year", "재정과 기간 프리미엄이 붙는 자리",
-              "Where fiscal risk and term premium sit",
-              (n(ru["curve"]["ust30y"], 3) + "%" if ru["curve"]["ust30y"] is not None else n(None)), bp(ru["change_bp"]["ust30y"])),
+        # 30년은 바로 아래(핵심본)·상세(전체 판)의 곡선표에 있다 &mdash; 여기선 뺀다
+        # (2026-12-19 「중복 줄이기」). 2년·10년은 기울기를 읽는 자리라 남긴다.
         _brow("10년 &minus; 2년", "10s minus 2s",
               "<strong>기울기</strong>. 가팔라지면 성장&middot;물가 쪽, 눌리면 정책 쪽입니다",
               "The slope &mdash; steepening is growth, flattening is policy",
@@ -952,17 +980,47 @@ def sec_deep(C):
     return (dp["title_ko"], dp.get("title_en", dp["title_ko"]), body)
 
 
+def _holiday_dates(C):
+    """휴장일 자료(holidays.json)에서 오늘부터 넉 달 안의 휴장·조기마감 날짜 모음."""
+    import json as _json
+    path = ROOT + "/data/market/holidays.json"
+    out = set()
+    try:
+        HJ = _json.load(io.open(path, encoding="utf-8"))
+    except Exception:                                             # noqa: BLE001
+        return out
+    today = C["today"]
+    horizon = today + datetime.timedelta(days=126)
+    for m in HJ.get("markets", []):
+        for day in m.get("days", []):
+            try:
+                dt = d(day["date"])
+            except Exception:                                     # noqa: BLE001
+                continue
+            if today <= dt <= horizon and day.get("kind") != "weekend":
+                out.add(dt)
+    return out
+
+
 def sec_calendar(C):
     """08 일정 — **지난 줄은 스스로 빠진다**(지침 7-2-1 ③)."""
     N, today = C["N"], C["today"]
     rows_in = N.d.get("calendar") or []
     head = [TH("일시 (KST)", "When", "wrap"), TH("왜 보는가", "Why it matters", "note wrap"),
             TH("구분", "Type", "wrap"), TH("일정", "Event", "wrap"), TH("검증", "Verified", "n opt")]
-    kept, dropped = [], 0
+    kept, dropped, hol_dup = [], 0, 0
+    hol_days = _holiday_dates(C)
     for r in rows_in:
-        last = _cal_last(r.get("when_ko", ""), today.year)
+        last = _cal_last(r.get("when_ko", ""), today.year, today)
         if last and last < today:
             dropped += 1
+            continue
+        # 휴장·폐장 줄은 바로 아래 휴장일 표(목록)가 이미 싣는다 &mdash; 그 날짜가
+        # 휴장일 자료에 있으면 일정 표에서 걷는다(2026-12-19 「중복 줄이기」).
+        # 휴장일 자료에 없는 날짜는 남긴다 &mdash; 걷으면 아무 데도 안 남는다.
+        if (last and last in hol_days
+                and re.search(r"휴장|폐장|조기\s*마감", re.sub(r"<[^>]+>", "", r.get("what_ko", "")))):
+            hol_dup += 1
             continue
         kept.append('      <tr' + (' class="hl"' if r.get("hl") else '') + '>'
                     '<th class="wrap">' + r.get("when_ko", "") + '</th>'
@@ -979,10 +1037,14 @@ def sec_calendar(C):
     t = tbl("예정 일정 &mdash; " + DK(today) + " 이후 (한국시간)",
             "Scheduled events from " + DE(today) + ", KST", head, kept, cls="data compact",
             foot_ko="<strong>지난 줄은 스스로 빠집니다</strong> &mdash; 오늘 " + str(dropped) + "줄을 걷어냈습니다 "
-                    + VF_C + ". <strong>컨센서스와 전망은 결과가 아닙니다.</strong> 거래소가 일정을 바꾸므로 "
+                    + VF_C + ". "
+                    + (("휴장&middot;조기마감 " + str(hol_dup) + "건은 <strong>아래 휴장일 목록</strong>에만 둡니다. ")
+                       if hol_dup else "") + "<strong>컨센서스와 전망은 결과가 아닙니다.</strong> 거래소가 일정을 바꾸므로 "
                             "주문 직전 다시 확인하십시오.",
             foot_en="<strong>Elapsed rows drop out on their own</strong> &mdash; " + str(dropped)
-                    + " removed today " + VF_C + ". <strong>Forecasts are not results.</strong> Exchanges move "
+                    + " removed today " + VF_C + ". "
+                    + ((str(hol_dup) + " holiday rows are listed only in the holiday list below. ")
+                       if hol_dup else "") + "<strong>Forecasts are not results.</strong> Exchanges move "
                       "dates; reconfirm before acting.")
     a, b = N.get("calendar_lede",
                  "앞으로 2주 이상을 봅니다. <strong>날짜가 정해져 있고 시장을 움직일 수 있는 것</strong>만 "
@@ -1096,14 +1158,14 @@ def sec_verify(C):
          "국내&middot;해외 지수와 종목, "
          "업종 ETF, 미 국채 곡선, 원자재는 모두 <strong>" + DK(C["prev_us"], True) + " 마감</strong>이고, "
          "<strong>환율만 24시간 시장이라 오늘 아침(" + DK(C["today"]) + ") 값</strong>입니다 " + VF_MD + ". "
-         + (("예탁금&middot;신용융자는 결제일 기준이라 <strong>" + DK(d(C["mfl"]["date"])) + "</strong>입니다. ")
+         + (("예탁금&middot;신용융자는 <strong>" + DK(d(C["mfl"]["date"])) + "</strong> 기준입니다. ")
           if C["mfl"].get("date") else
           "<strong>예탁금&middot;신용융자는 오늘 확보하지 못했습니다</strong> &mdash; 표를 뺐습니다. ") +
          "<strong>기준일이 다른 값을 섞어 읽지 마십시오</strong> &mdash; 표마다 날짜를 달아 두었습니다.",
          "<strong>Korea has not opened, so there is no &lsquo;today&rsquo; price.</strong> Indices, single stocks, "
          "sector ETFs, the Treasury curve and commodities are all at the <strong>" + DE(C["prev_us"], True)
          + " close</strong>; <strong>only FX, a 24-hour market, is as of this morning</strong> " + VF_MD + ". "
-         "Deposits and margin balances are on a settlement basis. <strong>Do not mix bases</strong> &mdash; every "
+         "Deposits and margin balances carry their own date. <strong>Do not mix bases</strong> &mdash; every "
          "table carries its date."),
         ("(b) 서술은 날마다 새로 씁니다", "(b) The prose is written fresh each day",
          "이 판은 <strong>어제 파일을 복사해 만들지 않습니다.</strong> 표&middot;날짜 이름표&middot;비율&middot;"
@@ -1117,15 +1179,9 @@ def sec_verify(C):
          "prose is supplied separately. Today <strong>" + NUSED + " passages were written by hand</strong> "
          "and <strong>" + NFB + " fell back to a data-derived line</strong> " + VF_C + ". "
          "<strong>A gap yields a computed sentence, never yesterday&rsquo;s</strong>."),
-        ("(c) 매물대는 근사입니다", "(c) The supply bands are an approximation",
-         "가격대별 거래량 분포를 주는 무료 원천이 없습니다. 그래서 <strong>일별 (종가, 거래대금)을 지수대로 "
-         "묶어</strong> 「최근 어느 구간에서 손이 바뀌었나」를 냅니다 " + VF_C + ". "
-         "<strong>진짜 매물대가 아니므로 「몇 주가 물려 있다」로 읽지 마십시오</strong> &mdash; "
-         "「거래가 어디에 쌓였나」까지만 말합니다.",
-         "No free source publishes volume by price. We <strong>bucket daily (close, turnover) into price "
-         "bands</strong> to show where trading concentrated " + VF_C + ". <strong>This is not a true volume "
-         "profile</strong> &mdash; read it as where turnover sat, not as trapped supply."),
-        ("(d) 확인하지 못한 것", "(d) What we could not verify",
+        # (c) 매물대 근사 노트는 걷었다 &mdash; 매물대 표 꼬리말이 쓰는 자리에서 같은 말을
+        # 한다(2026-12-19 「중복 줄이기」).
+        ("(c) 확인하지 못한 것", "(c) What we could not verify",
          "VKOSPI(KRX 인증키 없음 &mdash; VIX 로 대용), 미수금&middot;반대매매 금액(금투협 웹방화벽 &mdash; "
          "신용잔고로 대용), 한국은행 기준금리(ECOS 샘플키가 0행을 돌려줌). "
          "<strong>셋 다 지어내지 않고 비워 두었습니다</strong> " + VF_N + ".",
@@ -1187,12 +1243,18 @@ def _mrow(ko, en, nk, ne, lvl, chg, spark, hl=False):
             '<td class="n opt">' + VF_MD + '</td></tr>')
 
 
-def _cal_last(txt, year):
+def _cal_last(txt, year, today=None):
+    """일정 칸의 「M/D」 중 가장 늦은 날짜. today 를 주면 **해를 넘긴다** &mdash;
+    12월 판의 「1/1」은 올해 1월이 아니라 내년 1월이다(2026-12-18 판에서 신정 줄이
+    「지난 줄」로 잘못 걷혔다). 오늘보다 반년 넘게 앞선 월은 내년으로 본다."""
     import re as _re
     days = []
     for mm, dd in _re.findall(r"(\d{1,2})/(\d{1,2})", txt or ""):
+        y = year
+        if today is not None and int(mm) < today.month - 6:
+            y += 1
         try:
-            days.append(datetime.date(year, int(mm), int(dd)))
+            days.append(datetime.date(y, int(mm), int(dd)))
         except ValueError:
             pass
     return max(days) if days else None
@@ -1598,12 +1660,12 @@ def build_supply(C):
                        + n(sb["overhead_share_pct"], 1) + "%</strong> 입니다 " + VF_C + ". 위쪽이 두꺼우면 "
                        "올라갈 때 <strong>본전에 팔려는 물량</strong>을 만납니다. "
                        "<strong>이것은 진짜 매물대가 아니라 근사입니다</strong> &mdash; 가격대별 거래량 분포는 "
-                       "무료 원천이 없어, 일별 종가와 거래대금으로 만든 것입니다(검증 노트 (c)).",
+                       "무료 원천이 없어, <strong>일별 (종가, 거래대금)을 지수대로 묶어</strong> 만든 것입니다 &mdash; 「몇 주가 물려 있다」가 아니라 「거래가 어디에 쌓였나」까지만 읽으십시오.",
                foot_en="<strong>The heaviest band is " + n(hv["low"]) + "&ndash;" + n(hv["high"]) + ", "
                        + n(hv["share_pct"], 1) + "% of the total</strong>, and <strong>"
                        + n(sb["overhead_share_pct"], 1) + "% sits above the current level</strong> " + VF_C + ". "
                        "A heavy band overhead means <strong>sellers waiting to get out at cost</strong>. "
-                       "<strong>This is an approximation, not a true volume profile</strong> &mdash; see note (c).")
+                       "<strong>This is an approximation, not a true volume profile</strong> &mdash; daily (close, turnover) bucketed into bands; read it as where turnover sat, not as trapped supply.")
 
 
 def main():
