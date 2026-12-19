@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-19 10:11:59 KST
+세션을 지닌 채 API 부르기 2026-12-20 08:54:32 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102771 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 88999 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8864 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"277","officeHname":"아시아경제","articleId":"0005858564","title":"광군제서 가능성 확인한 '마르디'…中서 승부수 띄운다 [주末머니]","datetime":"2026-12-19 09:49:00","type":"1","subcontent":"'플라워 마르디' 그래픽으로 국
+        HTTP 200 · 8755 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"277","officeHname":"아시아경제","articleId":"0005858646","title":"술 안 팔리는데 돈은 더 벌었네…○○○ 다이어트 때문? [주末머니]","datetime":"2026-12-20 08:37:00","type":"1","subcontent":"올여름 하이트진로의 맥주 매출
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8864 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"277","officeHname":"아시아경제","articleId":"0005858564","title":"광군제서 가능성 확인한 '마르디'…中서 승부수 띄운다 [주末머니]","datetime":"2026-12-19 09:49:00","type":"1","subcontent":"'플라워 마르디' 그래픽으로 국
+        HTTP 200 · 8755 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"277","officeHname":"아시아경제","articleId":"0005858646","title":"술 안 팔리는데 돈은 더 벌었네…○○○ 다이어트 때문? [주末머니]","datetime":"2026-12-20 08:37:00","type":"1","subcontent":"올여름 하이트진로의 맥주 매출
         남김: data/market/raw/session_list.json
 
 ### 시장지표
@@ -40,7 +40,7 @@
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
-        HTTP 200 · 7377 bytes · JSON!
+        HTTP 200 · 7378 bytes · JSON!
         앞머리: [{"categoryType":"bond","stockExchangeType":null,"reutersCode":"US10YT=RR","symbolCode":null,"name":"미국 국채 10년","fullName":null,"nameEng":null,"itemLogoUrl":null,"itemLogoPngUrl":null,"delayTime":0,"d
         남김: data/market/raw/session_bond.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dminte
