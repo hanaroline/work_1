@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-14 11:07 KST",
- "builtAtUtc": "2026-12-14T02:07:10Z",
+ "builtAt": "2026-12-19 09:48 KST",
+ "builtAtUtc": "2026-12-19T00:48:05Z",
  "window": {
-  "from": "2026-10-30",
-  "to": "2028-04-27"
+  "from": "2026-11-04",
+  "to": "2028-05-02"
  },
  "note": "증시 일정 캘린더. confirmed 는 official(공식 확인) · websearch(검색 교차 확인) · tentative(기관이 잠정으로 공표) · estimate(제공사 추정 구간) · rule(규칙으로 만든 날짜) 다. 확정이 아닌 것은 화면에서 배지로 구분한다.",
  "confirmed_legend": {
@@ -21,20 +21,20 @@
   "rule": "Derived from the usual release cadence — not confirmed"
  },
  "counts": {
-  "policy": 55,
-  "indicator": 172,
+  "policy": 57,
+  "indicator": 166,
   "earnings": 265,
   "conference": 8,
   "supply": 36,
-  "holiday": 88,
-  "other": 2,
-  "total": 626,
+  "holiday": 87,
+  "other": 1,
+  "total": 620,
   "confirmed": {
    "official": 399,
    "websearch": 9,
    "tentative": 0,
    "estimate": 0,
-   "rule": 218
+   "rule": 212
   }
  },
  "sources": {
@@ -78,49 +78,49 @@
  "context": {
   "policy_rate_us": {
    "effr_pct": 4.14,
-   "date": "2026-12-10",
+   "date": "2026-12-17",
    "percentile_1": 4.11,
    "percentile_99": 4.2,
-   "volume_bn_usd": 103,
+   "volume_bn_usd": 88,
    "note": "실효 연방기금금리. 하루 지연 공표라 시세일보다 하루 이르다",
    "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr",
    "perf": {
-    "w1": 25.0,
+    "w1": 0.0,
     "m1": 26.0,
-    "m3": 51.0,
-    "m6": 52.0,
-    "y1": 25.0,
+    "m3": 26.0,
+    "m6": 51.0,
+    "y1": 50.0,
     "ytd": 50.0,
     "unit": "bp",
-    "from": "2025-05-07"
+    "from": "2025-05-14"
    },
    "series_days": 400
   },
   "fed_implied": {
-   "contract_price": 95.66,
-   "implied_rate_pct": 4.34,
-   "quote_date": "2026-12-11",
+   "contract_price": 95.47,
+   "implied_rate_pct": 4.53,
+   "quote_date": "2026-12-18",
    "note": "해당 결제월의 평균 연방기금금리 기대치. policy_rate_us.effr 와 견주십시오 — 단기 국채와 견주면 안 됩니다(국채는 정책금리 위에서 거래되는 게 보통)",
    "source": "CBOT 30일 연방기금 금리선물 (ZQ=F)",
    "effr_pct": 4.14,
-   "vs_effr_bp": 20,
+   "vs_effr_bp": 39,
    "perf": {
-    "w1": 26.9,
-    "m1": 46.1,
-    "m3": 60.6,
-    "m6": 72.3,
-    "y1": 61.6,
-    "ytd": 61.6,
+    "w1": 46.0,
+    "m1": 65.4,
+    "m3": 78.0,
+    "m6": 90.6,
+    "y1": 80.9,
+    "ytd": 80.9,
     "unit": "bp",
     "basis": "내재금리(100 − 가격) 기준. 선물 가격 등락률에서 되짚었다"
    }
   },
   "rates_kr": {
-   "call": 3.299,
+   "call": 3.301,
    "cd91": 3.42,
-   "cofix_new": 3.62,
-   "cofix_balance": 3.26,
-   "cofix_new_balance": 2.93,
+   "cofix_new": 3.74,
+   "cofix_balance": 3.38,
+   "cofix_new_balance": 3.02,
    "source_url": "https://stock.naver.com/api/securityService/marketindex/majors/domesticInterest",
    "unit": "%",
    "items": [
@@ -131,72 +131,72 @@
     "COFIX 신잔액"
    ],
    "ktb10y_errors": [
-    "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100016 bytes)",
+    "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100213 bytes)",
     "nds/south-korea-10-year-bond-yield -> HTTP Error 403: Forbidden"
    ],
-   "ktb1y": 3.66,
-   "ktb5y": 3.598,
-   "ktb10y": 3.642,
+   "ktb1y": 3.67,
+   "ktb5y": 3.611,
+   "ktb10y": 3.677,
    "perf": {
     "ktb1y": {
-     "w1": -5.4,
-     "m1": 4.7,
-     "m3": 10.0,
+     "w1": 1.0,
+     "m1": 3.5,
+     "m3": 0.0,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb5y": {
-     "w1": -21.8,
-     "m1": -21.2,
-     "m3": -66.9,
+     "w1": 1.3,
+     "m1": -22.8,
+     "m3": -61.4,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb10y": {
-     "w1": -28.7,
-     "m1": -30.8,
-     "m3": -89.8,
+     "w1": 3.5,
+     "m1": -29.8,
+     "m3": -78.9,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "cd91": {
-     "w1": 1.0,
-     "m1": 5.0,
-     "m3": 29.0,
+     "w1": 0.0,
+     "m1": 4.0,
+     "m3": 22.0,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "call": {
-     "w1": 2.6,
-     "m1": 35.0,
-     "m3": 21.6,
+     "w1": 0.2,
+     "m1": 23.6,
+     "m3": 27.6,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "cofix_new": {
-     "w1": 0.0,
-     "m1": 19.0,
-     "m3": 44.0,
+     "w1": 12.0,
+     "m1": 12.0,
+     "m3": 56.0,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "cofix_balance": {
-     "w1": 0.0,
-     "m1": 11.0,
-     "m3": 26.0,
+     "w1": 12.0,
+     "m1": 12.0,
+     "m3": 33.0,
      "unit": "bp",
      "from": "2026-08-21",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     }
    }
   },
-  "asof_kst": "2026-12-13 18:33:53"
+  "asof_kst": "2026-12-19 09:31:06"
  },
  "holidays": [
   {
@@ -3087,7 +3087,7 @@
    "source_en": "Federal Reserve — FOMC meeting calendars",
    "minutes_rule_en": "Minutes three weeks after the meeting, 14:00 local",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-14"
+   "fetched_at": "2026-12-19"
   },
   {
    "key": "bok",
@@ -3126,7 +3126,7 @@
    "source_en": "ECB — Meetings of the Governing Council and the General Council",
    "projections_note_en": "ECB staff macroeconomic projections accompany the March, June, September and December meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-14"
+   "fetched_at": "2026-12-19"
   },
   {
    "key": "boj",
@@ -3144,7 +3144,7 @@
    "source_en": "Bank of Japan — Monetary Policy Meetings",
    "projections_note_en": "The quarterly Outlook Report accompanies the January, April, July and October meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-14"
+   "fetched_at": "2026-12-19"
   },
   {
    "key": "boe",
@@ -3162,7 +3162,7 @@
    "source_en": "Bank of England — Upcoming MPC dates",
    "projections_note_en": "A Monetary Policy Report and press conference accompany the February, April (May), July (August) and November meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-14"
+   "fetched_at": "2026-12-19"
   },
   {
    "key": "pboc",
@@ -3566,258 +3566,6 @@
   }
  ],
  "events": [
-  {
-   "id": "indicator-us-pce-2026-10-30",
-   "date": "2026-10-30",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "미국 개인소득·지출 (PCE 물가)",
-   "title_en": "US Personal Income and Outlays (PCE)",
-   "org": "美 경제분석국 (BEA)",
-   "org_en": "Bureau of Economic Analysis",
-   "detail_ko": "통상 매월 말 08:30 ET",
-   "detail_en": "Usually at the end of the month, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2026-10-30 21:30",
-   "url": "https://www.bea.gov/news/schedule",
-   "source": "美 경제분석국 (BEA)",
-   "source_en": "Bureau of Economic Analysis",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-pce"
-   ]
-  },
-  {
-   "id": "indicator-eu-hicp-2026-10-30",
-   "date": "2026-10-30",
-   "end_date": null,
-   "country": "eu",
-   "category": "indicator",
-   "importance": 2,
-   "title_ko": "유로존 소비자물가 (HICP 속보)",
-   "title_en": "Euro area HICP flash",
-   "org": "Eurostat",
-   "org_en": "Eurostat",
-   "detail_ko": "속보치는 통상 매월 말, 확정치는 다음 달 중순",
-   "detail_en": "Flash at month end, final in the middle of the following month",
-   "time_local": "11:00",
-   "tz": "Europe/Brussels",
-   "time_kst": "2026-10-30 19:00",
-   "url": "https://ec.europa.eu/eurostat/web/euro-indicators/release-calendar",
-   "source": "Eurostat",
-   "source_en": "Eurostat",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "eu-hicp"
-   ]
-  },
-  {
-   "id": "policy-boj-2026-10-30",
-   "date": "2026-10-30",
-   "end_date": null,
-   "country": "jp",
-   "category": "policy",
-   "importance": 2,
-   "title_ko": "일본은행 금융정책결정회의 (BOJ) 정책금리 결정",
-   "title_en": "Bank of Japan (Monetary Policy Meeting) rate decision",
-   "org": "일본은행 금융정책결정회의 (BOJ)",
-   "org_en": "Bank of Japan (Monetary Policy Meeting)",
-   "detail_ko": "기자회견 · 경제전망 동시 발표 · 10-29~10-30 이틀 회의의 둘째 날",
-   "detail_en": "press conference · projections released",
-   "time_local": null,
-   "tz": "Asia/Tokyo",
-   "time_kst": null,
-   "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-   "source": "Bank of Japan — Monetary Policy Meetings",
-   "source_en": "Bank of Japan — Monetary Policy Meetings",
-   "confirmed": "official",
-   "tags": [
-    "central-bank",
-    "boj",
-    "sep"
-   ]
-  },
-  {
-   "id": "indicator-kr-ip-2026-10-30",
-   "date": "2026-10-30",
-   "end_date": null,
-   "country": "kr",
-   "category": "indicator",
-   "importance": 2,
-   "title_ko": "한국 산업활동동향",
-   "title_en": "Korea Industrial Activity",
-   "org": "통계청",
-   "org_en": "Statistics Korea",
-   "detail_ko": "통상 매월 말 08:00",
-   "detail_en": "Usually at the end of the month, 08:00",
-   "time_local": "08:00",
-   "tz": "Asia/Seoul",
-   "time_kst": "2026-10-30 08:00",
-   "url": "https://kostat.go.kr/board.es?mid=a10501010000&bid=11570",
-   "source": "통계청",
-   "source_en": "Statistics Korea",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "kr-ip"
-   ]
-  },
-  {
-   "id": "indicator-cn-pmi-2026-10-31",
-   "date": "2026-10-31",
-   "end_date": null,
-   "country": "cn",
-   "category": "indicator",
-   "importance": 2,
-   "title_ko": "중국 제조업·비제조업 PMI (국가통계국)",
-   "title_en": "China NBS PMI",
-   "org": "중국 국가통계국 (NBS)",
-   "org_en": "National Bureau of Statistics of China",
-   "detail_ko": "통상 매월 말일 09:30",
-   "detail_en": "Usually on the last day of the month, 09:30",
-   "time_local": "09:30",
-   "tz": "Asia/Shanghai",
-   "time_kst": "2026-10-31 10:30",
-   "url": "https://www.stats.gov.cn/english/PressRelease/",
-   "source": "중국 국가통계국 (NBS)",
-   "source_en": "National Bureau of Statistics of China",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "cn-pmi"
-   ]
-  },
-  {
-   "id": "indicator-kr-cpi-2026-11-02",
-   "date": "2026-11-02",
-   "end_date": null,
-   "country": "kr",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "한국 소비자물가동향",
-   "title_en": "Korea CPI",
-   "org": "통계청",
-   "org_en": "Statistics Korea",
-   "detail_ko": "통상 매월 초(1~4일) 08:00",
-   "detail_en": "Usually in the first days of the month, 08:00",
-   "time_local": "08:00",
-   "tz": "Asia/Seoul",
-   "time_kst": "2026-11-02 08:00",
-   "url": "https://kostat.go.kr/board.es?mid=a10501010000&bid=11570",
-   "source": "통계청",
-   "source_en": "Statistics Korea",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "kr-cpi"
-   ]
-  },
-  {
-   "id": "indicator-kr-trade-2026-11-02",
-   "date": "2026-11-02",
-   "end_date": null,
-   "country": "kr",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "한국 수출입 동향",
-   "title_en": "Korea Exports and Imports",
-   "org": "산업통상자원부 · 관세청",
-   "org_en": "MOTIE / Korea Customs Service",
-   "detail_ko": "월간 확정치는 매월 1일 전후, 잠정치는 매월 1·11·21일에 '10일간 수출입' 으로 나온다",
-   "detail_en": "Monthly final around the 1st; a ten-day provisional lands on the 1st, 11th and 21st",
-   "time_local": "09:00",
-   "tz": "Asia/Seoul",
-   "time_kst": "2026-11-02 09:00",
-   "url": "https://unipass.customs.go.kr/ets/",
-   "source": "산업통상자원부 · 관세청",
-   "source_en": "MOTIE / Korea Customs Service",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "kr-trade"
-   ]
-  },
-  {
-   "id": "indicator-us-ism-mfg-2026-11-02",
-   "date": "2026-11-02",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 2,
-   "title_ko": "미국 ISM 제조업 PMI",
-   "title_en": "US ISM Manufacturing PMI",
-   "org": "美 공급관리협회 (ISM)",
-   "org_en": "Institute for Supply Management",
-   "detail_ko": "통상 매월 첫 영업일 10:00 ET",
-   "detail_en": "Usually the first business day of the month, 10:00 ET",
-   "time_local": "10:00",
-   "tz": "America/New_York",
-   "time_kst": "2026-11-03 00:00",
-   "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/",
-   "source": "美 공급관리협회 (ISM)",
-   "source_en": "Institute for Supply Management",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-ism-mfg"
-   ]
-  },
-  {
-   "id": "us-midterm-2026",
-   "date": "2026-11-03",
-   "end_date": null,
-   "country": "us",
-   "category": "other",
-   "importance": 3,
-   "title_ko": "미국 중간선거",
-   "title_en": "US midterm elections",
-   "org": "美 연방선거관리위원회 (FEC)",
-   "org_en": "Federal Election Commission",
-   "detail_ko": "연방 하원 전원과 상원 3분의 1을 새로 뽑는다. 11월 첫 월요일 다음 화요일이라는 연방법 규칙으로 날짜가 정해져 있다 · 의회 구도가 바뀌면 예산·감세·규제 방향이 달라진다. 결과 확정까지 며칠 걸리는 해도 있다",
-   "detail_en": "The whole House and a third of the Senate; the date is fixed by federal law as the Tuesday after the first Monday in November · A change in Congress shifts the path of budgets, taxes and regulation",
-   "time_local": null,
-   "tz": null,
-   "time_kst": null,
-   "url": "https://www.fec.gov/introduction-campaign-finance/election-dates/",
-   "source": "美 연방선거관리위원회 (FEC)",
-   "source_en": "Federal Election Commission",
-   "confirmed": "official",
-   "tags": [
-    "dated",
-    "us-midterm-2026"
-   ]
-  },
-  {
-   "id": "holiday-jp-2026-11-03",
-   "date": "2026-11-03",
-   "end_date": null,
-   "country": "jp",
-   "category": "holiday",
-   "importance": 2,
-   "title_ko": "일본 (도쿄) 문화의 날 — 종일 휴장",
-   "title_en": "Japan (TSE) Culture Day — full",
-   "org": "일본 (도쿄)",
-   "org_en": "Japan (TSE)",
-   "detail_ko": null,
-   "detail_en": null,
-   "time_local": null,
-   "tz": null,
-   "time_kst": null,
-   "url": "https://english.sse.com.cn/start/trading/schedule/",
-   "source": "data/market/holidays.json",
-   "source_en": "data/market/holidays.json",
-   "confirmed": "official",
-   "tags": [
-    "holiday",
-    "jp",
-    "full"
-   ]
-  },
   {
    "id": "indicator-us-ism-svc-2026-11-04",
    "date": "2026-11-04",
@@ -5026,32 +4774,6 @@
     "conference",
     "bio",
     "ash"
-   ]
-  },
-  {
-   "id": "earnings-ORCL-2026-12-14",
-   "date": "2026-12-14",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "오라클 실적발표",
-   "title_en": "Oracle earnings",
-   "org": "ORCL",
-   "org_en": "ORCL",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://www.oracle.com/us/corporate/investor-relations/index.html",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "ORCL"
    ]
   },
   {
@@ -6916,58 +6638,6 @@
    ]
   },
   {
-   "id": "earnings-NFLX-2027-01-19",
-   "date": "2027-01-19",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "넷플릭스 실적발표",
-   "title_en": "Netflix earnings",
-   "org": "NFLX",
-   "org_en": "NFLX",
-   "detail_ko": "회사 IR 공지가 원문이다",
-   "detail_en": "The company's IR notice is the record",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://finance.yahoo.com/quote/NFLX",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "NFLX"
-   ]
-  },
-  {
-   "id": "earnings-COF-2027-01-19",
-   "date": "2027-01-19",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "캐피털원 실적발표",
-   "title_en": "Capital One Financial earnings",
-   "org": "COF",
-   "org_en": "COF",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://phx.corporate-ir.net/phoenix.zhtml?c=70667&p=irol-irhome",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "COF"
-   ]
-  },
-  {
    "id": "earnings-207940.KS-2027-01-20",
    "date": "2027-01-20",
    "end_date": null,
@@ -7045,32 +6715,6 @@
    ]
   },
   {
-   "id": "earnings-TRV-2027-01-20",
-   "date": "2027-01-20",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "트래블러스 실적발표",
-   "title_en": "Travelers Companies earnings",
-   "org": "TRV",
-   "org_en": "TRV",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://investor.travelers.com/phoenix.zhtml?c=177842&p=irol-irhome",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "TRV"
-   ]
-  },
-  {
    "id": "earnings-009150.KS-2027-01-21",
    "date": "2027-01-21",
    "end_date": null,
@@ -7120,6 +6764,32 @@
     "earnings",
     "us",
     "GE"
+   ]
+  },
+  {
+   "id": "earnings-NFLX-2027-01-21",
+   "date": "2027-01-21",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "넷플릭스 실적발표",
+   "title_en": "Netflix earnings",
+   "org": "NFLX",
+   "org_en": "NFLX",
+   "detail_ko": "회사 IR 공지가 원문이다",
+   "detail_en": "The company's IR notice is the record",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "https://finance.yahoo.com/quote/NFLX",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "NFLX"
    ]
   },
   {
@@ -7197,6 +6867,32 @@
     "earnings",
     "us",
     "SCHW"
+   ]
+  },
+  {
+   "id": "earnings-TRV-2027-01-21",
+   "date": "2027-01-21",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "트래블러스 실적발표",
+   "title_en": "Travelers Companies earnings",
+   "org": "TRV",
+   "org_en": "TRV",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://investor.travelers.com/phoenix.zhtml?c=177842&p=irol-irhome",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "TRV"
    ]
   },
   {
@@ -7793,6 +7489,32 @@
     "earnings",
     "us",
     "JNJ"
+   ]
+  },
+  {
+   "id": "earnings-COF-2027-01-26",
+   "date": "2027-01-26",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "캐피털원 실적발표",
+   "title_en": "Capital One Financial earnings",
+   "org": "COF",
+   "org_en": "COF",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://phx.corporate-ir.net/phoenix.zhtml?c=70667&p=irol-irhome",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "COF"
    ]
   },
   {
@@ -8887,32 +8609,6 @@
    ]
   },
   {
-   "id": "earnings-REGN-2027-01-28",
-   "date": "2027-01-28",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "리제네론 실적발표",
-   "title_en": "Regeneron Pharmaceuticals earnings",
-   "org": "REGN",
-   "org_en": "REGN",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://newsroom.regeneron.com/",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "REGN"
-   ]
-  },
-  {
    "id": "earnings-MA-2027-01-28",
    "date": "2027-01-28",
    "end_date": null,
@@ -9533,6 +9229,32 @@
    ]
   },
   {
+   "id": "earnings-REGN-2027-01-29",
+   "date": "2027-01-29",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "리제네론 실적발표",
+   "title_en": "Regeneron Pharmaceuticals earnings",
+   "org": "REGN",
+   "org_en": "REGN",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://newsroom.regeneron.com/",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "REGN"
+   ]
+  },
+  {
    "id": "earnings-CVX-2027-01-29",
    "date": "2027-01-29",
    "end_date": null,
@@ -9971,6 +9693,32 @@
    ]
   },
   {
+   "id": "earnings-BMY-2027-02-02",
+   "date": "2027-02-02",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "브리스톨마이어스스퀴브 실적발표",
+   "title_en": "Bristol-Myers Squibb earnings",
+   "org": "BMY",
+   "org_en": "BMY",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://www.bms.com/investors/Pages/home.aspx",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "BMY"
+   ]
+  },
+  {
    "id": "earnings-AMGN-2027-02-02",
    "date": "2027-02-02",
    "end_date": null,
@@ -10176,6 +9924,32 @@
     "earnings",
     "us",
     "FDX"
+   ]
+  },
+  {
+   "id": "earnings-PSX-2027-02-02",
+   "date": "2027-02-02",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "필립스66 실적발표",
+   "title_en": "Phillips 66 earnings",
+   "org": "PSX",
+   "org_en": "PSX",
+   "detail_ko": "회사 IR 공지가 원문이다",
+   "detail_en": "The company's IR notice is the record",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "https://finance.yahoo.com/quote/PSX",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "PSX"
    ]
   },
   {
@@ -10487,32 +10261,6 @@
     "earnings",
     "us",
     "QCOM"
-   ]
-  },
-  {
-   "id": "earnings-PSX-2027-02-03",
-   "date": "2027-02-03",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "필립스66 실적발표",
-   "title_en": "Phillips 66 earnings",
-   "org": "PSX",
-   "org_en": "PSX",
-   "detail_ko": "회사 IR 공지가 원문이다",
-   "detail_en": "The company's IR notice is the record",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://finance.yahoo.com/quote/PSX",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "PSX"
    ]
   },
   {
@@ -11135,32 +10883,6 @@
    "tags": [
     "indicator",
     "us-claims"
-   ]
-  },
-  {
-   "id": "earnings-BMY-2027-02-04",
-   "date": "2027-02-04",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "브리스톨마이어스스퀴브 실적발표",
-   "title_en": "Bristol-Myers Squibb earnings",
-   "org": "BMY",
-   "org_en": "BMY",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://www.bms.com/investors/Pages/home.aspx",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "BMY"
    ]
   },
   {
@@ -14875,6 +14597,32 @@
    ]
   },
   {
+   "id": "earnings-ORCL-2027-03-11",
+   "date": "2027-03-11",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "오라클 실적발표",
+   "title_en": "Oracle earnings",
+   "org": "ORCL",
+   "org_en": "ORCL",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://www.oracle.com/us/corporate/investor-relations/index.html",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "ORCL"
+   ]
+  },
+  {
    "id": "indicator-cn-activity-2027-03-15",
    "date": "2027-03-15",
    "end_date": null,
@@ -17681,6 +17429,31 @@
    ]
   },
   {
+   "id": "indicator-us-retail-2027-06-15",
+   "date": "2027-06-15",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 2,
+   "title_ko": "미국 소매판매",
+   "title_en": "US Advance Retail Sales",
+   "org": "美 인구조사국 (Census)",
+   "org_en": "Census Bureau",
+   "detail_ko": "통상 매월 중순 08:30 ET",
+   "detail_en": "Usually mid-month, 08:30 ET",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-06-15 21:30",
+   "url": "https://www.census.gov/economic-indicators/",
+   "source": "美 인구조사국 (Census)",
+   "source_en": "Census Bureau",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "us-retail"
+   ]
+  },
+  {
    "id": "sp-quarterly-rebalance-2027-06-17",
    "date": "2027-06-17",
    "end_date": null,
@@ -19595,6 +19368,83 @@
     "holiday",
     "kr",
     "full"
+   ]
+  },
+  {
+   "id": "policy-boe-2028-02-03",
+   "date": "2028-02-03",
+   "end_date": null,
+   "country": "gb",
+   "category": "policy",
+   "importance": 2,
+   "title_ko": "영란은행 통화정책위원회 (BOE MPC) 정책금리 결정",
+   "title_en": "Bank of England (MPC) rate decision",
+   "org": "영란은행 통화정책위원회 (BOE MPC)",
+   "org_en": "Bank of England (MPC)",
+   "detail_ko": "기자회견 · 경제전망 동시 발표",
+   "detail_en": "press conference · projections released",
+   "time_local": "12:00",
+   "tz": "Europe/London",
+   "time_kst": "2028-02-03 21:00",
+   "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+   "source": "Bank of England — Upcoming MPC dates",
+   "source_en": "Bank of England — Upcoming MPC dates",
+   "confirmed": "official",
+   "tags": [
+    "central-bank",
+    "boe",
+    "sep"
+   ]
+  },
+  {
+   "id": "policy-boe-2028-03-09",
+   "date": "2028-03-09",
+   "end_date": null,
+   "country": "gb",
+   "category": "policy",
+   "importance": 2,
+   "title_ko": "영란은행 통화정책위원회 (BOE MPC) 정책금리 결정",
+   "title_en": "Bank of England (MPC) rate decision",
+   "org": "영란은행 통화정책위원회 (BOE MPC)",
+   "org_en": "Bank of England (MPC)",
+   "detail_ko": "발표일 12:00(영국 시간)",
+   "detail_en": "Announcement at 12:00 UK time",
+   "time_local": "12:00",
+   "tz": "Europe/London",
+   "time_kst": "2028-03-09 21:00",
+   "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+   "source": "Bank of England — Upcoming MPC dates",
+   "source_en": "Bank of England — Upcoming MPC dates",
+   "confirmed": "official",
+   "tags": [
+    "central-bank",
+    "boe"
+   ]
+  },
+  {
+   "id": "policy-boe-2028-04-27",
+   "date": "2028-04-27",
+   "end_date": null,
+   "country": "gb",
+   "category": "policy",
+   "importance": 2,
+   "title_ko": "영란은행 통화정책위원회 (BOE MPC) 정책금리 결정",
+   "title_en": "Bank of England (MPC) rate decision",
+   "org": "영란은행 통화정책위원회 (BOE MPC)",
+   "org_en": "Bank of England (MPC)",
+   "detail_ko": "기자회견 · 경제전망 동시 발표",
+   "detail_en": "press conference · projections released",
+   "time_local": "12:00",
+   "tz": "Europe/London",
+   "time_kst": "2028-04-27 20:00",
+   "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+   "source": "Bank of England — Upcoming MPC dates",
+   "source_en": "Bank of England — Upcoming MPC dates",
+   "confirmed": "official",
+   "tags": [
+    "central-bank",
+    "boe",
+    "sep"
    ]
   }
  ]

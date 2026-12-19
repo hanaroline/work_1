@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-14T02:07:07Z",
+  "ranAt": "2026-12-19T00:48:00Z",
   "note": "발표기관 원문에서 확정 날짜를 받아 seed 를 갱신한 결과. ok=false 인 경로는 seed 를 손대지 않았다 — 검색으로 확인해 둔 날짜가 그대로 남아 있다.",
   "dryRun": false,
   "sources": {
@@ -20,7 +20,7 @@
       ],
       "ok": true,
       "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260630~9f54a0a4fb.en.html",
-      "bytes": 108369,
+      "bytes": 109233,
       "count": 9,
       "changes": []
     },
@@ -30,9 +30,18 @@
       ],
       "ok": true,
       "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
-      "bytes": 83440,
-      "count": 11,
-      "changes": []
+      "bytes": 83305,
+      "count": 16,
+      "changes": [
+        "새로 확인한 2028-02-03",
+        "새로 확인한 2028-03-09",
+        "새로 확인한 2028-04-27",
+        "새로 확인한 2028-06-15",
+        "새로 확인한 2028-08-03",
+        "새로 확인한 2028-09-21",
+        "새로 확인한 2028-11-02",
+        "새로 확인한 2028-12-14"
+      ]
     },
     "boj": {
       "urls": [
@@ -41,7 +50,7 @@
       ],
       "ok": true,
       "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-      "bytes": 41861,
+      "bytes": 41926,
       "count": 11,
       "changes": []
     },
