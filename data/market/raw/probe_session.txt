@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-19 09:32:39 KST
+세션을 지닌 채 API 부르기 2026-12-19 09:56:36 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102771 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 88999 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8893 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"029","officeHname":"디지털타임스","articleId":"0003065255","title":"비트코인 미실현손실 538조원…4년 전 2배","datetime":"2026-12-19 09:09:18","type":"1","subcontent":"비트코인 가격이 가파르게 추락하며 투자자들의 평가손
+        HTTP 200 · 8879 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005621656","title":"뉴욕증시, 사흘 내리 상승…앤트로픽, 시총 2조달러 돌파","datetime":"2026-12-19 09:46:13","type":"1","subcontent":"뉴욕증시가 18일(현지시간) 사흘 연속
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8893 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"029","officeHname":"디지털타임스","articleId":"0003065255","title":"비트코인 미실현손실 538조원…4년 전 2배","datetime":"2026-12-19 09:09:18","type":"1","subcontent":"비트코인 가격이 가파르게 추락하며 투자자들의 평가손
+        HTTP 200 · 8879 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005621656","title":"뉴욕증시, 사흘 내리 상승…앤트로픽, 시총 2조달러 돌파","datetime":"2026-12-19 09:46:13","type":"1","subcontent":"뉴욕증시가 18일(현지시간) 사흘 연속
         남김: data/market/raw/session_list.json
 
 ### 시장지표

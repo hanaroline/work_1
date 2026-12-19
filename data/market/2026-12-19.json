@@ -1,6 +1,6 @@
 {
-  "generated_at_kst": "2026-12-19 09:31:06",
-  "generated_at_utc": "2026-12-19 00:31:06",
+  "generated_at_kst": "2026-12-19 09:54:25",
+  "generated_at_utc": "2026-12-19 00:54:25",
   "sources": {
     "yahoo:kospi": {
       "ok": true
@@ -150,6 +150,9 @@
       "ok": true
     },
     "yahoo:kospi200": {
+      "ok": true
+    },
+    "yahoo:ewy": {
       "ok": true
     },
     "yahoo:005930.KS": {
@@ -585,13 +588,16 @@
       "ok": true
     },
     "daily:KOSPI": {
-      "ok": true
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     "daily:KOSDAQ": {
-      "ok": true
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     "daily:KPI200": {
-      "ok": true
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     "naver:vkospi": {
       "ok": false,
@@ -686,12 +692,6 @@
       ],
       "history_rows": 90
     },
-    "derived:supply_bands:kospi": {
-      "ok": true
-    },
-    "derived:supply_bands:kosdaq": {
-      "ok": true
-    },
     "derived:earnings": {
       "ok": true,
       "found": 0
@@ -720,6 +720,13 @@
         "ytd": 22.22,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 18.9,
+        "n": 244,
+        "lo": 4020.55,
+        "hi": 9114.5498,
+        "from": "2025-12-19"
       }
     },
     "kosdaq": {
@@ -744,29 +751,43 @@
         "ytd": -19.29,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 17.2,
+        "n": 244,
+        "lo": 635.45,
+        "hi": 1226.1801,
+        "from": "2025-12-19"
       }
     },
     "usdkrw": {
       "symbol": "KRW=X",
-      "date": "2026-12-18",
-      "close": 1338.8,
-      "open": 1338.79,
-      "high": 1349.33,
-      "low": 1334.74,
+      "date": "2026-12-19",
+      "close": 1344.02,
+      "open": 1339.85,
+      "high": 1349.6801,
+      "low": 1335.27,
       "volume": 0,
-      "prev_close": 1353.2,
-      "change": -14.3999,
-      "change_pct": -1.0641,
+      "prev_close": 1338.8,
+      "change": 5.22,
+      "change_pct": 0.3899,
       "currency": "KRW",
       "perf": {
-        "w1": 0.97,
-        "m1": 0.43,
-        "m3": -2.95,
-        "m6": -12.93,
-        "y1": -9.17,
-        "ytd": -6.89,
+        "w1": 1.37,
+        "m1": 1.02,
+        "m3": -2.57,
+        "m6": -12.59,
+        "y1": -8.84,
+        "ytd": -6.53,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 20.8,
+        "n": 259,
+        "lo": 1311.71,
+        "hi": 1554.48,
+        "from": "2025-12-22"
       }
     },
     "sp500": {
@@ -790,6 +811,13 @@
         "ytd": 6.66,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 44.2,
+        "n": 251,
+        "lo": 6343.7202,
+        "hi": 7818.9302,
+        "from": "2025-12-19"
       }
     },
     "nasdaq": {
@@ -813,6 +841,13 @@
         "ytd": 7.08,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 46.6,
+        "n": 251,
+        "lo": 20794.6406,
+        "hi": 27599.7891,
+        "from": "2025-12-19"
       }
     },
     "dow": {
@@ -836,6 +871,13 @@
         "ytd": 3.14,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 38.2,
+        "n": 251,
+        "lo": 45166.6406,
+        "hi": 54349.1211,
+        "from": "2025-12-19"
       }
     },
     "sox": {
@@ -859,6 +901,13 @@
         "ytd": 43.93,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 45.8,
+        "n": 251,
+        "lo": 7067.8701,
+        "hi": 14634.7197,
+        "from": "2025-12-19"
       }
     },
     "vix": {
@@ -882,6 +931,13 @@
         "ytd": 16.32,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 48.8,
+        "n": 254,
+        "lo": 13.47,
+        "hi": 35.89,
+        "from": "2025-12-19"
       }
     },
     "dxy": {
@@ -905,6 +961,13 @@
         "ytd": 8.3,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 99.6,
+        "n": 251,
+        "lo": 96.22,
+        "hi": 106.62,
+        "from": "2025-12-19"
       }
     },
     "usdjpy": {
@@ -928,13 +991,20 @@
         "ytd": 3.25,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 88.4,
+        "n": 259,
+        "lo": 152.453,
+        "hi": 163.864,
+        "from": "2025-12-19"
       }
     },
     "wti": {
       "symbol": "CL=F",
       "date": "2026-12-18",
       "close": 81.05,
-      "open": 78.69,
+      "open": 80.65,
       "high": 81.53,
       "low": 79.85,
       "volume": 162714,
@@ -951,6 +1021,13 @@
         "ytd": 41.15,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 33.9,
+        "n": 251,
+        "lo": 55.99,
+        "hi": 112.95,
+        "from": "2025-12-19"
       }
     },
     "brent": {
@@ -974,15 +1051,22 @@
         "ytd": 45.0,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 35.9,
+        "n": 251,
+        "lo": 59.96,
+        "hi": 118.35,
+        "from": "2025-12-19"
       }
     },
     "gold": {
       "symbol": "GC=F",
       "date": "2026-12-18",
       "close": 3675.1001,
-      "open": 3675.7,
+      "open": 3717.5,
       "high": 3731.8,
-      "low": 3644.3,
+      "low": 3644.2,
       "volume": 102032,
       "prev_close": 3734.6001,
       "change": -59.5,
@@ -997,6 +1081,13 @@
         "ytd": -15.34,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 3.6,
+        "n": 251,
+        "lo": 3515.3999,
+        "hi": 5318.3999,
+        "from": "2025-12-19"
       }
     },
     "ust10y": {
@@ -1020,6 +1111,13 @@
         "ytd": 81.6,
         "unit": "bp",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 82.9,
+        "n": 251,
+        "lo": 3.962,
+        "hi": 5.311,
+        "from": "2025-12-19"
       },
       "quote_kind": "yield_pct",
       "change_bp": 0.8
@@ -1046,6 +1144,13 @@
         "unit": "bp",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 100.0,
+        "n": 251,
+        "lo": 3.507,
+        "hi": 4.29,
+        "from": "2025-12-19"
+      },
       "quote_kind": "yield_pct",
       "change_bp": 1.0
     },
@@ -1070,6 +1175,13 @@
         "ytd": 109.6,
         "unit": "bp",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 83.3,
+        "n": 251,
+        "lo": 3.512,
+        "hi": 5.089,
+        "from": "2025-12-19"
       },
       "quote_kind": "yield_pct",
       "change_bp": 1.3
@@ -1096,6 +1208,13 @@
         "unit": "bp",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 87.6,
+        "n": 251,
+        "lo": 4.633,
+        "hi": 5.665,
+        "from": "2025-12-19"
+      },
       "quote_kind": "yield_pct",
       "change_bp": 0.8
     },
@@ -1120,13 +1239,20 @@
         "ytd": 8.27,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 33.9,
+        "n": 251,
+        "lo": 2414.01,
+        "hi": 3068.4199,
+        "from": "2025-12-19"
       }
     },
     "silver": {
       "symbol": "SI=F",
       "date": "2026-12-18",
       "close": 43.105,
-      "open": 42.55,
+      "open": 43.585,
       "high": 43.655,
       "low": 42.325,
       "volume": 31263,
@@ -1143,13 +1269,20 @@
         "ytd": -38.54,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 3.6,
+        "n": 251,
+        "lo": 40.052,
+        "hi": 115.08,
+        "from": "2025-12-19"
       }
     },
     "copper": {
       "symbol": "HG=F",
       "date": "2026-12-18",
       "close": 5.4665,
-      "open": 5.334,
+      "open": 5.483,
       "high": 5.5085,
       "low": 5.4265,
       "volume": 28346,
@@ -1166,13 +1299,20 @@
         "ytd": -2.9,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 6.4,
+        "n": 251,
+        "lo": 5.2225,
+        "hi": 6.8035,
+        "from": "2025-12-19"
       }
     },
     "natgas": {
       "symbol": "NG=F",
       "date": "2026-12-18",
       "close": 3.571,
-      "open": 3.927,
+      "open": 3.63,
       "high": 3.653,
       "low": 3.523,
       "volume": 128420,
@@ -1189,6 +1329,13 @@
         "ytd": -3.12,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 88.8,
+        "n": 251,
+        "lo": 2.523,
+        "hi": 7.46,
+        "from": "2025-12-19"
       }
     },
     "nikkei": {
@@ -1213,6 +1360,13 @@
         "ytd": 20.15,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 46.7,
+        "n": 242,
+        "lo": 49507.2109,
+        "hi": 72366.3438,
+        "from": "2025-12-19"
       }
     },
     "hangseng": {
@@ -1237,6 +1391,13 @@
         "ytd": -14.14,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 1.6,
+        "n": 246,
+        "lo": 21872.6699,
+        "hi": 27968.0898,
+        "from": "2025-12-19"
       }
     },
     "shanghai": {
@@ -1261,6 +1422,13 @@
         "ytd": -8.8,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 6.6,
+        "n": 242,
+        "lo": 3476.47,
+        "hi": 4242.5718,
+        "from": "2025-12-19"
       }
     },
     "taiwan": {
@@ -1285,6 +1453,13 @@
         "ytd": 32.71,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 36.5,
+        "n": 241,
+        "lo": 27696.3496,
+        "hi": 49822.5508,
+        "from": "2025-12-19"
       }
     },
     "eurostoxx": {
@@ -1298,7 +1473,7 @@
       "prev_close": 6051.2798,
       "change": 69.3102,
       "change_pct": 1.1454,
-      "currency": null,
+      "currency": "EUR",
       "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": 0.74,
@@ -1309,6 +1484,13 @@
         "ytd": 5.6,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 50.8,
+        "n": 250,
+        "lo": 5501.2798,
+        "hi": 6551.2202,
+        "from": "2025-12-19"
       }
     },
     "dax": {
@@ -1333,6 +1515,13 @@
         "ytd": 3.98,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 73.9,
+        "n": 253,
+        "lo": 22300.75,
+        "hi": 26771.8809,
+        "from": "2025-12-19"
       }
     },
     "ftse": {
@@ -1357,6 +1546,13 @@
         "ytd": 7.59,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 67.6,
+        "n": 253,
+        "lo": 9866.0,
+        "hi": 10978.2002,
+        "from": "2025-12-19"
       }
     },
     "eurusd": {
@@ -1380,52 +1576,73 @@
         "ytd": -8.65,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 0.8,
+        "n": 259,
+        "lo": 1.0672,
+        "hi": 1.2018,
+        "from": "2025-12-19"
       }
     },
     "usdcny": {
       "symbol": "CNY=X",
-      "date": "2026-12-18",
-      "close": 6.7052,
-      "open": 6.7052,
-      "high": 6.7052,
-      "low": 6.7052,
+      "date": "2026-12-19",
+      "close": 6.7025,
+      "open": 6.6975,
+      "high": 6.7088,
+      "low": 6.6901,
       "volume": 0,
-      "prev_close": 6.711,
-      "change": -0.0058,
-      "change_pct": -0.0864,
+      "prev_close": 6.7052,
+      "change": -0.0027,
+      "change_pct": -0.0403,
       "currency": "CNY",
       "perf": {
-        "w1": 0.41,
-        "m1": 0.59,
-        "m3": -0.03,
-        "m6": -0.94,
+        "w1": 0.37,
+        "m1": 0.52,
+        "m3": -0.07,
+        "m6": -0.98,
         "y1": -4.8,
-        "ytd": -4.16,
+        "ytd": -4.2,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 20.5,
+        "n": 259,
+        "lo": 6.648,
+        "hi": 7.0409,
+        "from": "2025-12-22"
       }
     },
     "btc": {
       "symbol": "BTC-USD",
       "date": "2026-12-19",
-      "close": 45773.7383,
+      "close": 46144.8906,
       "open": 45702.7305,
-      "high": 45792.6523,
+      "high": 46243.0234,
       "low": 45702.7305,
-      "volume": 25556426752,
+      "volume": 26143926272,
       "prev_close": 44772.5352,
-      "change": 1001.2031,
-      "change_pct": 2.2362,
+      "change": 1372.3555,
+      "change_pct": 3.0652,
       "currency": "USD",
       "perf": {
-        "w1": -3.84,
-        "m1": -26.05,
-        "m3": -43.65,
-        "m6": -27.96,
-        "y1": -48.05,
-        "ytd": -47.69,
+        "w1": -3.06,
+        "m1": -25.45,
+        "m3": -43.19,
+        "m6": -27.38,
+        "y1": -47.62,
+        "ytd": -47.27,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 1.9,
+        "n": 364,
+        "lo": 43018.3359,
+        "hi": 96929.3281,
+        "from": "2025-12-20"
       }
     },
     "stoxx600": {
@@ -1450,6 +1667,13 @@
         "ytd": 8.6,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 73.6,
+        "n": 250,
+        "lo": 573.28,
+        "hi": 664.14,
+        "from": "2025-12-19"
       }
     },
     "cac": {
@@ -1474,6 +1698,13 @@
         "ytd": 0.06,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 42.0,
+        "n": 255,
+        "lo": 7665.6201,
+        "hi": 8726.0303,
+        "from": "2025-12-19"
       }
     },
     "ftsemib": {
@@ -1498,6 +1729,13 @@
         "ytd": 10.74,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 51.4,
+        "n": 253,
+        "lo": 42841.0,
+        "hi": 53717.0,
+        "from": "2025-12-19"
       }
     },
     "ibex": {
@@ -1522,6 +1760,13 @@
         "ytd": 9.8,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 52.5,
+        "n": 255,
+        "lo": 16714.0,
+        "hi": 20213.5996,
+        "from": "2025-12-19"
       }
     },
     "smi": {
@@ -1546,6 +1791,13 @@
         "ytd": 11.63,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 90.4,
+        "n": 250,
+        "lo": 12320.9902,
+        "hi": 15192.5801,
+        "from": "2025-12-19"
       }
     },
     "aex": {
@@ -1570,6 +1822,13 @@
         "ytd": 17.39,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 83.9,
+        "n": 255,
+        "lo": 941.37,
+        "hi": 1145.14,
+        "from": "2025-12-19"
       }
     },
     "sensex": {
@@ -1594,6 +1853,13 @@
         "ytd": -1.54,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 88.6,
+        "n": 245,
+        "lo": 71593.2422,
+        "hi": 85762.0078,
+        "from": "2025-12-19"
       }
     },
     "asx200": {
@@ -1617,36 +1883,50 @@
         "ytd": 0.85,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 43.3,
+        "n": 254,
+        "lo": 8365.9004,
+        "hi": 9271.5996,
+        "from": "2025-12-19"
       }
     },
     "eth": {
       "symbol": "ETH-USD",
       "date": "2026-12-19",
-      "close": 1521.79,
+      "close": 1542.25,
       "open": 1514.8109,
-      "high": 1522.2311,
+      "high": 1555.6272,
       "low": 1514.8109,
-      "volume": 11234107392,
+      "volume": 11665650688,
       "prev_close": 1435.2389,
-      "change": 86.5511,
-      "change_pct": 6.0304,
+      "change": 107.0111,
+      "change_pct": 7.456,
       "currency": "USD",
       "perf": {
-        "w1": 4.4,
-        "m1": -13.3,
-        "m3": -42.18,
-        "m6": -11.06,
-        "y1": -48.9,
-        "ytd": -48.71,
+        "w1": 5.8,
+        "m1": -12.13,
+        "m3": -41.4,
+        "m6": -9.86,
+        "y1": -48.21,
+        "ytd": -48.02,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 4.1,
+        "n": 364,
+        "lo": 1327.8859,
+        "hi": 3354.7227,
+        "from": "2025-12-20"
       }
     },
     "platinum": {
       "symbol": "PL=F",
       "date": "2026-12-18",
       "close": 1321.1,
-      "open": 1279.6,
+      "open": 1315.9,
       "high": 1323.1,
       "low": 1291.7,
       "volume": 27236,
@@ -1663,29 +1943,43 @@
         "ytd": -35.07,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 5.2,
+        "n": 251,
+        "lo": 1241.4,
+        "hi": 2852.3999,
+        "from": "2025-12-19"
       }
     },
     "usdtwd": {
       "symbol": "TWD=X",
-      "date": "2026-12-18",
-      "close": 33.0989,
-      "open": 33.0961,
-      "high": 33.162,
-      "low": 33.04,
+      "date": "2026-12-19",
+      "close": 33.071,
+      "open": 33.105,
+      "high": 33.167,
+      "low": 33.037,
       "volume": 0,
-      "prev_close": 33.067,
-      "change": 0.0319,
-      "change_pct": 0.0965,
+      "prev_close": 33.0989,
+      "change": -0.0279,
+      "change_pct": -0.0843,
       "currency": "TWD",
       "perf": {
-        "w1": 0.19,
-        "m1": 0.57,
-        "m3": 3.92,
-        "m6": 4.62,
-        "y1": 4.64,
-        "ytd": 5.94,
+        "w1": 0.1,
+        "m1": 0.43,
+        "m3": 3.83,
+        "m6": 4.54,
+        "y1": 4.94,
+        "ytd": 5.85,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 98.5,
+        "n": 259,
+        "lo": 31.1103,
+        "hi": 33.189,
+        "from": "2025-12-22"
       }
     },
     "gbpusd": {
@@ -1709,6 +2003,13 @@
         "ytd": -5.01,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 0.8,
+        "n": 259,
+        "lo": 1.276,
+        "hi": 1.3825,
+        "from": "2025-12-19"
       }
     },
     "move": {
@@ -1732,13 +2033,20 @@
         "ytd": 36.09,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 73.1,
+        "n": 249,
+        "lo": 55.77,
+        "hi": 115.02,
+        "from": "2025-12-19"
       }
     },
     "sp500_fut": {
       "symbol": "ES=F",
       "date": "2026-12-18",
       "close": 7373.0,
-      "open": 7041.0,
+      "open": 7251.25,
       "high": 7383.75,
       "low": 7218.5,
       "volume": 1747118,
@@ -1755,13 +2063,20 @@
         "ytd": 6.97,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 46.2,
+        "n": 251,
+        "lo": 6388.25,
+        "hi": 7874.0,
+        "from": "2025-12-19"
       }
     },
     "nasdaq_fut": {
       "symbol": "NQ=F",
       "date": "2026-12-18",
       "close": 28126.0,
-      "open": 26588.5,
+      "open": 27539.5,
       "high": 28153.25,
       "low": 27371.0,
       "volume": 652958,
@@ -1778,13 +2093,20 @@
         "ytd": 10.49,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 49.0,
+        "n": 251,
+        "lo": 23139.75,
+        "hi": 31483.25,
+        "from": "2025-12-19"
       }
     },
     "dow_fut": {
       "symbol": "YM=F",
       "date": "2026-12-18",
       "close": 50017.0,
-      "open": 48307.0,
+      "open": 49406.0,
       "high": 50245.0,
       "low": 49224.0,
       "volume": 89921,
@@ -1801,13 +2123,20 @@
         "ytd": 3.48,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 43.0,
+        "n": 251,
+        "lo": 45424.0,
+        "hi": 54494.0,
+        "from": "2025-12-19"
       }
     },
     "russell_fut": {
       "symbol": "RTY=F",
       "date": "2026-12-18",
       "close": 2709.1001,
-      "open": 2625.5,
+      "open": 2685.8999,
       "high": 2723.2,
       "low": 2677.8,
       "volume": 192137,
@@ -1824,6 +2153,13 @@
         "ytd": 8.45,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 34.7,
+        "n": 251,
+        "lo": 2428.2,
+        "hi": 3074.8999,
+        "from": "2025-12-19"
       }
     },
     "fedfunds_fut": {
@@ -1833,7 +2169,7 @@
       "open": 95.645,
       "high": 95.835,
       "low": 95.83,
-      "volume": 79055,
+      "volume": 79053,
       "prev_close": 95.935,
       "change": -0.465,
       "change_pct": -0.4847,
@@ -1847,6 +2183,13 @@
         "ytd": -0.84,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 0.4,
+        "n": 251,
+        "lo": 95.47,
+        "hi": 96.3825,
+        "from": "2025-12-19"
       }
     },
     "kospi200": {
@@ -1860,15 +2203,37 @@
       "prev_close": 790.84,
       "change": 0.04,
       "change_pct": 0.0051,
-      "currency": null,
+      "currency": "KRW"
+    },
+    "ewy": {
+      "symbol": "EWY",
+      "date": "2026-12-18",
+      "close": 125.38,
+      "open": 123.94,
+      "high": 126.145,
+      "low": 123.26,
+      "volume": 14108539,
+      "prev_close": 128.78,
+      "change": -3.4,
+      "change_pct": -2.6402,
+      "currency": "USD",
       "perf": {
-        "w1": 1.89,
-        "m1": 0.4,
+        "w1": -11.95,
+        "m1": -8.3,
+        "m3": -30.85,
+        "m6": -42.8,
+        "y1": 39.2,
+        "ytd": 28.97,
         "unit": "%",
-        "from": "2026-09-22",
-        "basis": "다음 금융 KPI200 일별시세 (야후 ^KS200 은 일봉 이력이 짧다)"
+        "from": "2024-12-19"
       },
-      "perf_note": "KPI200 일별시세가 60행(2026-09-22부터)뿐이라 m3·m6·y1·ytd 는 되짚지 못했다"
+      "pos1y": {
+        "pct": 17.5,
+        "n": 251,
+        "lo": 91.34,
+        "hi": 219.2,
+        "from": "2025-12-19"
+      }
     }
   },
   "stocks": {
@@ -1893,6 +2258,13 @@
         "ytd": 48.54,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 19.7,
+        "n": 244,
+        "lo": 106300.0,
+        "hi": 362500.0,
+        "from": "2025-12-19"
       },
       "note_ko": "메모리·파운드리·스마트폰. 코스피 시총 1위",
       "note_en": "Memory, foundry and handsets; largest KOSPI constituent"
@@ -1919,6 +2291,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 43.4,
+        "n": 244,
+        "lo": 547000.0,
+        "hi": 2919000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "D램·낸드. HBM 시장 선두권, 엔비디아 주요 공급사",
       "note_en": "DRAM and NAND; a leader in HBM and a key Nvidia supplier"
     },
@@ -1943,6 +2322,13 @@
         "ytd": 283.14,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 51.2,
+        "n": 244,
+        "lo": 251500.0,
+        "hi": 2270000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "MLCC·반도체 기판. 삼성전자 공급망",
       "note_en": "MLCCs and semiconductor substrates; Samsung supply chain"
@@ -1969,6 +2355,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 56.6,
+        "n": 244,
+        "lo": 88000.0,
+        "hi": 392500.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "가전·TV·전장. 전장(차량 부품)이 성장축",
       "note_en": "Appliances, TVs and auto parts; components are the growth engine"
     },
@@ -1993,6 +2386,13 @@
         "ytd": 65.89,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 97.5,
+        "n": 244,
+        "lo": 148300.0,
+        "hi": 362000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "IT 서비스·물류 BPO. 그룹 시스템 통합",
       "note_en": "IT services and logistics BPO; the group's systems integrator"
@@ -2019,6 +2419,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 38.1,
+        "n": 244,
+        "lo": 290500.0,
+        "hi": 1970000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "SK하이닉스를 거느린 투자지주",
       "note_en": "Investment holding company; SK hynix is its main asset"
     },
@@ -2043,6 +2450,13 @@
         "ytd": -4.34,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 27.9,
+        "n": 244,
+        "lo": 291500.0,
+        "hi": 484500.0,
+        "from": "2025-12-19"
       },
       "note_ko": "이차전지 셀. 완성차에 배터리 공급",
       "note_en": "Battery cells supplied to global automakers"
@@ -2069,6 +2483,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 33.6,
+        "n": 244,
+        "lo": 192600.0,
+        "hi": 429500.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "석유화학·첨단소재. LG에너지솔루션 최대주주",
       "note_en": "Petrochemicals and advanced materials; owns most of LG Energy Solution"
     },
@@ -2093,6 +2514,13 @@
         "ytd": 74.4,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 48.4,
+        "n": 244,
+        "lo": 262500.0,
+        "hi": 712000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "이차전지 셀·전자재료. 각형 배터리 중심",
       "note_en": "Battery cells and electronic materials; focused on prismatic cells"
@@ -2119,6 +2547,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 10.7,
+        "n": 244,
+        "lo": 242500.0,
+        "hi": 535000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "철강 + 리튬·니켈 등 이차전지 소재 지주",
       "note_en": "Steel plus a battery-materials arm (lithium, nickel)"
     },
@@ -2143,6 +2578,13 @@
         "ytd": -18.76,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 23.0,
+        "n": 244,
+        "lo": 1182000.0,
+        "hi": 1965000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "바이오의약품 위탁생산(CDMO) 세계 최대급",
       "note_en": "One of the world's largest biologics CDMOs"
@@ -2169,6 +2611,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 85.2,
+        "n": 244,
+        "lo": 159400.0,
+        "hi": 236666.6719,
+        "from": "2025-12-19"
+      },
       "note_ko": "바이오시밀러. 미국·유럽 처방 확대",
       "note_en": "Biosimilars, with prescriptions growing in the US and Europe"
     },
@@ -2193,6 +2642,13 @@
         "ytd": -8.09,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 9.0,
+        "n": 244,
+        "lo": 247500.0,
+        "hi": 750000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "완성차. 미국·인도 판매 비중이 큼",
       "note_en": "Automaker with heavy exposure to the US and India"
@@ -2219,6 +2675,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 8.2,
+        "n": 244,
+        "lo": 86400.0,
+        "hi": 206000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "완성차. 현대차그룹, 미국·유럽 판매 비중이 큼",
       "note_en": "Automaker in the Hyundai group; large US and European sales"
     },
@@ -2243,6 +2706,13 @@
         "ytd": 10.46,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 41.8,
+        "n": 244,
+        "lo": 313500.0,
+        "hi": 768000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "자동차 부품·모듈. 현대차·기아 공급",
       "note_en": "Auto parts and modules supplied to Hyundai and Kia"
@@ -2269,6 +2739,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 12.3,
+        "n": 244,
+        "lo": 123300.0,
+        "hi": 186200.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "은행 중심 금융지주. 금리에 실적이 직결",
       "note_en": "Bank-led financial group; earnings track interest rates"
     },
@@ -2293,6 +2770,13 @@
         "ytd": 7.41,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 11.5,
+        "n": 244,
+        "lo": 76500.0,
+        "hi": 114600.0,
+        "from": "2025-12-19"
       },
       "note_ko": "은행 중심 금융지주. KB금융과 1·2위 다툼",
       "note_en": "Bank-led financial group; vies with KB for the top spot"
@@ -2319,6 +2803,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 17.6,
+        "n": 244,
+        "lo": 91900.0,
+        "hi": 140800.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "은행 중심 금융지주. 외환·기업금융 강점",
       "note_en": "Bank-led financial group; strong in FX and corporate banking"
     },
@@ -2343,6 +2834,13 @@
         "ytd": 3.39,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 11.5,
+        "n": 244,
+        "lo": 27250.0,
+        "hi": 40800.0,
+        "from": "2025-12-19"
       },
       "note_ko": "은행 비중이 가장 큰 금융지주. 증권업 재진출",
       "note_en": "The most bank-weighted financial group; re-entering brokerage"
@@ -2369,6 +2867,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 76.6,
+        "n": 244,
+        "lo": 100600.0,
+        "hi": 146200.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "보험·증권 통합 지주. 높은 주주환원율",
       "note_en": "Insurance and brokerage holding company; high shareholder returns"
     },
@@ -2393,6 +2898,13 @@
         "ytd": 67.83,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 51.6,
+        "n": 244,
+        "lo": 155000.0,
+        "hi": 497000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "국내 최대 생명보험사. 삼성전자 지분 보유",
       "note_en": "Korea's largest life insurer; holds a stake in Samsung Electronics"
@@ -2419,6 +2931,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 52.9,
+        "n": 244,
+        "lo": 440500.0,
+        "hi": 730000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "국내 최대 손해보험사",
       "note_en": "Korea's largest non-life insurer"
     },
@@ -2443,6 +2962,13 @@
         "ytd": -33.37,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 2.0,
+        "n": 244,
+        "lo": 575000.0,
+        "hi": 1537000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "항공엔진·방산. 유럽 수출 확대",
       "note_en": "Aero engines and defence; expanding European exports"
@@ -2469,6 +2995,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 13.9,
+        "n": 244,
+        "lo": 238500.0,
+        "hi": 745000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "조선. LNG선·특수선 수주 잔고가 실적을 좌우",
       "note_en": "Shipbuilding; LNG and naval order backlog drives earnings"
     },
@@ -2493,6 +3026,13 @@
         "ytd": -33.07,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 12.7,
+        "n": 244,
+        "lo": 39700.0,
+        "hi": 136400.0,
+        "from": "2025-12-19"
       },
       "note_ko": "발전 설비. 원전·가스터빈, SMR 기대주",
       "note_en": "Power plant equipment; nuclear, gas turbines and SMRs"
@@ -2519,6 +3059,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 14.8,
+        "n": 244,
+        "lo": 213500.0,
+        "hi": 479000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "HD현대 조선 중간지주. 삼호·미포 등 조선 계열을 묶는다",
       "note_en": "HD Hyundai's shipbuilding intermediate holding company"
     },
@@ -2543,6 +3090,13 @@
         "ytd": -53.35,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 15.6,
+        "n": 244,
+        "lo": 39900.0,
+        "hi": 149900.0,
+        "from": "2025-12-19"
       },
       "note_ko": "조선·해양플랜트. 특수선(잠수함)과 LNG선",
       "note_en": "Shipbuilding and offshore; naval submarines and LNG carriers"
@@ -2569,6 +3123,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 8.6,
+        "n": 244,
+        "lo": 13900.0,
+        "hi": 34400.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "조선·해양. FLNG 등 해양플랜트 비중이 높다",
       "note_en": "Shipbuilding and offshore; a large FLNG and offshore mix"
     },
@@ -2593,6 +3154,13 @@
         "ytd": -64.02,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 4.9,
+        "n": 244,
+        "lo": 57100.0,
+        "hi": 269000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "철도차량·방산(K2 전차)·플랜트",
       "note_en": "Rolling stock, defence (K2 tanks) and plant engineering"
@@ -2619,6 +3187,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 13.5,
+        "n": 244,
+        "lo": 106600.0,
+        "hi": 310500.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "HD현대그룹 지주회사. 조선·정유·건설기계·전력기기를 거느린다",
       "note_en": "HD Hyundai group holding company: shipbuilding, refining, construction equipment and power systems"
     },
@@ -2643,6 +3218,13 @@
         "ytd": 39.56,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 20.1,
+        "n": 244,
+        "lo": 116400.0,
+        "hi": 409500.0,
+        "from": "2025-12-19"
       },
       "note_ko": "HBM 본딩 장비(TC본더). 메모리 후공정 장비",
       "note_en": "HBM bonding equipment (TC bonders) for memory back-end"
@@ -2669,6 +3251,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 9.8,
+        "n": 244,
+        "lo": 59200.0,
+        "hi": 161400.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "고다층 인쇄회로기판(MLB). AI 가속기용 기판",
       "note_en": "High-layer-count PCBs (MLB) used in AI accelerators"
     },
@@ -2693,6 +3282,13 @@
         "ytd": 28.66,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 41.4,
+        "n": 244,
+        "lo": 28550.0,
+        "hi": 83500.0,
+        "from": "2025-12-19"
       },
       "note_ko": "고압 수소 어닐링 장비. 반도체 전공정 틈새 1위",
       "note_en": "High-pressure hydrogen annealing tools for chip front-end"
@@ -2719,6 +3315,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 50.4,
+        "n": 244,
+        "lo": 26900.0,
+        "hi": 278500.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "반도체·디스플레이 증착 장비(ALD)",
       "note_en": "Deposition equipment (ALD) for chips and displays"
     },
@@ -2743,6 +3346,13 @@
         "ytd": 15.41,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 15.2,
+        "n": 244,
+        "lo": 66300.0,
+        "hi": 188700.0,
+        "from": "2025-12-19"
       },
       "note_ko": "국내 대형 건설사. 원전·플랜트와 주택",
       "note_en": "A major Korean builder: nuclear, plant and housing"
@@ -2769,6 +3379,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 100.0,
+        "n": 244,
+        "lo": 23250.0,
+        "hi": 71800.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "플랜트 설계·조달·시공(EPC). 화공·에너지 인프라",
       "note_en": "Plant EPC contractor in chemicals and energy infrastructure"
     },
@@ -2793,6 +3410,13 @@
         "ytd": -0.93,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 29.5,
+        "n": 244,
+        "lo": 19240.0,
+        "hi": 28700.0,
+        "from": "2025-12-19"
       },
       "note_ko": "인터넷전문은행. 모바일 기반 여수신",
       "note_en": "An internet-only bank; mobile deposits and lending"
@@ -2819,6 +3443,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 9.4,
+        "n": 244,
+        "lo": 6450.0,
+        "hi": 16690.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "OLED 패널. 스마트폰·TV·차량용 디스플레이",
       "note_en": "OLED panels for handsets, TVs and vehicles"
     },
@@ -2843,6 +3474,13 @@
         "ytd": -11.66,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 2.5,
+        "n": 244,
+        "lo": 168900.0,
+        "hi": 338000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "리니지 계열 온라인·모바일 게임 개발사",
       "note_en": "Developer of the Lineage online and mobile game series"
@@ -2869,6 +3507,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 39.3,
+        "n": 244,
+        "lo": 232500.0,
+        "hi": 1530000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "카메라모듈·기판소재. 애플 공급 비중이 큰 전자부품사",
       "note_en": "Camera modules and substrates; a major Apple supplier"
     },
@@ -2893,6 +3538,13 @@
         "ytd": -37.77,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 1.6,
+        "n": 244,
+        "lo": 147700.0,
+        "hi": 287000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "검색·커머스·핀테크. 국내 최대 인터넷 기업",
       "note_en": "Search, commerce and fintech; Korea's largest internet firm"
@@ -2919,6 +3571,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 2.0,
+        "n": 244,
+        "lo": 28800.0,
+        "hi": 63800.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "카카오톡 기반 플랫폼·핀테크·콘텐츠",
       "note_en": "KakaoTalk-based platform, fintech and content"
     },
@@ -2943,6 +3602,13 @@
         "ytd": -20.61,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 8.6,
+        "n": 244,
+        "lo": 181000.0,
+        "hi": 293500.0,
+        "from": "2025-12-19"
       },
       "note_ko": "배틀그라운드 개발사. 해외 매출 비중이 높음",
       "note_en": "Maker of PUBG; most revenue comes from overseas"
@@ -2969,6 +3635,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 20.5,
+        "n": 244,
+        "lo": 52800.0,
+        "hi": 125200.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "이동통신 1위. 배당 매력이 큰 방어주",
       "note_en": "The largest mobile carrier; a defensive, high-dividend name"
     },
@@ -2993,6 +3666,13 @@
         "ytd": 23.38,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 33.6,
+        "n": 244,
+        "lo": 239500.0,
+        "hi": 535000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "건설·상사·패션. 삼성그룹 지배구조의 정점",
       "note_en": "Construction, trading and fashion; top of the Samsung ownership chain"
@@ -3019,6 +3699,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 23.8,
+        "n": 244,
+        "lo": 140400.0,
+        "hi": 196200.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "담배·홍삼. 경기와 무관한 현금창출력",
       "note_en": "Tobacco and red ginseng; cash generation independent of the cycle"
     },
@@ -3043,6 +3730,13 @@
         "ytd": -9.09,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 2.5,
+        "n": 244,
+        "lo": 89500.0,
+        "hi": 163200.0,
+        "from": "2025-12-19"
       },
       "note_ko": "정유·석유화학 + 배터리(SK온). 유가에 연동",
       "note_en": "Refining and chemicals plus batteries (SK On); tracks crude"
@@ -3069,6 +3763,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 4.9,
+        "n": 244,
+        "lo": 24850.0,
+        "hi": 67900.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "전력 독점 공급. 요금과 연료비 차이가 실적",
       "note_en": "The electricity monopoly; earnings are the tariff-fuel cost gap"
     },
@@ -3093,6 +3794,13 @@
         "ytd": 10.98,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 88.1,
+        "n": 244,
+        "lo": 18310.0,
+        "hi": 24850.0,
+        "from": "2025-12-19"
       },
       "note_ko": "컨테이너 해운. 운임 지수에 실적이 직결",
       "note_en": "Container shipping; earnings track freight rates"
@@ -3119,6 +3827,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 8.6,
+        "n": 244,
+        "lo": 159700.0,
+        "hi": 398461.5312,
+        "from": "2025-12-19"
+      },
       "note_ko": "피하주사 전환 기술(ALT-B4) 라이선스. 코스닥 대표주",
       "note_en": "Subcutaneous-conversion technology licensing; a KOSDAQ bellwether"
     },
@@ -3143,6 +3858,13 @@
         "ytd": -32.33,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 18.4,
+        "n": 244,
+        "lo": 75900.0,
+        "hi": 246000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "이차전지 양극재. 하이니켈 중심",
       "note_en": "Cathode materials for batteries, weighted to high-nickel"
@@ -3169,6 +3891,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 9.4,
+        "n": 244,
+        "lo": 60600.0,
+        "hi": 185000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "에코프로비엠 등을 거느린 이차전지 소재 지주",
       "note_en": "Battery-materials holding company; parent of Ecopro BM"
     },
@@ -3193,6 +3922,13 @@
         "ytd": -45.67,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 4.5,
+        "n": 244,
+        "lo": 25650.0,
+        "hi": 68200.0,
+        "from": "2025-12-19"
       },
       "note_ko": "항암 신약(리보세라닙) 개발. 허가 이벤트에 크게 움직임",
       "note_en": "Oncology drug developer; moves sharply on regulatory events"
@@ -3219,6 +3955,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 12.7,
+        "n": 244,
+        "lo": 44700.0,
+        "hi": 127000.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "반도체 검사용 프로브핀. 높은 이익률",
       "note_en": "Probe pins for chip testing; very high margins"
     },
@@ -3243,6 +3986,13 @@
         "ytd": 12.01,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 54.9,
+        "n": 244,
+        "lo": 302500.0,
+        "hi": 880000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "협동로봇·휴머노이드. 삼성전자가 최대주주",
       "note_en": "Collaborative robots and humanoids; Samsung is top shareholder"
@@ -3269,6 +4019,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 4.5,
+        "n": 244,
+        "lo": 26850.0,
+        "hi": 71900.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "검은사막 개발사. 신작 붉은사막에 기대",
       "note_en": "Maker of Black Desert; hopes rest on Crimson Desert"
     },
@@ -3293,6 +4050,13 @@
         "ytd": -23.29,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 11.9,
+        "n": 244,
+        "lo": 23200.0,
+        "hi": 54200.0,
+        "from": "2025-12-19"
       },
       "note_ko": "K뷰티 화장품 역직구 유통. 미국 매출 급증",
       "note_en": "Cross-border distributor of K-beauty; US sales growing fast"
@@ -3320,6 +4084,13 @@
         "ytd": 3.32,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 10.7,
+        "n": 244,
+        "lo": 18240.0,
+        "hi": 83800.0,
+        "from": "2025-12-19"
       }
     },
     "삼성증권": {
@@ -3343,6 +4114,13 @@
         "ytd": 2.39,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 11.9,
+        "n": 244,
+        "lo": 67600.0,
+        "hi": 149500.0,
+        "from": "2025-12-19"
       }
     },
     "NH투자증권": {
@@ -3366,6 +4144,13 @@
         "ytd": 11.85,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 18.9,
+        "n": 244,
+        "lo": 20800.0,
+        "hi": 39200.0,
+        "from": "2025-12-19"
       }
     },
     "키움증권": {
@@ -3389,6 +4174,13 @@
         "ytd": -18.31,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 18.4,
+        "n": 244,
+        "lo": 179200.0,
+        "hi": 495500.0,
+        "from": "2025-12-19"
       }
     },
     "한국금융지주": {
@@ -3412,6 +4204,13 @@
         "ytd": -14.35,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 7.4,
+        "n": 244,
+        "lo": 117400.0,
+        "hi": 292500.0,
+        "from": "2025-12-19"
       }
     },
     "대신증권": {
@@ -3435,6 +4234,13 @@
         "ytd": -17.59,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 11.5,
+        "n": 244,
+        "lo": 19090.0,
+        "hi": 49000.0,
+        "from": "2025-12-19"
       }
     },
     "한화투자증권": {
@@ -3458,31 +4264,45 @@
         "ytd": -23.0,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 5.7,
+        "n": 244,
+        "lo": 3295.0,
+        "hi": 9560.0,
+        "from": "2025-12-19"
       }
     }
   },
   "fx_pairs": {
     "usdbrl": {
       "symbol": "BRL=X",
-      "date": "2026-12-18",
-      "close": 5.6638,
-      "open": 5.6644,
-      "high": 5.686,
-      "low": 5.657,
+      "date": "2026-12-19",
+      "close": 5.6782,
+      "open": 5.6664,
+      "high": 5.6926,
+      "low": 5.6504,
       "volume": 0,
-      "prev_close": 5.7604,
-      "change": -0.0966,
-      "change_pct": -1.677,
+      "prev_close": 5.6638,
+      "change": 0.0144,
+      "change_pct": 0.2542,
       "currency": "BRL",
       "perf": {
-        "w1": -1.93,
-        "m1": -1.96,
-        "m3": 10.53,
-        "m6": 9.31,
-        "y1": 2.63,
-        "ytd": 3.43,
+        "w1": -1.68,
+        "m1": -3.46,
+        "m3": 10.81,
+        "m6": 9.59,
+        "y1": 2.84,
+        "ytd": 3.69,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 93.8,
+        "n": 259,
+        "lo": 4.9064,
+        "hi": 5.948,
+        "from": "2025-12-22"
       }
     },
     "audusd": {
@@ -3506,6 +4326,13 @@
         "ytd": -3.52,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 1.9,
+        "n": 259,
+        "lo": 0.6392,
+        "hi": 0.7255,
+        "from": "2025-12-22"
       }
     },
     "usdchf": {
@@ -3529,52 +4356,73 @@
         "ytd": 9.48,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 99.2,
+        "n": 259,
+        "lo": 0.7632,
+        "hi": 0.8726,
+        "from": "2025-12-19"
       }
     },
     "usdinr": {
       "symbol": "INR=X",
-      "date": "2026-12-18",
-      "close": 92.2951,
-      "open": 92.2951,
-      "high": 92.5019,
-      "low": 92.1606,
+      "date": "2026-12-19",
+      "close": 92.295,
+      "open": 92.283,
+      "high": 92.49,
+      "low": 92.16,
       "volume": 0,
-      "prev_close": 92.0952,
-      "change": 0.1999,
-      "change_pct": 0.2171,
+      "prev_close": 92.2951,
+      "change": -0.0001,
+      "change_pct": -0.0001,
       "currency": "INR",
       "perf": {
         "w1": -0.49,
-        "m1": -1.26,
+        "m1": -1.25,
         "m3": -3.66,
         "m6": -2.17,
-        "y1": 2.08,
+        "y1": 2.26,
         "ytd": 2.81,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 25.5,
+        "n": 259,
+        "lo": 89.5079,
+        "hi": 96.8769,
+        "from": "2025-12-22"
       }
     },
     "usdvnd": {
       "symbol": "VND=X",
-      "date": "2026-12-18",
-      "close": 26115.0,
-      "open": 26115.0,
-      "high": 26115.0,
-      "low": 26035.0,
+      "date": "2026-12-19",
+      "close": 26045.0,
+      "open": 26062.0,
+      "high": 26062.0,
+      "low": 26045.0,
       "volume": 0,
-      "prev_close": 26062.0,
-      "change": 53.0,
-      "change_pct": 0.2034,
+      "prev_close": 26115.0,
+      "change": -70.0,
+      "change_pct": -0.268,
       "currency": "VND",
       "perf": {
-        "w1": 0.53,
-        "m1": 1.6,
-        "m3": 0.41,
-        "m6": -0.59,
-        "y1": -0.7,
-        "ytd": -0.42,
+        "w1": 0.26,
+        "m1": 1.38,
+        "m3": 0.14,
+        "m6": -0.86,
+        "y1": -0.91,
+        "ytd": -0.69,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 34.4,
+        "n": 259,
+        "lo": 25509.0,
+        "hi": 26355.0,
+        "from": "2025-12-22"
       }
     }
   },
@@ -3601,6 +4449,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 23.4,
+        "n": 244,
+        "lo": 57120.0,
+        "hi": 148355.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "코스피200을 그대로 따라가는 대표 지수 ETF",
       "note_en": "The benchmark ETF tracking the KOSPI 200"
     },
@@ -3625,6 +4480,13 @@
         "ytd": 30.91,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 23.4,
+        "n": 244,
+        "lo": 57170.0,
+        "hi": 148165.0,
+        "from": "2025-12-19"
       },
       "note_ko": "코스피200 추종. KODEX 200과 같은 지수, 운용사만 다름",
       "note_en": "Also tracks the KOSPI 200; a different manager, same index"
@@ -3651,6 +4513,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 13.9,
+        "n": 244,
+        "lo": 10280.0,
+        "hi": 21100.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "코스닥150 추종. 중소형·바이오 비중이 큼",
       "note_en": "Tracks the KOSDAQ 150; heavy in small caps and biotech"
     },
@@ -3675,6 +4544,13 @@
         "ytd": 11.87,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 8.2,
+        "n": 244,
+        "lo": 42100.0,
+        "hi": 239000.0,
+        "from": "2025-12-19"
       },
       "note_ko": "코스피200 일간 수익률의 2배. 변동성이 크고 장기보유에 불리",
       "note_en": "Twice the KOSPI 200's daily move; unsuited to long holding"
@@ -3701,6 +4577,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 50.4,
+        "n": 244,
+        "lo": 62.0,
+        "hi": 702.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "코스피200 일간 수익률의 -2배. 하락에 베팅하는 상품",
       "note_en": "Minus twice the KOSPI 200's daily move; a bearish bet"
     },
@@ -3725,6 +4608,13 @@
         "ytd": 49.76,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 25.4,
+        "n": 244,
+        "lo": 55300.0,
+        "hi": 188345.0,
+        "from": "2025-12-19"
       },
       "note_ko": "국내 반도체 종목 묶음. 삼성전자·SK하이닉스 비중이 큼",
       "note_en": "A basket of Korean chip names, led by Samsung and SK hynix"
@@ -3751,6 +4641,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 4.9,
+        "n": 244,
+        "lo": 23095.0,
+        "hi": 28875.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "미국 S&P500 추종. 환헤지를 하지 않아 환율도 같이 반영",
       "note_en": "Tracks the S&P 500 unhedged, so the won-dollar rate feeds in"
     },
@@ -3775,6 +4672,13 @@
         "ytd": -1.4,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 18.4,
+        "n": 244,
+        "lo": 151275.0,
+        "hi": 207780.0,
+        "from": "2025-12-19"
       },
       "note_ko": "나스닥100 추종. 미국 기술주 집중",
       "note_en": "Tracks the Nasdaq 100; concentrated in US tech"
@@ -3801,6 +4705,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 41.4,
+        "n": 244,
+        "lo": 26850.0,
+        "hi": 57815.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "필라델피아 반도체지수(SOX) 추종",
       "note_en": "Tracks the Philadelphia Semiconductor Index (SOX)"
     },
@@ -3825,6 +4736,13 @@
         "ytd": -17.23,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 8.2,
+        "n": 244,
+        "lo": 3590.0,
+        "hi": 4955.0,
+        "from": "2025-12-19"
       },
       "note_ko": "국내 리츠·인프라 묶음. 배당과 금리에 민감",
       "note_en": "Korean REITs and infrastructure; driven by yield and rates"
@@ -3851,6 +4769,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 19.7,
+        "n": 244,
+        "lo": 10810.0,
+        "hi": 13130.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "미 국채 10년 선물. 금리가 내리면 오른다",
       "note_en": "US 10-year Treasury futures; rises when yields fall"
     },
@@ -3875,6 +4800,13 @@
         "ytd": -19.14,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 5.3,
+        "n": 244,
+        "lo": 19660.0,
+        "hi": 32125.0,
+        "from": "2025-12-19"
       },
       "note_ko": "국제 금 선물, 환헤지형. 금값만 따라간다",
       "note_en": "Gold futures, currency-hedged, so only bullion moves it"
@@ -3903,6 +4835,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 47.8,
+        "n": 251,
+        "lo": 127.5,
+        "hi": 202.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "S&P500 기술업종(XLK). 애플·MS·엔비디아가 큰 비중",
       "note_en": "S&P 500 technology (XLK); Apple, Microsoft and Nvidia dominate"
     },
@@ -3927,6 +4866,13 @@
         "ytd": 0.26,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 57.0,
+        "n": 251,
+        "lo": 47.81,
+        "hi": 59.2,
+        "from": "2025-12-19"
       },
       "note_ko": "S&P500 금융업종(XLF). 은행·보험·카드. 금리와 경기에 민감",
       "note_en": "S&P 500 financials (XLF); banks, insurers and card networks"
@@ -3953,6 +4899,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 62.2,
+        "n": 251,
+        "lo": 44.13,
+        "hi": 70.02,
+        "from": "2025-12-19"
+      },
       "note_ko": "S&P500 에너지업종(XLE). 유가에 직접 연동",
       "note_en": "S&P 500 energy (XLE); moves directly with crude"
     },
@@ -3977,6 +4930,13 @@
         "ytd": 15.01,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 85.3,
+        "n": 251,
+        "lo": 142.84,
+        "hi": 189.66,
+        "from": "2025-12-19"
       },
       "note_ko": "S&P500 헬스케어(XLV). 제약·의료기기·보험",
       "note_en": "S&P 500 health care (XLV); pharma, devices and insurers"
@@ -4003,6 +4963,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 62.2,
+        "n": 251,
+        "lo": 105.66,
+        "hi": 124.52,
+        "from": "2025-12-19"
+      },
       "note_ko": "S&P500 경기소비재(XLY). 아마존·테슬라 비중이 큼",
       "note_en": "S&P 500 consumer discretionary (XLY); Amazon and Tesla heavy"
     },
@@ -4027,6 +4994,13 @@
         "ytd": 14.75,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 86.5,
+        "n": 251,
+        "lo": 76.62,
+        "hi": 92.68,
+        "from": "2025-12-19"
       },
       "note_ko": "S&P500 필수소비재(XLP). 식품·생활용품. 대표적 방어업종",
       "note_en": "S&P 500 consumer staples (XLP); the classic defensive sector"
@@ -4053,6 +5027,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 24.3,
+        "n": 251,
+        "lo": 155.12,
+        "hi": 186.51,
+        "from": "2025-12-19"
+      },
       "note_ko": "S&P500 산업재(XLI). 항공·기계·운송·방산",
       "note_en": "S&P 500 industrials (XLI); aerospace, machinery and transport"
     },
@@ -4077,6 +5058,13 @@
         "ytd": 7.96,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 13.5,
+        "n": 251,
+        "lo": 45.35,
+        "hi": 53.9,
+        "from": "2025-12-19"
       },
       "note_ko": "S&P500 소재업종(XLB). 화학·금속. 중국 경기에 민감",
       "note_en": "S&P 500 materials (XLB); chemicals and metals, China-sensitive"
@@ -4103,6 +5091,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 27.5,
+        "n": 251,
+        "lo": 39.25,
+        "hi": 47.73,
+        "from": "2025-12-19"
+      },
       "note_ko": "S&P500 유틸리티(XLU). 전력·가스. 금리 내리면 유리",
       "note_en": "S&P 500 utilities (XLU); benefits when rates fall"
     },
@@ -4128,6 +5123,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 71.3,
+        "n": 251,
+        "lo": 40.01,
+        "hi": 46.01,
+        "from": "2025-12-19"
+      },
       "note_ko": "S&P500 부동산·리츠(XLRE). 금리에 가장 민감한 업종",
       "note_en": "S&P 500 real estate (XLRE); the most rate-sensitive sector"
     },
@@ -4152,6 +5154,13 @@
         "ytd": -3.17,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 61.4,
+        "n": 251,
+        "lo": 99.9,
+        "hi": 120.08,
+        "from": "2025-12-19"
       },
       "note_ko": "S&P500 커뮤니케이션(XLC). 알파벳·메타·넷플릭스",
       "note_en": "S&P 500 communication services (XLC); Alphabet, Meta, Netflix"
@@ -4180,6 +5189,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 80.1,
+        "n": 251,
+        "lo": 246.63,
+        "hi": 358.54,
+        "from": "2025-12-19"
+      },
       "note_ko": "아이폰 중심. 서비스 매출 비중 확대",
       "note_en": "iPhone-centred, with a growing services mix"
     },
@@ -4204,6 +5220,13 @@
         "ytd": -9.75,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 8.4,
+        "n": 251,
+        "lo": 262.57,
+        "hi": 402.62,
+        "from": "2025-12-19"
       },
       "note_ko": "구글 검색·유튜브·클라우드. 자체 AI 칩(TPU) 보유",
       "note_en": "Google search, YouTube and cloud; builds its own TPUs"
@@ -4230,6 +5253,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 53.8,
+        "n": 251,
+        "lo": 352.83,
+        "hi": 555.8,
+        "from": "2025-12-19"
+      },
       "note_ko": "애저 클라우드·오피스. AI 인프라 대규모 투자",
       "note_en": "Azure cloud and Office; a major AI infrastructure spender"
     },
@@ -4255,6 +5285,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 4.8,
+        "n": 251,
+        "lo": 119.22,
+        "hi": 239.24,
+        "from": "2025-12-19"
+      },
       "note_ko": "AI 가속기(GPU) 사실상 표준. HBM 최대 수요처",
       "note_en": "The de facto standard in AI accelerators; largest HBM buyer"
     },
@@ -4279,6 +5316,13 @@
         "ytd": 14.54,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 84.9,
+        "n": 251,
+        "lo": 198.79,
+        "hi": 284.02,
+        "from": "2025-12-19"
       },
       "note_ko": "전자상거래 + AWS 클라우드",
       "note_en": "E-commerce plus AWS cloud"
@@ -4328,6 +5372,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 91.6,
+        "n": 251,
+        "lo": 525.72,
+        "hi": 777.59,
+        "from": "2025-12-19"
+      },
       "note_ko": "페이스북·인스타그램. AI 인프라 투자 확대",
       "note_en": "Facebook and Instagram; scaling AI infrastructure"
     },
@@ -4352,6 +5403,13 @@
         "ytd": 12.99,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 76.9,
+        "n": 251,
+        "lo": 291.53,
+        "hi": 481.57,
+        "from": "2025-12-19"
       },
       "note_ko": "맞춤형 AI 칩(ASIC)·네트워크 반도체",
       "note_en": "Custom AI silicon (ASICs) and networking chips"
@@ -4398,6 +5456,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 55.0,
+        "n": 251,
+        "lo": 298.32,
+        "hi": 488.73,
+        "from": "2025-12-19"
+      },
       "note_ko": "전기차·에너지저장. 자율주행 기대가 밸류에이션에 반영",
       "note_en": "EVs and energy storage; valuation carries autonomy expectations"
     },
@@ -4422,6 +5487,13 @@
         "ytd": 182.53,
         "unit": "%",
         "from": "2024-12-19"
+      },
+      "pos1y": {
+        "pct": 54.6,
+        "n": 251,
+        "lo": 265.92,
+        "hi": 1213.5601,
+        "from": "2025-12-19"
       },
       "note_ko": "미국 유일의 대형 D램 업체. HBM에서 국내 업체와 경쟁",
       "note_en": "The only large US DRAM maker; competes with Korea in HBM"
@@ -4448,6 +5520,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 73.3,
+        "n": 251,
+        "lo": 190.95,
+        "hi": 649.42,
+        "from": "2025-12-19"
+      },
       "note_ko": "CPU·AI 가속기. 엔비디아의 대항마",
       "note_en": "CPUs and AI accelerators; Nvidia's main challenger"
     },
@@ -4473,6 +5552,13 @@
         "unit": "%",
         "from": "2024-12-19"
       },
+      "pos1y": {
+        "pct": 28.7,
+        "n": 251,
+        "lo": 288.95,
+        "hi": 485.8,
+        "from": "2025-12-19"
+      },
       "note_ko": "세계 1위 파운드리. 엔비디아·애플 칩을 위탁생산",
       "note_en": "The largest foundry; makes Nvidia and Apple silicon"
     }
@@ -4485,7 +5571,7 @@
       "open": 1284.0,
       "high": 1322.6,
       "low": 1278.4,
-      "volume": 2787144,
+      "volume": 2787688,
       "prev_close": 1299.0,
       "change": 23.6,
       "change_pct": 1.8168,
@@ -4501,6 +5587,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 49.8,
+        "n": 255,
+        "lo": 896.0,
+        "hi": 1721.4,
+        "from": "2025-12-19"
+      },
       "note_ko": "EUV 노광장비 독점. 첨단 반도체 생산의 병목",
       "note_en": "Monopoly in EUV lithography; the bottleneck in leading-edge chips"
     },
@@ -4511,7 +5604,7 @@
       "open": 407.6,
       "high": 414.8,
       "low": 406.6,
-      "volume": 83228,
+      "volume": 83197,
       "prev_close": 406.4,
       "change": 4.4,
       "change_pct": 1.0827,
@@ -4527,6 +5620,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 92.8,
+        "n": 250,
+        "lo": 309.6,
+        "hi": 421.4,
+        "from": "2025-12-19"
+      },
       "note_ko": "스위스 제약·진단. 항암제 강세",
       "note_en": "Swiss pharma and diagnostics; strong in oncology"
     },
@@ -4537,7 +5637,7 @@
       "open": 129.78,
       "high": 130.58,
       "low": 128.98,
-      "volume": 7544962,
+      "volume": 7544678,
       "prev_close": 129.32,
       "change": 0.72,
       "change_pct": 0.5568,
@@ -4552,6 +5652,13 @@
         "ytd": 18.65,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 88.4,
+        "n": 250,
+        "lo": 108.5,
+        "hi": 135.76,
+        "from": "2025-12-19"
       },
       "note_ko": "스위스 제약. 항암·심혈관",
       "note_en": "Swiss pharma; oncology and cardiovascular"
@@ -4579,6 +5686,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 46.2,
+        "n": 253,
+        "lo": 11460.0,
+        "hi": 15542.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "항암제 중심 제약",
       "note_en": "Pharma, weighted to oncology"
     },
@@ -4604,6 +5718,13 @@
         "ytd": 23.2,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 95.3,
+        "n": 255,
+        "lo": 344.9,
+        "hi": 464.85,
+        "from": "2025-12-19"
       },
       "note_ko": "화장품 세계 1위",
       "note_en": "The world's largest cosmetics group"
@@ -4631,6 +5752,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 7.1,
+        "n": 252,
+        "lo": 1144.2,
+        "hi": 1597.4,
+        "from": "2025-12-19"
+      },
       "note_ko": "아시아 비중이 큰 영국계 은행",
       "note_en": "UK-listed bank with heavy Asian exposure"
     },
@@ -4641,7 +5769,7 @@
       "open": 84.52,
       "high": 85.25,
       "low": 84.39,
-      "volume": 8508133,
+      "volume": 8507337,
       "prev_close": 84.5,
       "change": 0.59,
       "change_pct": 0.6982,
@@ -4656,6 +5784,13 @@
         "ytd": 8.06,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 86.8,
+        "n": 250,
+        "lo": 71.85,
+        "hi": 88.34,
+        "from": "2025-12-19"
       },
       "note_ko": "세계 최대 식품기업",
       "note_en": "The world's largest food company"
@@ -4683,6 +5818,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 85.8,
+        "n": 253,
+        "lo": 2562.0,
+        "hi": 4038.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "석유·가스 메이저. 유가에 연동",
       "note_en": "Oil and gas major; moves with crude"
     },
@@ -4708,6 +5850,13 @@
         "ytd": -10.15,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 71.9,
+        "n": 253,
+        "lo": 128.32,
+        "hi": 215.75,
+        "from": "2025-12-19"
       },
       "note_ko": "기업용 소프트웨어(ERP). 유럽 최대 IT 기업",
       "note_en": "Enterprise software (ERP); Europe's largest tech company"
@@ -4735,6 +5884,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 33.2,
+        "n": 253,
+        "lo": 203.75,
+        "hi": 289.85,
+        "from": "2025-12-19"
+      },
       "note_ko": "산업 자동화·전력 설비",
       "note_en": "Industrial automation and power equipment"
     },
@@ -4761,6 +5917,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 1.2,
+        "n": 255,
+        "lo": 357.7,
+        "hi": 652.1,
+        "from": "2025-12-19"
+      },
       "note_ko": "루이비통·디올 등 명품. 중국 소비에 민감",
       "note_en": "Louis Vuitton and Dior; sensitive to Chinese consumption"
     },
@@ -4786,6 +5949,13 @@
         "ytd": 5.01,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 94.5,
+        "n": 255,
+        "lo": 48.48,
+        "hi": 60.3,
+        "from": "2025-12-19"
       },
       "note_ko": "자라(ZARA) 모회사. 세계 최대 의류 소매",
       "note_en": "Owner of Zara; the world's largest fashion retailer"
@@ -4814,6 +5984,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 59.9,
+        "n": 242,
+        "lo": 2686.0,
+        "hi": 3944.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "세계 판매 1위 완성차. 하이브리드 강세",
       "note_en": "The world's biggest carmaker by volume; strong in hybrids"
     },
@@ -4838,6 +6015,13 @@
         "ytd": 20.24,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 40.1,
+        "n": 242,
+        "lo": 2449.5,
+        "hi": 3799.0,
+        "from": "2025-12-19"
       },
       "note_ko": "일본 최대 금융그룹. 금리 인상 수혜",
       "note_en": "Japan's largest banking group; benefits from higher rates"
@@ -4864,6 +6048,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 87.2,
+        "n": 242,
+        "lo": 3113.0,
+        "hi": 4513.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "이미지센서·게임·엔터. 스마트폰 카메라 센서 1위",
       "note_en": "Image sensors, games and entertainment; leads phone camera sensors"
     },
@@ -4888,6 +6079,13 @@
         "ytd": 16.05,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 95.5,
+        "n": 242,
+        "lo": 4464.0,
+        "hi": 5840.0,
+        "from": "2025-12-19"
       },
       "note_ko": "전력·철도·IT 인프라",
       "note_en": "Power, rail and IT infrastructure"
@@ -4914,6 +6112,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 65.3,
+        "n": 242,
+        "lo": 56080.0,
+        "hi": 87900.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "유니클로 모회사",
       "note_en": "Owner of Uniqlo"
     },
@@ -4938,6 +6143,13 @@
         "ytd": 87.63,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 73.1,
+        "n": 242,
+        "lo": 6114.0,
+        "hi": 19200.0,
+        "from": "2025-12-19"
       },
       "note_ko": "인디드(Indeed) 등 채용 플랫폼·인력 서비스",
       "note_en": "Job platforms led by Indeed, plus staffing services"
@@ -4964,6 +6176,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 36.0,
+        "n": 242,
+        "lo": 2503.0,
+        "hi": 3607.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "일본 3대 금융그룹의 하나(SMFG). 금리 인상 수혜",
       "note_en": "One of Japan's three megabanks (SMFG); benefits from higher rates"
     },
@@ -4988,6 +6207,13 @@
         "ytd": -3.89,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 31.8,
+        "n": 242,
+        "lo": 2696.5,
+        "hi": 8632.0,
+        "from": "2025-12-19"
       },
       "note_ko": "투자지주. 암(Arm) 최대 주주",
       "note_en": "Investment holding company; Arm's largest shareholder"
@@ -5014,6 +6240,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 60.3,
+        "n": 242,
+        "lo": 19195.0,
+        "hi": 41850.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "반도체 검사장비. HBM 수요에 민감",
       "note_en": "Chip test equipment; sensitive to HBM demand"
     },
@@ -5038,6 +6271,13 @@
         "ytd": 38.34,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 62.0,
+        "n": 242,
+        "lo": 3512.0,
+        "hi": 5882.0,
+        "from": "2025-12-19"
       },
       "note_ko": "일본 최대 종합상사. 자원·에너지 비중이 큼",
       "note_en": "Japan's largest trading house; heavy in resources and energy"
@@ -5064,6 +6304,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 33.9,
+        "n": 242,
+        "lo": 6240.0,
+        "hi": 15760.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "반도체 장비. 국내 장비주의 직접 비교군",
       "note_en": "Semiconductor equipment; the comparable for Korean toolmakers"
     },
@@ -5088,6 +6335,13 @@
         "ytd": 176.66,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 40.5,
+        "n": 242,
+        "lo": 3113.3333,
+        "hi": 36233.332,
+        "from": "2025-12-19"
       },
       "note_ko": "낸드 플래시 메모리. 국내 메모리 업체와 직접 경쟁",
       "note_en": "NAND flash memory; competes directly with Korean memory makers"
@@ -5115,6 +6369,13 @@
         "ytd": 30.9,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 89.8,
+        "n": 246,
+        "lo": 7.49,
+        "hi": 10.68,
+        "from": "2025-12-19"
       },
       "note_ko": "4대 국유은행의 하나. 부동산 대출 비중이 큼",
       "note_en": "One of the big four state banks; large property loan book"
@@ -5163,6 +6424,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 2.0,
+        "n": 246,
+        "lo": 334.4,
+        "hi": 633.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "위챗·게임. 중국 최대 인터넷 기업",
       "note_en": "WeChat and games; China's largest internet company"
     },
@@ -5187,6 +6455,13 @@
         "ytd": 22.44,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 85.8,
+        "n": 246,
+        "lo": 6.1,
+        "hi": 8.09,
+        "from": "2025-12-19"
       },
       "note_ko": "4대 국유은행의 하나. 자산 기준 세계 최대 은행",
       "note_en": "One of the big four state banks; the world's largest bank by assets"
@@ -5213,6 +6488,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 96.3,
+        "n": 242,
+        "lo": 1168.63,
+        "hi": 1555.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "백주(마오타이) 1위. 중국 소비심리의 대표 지표",
       "note_en": "The top baijiu maker; a bellwether for Chinese consumption"
     },
@@ -5237,6 +6519,13 @@
         "ytd": -4.53,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 13.0,
+        "n": 246,
+        "lo": 76.15,
+        "hi": 86.8,
+        "from": "2025-12-19"
       },
       "note_ko": "중국 최대 이동통신사",
       "note_en": "China's largest mobile carrier"
@@ -5263,6 +6552,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 1.2,
+        "n": 246,
+        "lo": 80.55,
+        "hi": 173.5,
+        "from": "2025-12-19"
+      },
       "note_ko": "전자상거래·클라우드",
       "note_en": "E-commerce and cloud"
     },
@@ -5287,6 +6583,13 @@
         "ytd": 11.1,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 23.6,
+        "n": 246,
+        "lo": 7.97,
+        "hi": 12.03,
+        "from": "2025-12-19"
       },
       "note_ko": "중국 최대 석유·가스 회사. 유가에 연동",
       "note_en": "China's largest oil and gas producer; moves with crude"
@@ -5313,6 +6616,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 2.9,
+        "n": 242,
+        "lo": 199.58,
+        "hi": 460.0,
+        "from": "2025-12-19"
+      },
       "note_ko": "세계 1위 배터리 제조사. 국내 배터리사의 최대 경쟁자",
       "note_en": "The world's largest battery maker; Korea's chief rival"
     },
@@ -5337,6 +6647,13 @@
         "ytd": -42.22,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 1.2,
+        "n": 246,
+        "lo": 53.45,
+        "hi": 113.2,
+        "from": "2025-12-19"
       },
       "note_ko": "전기차 판매 세계 최대급. 배터리를 자체 생산",
       "note_en": "Among the world's largest EV sellers; makes its own batteries"
@@ -5363,6 +6680,13 @@
         "unit": "%",
         "from": "2024-12-18"
       },
+      "pos1y": {
+        "pct": 7.7,
+        "n": 246,
+        "lo": 21.42,
+        "hi": 40.54,
+        "from": "2025-12-19"
+      },
       "note_ko": "스마트폰·가전에서 전기차로 확장",
       "note_en": "Phones and appliances, expanding into EVs"
     },
@@ -5387,6 +6711,13 @@
         "ytd": 3.32,
         "unit": "%",
         "from": "2024-12-18"
+      },
+      "pos1y": {
+        "pct": 41.7,
+        "n": 242,
+        "lo": 651.8792,
+        "hi": 1595.55,
+        "from": "2025-12-19"
       },
       "note_ko": "중국 AI 가속기 칩 설계사",
       "note_en": "Chinese designer of AI accelerator chips"
@@ -5643,26 +6974,6 @@
     "note": "기대인플레이션(브레이크이븐) = 명목 국채금리 − 물가연동채(TIPS) 실질금리",
     "source_url": "https://home.treasury.gov (명목·실질 곡선 차)",
     "perf": {
-      "ust20y": {
-        "w1": 6.0,
-        "m1": 1.0,
-        "m3": -12.0,
-        "m6": -6.0,
-        "y1": -7.0,
-        "ytd": -7.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
-      "ust5y": {
-        "w1": 4.0,
-        "m1": -10.0,
-        "m3": -18.0,
-        "m6": -14.0,
-        "y1": -13.0,
-        "ytd": -13.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
       "ust7y": {
         "w1": 3.0,
         "m1": -8.0,
@@ -5678,6 +6989,26 @@
         "m1": -1.0,
         "m3": -10.0,
         "m6": -5.0,
+        "y1": -7.0,
+        "ytd": -7.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust5y": {
+        "w1": 4.0,
+        "m1": -10.0,
+        "m3": -18.0,
+        "m6": -14.0,
+        "y1": -13.0,
+        "ytd": -13.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust20y": {
+        "w1": 6.0,
+        "m1": 1.0,
+        "m3": -12.0,
+        "m6": -6.0,
         "y1": -7.0,
         "ytd": -7.0,
         "unit": "bp",
@@ -5721,738 +7052,6 @@
       "from": "2025-05-14"
     },
     "series_days": 400
-  },
-  "index_daily": {
-    "kospi": {
-      "code": "KOSPI",
-      "unit": {
-        "volume": "천주",
-        "value": "백만원"
-      },
-      "series": [
-        {
-          "date": "2026-12-18",
-          "close": 5150.48,
-          "change_pct": -0.06,
-          "volume_k_shares": 227718,
-          "value_mn_krw": 17512801.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 5153.66,
-          "change_pct": 2.26,
-          "volume_k_shares": 211023,
-          "value_mn_krw": 13738220.0
-        },
-        {
-          "date": "2026-12-16",
-          "close": 5039.69,
-          "change_pct": 0.59,
-          "volume_k_shares": 252765,
-          "value_mn_krw": 15053438.0
-        },
-        {
-          "date": "2026-12-15",
-          "close": 5010.04,
-          "change_pct": -2.36,
-          "volume_k_shares": 232421,
-          "value_mn_krw": 17036864.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 5131.24,
-          "change_pct": 1.32,
-          "volume_k_shares": 185555,
-          "value_mn_krw": 12778449.0
-        },
-        {
-          "date": "2026-12-11",
-          "close": 5064.32,
-          "change_pct": -5.36,
-          "volume_k_shares": 213598,
-          "value_mn_krw": 15232939.0
-        },
-        {
-          "date": "2026-12-10",
-          "close": 5351.09,
-          "change_pct": 1.71,
-          "volume_k_shares": 260332,
-          "value_mn_krw": 20652144.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 5260.88,
-          "change_pct": -1.27,
-          "volume_k_shares": 202342,
-          "value_mn_krw": 12688208.0
-        },
-        {
-          "date": "2026-12-08",
-          "close": 5328.41,
-          "change_pct": 2.0,
-          "volume_k_shares": 213744,
-          "value_mn_krw": 15013235.0
-        },
-        {
-          "date": "2026-12-07",
-          "close": 5223.94,
-          "change_pct": -0.34,
-          "volume_k_shares": 198678,
-          "value_mn_krw": 15648284.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 5241.55,
-          "change_pct": -5.01,
-          "volume_k_shares": 261714,
-          "value_mn_krw": 26045701.0
-        },
-        {
-          "date": "2026-12-03",
-          "close": 5518.27,
-          "change_pct": 3.17,
-          "volume_k_shares": 280400,
-          "value_mn_krw": 19261333.0
-        },
-        {
-          "date": "2026-12-02",
-          "close": 5348.86,
-          "change_pct": 1.22,
-          "volume_k_shares": 288742,
-          "value_mn_krw": 18468551.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 5284.58,
-          "change_pct": 1.21,
-          "volume_k_shares": 249028,
-          "value_mn_krw": 19943631.0
-        },
-        {
-          "date": "2026-11-30",
-          "close": 5221.17,
-          "change_pct": 6.21,
-          "volume_k_shares": 255468,
-          "value_mn_krw": 25800460.0
-        },
-        {
-          "date": "2026-11-27",
-          "close": 4915.68,
-          "change_pct": 4.34,
-          "volume_k_shares": 187629,
-          "value_mn_krw": 13511015.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 4711.21,
-          "change_pct": 0.29,
-          "volume_k_shares": 170996,
-          "value_mn_krw": 12972566.0
-        },
-        {
-          "date": "2026-11-25",
-          "close": 4697.51,
-          "change_pct": -6.16,
-          "volume_k_shares": 205391,
-          "value_mn_krw": 18291349.0
-        },
-        {
-          "date": "2026-11-24",
-          "close": 5006.03,
-          "change_pct": 6.32,
-          "volume_k_shares": 194134,
-          "value_mn_krw": 15768220.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 4708.54,
-          "change_pct": -3.31,
-          "volume_k_shares": 218577,
-          "value_mn_krw": 16062366.0
-        }
-      ],
-      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=20&market=KOSPI&pagination=true"
-    },
-    "kosdaq": {
-      "code": "KOSDAQ",
-      "unit": {
-        "volume": "천주",
-        "value": "백만원"
-      },
-      "series": [
-        {
-          "date": "2026-12-18",
-          "close": 746.92,
-          "change_pct": 0.47,
-          "volume_k_shares": 528409,
-          "value_mn_krw": 8164306.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 743.46,
-          "change_pct": 1.49,
-          "volume_k_shares": 516882,
-          "value_mn_krw": 7537136.0
-        },
-        {
-          "date": "2026-12-16",
-          "close": 732.52,
-          "change_pct": -1.08,
-          "volume_k_shares": 545837,
-          "value_mn_krw": 7758776.0
-        },
-        {
-          "date": "2026-12-15",
-          "close": 740.52,
-          "change_pct": 0.86,
-          "volume_k_shares": 506972,
-          "value_mn_krw": 7214763.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 734.17,
-          "change_pct": 3.71,
-          "volume_k_shares": 605975,
-          "value_mn_krw": 6809989.0
-        },
-        {
-          "date": "2026-12-11",
-          "close": 707.88,
-          "change_pct": -3.53,
-          "volume_k_shares": 530156,
-          "value_mn_krw": 7896415.0
-        },
-        {
-          "date": "2026-12-10",
-          "close": 733.78,
-          "change_pct": 1.26,
-          "volume_k_shares": 718114,
-          "value_mn_krw": 10160873.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 724.63,
-          "change_pct": -0.67,
-          "volume_k_shares": 591670,
-          "value_mn_krw": 6758873.0
-        },
-        {
-          "date": "2026-12-08",
-          "close": 729.53,
-          "change_pct": 3.15,
-          "volume_k_shares": 593039,
-          "value_mn_krw": 6741702.0
-        },
-        {
-          "date": "2026-12-07",
-          "close": 707.27,
-          "change_pct": -0.58,
-          "volume_k_shares": 664778,
-          "value_mn_krw": 7220257.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 711.39,
-          "change_pct": -5.92,
-          "volume_k_shares": 731999,
-          "value_mn_krw": 9343718.0
-        },
-        {
-          "date": "2026-12-03",
-          "close": 756.13,
-          "change_pct": 3.27,
-          "volume_k_shares": 687645,
-          "value_mn_krw": 7334248.0
-        },
-        {
-          "date": "2026-12-02",
-          "close": 732.2,
-          "change_pct": 0.07,
-          "volume_k_shares": 572607,
-          "value_mn_krw": 6655376.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 731.72,
-          "change_pct": -0.66,
-          "volume_k_shares": 588323,
-          "value_mn_krw": 7137678.0
-        },
-        {
-          "date": "2026-11-30",
-          "close": 736.55,
-          "change_pct": 3.89,
-          "volume_k_shares": 557119,
-          "value_mn_krw": 7349902.0
-        },
-        {
-          "date": "2026-11-27",
-          "close": 708.99,
-          "change_pct": 8.13,
-          "volume_k_shares": 520313,
-          "value_mn_krw": 6794677.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 655.71,
-          "change_pct": 0.78,
-          "volume_k_shares": 416816,
-          "value_mn_krw": 5133077.0
-        },
-        {
-          "date": "2026-11-25",
-          "close": 650.64,
-          "change_pct": -2.29,
-          "volume_k_shares": 441495,
-          "value_mn_krw": 5452930.0
-        },
-        {
-          "date": "2026-11-24",
-          "close": 665.88,
-          "change_pct": 4.79,
-          "volume_k_shares": 441902,
-          "value_mn_krw": 5926822.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 635.45,
-          "change_pct": -1.58,
-          "volume_k_shares": 405856,
-          "value_mn_krw": 4673819.0
-        }
-      ],
-      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=20&market=KOSDAQ&pagination=true"
-    },
-    "kpi200": {
-      "code": "KPI200",
-      "unit": {
-        "volume": "천주",
-        "value": "백만원"
-      },
-      "series": [
-        {
-          "date": "2026-12-18",
-          "close": 790.88,
-          "change_pct": 0.01,
-          "volume_k_shares": 120242,
-          "value_mn_krw": 16052077.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 790.84,
-          "change_pct": 2.46,
-          "volume_k_shares": 92801,
-          "value_mn_krw": 12348126.0
-        },
-        {
-          "date": "2026-12-16",
-          "close": 771.85,
-          "change_pct": 0.78,
-          "volume_k_shares": 99306,
-          "value_mn_krw": 13666722.0
-        },
-        {
-          "date": "2026-12-15",
-          "close": 765.87,
-          "change_pct": -2.49,
-          "volume_k_shares": 135985,
-          "value_mn_krw": 15749417.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 785.42,
-          "change_pct": 1.19,
-          "volume_k_shares": 93281,
-          "value_mn_krw": 11629105.0
-        },
-        {
-          "date": "2026-12-11",
-          "close": 776.22,
-          "change_pct": -5.79,
-          "volume_k_shares": 110226,
-          "value_mn_krw": 13645020.0
-        },
-        {
-          "date": "2026-12-10",
-          "close": 823.9,
-          "change_pct": 1.88,
-          "volume_k_shares": 141568,
-          "value_mn_krw": 18601129.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 808.73,
-          "change_pct": -1.65,
-          "volume_k_shares": 85735,
-          "value_mn_krw": 11252495.0
-        },
-        {
-          "date": "2026-12-08",
-          "close": 822.32,
-          "change_pct": 1.87,
-          "volume_k_shares": 94110,
-          "value_mn_krw": 13451866.0
-        },
-        {
-          "date": "2026-12-07",
-          "close": 807.24,
-          "change_pct": -0.67,
-          "volume_k_shares": 102172,
-          "value_mn_krw": 14048781.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 812.65,
-          "change_pct": -5.26,
-          "volume_k_shares": 144953,
-          "value_mn_krw": 23523825.0
-        },
-        {
-          "date": "2026-12-03",
-          "close": 857.73,
-          "change_pct": 3.18,
-          "volume_k_shares": 136609,
-          "value_mn_krw": 17118119.0
-        },
-        {
-          "date": "2026-12-02",
-          "close": 831.29,
-          "change_pct": 1.31,
-          "volume_k_shares": 121997,
-          "value_mn_krw": 16136299.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 820.56,
-          "change_pct": 1.3,
-          "volume_k_shares": 133005,
-          "value_mn_krw": 18101069.0
-        },
-        {
-          "date": "2026-11-30",
-          "close": 810.01,
-          "change_pct": 6.79,
-          "volume_k_shares": 149279,
-          "value_mn_krw": 23656094.0
-        },
-        {
-          "date": "2026-11-27",
-          "close": 758.51,
-          "change_pct": 4.32,
-          "volume_k_shares": 91007,
-          "value_mn_krw": 11936270.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 727.08,
-          "change_pct": 0.45,
-          "volume_k_shares": 82444,
-          "value_mn_krw": 11640981.0
-        },
-        {
-          "date": "2026-11-25",
-          "close": 723.81,
-          "change_pct": -7.05,
-          "volume_k_shares": 105673,
-          "value_mn_krw": 16511074.0
-        },
-        {
-          "date": "2026-11-24",
-          "close": 778.68,
-          "change_pct": 6.55,
-          "volume_k_shares": 106861,
-          "value_mn_krw": 14283409.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 730.83,
-          "change_pct": -3.24,
-          "volume_k_shares": 112239,
-          "value_mn_krw": 14325535.0
-        },
-        {
-          "date": "2026-11-20",
-          "close": 755.34,
-          "change_pct": -5.53,
-          "volume_k_shares": 99237,
-          "value_mn_krw": 13180155.0
-        },
-        {
-          "date": "2026-11-19",
-          "close": 799.57,
-          "change_pct": 1.51,
-          "volume_k_shares": 87560,
-          "value_mn_krw": 11730047.0
-        },
-        {
-          "date": "2026-11-18",
-          "close": 787.71,
-          "change_pct": 2.2,
-          "volume_k_shares": 101359,
-          "value_mn_krw": 13904269.0
-        },
-        {
-          "date": "2026-11-17",
-          "close": 770.74,
-          "change_pct": -2.63,
-          "volume_k_shares": 91489,
-          "value_mn_krw": 13222046.0
-        },
-        {
-          "date": "2026-11-16",
-          "close": 791.56,
-          "change_pct": -4.03,
-          "volume_k_shares": 98893,
-          "value_mn_krw": 14443091.0
-        },
-        {
-          "date": "2026-11-13",
-          "close": 824.78,
-          "change_pct": -1.05,
-          "volume_k_shares": 115942,
-          "value_mn_krw": 14093054.0
-        },
-        {
-          "date": "2026-11-12",
-          "close": 833.57,
-          "change_pct": -0.57,
-          "volume_k_shares": 137288,
-          "value_mn_krw": 19026943.0
-        },
-        {
-          "date": "2026-11-11",
-          "close": 838.32,
-          "change_pct": 2.95,
-          "volume_k_shares": 115183,
-          "value_mn_krw": 15278598.0
-        },
-        {
-          "date": "2026-11-10",
-          "close": 814.31,
-          "change_pct": 4.62,
-          "volume_k_shares": 121807,
-          "value_mn_krw": 15017945.0
-        },
-        {
-          "date": "2026-11-09",
-          "close": 778.35,
-          "change_pct": -0.62,
-          "volume_k_shares": 119249,
-          "value_mn_krw": 16790508.0
-        },
-        {
-          "date": "2026-11-06",
-          "close": 783.23,
-          "change_pct": -6.51,
-          "volume_k_shares": 172323,
-          "value_mn_krw": 26548312.0
-        },
-        {
-          "date": "2026-11-05",
-          "close": 837.78,
-          "change_pct": -5.79,
-          "volume_k_shares": 150907,
-          "value_mn_krw": 21389539.0
-        },
-        {
-          "date": "2026-11-04",
-          "close": 889.25,
-          "change_pct": 0.4,
-          "volume_k_shares": 156725,
-          "value_mn_krw": 21675424.0
-        },
-        {
-          "date": "2026-11-03",
-          "close": 885.67,
-          "change_pct": -3.8,
-          "volume_k_shares": 103614,
-          "value_mn_krw": 13068463.0
-        },
-        {
-          "date": "2026-11-02",
-          "close": 920.63,
-          "change_pct": 2.32,
-          "volume_k_shares": 104630,
-          "value_mn_krw": 14103491.0
-        },
-        {
-          "date": "2026-10-30",
-          "close": 899.78,
-          "change_pct": -3.86,
-          "volume_k_shares": 114455,
-          "value_mn_krw": 18112869.0
-        },
-        {
-          "date": "2026-10-29",
-          "close": 935.87,
-          "change_pct": -1.11,
-          "volume_k_shares": 161778,
-          "value_mn_krw": 23917290.0
-        },
-        {
-          "date": "2026-10-28",
-          "close": 946.4,
-          "change_pct": 7.41,
-          "volume_k_shares": 116994,
-          "value_mn_krw": 19145248.0
-        },
-        {
-          "date": "2026-10-27",
-          "close": 881.07,
-          "change_pct": 3.47,
-          "volume_k_shares": 102524,
-          "value_mn_krw": 14858975.0
-        },
-        {
-          "date": "2026-10-26",
-          "close": 851.51,
-          "change_pct": -1.31,
-          "volume_k_shares": 85992,
-          "value_mn_krw": 11770717.0
-        },
-        {
-          "date": "2026-10-23",
-          "close": 862.77,
-          "change_pct": 0.55,
-          "volume_k_shares": 107934,
-          "value_mn_krw": 15870482.0
-        },
-        {
-          "date": "2026-10-22",
-          "close": 858.02,
-          "change_pct": -3.71,
-          "volume_k_shares": 97278,
-          "value_mn_krw": 13212319.0
-        },
-        {
-          "date": "2026-10-21",
-          "close": 891.04,
-          "change_pct": 3.76,
-          "volume_k_shares": 102867,
-          "value_mn_krw": 16750133.0
-        },
-        {
-          "date": "2026-10-20",
-          "close": 858.78,
-          "change_pct": -3.65,
-          "volume_k_shares": 100186,
-          "value_mn_krw": 15068226.0
-        },
-        {
-          "date": "2026-10-19",
-          "close": 891.3,
-          "change_pct": 1.5,
-          "volume_k_shares": 129226,
-          "value_mn_krw": 17958828.0
-        },
-        {
-          "date": "2026-10-16",
-          "close": 878.16,
-          "change_pct": 2.03,
-          "volume_k_shares": 126059,
-          "value_mn_krw": 18737706.0
-        },
-        {
-          "date": "2026-10-15",
-          "close": 860.7,
-          "change_pct": -8.13,
-          "volume_k_shares": 166590,
-          "value_mn_krw": 25711298.0
-        },
-        {
-          "date": "2026-10-14",
-          "close": 936.82,
-          "change_pct": -0.56,
-          "volume_k_shares": 141258,
-          "value_mn_krw": 18944700.0
-        },
-        {
-          "date": "2026-10-13",
-          "close": 942.07,
-          "change_pct": -6.25,
-          "volume_k_shares": 155902,
-          "value_mn_krw": 25129348.0
-        },
-        {
-          "date": "2026-10-12",
-          "close": 1004.92,
-          "change_pct": -3.79,
-          "volume_k_shares": 146301,
-          "value_mn_krw": 20179433.0
-        },
-        {
-          "date": "2026-10-08",
-          "close": 1044.52,
-          "change_pct": -2.71,
-          "volume_k_shares": 139638,
-          "value_mn_krw": 22343383.0
-        },
-        {
-          "date": "2026-10-07",
-          "close": 1073.63,
-          "change_pct": -2.03,
-          "volume_k_shares": 104999,
-          "value_mn_krw": 18187091.0
-        },
-        {
-          "date": "2026-10-06",
-          "close": 1095.83,
-          "change_pct": -1.19,
-          "volume_k_shares": 111191,
-          "value_mn_krw": 17850833.0
-        },
-        {
-          "date": "2026-10-02",
-          "close": 1109.05,
-          "change_pct": 0.41,
-          "volume_k_shares": 107864,
-          "value_mn_krw": 13929036.0
-        },
-        {
-          "date": "2026-10-01",
-          "close": 1104.48,
-          "change_pct": 2.09,
-          "volume_k_shares": 138539,
-          "value_mn_krw": 15939799.0
-        },
-        {
-          "date": "2026-09-30",
-          "close": 1081.82,
-          "change_pct": -0.58,
-          "volume_k_shares": 139037,
-          "value_mn_krw": 18216437.0
-        },
-        {
-          "date": "2026-09-29",
-          "close": 1088.15,
-          "change_pct": -0.1,
-          "volume_k_shares": 102508,
-          "value_mn_krw": 16786652.0
-        },
-        {
-          "date": "2026-09-28",
-          "close": 1089.28,
-          "change_pct": -3.27,
-          "volume_k_shares": 120017,
-          "value_mn_krw": 20191785.0
-        },
-        {
-          "date": "2026-09-23",
-          "close": 1126.12,
-          "change_pct": 1.15,
-          "volume_k_shares": 122377,
-          "value_mn_krw": 19946029.0
-        },
-        {
-          "date": "2026-09-22",
-          "close": 1113.3,
-          "change_pct": 0.1,
-          "volume_k_shares": 118833,
-          "value_mn_krw": 20307973.0
-        }
-      ],
-      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=60&market=KOSPI_200&pagination=true"
-    }
   },
   "fed_implied": {
     "contract_price": 95.47,
@@ -9214,12 +9813,12 @@
       "COFIX 신잔액"
     ],
     "ktb10y_errors": [
-      "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100213 bytes)",
-      "nds/south-korea-10-year-bond-yield -> HTTP Error 403: Forbidden"
+      "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100213 bytes)"
     ],
+    "ktb10y": 3.677,
+    "ktb10y_source": "https://kr.investing.com/rates-bonds/south-korea-10-year-bond-yield",
     "ktb1y": 3.67,
     "ktb5y": 3.611,
-    "ktb10y": 3.677,
     "perf": {
       "ktb1y": {
         "w1": 1.0,
@@ -10113,19 +10712,19 @@
         "name_ko": "원/달러",
         "name_en": "KRW/USD",
         "symbol": "KRW=X",
-        "date": "2026-12-18",
-        "close": 1338.8,
-        "prev_close": 1353.2,
-        "change": -14.3999,
-        "change_pct": -1.0641,
+        "date": "2026-12-19",
+        "close": 1344.02,
+        "prev_close": 1338.8,
+        "change": 5.22,
+        "change_pct": 0.3899,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.97,
-          "m1": 0.43,
-          "m3": -2.95,
-          "m6": -12.93,
-          "y1": -9.17,
-          "ytd": -6.89,
+          "w1": 1.37,
+          "m1": 1.02,
+          "m3": -2.57,
+          "m6": -12.59,
+          "y1": -8.84,
+          "ytd": -6.53,
           "unit": "%",
           "from": "2024-12-18"
         },
@@ -10137,22 +10736,23 @@
         "name_ko": "원/100엔",
         "name_en": "KRW/100JPY",
         "symbol": "KRW=X ÷ JPY=X",
-        "date": "2026-12-18",
-        "close": 829.0,
-        "prev_close": 834.57,
-        "change": -5.57,
-        "change_pct": -0.6672,
+        "date": "2026-12-19",
+        "close": 832.23,
+        "prev_close": 825.69,
+        "change": 6.55,
+        "change_pct": 0.7927,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 1.01,
-          "m1": -0.81,
-          "m3": -6.18,
-          "m6": -13.04,
-          "y1": -12.55,
-          "ytd": -9.82,
+          "w1": 1.41,
+          "m1": -0.23,
+          "m3": -5.81,
+          "m6": -12.7,
+          "y1": -12.23,
+          "ytd": -9.47,
           "unit": "%",
           "from": "2024-12-18"
         },
+        "date_note": "두 다리의 기준일이 다르다: 2026-12-19 / 2026-12-18",
         "scale": 100,
         "scale_note": "국내 고시 관행에 맞춰 100배로 적는다(등락률은 배수와 무관)",
         "note_ko": "엔 대비 원화. 일본 여행·엔화 예금과 수출 경쟁력이 함께 걸린다",
@@ -10163,19 +10763,19 @@
         "name_ko": "원/위안",
         "name_en": "KRW/CNY",
         "symbol": "KRW=X ÷ CNY=X",
-        "date": "2026-12-18",
-        "close": 199.6659,
-        "prev_close": 201.6391,
-        "change": -1.9732,
-        "change_pct": -0.9786,
+        "date": "2026-12-19",
+        "close": 200.5252,
+        "prev_close": 199.6659,
+        "change": 0.8592,
+        "change_pct": 0.4303,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.56,
-          "m1": -0.16,
-          "m3": -2.92,
-          "m6": -12.1,
-          "y1": -4.59,
-          "ytd": -2.85,
+          "w1": 1.0,
+          "m1": 0.5,
+          "m3": -2.5,
+          "m6": -11.72,
+          "y1": -4.24,
+          "ytd": -2.43,
           "unit": "%",
           "from": "2024-12-18"
         },
@@ -10187,22 +10787,23 @@
         "name_ko": "원/유로",
         "name_en": "KRW/EUR",
         "symbol": "KRW=X × EURUSD=X",
-        "date": "2026-12-18",
-        "close": 1436.6663,
-        "prev_close": 1444.135,
-        "change": -7.4688,
-        "change_pct": -0.5172,
+        "date": "2026-12-19",
+        "close": 1442.2679,
+        "prev_close": 1428.7674,
+        "change": 13.5005,
+        "change_pct": 0.9449,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.68,
-          "m1": -1.97,
-          "m3": -9.26,
-          "m6": -18.46,
-          "y1": -17.0,
-          "ytd": -14.94,
+          "w1": 1.08,
+          "m1": -1.39,
+          "m3": -8.9,
+          "m6": -18.14,
+          "y1": -16.7,
+          "ytd": -14.62,
           "unit": "%",
           "from": "2024-12-18"
         },
+        "date_note": "두 다리의 기준일이 다르다: 2026-12-19 / 2026-12-18",
         "note_ko": "유럽 펀드·유로 표시 자산의 원화 환산값",
         "note_en": "Won value of European funds and euro-denominated assets"
       },
@@ -10211,19 +10812,19 @@
         "name_ko": "원/헤알",
         "name_en": "KRW/BRL",
         "symbol": "KRW=X ÷ BRL=X",
-        "date": "2026-12-18",
-        "close": 236.3784,
-        "prev_close": 234.9142,
-        "change": 1.4642,
-        "change_pct": 0.6233,
+        "date": "2026-12-19",
+        "close": 236.6982,
+        "prev_close": 236.3784,
+        "change": 0.3198,
+        "change_pct": 0.1353,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 2.96,
-          "m1": 2.44,
-          "m3": -12.2,
-          "m6": -20.35,
-          "y1": -11.5,
-          "ytd": -9.98,
+          "w1": 3.1,
+          "m1": 4.64,
+          "m3": -12.07,
+          "m6": -20.24,
+          "y1": -11.36,
+          "ytd": -9.86,
           "unit": "%",
           "from": "2024-12-18"
         },
@@ -10235,23 +10836,22 @@
         "name_ko": "원/호주달러",
         "name_en": "KRW/AUD",
         "symbol": "KRW=X × AUDUSD=X",
-        "date": "2026-12-18",
-        "close": 865.1326,
-        "prev_close": 872.2727,
-        "change": -7.1402,
-        "change_pct": -0.8186,
+        "date": "2026-12-19",
+        "close": 868.5057,
+        "prev_close": 862.9905,
+        "change": 5.5152,
+        "change_pct": 0.6391,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.5,
-          "m1": -3.32,
-          "m3": -11.86,
-          "m6": -19.76,
-          "y1": -11.25,
-          "ytd": -10.17,
+          "w1": 0.89,
+          "m1": -2.75,
+          "m3": -11.51,
+          "m6": -19.45,
+          "y1": -10.93,
+          "ytd": -9.82,
           "unit": "%",
           "from": "2024-12-18"
         },
-        "date_note": "두 다리의 기준일이 다르다: 2026-12-18 / 2026-12-19",
         "note_ko": "호주 자원·배당 상품의 환산 기준. 원자재 값과 같이 간다",
         "note_en": "Conversion base for Australian resource and dividend products; tracks commodities"
       },
@@ -10332,19 +10932,19 @@
         "name_ko": "달러/위안",
         "name_en": "USD/CNY",
         "symbol": "CNY=X",
-        "date": "2026-12-18",
-        "close": 6.7052,
-        "prev_close": 6.711,
-        "change": -0.0058,
-        "change_pct": -0.0864,
+        "date": "2026-12-19",
+        "close": 6.7025,
+        "prev_close": 6.7052,
+        "change": -0.0027,
+        "change_pct": -0.0403,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.41,
-          "m1": 0.59,
-          "m3": -0.03,
-          "m6": -0.94,
+          "w1": 0.37,
+          "m1": 0.52,
+          "m3": -0.07,
+          "m6": -0.98,
           "y1": -4.8,
-          "ytd": -4.16,
+          "ytd": -4.2,
           "unit": "%",
           "from": "2024-12-18"
         },
@@ -10356,19 +10956,19 @@
         "name_ko": "달러/헤알",
         "name_en": "USD/BRL",
         "symbol": "BRL=X",
-        "date": "2026-12-18",
-        "close": 5.6638,
-        "prev_close": 5.7604,
-        "change": -0.0966,
-        "change_pct": -1.677,
+        "date": "2026-12-19",
+        "close": 5.6782,
+        "prev_close": 5.6638,
+        "change": 0.0144,
+        "change_pct": 0.2542,
         "basis": "야후 직접",
         "perf": {
-          "w1": -1.93,
-          "m1": -1.96,
-          "m3": 10.53,
-          "m6": 9.31,
-          "y1": 2.63,
-          "ytd": 3.43,
+          "w1": -1.68,
+          "m1": -3.46,
+          "m3": 10.81,
+          "m6": 9.59,
+          "y1": 2.84,
+          "ytd": 3.69,
           "unit": "%",
           "from": "2024-12-18"
         },
@@ -10428,19 +11028,19 @@
         "name_ko": "달러/대만달러",
         "name_en": "USD/TWD",
         "symbol": "TWD=X",
-        "date": "2026-12-18",
-        "close": 33.0989,
-        "prev_close": 33.067,
-        "change": 0.0319,
-        "change_pct": 0.0965,
+        "date": "2026-12-19",
+        "close": 33.071,
+        "prev_close": 33.0989,
+        "change": -0.0279,
+        "change_pct": -0.0843,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.19,
-          "m1": 0.57,
-          "m3": 3.92,
-          "m6": 4.62,
-          "y1": 4.64,
-          "ytd": 5.94,
+          "w1": 0.1,
+          "m1": 0.43,
+          "m3": 3.83,
+          "m6": 4.54,
+          "y1": 4.94,
+          "ytd": 5.85,
           "unit": "%",
           "from": "2024-12-18"
         },
@@ -10452,18 +11052,18 @@
         "name_ko": "달러/루피",
         "name_en": "USD/INR",
         "symbol": "INR=X",
-        "date": "2026-12-18",
-        "close": 92.2951,
-        "prev_close": 92.0952,
-        "change": 0.1999,
-        "change_pct": 0.2171,
+        "date": "2026-12-19",
+        "close": 92.295,
+        "prev_close": 92.2951,
+        "change": -0.0001,
+        "change_pct": -0.0001,
         "basis": "야후 직접",
         "perf": {
           "w1": -0.49,
-          "m1": -1.26,
+          "m1": -1.25,
           "m3": -3.66,
           "m6": -2.17,
-          "y1": 2.08,
+          "y1": 2.26,
           "ytd": 2.81,
           "unit": "%",
           "from": "2024-12-18"
@@ -10476,19 +11076,19 @@
         "name_ko": "달러/동",
         "name_en": "USD/VND",
         "symbol": "VND=X",
-        "date": "2026-12-18",
-        "close": 26115.0,
-        "prev_close": 26062.0,
-        "change": 53.0,
-        "change_pct": 0.2034,
+        "date": "2026-12-19",
+        "close": 26045.0,
+        "prev_close": 26115.0,
+        "change": -70.0,
+        "change_pct": -0.268,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.53,
-          "m1": 1.6,
-          "m3": 0.41,
-          "m6": -0.59,
-          "y1": -0.7,
-          "ytd": -0.42,
+          "w1": 0.26,
+          "m1": 1.38,
+          "m3": 0.14,
+          "m6": -0.86,
+          "y1": -0.91,
+          "ytd": -0.69,
           "unit": "%",
           "from": "2024-12-18"
         },
@@ -10499,124 +11099,6 @@
     "note": "원화 크로스는 원/달러에서 계산한 재정환율입니다. 국내 고시 환율과 소수점 아래에서 다를 수 있습니다.",
     "source": "Yahoo Finance 일봉 (기간은 달력 기준, 휴장이면 직전 거래일)"
   },
-  "supply_bands": {
-    "kospi": {
-      "bands": [
-        {
-          "low": 4697.51,
-          "high": 4834.3,
-          "value_mn_krw": 47326281,
-          "days": 3,
-          "share_pct": 13.9
-        },
-        {
-          "low": 4834.3,
-          "high": 4971.1,
-          "value_mn_krw": 13511015,
-          "days": 1,
-          "share_pct": 4.0
-        },
-        {
-          "low": 4971.1,
-          "high": 5107.89,
-          "value_mn_krw": 63091461,
-          "days": 4,
-          "share_pct": 18.5
-        },
-        {
-          "low": 5107.89,
-          "high": 5244.68,
-          "value_mn_krw": 111523915,
-          "days": 6,
-          "share_pct": 32.7
-        },
-        {
-          "low": 5244.68,
-          "high": 5381.48,
-          "value_mn_krw": 86765769,
-          "days": 5,
-          "share_pct": 25.4
-        },
-        {
-          "low": 5381.48,
-          "high": 5518.27,
-          "value_mn_krw": 19261333,
-          "days": 1,
-          "share_pct": 5.6
-        }
-      ],
-      "sessions": 20,
-      "last_close": 5150.48,
-      "heaviest": {
-        "low": 5107.89,
-        "high": 5244.68,
-        "value_mn_krw": 111523915,
-        "days": 6,
-        "share_pct": 32.7
-      },
-      "overhead_share_pct": 31.0,
-      "basis": "일별 종가를 지수대로 묶고 거래대금을 더한 값. **진짜 매물대가 아니라 근사**다 — 가격대별 거래량 분포는 무료 원천이 없다",
-      "note_ko": "최근 %d영업일 거래대금이 어느 지수대에 쌓였는지"
-    },
-    "kosdaq": {
-      "bands": [
-        {
-          "low": 635.45,
-          "high": 655.56,
-          "value_mn_krw": 10126749,
-          "days": 2,
-          "share_pct": 7.1
-        },
-        {
-          "low": 655.56,
-          "high": 675.68,
-          "value_mn_krw": 11059899,
-          "days": 2,
-          "share_pct": 7.8
-        },
-        {
-          "low": 675.68,
-          "high": 695.79,
-          "value_mn_krw": 0,
-          "days": 0,
-          "share_pct": 0.0
-        },
-        {
-          "low": 695.79,
-          "high": 715.9,
-          "value_mn_krw": 31255067,
-          "days": 4,
-          "share_pct": 22.0
-        },
-        {
-          "low": 715.9,
-          "high": 736.02,
-          "value_mn_krw": 52023267,
-          "days": 7,
-          "share_pct": 36.6
-        },
-        {
-          "low": 736.02,
-          "high": 756.13,
-          "value_mn_krw": 37600355,
-          "days": 5,
-          "share_pct": 26.5
-        }
-      ],
-      "sessions": 20,
-      "last_close": 746.92,
-      "heaviest": {
-        "low": 715.9,
-        "high": 736.02,
-        "value_mn_krw": 52023267,
-        "days": 7,
-        "share_pct": 36.6
-      },
-      "overhead_share_pct": 0.0,
-      "basis": "일별 종가를 지수대로 묶고 거래대금을 더한 값. **진짜 매물대가 아니라 근사**다 — 가격대별 거래량 분포는 무료 원천이 없다",
-      "note_ko": "최근 %d영업일 거래대금이 어느 지수대에 쌓였는지"
-    }
-  },
   "earnings": {
     "items": [],
     "count": 0,
@@ -10624,7 +11106,7 @@
     "basis": "그날 수집한 기사 본문에서 회사 이름과 실적 표현이 같은 문장에 있는 대목만 뽑았다. 문장은 원문 그대로다"
   },
   "summary": {
-    "sources_tried": 225,
-    "sources_ok": 217
+    "sources_tried": 224,
+    "sources_ok": 213
   }
 }
