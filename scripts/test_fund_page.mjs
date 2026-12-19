@@ -573,7 +573,19 @@ check('총보수를 0 으로 지어내지 않는다', !feeInvented);
 
     // 상세를 열어 클래스 표에 표준코드가 찍히는지 본다. 사람이 든 코드로
     // 어느 줄이 자기 것인지 대조할 수 있어야 한다.
-    await page.locator('#list-body tr.clickable').first().click();
+    //
+    // 행 누르기는 열기·닫기를 오간다(이미 열린 펀드를 누르면 닫힌다).
+    // 앞선 시험이 같은 펀드를 열어 둔 채로 오면 여기서 누르는 것이 상세를
+    // 닫아 버려, 화면은 멀쩡한데 클래스 표 시험 다섯 개가 한꺼번에 깨진다.
+    // 12/19 수집에서 자료 맨 앞 펀드가 바뀌자(보유종목 없음 + 클래스 있음이
+    // 같은 펀드) 실제로 그렇게 깨졌다. 열려 있으면 한 번 닫고 다시 연다 —
+    // 확인하는 것은 그대로 "검색해서 찾아온 펀드를 눌러 연 상세"다.
+    const firstRow = page.locator('#list-body tr.clickable').first();
+    if (await firstRow.evaluate((r) => r.classList.contains('selected'))) {
+      await firstRow.click();
+      await page.waitForTimeout(150);
+    }
+    await firstRow.click();
     await page.waitForTimeout(250);
     const detailTxt = await page.locator('#detail').innerText().catch(() => '');
     check('클래스 표에 표준코드가 찍힌다', detailTxt.includes(picked.cls),
