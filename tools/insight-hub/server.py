@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import datetime
 import hashlib
 import hmac
 import html
@@ -304,7 +305,7 @@ def shelves_all() -> list:
     return SHELVES + extra
 EVENT_KINDS = ["설명회", "교육", "상품 출시", "기타"]
 # 관리자가 언제든 끌 수 있는 새 기능. 끄면 화면은 이 기능을 넣기 전 모습으로 돌아가고, 써 둔 자료는 지우지 않고 그대로 둔다.
-FEATURES = {"notice": "📢 공지 게시판", "lib": "📁 상품·판매 자료실", "cal": "📅 일정 공유", "gurus": "🧭 투자 대가 노트"}
+FEATURES = {"notice": "📢 공지 게시판", "lib": "📁 상품·판매 자료실", "cal": "📅 일정 공유", "gurus": "🧭 투자 대가 노트", "rumor": "🗞 증시 풍문 정리"}
 FEATURES_DEFAULT_OFF: set = set()   # 관리자가 켜기 전까지 꺼져 있는 기능(시험 기능 — checklist.py 가 채운다)
 
 # 투자 대가 노트 — 저장소의 데이터 가지(gurus-data)에 매일 올라오는 완성 화면을 받아 로그인한 직원에게만 보여 준다.
@@ -315,6 +316,33 @@ GURUS_TTL = 600
 GURUS_MAX = 3 * 1048576
 _gurus_cache: dict = {"at": 0.0, "body": b""}
 
+
+
+# 증시 풍문 정리 — 고정 자리만 둔다. 관리자가 받은 판(HTML 한 파일)을 손으로 올리면 DB 에만 두고
+# 로그인한 직원에게만 보여 준다. 저장소(공개)·데이터 가지에는 두지 않고, 저절로 갈아 끼우지도 않는다.
+# 판 날짜는 파일 이름의 YYYY-MM-DD 에서만 읽는다(못 읽으면 비워 두고 올린 시각만 보인다).
+RUMOR_BLOB = "rumor-page.html"
+RUMOR_MAX = 3 * 1048576
+RUMOR_NAME_RE = re.compile(r"(20\d\d)-(\d\d)-(\d\d)")
+
+
+def rumor_meta() -> dict | None:
+    r = q("SELECT value FROM app_settings WHERE key=?", ("rumor",), one=True)
+    try:
+        d = json.loads(r["value"]) if r and r["value"] else None
+    except ValueError:
+        d = None
+    return d if isinstance(d, dict) and d.get("at") else None
+
+
+def rumor_date(name: str) -> str:
+    m = RUMOR_NAME_RE.search(name or "")
+    if not m:
+        return ""
+    try:
+        return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+    except ValueError:
+        return ""
 
 
 def features() -> dict:
@@ -2741,6 +2769,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.static(*STATIC_FILES[path])
             if method == "GET" and path == "/gurus":
                 return self.gurus_page()
+            if method == "GET" and path == "/rumor":
+                return self.rumor_page()
             if method == "GET" and path.startswith("/vendor/"):
                 return self.vendor(path[len("/vendor/"):])
             if not path.startswith("/api/"):
@@ -2816,6 +2846,95 @@ class Handler(BaseHTTPRequestHandler):
         self.need_user(); need_feature("gurus")
         body, _ = gurus_fetch()
         self.send_json(200, {"ver": gurus_version(body) if body else ""})
+
+    # ── 증시 풍문 정리(고정 자리) ──
+    def api_rumor(self, qs):
+        """지금 걸린 판의 날짜·올린 시각. 판이 없으면 null."""
+        self.need_user(); need_feature("rumor")
+        m = rumor_meta()
+        self.send_json(200, {"rumor": {k: m.get(k) for k in ("date", "at", "by", "size")} if m else None})
+
+    def api_rumor_put(self, qs):
+        """관리자가 받은 판 HTML 을 올려 고정 자리를 갈아 끼운다. 직전 판은 남기지 않는다."""
+        u = self.need_user(admin=True)
+        need_feature("rumor")
+        f = self.body_json().get("file")
+        if not isinstance(f, dict):
+            raise HTTPError_(400, "올릴 파일이 없습니다")
+        raw, _, name = self.take_file(f, u, extra={"text/html": ".html"})
+        if len(raw) > RUMOR_MAX:
+            raise HTTPError_(413, f"풍문 정리 판은 {RUMOR_MAX // 1048576}MB 이하만 올릴 수 있습니다")
+        head = raw.lstrip(b"\xef\xbb\xbf \t\r\n")[:15].lower()
+        if not head.startswith(b"<!doctype html"):
+            raise HTTPError_(400, "HTML 화면 파일이 아닙니다(<!doctype html> 로 시작해야 합니다)")
+        try:
+            raw.decode("utf-8")
+        except UnicodeDecodeError:
+            raise HTTPError_(400, "UTF-8 로 저장된 HTML 만 올릴 수 있습니다")
+        blob_del(RUMOR_BLOB)
+        blob_put(RUMOR_BLOB, raw)
+        meta = {"date": rumor_date(name), "at": now(), "by": u["name"], "size": len(raw), "name": name}
+        x("INSERT INTO app_settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+          ("rumor", json.dumps(meta, ensure_ascii=False)))
+        print(f"[풍문 정리] 판 갈아 끼움: {name} {len(raw)} bytes (by {u['name']})", file=sys.stderr)
+        self.send_json(200, {"rumor": {k: meta[k] for k in ("date", "at", "by", "size")}})
+
+    def api_rumor_delete(self, qs):
+        """관리자가 걸린 판을 내린다. 고정 자리는 남고 「아직 올린 판이 없습니다」로 보인다."""
+        u = self.need_user(admin=True)
+        need_feature("rumor")
+        blob_del(RUMOR_BLOB)
+        x("DELETE FROM app_settings WHERE key=?", ("rumor",))
+        print(f"[풍문 정리] 판 내림 (by {u['name']})", file=sys.stderr)
+        self.send_json(200, {"rumor": None})
+
+    def rumor_page(self):
+        """증시 풍문 정리. 로그인한 직원만 — 아니면 첫 화면(로그인)으로 돌려보낸다.
+        올린 HTML 은 sandbox(같은 출처 아님)로 열어, 그 안의 스크립트가 로그인·API 에 닿지 못하게 한다."""
+        u = self.current_user()
+        if not u or not features()["rumor"]:
+            self.send_response(302)
+            self.send_header("Location", "/")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        m = rumor_meta()
+        body = b""
+        if m:
+            try:
+                body = blob_get(RUMOR_BLOB)
+            except FileNotFoundError:
+                body = b""
+        back = f"<a href='/' target='_top' style='font-weight:600'>← {html.escape(APP_NAME)}</a>"
+        if not body:
+            msg = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+                   "<title>증시 풍문 정리</title><body style='font:16px sans-serif;padding:24px;line-height:1.6'>"
+                   "<p>아직 올린 판이 없습니다. 관리자가 판을 올리면 여기서 열립니다.</p>"
+                   f"<p>{back}</p>").encode()
+            code = 200
+        else:
+            when = time.strftime("%m/%d %H:%M", time.gmtime(int(m["at"]) + 9 * 3600))
+            d = m.get("date") or ""
+            ed = f"{int(d[5:7])}/{int(d[8:10])} 판" if d else "판 날짜 미확인"
+            bar = ("<div style='position:relative;z-index:5;background:#fff;color:#222;border-bottom:1px solid #ddd;"
+                   "padding:10px max(16px,env(safe-area-inset-left,0px));font:15px/1.5 sans-serif'>"
+                   f"{back} <span style='opacity:.8'>· 🗞 {html.escape(ed)} · 올린 시각 {when}</span>"
+                   "<div style='color:#b00020;font-size:13px'>⚠ 고객 배포용 아님 · 내부 참고용 — 확인되지 않은 풍문을 사실로 전하지 마십시오</div></div>").encode()
+            msg = re.sub(rb"(<body[^>]*>)", lambda mm: mm.group(1) + bar, body, count=1)
+            code = 200
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy",
+                         "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-top-navigation-by-user-activation; "
+                         "default-src 'none'; img-src data: blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; "
+                         "font-src data: https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src data: blob:; "
+                         "frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self._sec_headers()
+        self.send_header("Content-Length", str(len(msg)))
+        self.end_headers()
+        self.wfile.write(msg)
 
     def gurus_page(self):
         """투자 대가 노트. 로그인한 직원만 — 아니면 첫 화면(로그인)으로 돌려보낸다."""
@@ -3867,6 +3986,9 @@ class Handler(BaseHTTPRequestHandler):
 ROUTES = {
     ("GET", r"/api/me"): Handler.api_me,
     ("GET", r"/api/gurus/ver"): Handler.api_gurus_ver,
+    ("GET", r"/api/rumor"): Handler.api_rumor,
+    ("POST", r"/api/rumor"): Handler.api_rumor_put,
+    ("DELETE", r"/api/rumor"): Handler.api_rumor_delete,
     ("GET", r"/api/version"): Handler.api_version,
     ("POST", r"/api/login"): Handler.api_login,
     ("POST", r"/api/join"): Handler.api_join,
