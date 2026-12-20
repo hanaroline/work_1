@@ -225,7 +225,13 @@ async function main() {
   const page = await ctx.newPage();
 
   // 세션 쿠키 확보
-  await page.goto(ORIGIN + SCREEN, { waitUntil: 'networkidle', timeout: 60000 });
+  // networkidle 은 화면이 쉬지 않고 통신하면 오지 않는다 — 2026-12-18~20 수집이 세 번 연속
+  // 여기서 60초를 넘겨 실패했다(같은 날 목록 API 는 정상). 쿠키는 문서가 뜨면 이미 받으므로
+  // DOM 까지만 기다리고, 조용해지는 것은 짧게 기다려 보되 오지 않아도 넘어간다.
+  await page.goto(ORIGIN + SCREEN, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {
+    console.log('  화면이 15초 안에 조용해지지 않음 — 쿠키는 받았으므로 계속 진행');
+  });
   await page.waitForTimeout(2500);
 
   // 페이지네이션 (continueYn / next_key)
