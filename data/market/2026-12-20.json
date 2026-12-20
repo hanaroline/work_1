@@ -1,6 +1,6 @@
 {
-  "generated_at_kst": "2026-12-20 08:53:27",
-  "generated_at_utc": "2026-12-19 23:53:27",
+  "generated_at_kst": "2026-12-20 09:01:52",
+  "generated_at_utc": "2026-12-20 00:01:52",
   "sources": {
     "yahoo:kospi": {
       "ok": true
@@ -588,13 +588,16 @@
       "ok": true
     },
     "daily:KOSPI": {
-      "ok": true
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     "daily:KOSDAQ": {
-      "ok": true
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     "daily:KPI200": {
-      "ok": true
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     "naver:vkospi": {
       "ok": false,
@@ -688,12 +691,6 @@
         "rates_kr"
       ],
       "history_rows": 90
-    },
-    "derived:supply_bands:kospi": {
-      "ok": true
-    },
-    "derived:supply_bands:kosdaq": {
-      "ok": true
     },
     "derived:earnings": {
       "ok": true,
@@ -1470,7 +1467,7 @@
       "prev_close": 6051.2798,
       "change": 69.3101,
       "change_pct": 1.1454,
-      "currency": "EUR",
+      "currency": null,
       "perf": {
         "w1": 0.74,
         "m1": -0.55,
@@ -1611,32 +1608,32 @@
     },
     "btc": {
       "symbol": "BTC-USD",
-      "date": "2026-12-19",
-      "close": 47064.0586,
+      "date": "2026-12-20",
+      "close": 46872.7812,
       "open": 45702.7305,
       "high": 47388.9883,
       "low": 45702.7305,
-      "volume": 18418491392,
+      "volume": 18258841600,
       "prev_close": 45702.8281,
-      "change": 1361.2305,
-      "change_pct": 2.9784,
+      "change": 1169.9531,
+      "change_pct": 2.5599,
       "currency": "USD",
       "perf": {
-        "w1": -1.13,
-        "m1": -23.97,
-        "m3": -42.06,
-        "m6": -25.93,
-        "y1": -46.58,
-        "ytd": -46.22,
+        "w1": -1.5,
+        "m1": -20.28,
+        "m3": -42.23,
+        "m6": -27.03,
+        "y1": -46.94,
+        "ytd": -46.44,
         "unit": "%",
-        "from": "2024-12-19"
+        "from": "2024-12-20"
       },
       "pos1y": {
-        "pct": 3.0,
-        "n": 365,
+        "pct": 2.5,
+        "n": 364,
         "lo": 43018.3359,
         "hi": 96929.3281,
-        "from": "2025-12-20"
+        "from": "2025-12-21"
       }
     },
     "stoxx600": {
@@ -1881,32 +1878,32 @@
     },
     "eth": {
       "symbol": "ETH-USD",
-      "date": "2026-12-19",
-      "close": 1564.52,
+      "date": "2026-12-20",
+      "close": 1555.91,
       "open": 1514.8109,
       "high": 1582.7308,
       "low": 1514.8109,
-      "volume": 8789443584,
+      "volume": 8613288960,
       "prev_close": 1514.7931,
-      "change": 49.7269,
-      "change_pct": 3.2828,
+      "change": 41.1169,
+      "change_pct": 2.7144,
       "currency": "USD",
       "perf": {
-        "w1": 7.33,
-        "m1": -10.86,
-        "m3": -40.56,
-        "m6": -8.56,
-        "y1": -47.46,
-        "ytd": -47.27,
+        "w1": 5.88,
+        "m1": -3.92,
+        "m3": -41.13,
+        "m6": -10.54,
+        "y1": -47.75,
+        "ytd": -47.56,
         "unit": "%",
-        "from": "2024-12-19"
+        "from": "2024-12-20"
       },
       "pos1y": {
         "pct": 4.4,
-        "n": 365,
+        "n": 364,
         "lo": 1327.8859,
         "hi": 3354.7227,
-        "from": "2025-12-20"
+        "from": "2025-12-21"
       }
     },
     "platinum": {
@@ -2190,15 +2187,7 @@
       "prev_close": 790.84,
       "change": 0.04,
       "change_pct": 0.0051,
-      "currency": "KRW",
-      "perf": {
-        "w1": 1.89,
-        "m1": 0.4,
-        "unit": "%",
-        "from": "2026-09-22",
-        "basis": "다음 금융 KPI200 일별시세 (야후 ^KS200 은 일봉 이력이 짧다)"
-      },
-      "perf_note": "KPI200 일별시세가 60행(2026-09-22부터)뿐이라 m3·m6·y1·ytd 는 되짚지 못했다"
+      "currency": null
     },
     "ewy": {
       "symbol": "EWY",
@@ -6967,16 +6956,6 @@
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       },
-      "ust30y": {
-        "w1": 6.0,
-        "m1": -1.0,
-        "m3": -10.0,
-        "m6": -5.0,
-        "y1": -7.0,
-        "ytd": -7.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
       "ust10y": {
         "w1": 5.0,
         "m1": -5.0,
@@ -6987,22 +6966,32 @@
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       },
-      "ust5y": {
-        "w1": 4.0,
-        "m1": -10.0,
-        "m3": -18.0,
-        "m6": -14.0,
-        "y1": -13.0,
-        "ytd": -13.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
       "ust7y": {
         "w1": 3.0,
         "m1": -8.0,
         "m3": -21.0,
         "m6": -15.0,
         "y1": -12.0,
+        "ytd": -13.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust30y": {
+        "w1": 6.0,
+        "m1": -1.0,
+        "m3": -10.0,
+        "m6": -5.0,
+        "y1": -7.0,
+        "ytd": -7.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust5y": {
+        "w1": 4.0,
+        "m1": -10.0,
+        "m3": -18.0,
+        "m6": -14.0,
+        "y1": -13.0,
         "ytd": -13.0,
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
@@ -7035,738 +7024,6 @@
       "from": "2025-05-14"
     },
     "series_days": 400
-  },
-  "index_daily": {
-    "kospi": {
-      "code": "KOSPI",
-      "unit": {
-        "volume": "천주",
-        "value": "백만원"
-      },
-      "series": [
-        {
-          "date": "2026-12-18",
-          "close": 5150.48,
-          "change_pct": -0.06,
-          "volume_k_shares": 227718,
-          "value_mn_krw": 17512801.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 5153.66,
-          "change_pct": 2.26,
-          "volume_k_shares": 211023,
-          "value_mn_krw": 13738220.0
-        },
-        {
-          "date": "2026-12-16",
-          "close": 5039.69,
-          "change_pct": 0.59,
-          "volume_k_shares": 252765,
-          "value_mn_krw": 15053438.0
-        },
-        {
-          "date": "2026-12-15",
-          "close": 5010.04,
-          "change_pct": -2.36,
-          "volume_k_shares": 232421,
-          "value_mn_krw": 17036864.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 5131.24,
-          "change_pct": 1.32,
-          "volume_k_shares": 185555,
-          "value_mn_krw": 12778449.0
-        },
-        {
-          "date": "2026-12-11",
-          "close": 5064.32,
-          "change_pct": -5.36,
-          "volume_k_shares": 213598,
-          "value_mn_krw": 15232939.0
-        },
-        {
-          "date": "2026-12-10",
-          "close": 5351.09,
-          "change_pct": 1.71,
-          "volume_k_shares": 260332,
-          "value_mn_krw": 20652144.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 5260.88,
-          "change_pct": -1.27,
-          "volume_k_shares": 202342,
-          "value_mn_krw": 12688208.0
-        },
-        {
-          "date": "2026-12-08",
-          "close": 5328.41,
-          "change_pct": 2.0,
-          "volume_k_shares": 213744,
-          "value_mn_krw": 15013235.0
-        },
-        {
-          "date": "2026-12-07",
-          "close": 5223.94,
-          "change_pct": -0.34,
-          "volume_k_shares": 198678,
-          "value_mn_krw": 15648284.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 5241.55,
-          "change_pct": -5.01,
-          "volume_k_shares": 261714,
-          "value_mn_krw": 26045701.0
-        },
-        {
-          "date": "2026-12-03",
-          "close": 5518.27,
-          "change_pct": 3.17,
-          "volume_k_shares": 280400,
-          "value_mn_krw": 19261333.0
-        },
-        {
-          "date": "2026-12-02",
-          "close": 5348.86,
-          "change_pct": 1.22,
-          "volume_k_shares": 288742,
-          "value_mn_krw": 18468551.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 5284.58,
-          "change_pct": 1.21,
-          "volume_k_shares": 249028,
-          "value_mn_krw": 19943631.0
-        },
-        {
-          "date": "2026-11-30",
-          "close": 5221.17,
-          "change_pct": 6.21,
-          "volume_k_shares": 255468,
-          "value_mn_krw": 25800460.0
-        },
-        {
-          "date": "2026-11-27",
-          "close": 4915.68,
-          "change_pct": 4.34,
-          "volume_k_shares": 187629,
-          "value_mn_krw": 13511015.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 4711.21,
-          "change_pct": 0.29,
-          "volume_k_shares": 170996,
-          "value_mn_krw": 12972566.0
-        },
-        {
-          "date": "2026-11-25",
-          "close": 4697.51,
-          "change_pct": -6.16,
-          "volume_k_shares": 205391,
-          "value_mn_krw": 18291349.0
-        },
-        {
-          "date": "2026-11-24",
-          "close": 5006.03,
-          "change_pct": 6.32,
-          "volume_k_shares": 194134,
-          "value_mn_krw": 15768220.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 4708.54,
-          "change_pct": -3.31,
-          "volume_k_shares": 218577,
-          "value_mn_krw": 16062366.0
-        }
-      ],
-      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=20&market=KOSPI&pagination=true"
-    },
-    "kosdaq": {
-      "code": "KOSDAQ",
-      "unit": {
-        "volume": "천주",
-        "value": "백만원"
-      },
-      "series": [
-        {
-          "date": "2026-12-18",
-          "close": 746.92,
-          "change_pct": 0.47,
-          "volume_k_shares": 528409,
-          "value_mn_krw": 8164306.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 743.46,
-          "change_pct": 1.49,
-          "volume_k_shares": 516882,
-          "value_mn_krw": 7537136.0
-        },
-        {
-          "date": "2026-12-16",
-          "close": 732.52,
-          "change_pct": -1.08,
-          "volume_k_shares": 545837,
-          "value_mn_krw": 7758776.0
-        },
-        {
-          "date": "2026-12-15",
-          "close": 740.52,
-          "change_pct": 0.86,
-          "volume_k_shares": 506972,
-          "value_mn_krw": 7214763.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 734.17,
-          "change_pct": 3.71,
-          "volume_k_shares": 605975,
-          "value_mn_krw": 6809989.0
-        },
-        {
-          "date": "2026-12-11",
-          "close": 707.88,
-          "change_pct": -3.53,
-          "volume_k_shares": 530156,
-          "value_mn_krw": 7896415.0
-        },
-        {
-          "date": "2026-12-10",
-          "close": 733.78,
-          "change_pct": 1.26,
-          "volume_k_shares": 718114,
-          "value_mn_krw": 10160873.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 724.63,
-          "change_pct": -0.67,
-          "volume_k_shares": 591670,
-          "value_mn_krw": 6758873.0
-        },
-        {
-          "date": "2026-12-08",
-          "close": 729.53,
-          "change_pct": 3.15,
-          "volume_k_shares": 593039,
-          "value_mn_krw": 6741702.0
-        },
-        {
-          "date": "2026-12-07",
-          "close": 707.27,
-          "change_pct": -0.58,
-          "volume_k_shares": 664778,
-          "value_mn_krw": 7220257.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 711.39,
-          "change_pct": -5.92,
-          "volume_k_shares": 731999,
-          "value_mn_krw": 9343718.0
-        },
-        {
-          "date": "2026-12-03",
-          "close": 756.13,
-          "change_pct": 3.27,
-          "volume_k_shares": 687645,
-          "value_mn_krw": 7334248.0
-        },
-        {
-          "date": "2026-12-02",
-          "close": 732.2,
-          "change_pct": 0.07,
-          "volume_k_shares": 572607,
-          "value_mn_krw": 6655376.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 731.72,
-          "change_pct": -0.66,
-          "volume_k_shares": 588323,
-          "value_mn_krw": 7137678.0
-        },
-        {
-          "date": "2026-11-30",
-          "close": 736.55,
-          "change_pct": 3.89,
-          "volume_k_shares": 557119,
-          "value_mn_krw": 7349902.0
-        },
-        {
-          "date": "2026-11-27",
-          "close": 708.99,
-          "change_pct": 8.13,
-          "volume_k_shares": 520313,
-          "value_mn_krw": 6794677.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 655.71,
-          "change_pct": 0.78,
-          "volume_k_shares": 416816,
-          "value_mn_krw": 5133077.0
-        },
-        {
-          "date": "2026-11-25",
-          "close": 650.64,
-          "change_pct": -2.29,
-          "volume_k_shares": 441495,
-          "value_mn_krw": 5452930.0
-        },
-        {
-          "date": "2026-11-24",
-          "close": 665.88,
-          "change_pct": 4.79,
-          "volume_k_shares": 441902,
-          "value_mn_krw": 5926822.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 635.45,
-          "change_pct": -1.58,
-          "volume_k_shares": 405856,
-          "value_mn_krw": 4673819.0
-        }
-      ],
-      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=20&market=KOSDAQ&pagination=true"
-    },
-    "kpi200": {
-      "code": "KPI200",
-      "unit": {
-        "volume": "천주",
-        "value": "백만원"
-      },
-      "series": [
-        {
-          "date": "2026-12-18",
-          "close": 790.88,
-          "change_pct": 0.01,
-          "volume_k_shares": 120242,
-          "value_mn_krw": 16052077.0
-        },
-        {
-          "date": "2026-12-17",
-          "close": 790.84,
-          "change_pct": 2.46,
-          "volume_k_shares": 92801,
-          "value_mn_krw": 12348126.0
-        },
-        {
-          "date": "2026-12-16",
-          "close": 771.85,
-          "change_pct": 0.78,
-          "volume_k_shares": 99306,
-          "value_mn_krw": 13666722.0
-        },
-        {
-          "date": "2026-12-15",
-          "close": 765.87,
-          "change_pct": -2.49,
-          "volume_k_shares": 135985,
-          "value_mn_krw": 15749417.0
-        },
-        {
-          "date": "2026-12-14",
-          "close": 785.42,
-          "change_pct": 1.19,
-          "volume_k_shares": 93281,
-          "value_mn_krw": 11629105.0
-        },
-        {
-          "date": "2026-12-11",
-          "close": 776.22,
-          "change_pct": -5.79,
-          "volume_k_shares": 110226,
-          "value_mn_krw": 13645020.0
-        },
-        {
-          "date": "2026-12-10",
-          "close": 823.9,
-          "change_pct": 1.88,
-          "volume_k_shares": 141568,
-          "value_mn_krw": 18601129.0
-        },
-        {
-          "date": "2026-12-09",
-          "close": 808.73,
-          "change_pct": -1.65,
-          "volume_k_shares": 85735,
-          "value_mn_krw": 11252495.0
-        },
-        {
-          "date": "2026-12-08",
-          "close": 822.32,
-          "change_pct": 1.87,
-          "volume_k_shares": 94110,
-          "value_mn_krw": 13451866.0
-        },
-        {
-          "date": "2026-12-07",
-          "close": 807.24,
-          "change_pct": -0.67,
-          "volume_k_shares": 102172,
-          "value_mn_krw": 14048781.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 812.65,
-          "change_pct": -5.26,
-          "volume_k_shares": 144953,
-          "value_mn_krw": 23523825.0
-        },
-        {
-          "date": "2026-12-03",
-          "close": 857.73,
-          "change_pct": 3.18,
-          "volume_k_shares": 136609,
-          "value_mn_krw": 17118119.0
-        },
-        {
-          "date": "2026-12-02",
-          "close": 831.29,
-          "change_pct": 1.31,
-          "volume_k_shares": 121997,
-          "value_mn_krw": 16136299.0
-        },
-        {
-          "date": "2026-12-01",
-          "close": 820.56,
-          "change_pct": 1.3,
-          "volume_k_shares": 133005,
-          "value_mn_krw": 18101069.0
-        },
-        {
-          "date": "2026-11-30",
-          "close": 810.01,
-          "change_pct": 6.79,
-          "volume_k_shares": 149279,
-          "value_mn_krw": 23656094.0
-        },
-        {
-          "date": "2026-11-27",
-          "close": 758.51,
-          "change_pct": 4.32,
-          "volume_k_shares": 91007,
-          "value_mn_krw": 11936270.0
-        },
-        {
-          "date": "2026-11-26",
-          "close": 727.08,
-          "change_pct": 0.45,
-          "volume_k_shares": 82444,
-          "value_mn_krw": 11640981.0
-        },
-        {
-          "date": "2026-11-25",
-          "close": 723.81,
-          "change_pct": -7.05,
-          "volume_k_shares": 105673,
-          "value_mn_krw": 16511074.0
-        },
-        {
-          "date": "2026-11-24",
-          "close": 778.68,
-          "change_pct": 6.55,
-          "volume_k_shares": 106861,
-          "value_mn_krw": 14283409.0
-        },
-        {
-          "date": "2026-11-23",
-          "close": 730.83,
-          "change_pct": -3.24,
-          "volume_k_shares": 112239,
-          "value_mn_krw": 14325535.0
-        },
-        {
-          "date": "2026-11-20",
-          "close": 755.34,
-          "change_pct": -5.53,
-          "volume_k_shares": 99237,
-          "value_mn_krw": 13180155.0
-        },
-        {
-          "date": "2026-11-19",
-          "close": 799.57,
-          "change_pct": 1.51,
-          "volume_k_shares": 87560,
-          "value_mn_krw": 11730047.0
-        },
-        {
-          "date": "2026-11-18",
-          "close": 787.71,
-          "change_pct": 2.2,
-          "volume_k_shares": 101359,
-          "value_mn_krw": 13904269.0
-        },
-        {
-          "date": "2026-11-17",
-          "close": 770.74,
-          "change_pct": -2.63,
-          "volume_k_shares": 91489,
-          "value_mn_krw": 13222046.0
-        },
-        {
-          "date": "2026-11-16",
-          "close": 791.56,
-          "change_pct": -4.03,
-          "volume_k_shares": 98893,
-          "value_mn_krw": 14443091.0
-        },
-        {
-          "date": "2026-11-13",
-          "close": 824.78,
-          "change_pct": -1.05,
-          "volume_k_shares": 115942,
-          "value_mn_krw": 14093054.0
-        },
-        {
-          "date": "2026-11-12",
-          "close": 833.57,
-          "change_pct": -0.57,
-          "volume_k_shares": 137288,
-          "value_mn_krw": 19026943.0
-        },
-        {
-          "date": "2026-11-11",
-          "close": 838.32,
-          "change_pct": 2.95,
-          "volume_k_shares": 115183,
-          "value_mn_krw": 15278598.0
-        },
-        {
-          "date": "2026-11-10",
-          "close": 814.31,
-          "change_pct": 4.62,
-          "volume_k_shares": 121807,
-          "value_mn_krw": 15017945.0
-        },
-        {
-          "date": "2026-11-09",
-          "close": 778.35,
-          "change_pct": -0.62,
-          "volume_k_shares": 119249,
-          "value_mn_krw": 16790508.0
-        },
-        {
-          "date": "2026-11-06",
-          "close": 783.23,
-          "change_pct": -6.51,
-          "volume_k_shares": 172323,
-          "value_mn_krw": 26548312.0
-        },
-        {
-          "date": "2026-11-05",
-          "close": 837.78,
-          "change_pct": -5.79,
-          "volume_k_shares": 150907,
-          "value_mn_krw": 21389539.0
-        },
-        {
-          "date": "2026-11-04",
-          "close": 889.25,
-          "change_pct": 0.4,
-          "volume_k_shares": 156725,
-          "value_mn_krw": 21675424.0
-        },
-        {
-          "date": "2026-11-03",
-          "close": 885.67,
-          "change_pct": -3.8,
-          "volume_k_shares": 103614,
-          "value_mn_krw": 13068463.0
-        },
-        {
-          "date": "2026-11-02",
-          "close": 920.63,
-          "change_pct": 2.32,
-          "volume_k_shares": 104630,
-          "value_mn_krw": 14103491.0
-        },
-        {
-          "date": "2026-10-30",
-          "close": 899.78,
-          "change_pct": -3.86,
-          "volume_k_shares": 114455,
-          "value_mn_krw": 18112869.0
-        },
-        {
-          "date": "2026-10-29",
-          "close": 935.87,
-          "change_pct": -1.11,
-          "volume_k_shares": 161778,
-          "value_mn_krw": 23917290.0
-        },
-        {
-          "date": "2026-10-28",
-          "close": 946.4,
-          "change_pct": 7.41,
-          "volume_k_shares": 116994,
-          "value_mn_krw": 19145248.0
-        },
-        {
-          "date": "2026-10-27",
-          "close": 881.07,
-          "change_pct": 3.47,
-          "volume_k_shares": 102524,
-          "value_mn_krw": 14858975.0
-        },
-        {
-          "date": "2026-10-26",
-          "close": 851.51,
-          "change_pct": -1.31,
-          "volume_k_shares": 85992,
-          "value_mn_krw": 11770717.0
-        },
-        {
-          "date": "2026-10-23",
-          "close": 862.77,
-          "change_pct": 0.55,
-          "volume_k_shares": 107934,
-          "value_mn_krw": 15870482.0
-        },
-        {
-          "date": "2026-10-22",
-          "close": 858.02,
-          "change_pct": -3.71,
-          "volume_k_shares": 97278,
-          "value_mn_krw": 13212319.0
-        },
-        {
-          "date": "2026-10-21",
-          "close": 891.04,
-          "change_pct": 3.76,
-          "volume_k_shares": 102867,
-          "value_mn_krw": 16750133.0
-        },
-        {
-          "date": "2026-10-20",
-          "close": 858.78,
-          "change_pct": -3.65,
-          "volume_k_shares": 100186,
-          "value_mn_krw": 15068226.0
-        },
-        {
-          "date": "2026-10-19",
-          "close": 891.3,
-          "change_pct": 1.5,
-          "volume_k_shares": 129226,
-          "value_mn_krw": 17958828.0
-        },
-        {
-          "date": "2026-10-16",
-          "close": 878.16,
-          "change_pct": 2.03,
-          "volume_k_shares": 126059,
-          "value_mn_krw": 18737706.0
-        },
-        {
-          "date": "2026-10-15",
-          "close": 860.7,
-          "change_pct": -8.13,
-          "volume_k_shares": 166590,
-          "value_mn_krw": 25711298.0
-        },
-        {
-          "date": "2026-10-14",
-          "close": 936.82,
-          "change_pct": -0.56,
-          "volume_k_shares": 141258,
-          "value_mn_krw": 18944700.0
-        },
-        {
-          "date": "2026-10-13",
-          "close": 942.07,
-          "change_pct": -6.25,
-          "volume_k_shares": 155902,
-          "value_mn_krw": 25129348.0
-        },
-        {
-          "date": "2026-10-12",
-          "close": 1004.92,
-          "change_pct": -3.79,
-          "volume_k_shares": 146301,
-          "value_mn_krw": 20179433.0
-        },
-        {
-          "date": "2026-10-08",
-          "close": 1044.52,
-          "change_pct": -2.71,
-          "volume_k_shares": 139638,
-          "value_mn_krw": 22343383.0
-        },
-        {
-          "date": "2026-10-07",
-          "close": 1073.63,
-          "change_pct": -2.03,
-          "volume_k_shares": 104999,
-          "value_mn_krw": 18187091.0
-        },
-        {
-          "date": "2026-10-06",
-          "close": 1095.83,
-          "change_pct": -1.19,
-          "volume_k_shares": 111191,
-          "value_mn_krw": 17850833.0
-        },
-        {
-          "date": "2026-10-02",
-          "close": 1109.05,
-          "change_pct": 0.41,
-          "volume_k_shares": 107864,
-          "value_mn_krw": 13929036.0
-        },
-        {
-          "date": "2026-10-01",
-          "close": 1104.48,
-          "change_pct": 2.09,
-          "volume_k_shares": 138539,
-          "value_mn_krw": 15939799.0
-        },
-        {
-          "date": "2026-09-30",
-          "close": 1081.82,
-          "change_pct": -0.58,
-          "volume_k_shares": 139037,
-          "value_mn_krw": 18216437.0
-        },
-        {
-          "date": "2026-09-29",
-          "close": 1088.15,
-          "change_pct": -0.1,
-          "volume_k_shares": 102508,
-          "value_mn_krw": 16786652.0
-        },
-        {
-          "date": "2026-09-28",
-          "close": 1089.28,
-          "change_pct": -3.27,
-          "volume_k_shares": 120017,
-          "value_mn_krw": 20191785.0
-        },
-        {
-          "date": "2026-09-23",
-          "close": 1126.12,
-          "change_pct": 1.15,
-          "volume_k_shares": 122377,
-          "value_mn_krw": 19946029.0
-        },
-        {
-          "date": "2026-09-22",
-          "close": 1113.3,
-          "change_pct": 0.1,
-          "volume_k_shares": 118833,
-          "value_mn_krw": 20307973.0
-        }
-      ],
-      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=60&market=KOSPI_200&pagination=true"
-    }
   },
   "fed_implied": {
     "contract_price": 95.935,
@@ -11791,124 +11048,6 @@
     "note": "원화 크로스는 원/달러에서 계산한 재정환율입니다. 국내 고시 환율과 소수점 아래에서 다를 수 있습니다.",
     "source": "Yahoo Finance 일봉 (기간은 달력 기준, 휴장이면 직전 거래일)"
   },
-  "supply_bands": {
-    "kospi": {
-      "bands": [
-        {
-          "low": 4697.51,
-          "high": 4834.3,
-          "value_mn_krw": 47326281,
-          "days": 3,
-          "share_pct": 13.9
-        },
-        {
-          "low": 4834.3,
-          "high": 4971.1,
-          "value_mn_krw": 13511015,
-          "days": 1,
-          "share_pct": 4.0
-        },
-        {
-          "low": 4971.1,
-          "high": 5107.89,
-          "value_mn_krw": 63091461,
-          "days": 4,
-          "share_pct": 18.5
-        },
-        {
-          "low": 5107.89,
-          "high": 5244.68,
-          "value_mn_krw": 111523915,
-          "days": 6,
-          "share_pct": 32.7
-        },
-        {
-          "low": 5244.68,
-          "high": 5381.48,
-          "value_mn_krw": 86765769,
-          "days": 5,
-          "share_pct": 25.4
-        },
-        {
-          "low": 5381.48,
-          "high": 5518.27,
-          "value_mn_krw": 19261333,
-          "days": 1,
-          "share_pct": 5.6
-        }
-      ],
-      "sessions": 20,
-      "last_close": 5150.48,
-      "heaviest": {
-        "low": 5107.89,
-        "high": 5244.68,
-        "value_mn_krw": 111523915,
-        "days": 6,
-        "share_pct": 32.7
-      },
-      "overhead_share_pct": 31.0,
-      "basis": "일별 종가를 지수대로 묶고 거래대금을 더한 값. **진짜 매물대가 아니라 근사**다 — 가격대별 거래량 분포는 무료 원천이 없다",
-      "note_ko": "최근 %d영업일 거래대금이 어느 지수대에 쌓였는지"
-    },
-    "kosdaq": {
-      "bands": [
-        {
-          "low": 635.45,
-          "high": 655.56,
-          "value_mn_krw": 10126749,
-          "days": 2,
-          "share_pct": 7.1
-        },
-        {
-          "low": 655.56,
-          "high": 675.68,
-          "value_mn_krw": 11059899,
-          "days": 2,
-          "share_pct": 7.8
-        },
-        {
-          "low": 675.68,
-          "high": 695.79,
-          "value_mn_krw": 0,
-          "days": 0,
-          "share_pct": 0.0
-        },
-        {
-          "low": 695.79,
-          "high": 715.9,
-          "value_mn_krw": 31255067,
-          "days": 4,
-          "share_pct": 22.0
-        },
-        {
-          "low": 715.9,
-          "high": 736.02,
-          "value_mn_krw": 52023267,
-          "days": 7,
-          "share_pct": 36.6
-        },
-        {
-          "low": 736.02,
-          "high": 756.13,
-          "value_mn_krw": 37600355,
-          "days": 5,
-          "share_pct": 26.5
-        }
-      ],
-      "sessions": 20,
-      "last_close": 746.92,
-      "heaviest": {
-        "low": 715.9,
-        "high": 736.02,
-        "value_mn_krw": 52023267,
-        "days": 7,
-        "share_pct": 36.6
-      },
-      "overhead_share_pct": 0.0,
-      "basis": "일별 종가를 지수대로 묶고 거래대금을 더한 값. **진짜 매물대가 아니라 근사**다 — 가격대별 거래량 분포는 무료 원천이 없다",
-      "note_ko": "최근 %d영업일 거래대금이 어느 지수대에 쌓였는지"
-    }
-  },
   "earnings": {
     "items": [],
     "count": 0,
@@ -11916,7 +11055,7 @@
     "basis": "그날 수집한 기사 본문에서 회사 이름과 실적 표현이 같은 문장에 있는 대목만 뽑았다. 문장은 원문 그대로다"
   },
   "summary": {
-    "sources_tried": 226,
-    "sources_ok": 218
+    "sources_tried": 224,
+    "sources_ok": 213
   }
 }
