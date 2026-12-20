@@ -631,11 +631,11 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
       <div class="hint">링크나 파일 없이 글만 올립니다. AI가 이 글을 읽고 요약·핵심 정리를 붙입니다. 고객 이름·계좌번호 같은 개인정보는 넣지 마세요.</div>
     </div>
     <div data-for="youtube" class="hidden">
-      <div class="lbl"><label for="yUrl">유튜브 주소</label><button type="button" class="pasteBtn" data-into="#yUrl">방금 복사한 링크 넣기</button></div>
+      <div class="lbl"><label for="yUrl">유튜브 · 페이스북 주소</label><button type="button" class="pasteBtn" data-into="#yUrl">방금 복사한 링크 넣기</button></div>
       <input class="field" type="url" id="yUrl" placeholder="https://youtu.be/..." inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
       <div class="lbl"><label for="yText">영상 자막</label> <small>(선택)</small></div>
       <textarea class="field" id="yText" placeholder="비공개·일부공개 영상이면 ‘스크립트 표시’ → 자막 전체를 붙여넣어 주세요"></textarea>
-      <div class="hint">공개 영상은 주소만 넣으면 Gemini가 영상을 직접 보고 정리합니다(몇 분 걸릴 수 있습니다). 자막을 붙이면 그 자막으로 정리합니다.</div>
+      <div class="hint">공개 영상은 주소만 넣으면 Gemini가 영상을 직접 보고 정리합니다(몇 분 걸릴 수 있습니다). 자막을 붙이면 그 자막으로 정리합니다.<br>페이스북은 영상을 볼 수 없어 <b>공개 게시물의 글</b>만 읽고 정리합니다 — 영상 내용까지 담으려면 자막을 붙여넣어 주세요.</div>
     </div>
     <div data-for="image" class="hidden">
       <div class="lbl">이미지</div>
@@ -2017,6 +2017,7 @@ async function pdfViewer(p) {
   }
 }
 const isYT = u => /(?:youtube\.com\/(?:watch|shorts|live|embed)|youtu\.be\/)/i.test(u);
+const isFB = u => /^(?:https?:\/\/)?(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i.test(u);
 
 $("#submit").onclick = async () => {
   if (sending) return;
@@ -2027,7 +2028,7 @@ $("#submit").onclick = async () => {
   else if (kind === "text") { body.text = $("#tText").value.trim(); body.title = $("#tTitle").value.trim(); }
   else if (kind === "youtube") {
     body.url = $("#yUrl").value.trim(); body.text = $("#yText").value.trim();
-    if (!isYT(body.url)) { say("유튜브 주소가 아닙니다. (youtube.com/watch?v=… 또는 youtu.be/…)", true); return; }
+    if (!isYT(body.url) && !isFB(body.url)) { say("유튜브·페이스북 주소가 아닙니다. (youtube.com/watch?v=… · youtu.be/… · facebook.com/…)", true); return; }
   } else if (kind === "image" && !imgs.length && keepKind() === "image") body.keep_files = true;
   else if (kind === "pdf" && !pdf && keepKind() === "pdf") body.keep_files = true;
   else if (kind === "image") {

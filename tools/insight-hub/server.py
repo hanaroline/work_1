@@ -896,6 +896,30 @@ def extract_article(html_text: str) -> dict:
     }
 
 
+FB_HOSTS = ("facebook.com", "fb.watch", "fb.com")
+FB_MIN_CHARS = 20                    # 페이스북 게시글 글이 이보다 짧으면 정리할 거리가 없다고 본다
+
+
+def is_facebook(url: str) -> bool:
+    h = (urllib.parse.urlsplit(url or "").hostname or "").lower()
+    return any(h == d or h.endswith("." + d) for d in FB_HOSTS)
+
+
+def facebook_post(art: dict) -> tuple[str, str]:
+    """페이스북 공개 게시글 → (본문, 제목). 페이스북은 봇에게 영상 파일을 주지 않으므로 게시글 글(og:description)만 읽는다.
+    로그인 화면이 오면(비공개·친구 공개 게시물) QuickStop."""
+    title = re.sub(r"\s*\|\s*Facebook\s*$", "", art.get("title") or "").strip()
+    title = re.sub(r"(?i)^[^|]*(?:조회|공감|views|reactions)[^|]*\|\s*", "", title).strip()   # "조회 282만회 · 공감 1.3천개 | " 머리 떼기
+    desc = html.unescape(art.get("description") or "").strip()
+    if re.match(r"(?i)^(log in|log into|로그인)", title) or desc.startswith("See posts, photos and more on Facebook"):
+        raise QuickStop("페이스북이 로그인 화면을 보여 줍니다 — 공개 게시물만 읽을 수 있습니다. "
+                        "영상 내용(자막)이나 게시글 글을 복사해 붙여 넣어 주세요.")
+    if len(desc) < FB_MIN_CHARS:
+        raise QuickStop("페이스북 게시글에 글이 거의 없어 정리할 수 없습니다(영상 자체는 볼 수 없습니다). "
+                        "영상 내용(자막)을 복사해 붙여 넣어 주세요.")
+    return desc, title
+
+
 YT_RE = re.compile(
     r"^(?:https?://)?(?:www\.|m\.|music\.)?(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|live/|embed/)|youtu\.be/)([\w-]{11})"
 )
@@ -2048,11 +2072,22 @@ def _process(pid: int) -> None:
                     else:
                         art = extract_article(decode_html(data, ctype))
                         text, label = art["text"], "기사_본문"
+                        fb = is_facebook(final) or is_facebook(p["url"])
+                        if fb:   # 페이스북: 게시글 글만 읽는다(영상은 볼 수 없다)
+                            try:
+                                text, art["title"] = facebook_post(art)
+                            except QuickStop as e:
+                                set_status(pid, "blocked", str(e))
+                                return
+                            label, art["site"] = "페이스북_게시글_글", "Facebook"
+                            notes.append("페이스북 게시글의 글만 읽었습니다 — 영상 내용은 보지 못했습니다.")
                         x("UPDATE posts SET source_title=COALESCE(NULLIF(source_title,''),?), source_site=?, source_published=? WHERE id=?",
                           (art["title"], art["site"], art["published"], pid))
                         meta.update({"제목": art["title"], "매체": art["site"], "게시일": art["published"]})
                         html_text = decode_html(data, ctype)
-                        if is_rich_page(html_text, final):   # 본문 이미지·실린 영상까지 걸음을 나눠 함께 정리한다
+                        if fb:
+                            pass
+                        elif is_rich_page(html_text, final):   # 본문 이미지·실린 영상까지 걸음을 나눠 함께 정리한다
                             rkey = f"rich:{pid}"
                             row = cache_get(rkey)
                             try:
@@ -2430,9 +2465,16 @@ def quick_summarize(url: str, text: str, st, files: list | None = None) -> dict:
                 else:
                     art = extract_article(decode_html(data, ctype))
                     text, label, source = art["text"], "기사_본문", art["site"]
-                    meta.update({"제목": art["title"], "매체": art["site"], "게시일": art["published"]})
+                    fb = is_facebook(final) or is_facebook(url)
+                    if fb:   # 페이스북: 게시글 글만 읽는다(영상은 볼 수 없다)
+                        text, art["title"] = facebook_post(art)
+                        label, source = "페이스북_게시글_글", "Facebook"
+                        notes.append("페이스북 게시글의 글만 읽었습니다 — 영상 내용은 보지 못했습니다.")
+                    meta.update({"제목": art["title"], "매체": art["site"] or source, "게시일": art["published"]})
                     html_text = decode_html(data, ctype)
-                    if is_rich_page(html_text, final):   # 본문 이미지·실린 영상까지 걸음을 나눠 함께 정리한다
+                    if fb:
+                        pass
+                    elif is_rich_page(html_text, final):   # 본문 이미지·실린 영상까지 걸음을 나눠 함께 정리한다
                         r = rich_step((st or {}).get("rich") if isinstance(st, dict) else None,
                                       text, label, meta, html_text, final, "")
                         if not r["done"]:
