@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-22 01:10:02 KST
+세션을 지닌 채 API 부르기 2026-12-22 01:45:11 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102771 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 88999 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8716 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"018","officeHname":"이데일리","articleId":"0006428937","title":"앤트로픽, 나스닥100 편입 첫날 11% 급락…'클로드 제한' 논란도","datetime":"2026-12-22 00:56:07","type":"1","subcontent":"앤트로픽 주가가 나스닥100지
+        HTTP 200 · 8725 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"215","officeHname":"한국경제TV","articleId":"0001277029","title":"반도체만 사던 개미들 눈길 돌렸다…30만원 넘은 현대차에 무슨 일이","datetime":"2026-12-22 01:05:00","type":"1","subcontent":"현대차 주가가 21일 하루 
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8716 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"018","officeHname":"이데일리","articleId":"0006428937","title":"앤트로픽, 나스닥100 편입 첫날 11% 급락…'클로드 제한' 논란도","datetime":"2026-12-22 00:56:07","type":"1","subcontent":"앤트로픽 주가가 나스닥100지
+        HTTP 200 · 8725 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"215","officeHname":"한국경제TV","articleId":"0001277029","title":"반도체만 사던 개미들 눈길 돌렸다…30만원 넘은 현대차에 무슨 일이","datetime":"2026-12-22 01:05:00","type":"1","subcontent":"현대차 주가가 21일 하루 
         남김: data/market/raw/session_list.json
 
 ### 시장지표
@@ -36,11 +36,11 @@
         앞머리: {"exchangeInfo":{"stockExchangeType":{"code":"HANA","zoneId":"Asia/Seoul","nationType":"KOR","delayTime":0,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"하나은행","nameEng":"Hana Bank","n
         남김: data/market/raw/session_FX_USDKRW.json
     API https://stock.naver.com/api/securityService/marketindex/majors/exchange
-        HTTP 200 · 5049 bytes · JSON!
+        HTTP 200 · 5048 bytes · JSON!
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
-        HTTP 200 · 7366 bytes · JSON!
+        HTTP 200 · 7369 bytes · JSON!
         앞머리: [{"categoryType":"bond","stockExchangeType":null,"reutersCode":"US10YT=RR","symbolCode":null,"name":"미국 국채 10년","fullName":null,"nameEng":null,"itemLogoUrl":null,"itemLogoPngUrl":null,"delayTime":0,"d
         남김: data/market/raw/session_bond.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dminte
