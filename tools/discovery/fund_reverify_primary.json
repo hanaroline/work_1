@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T01:10:28.486Z",
+  "at": "2026-12-21T06:45:26.759Z",
   "sites": [
     {
       "label": "전자공시 펀드공시",
@@ -46,8 +46,10 @@
       "url": "http://www.funddoctor.co.kr/",
       "xhr": [],
       "notes": [],
-      "ok": false,
-      "error": "TimeoutError: page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"http://www.funddoctor.co.kr/\", waiting until \"domcontentloaded\"\n",
+      "title": "",
+      "finalUrl": "http://www.funddoctor.co.kr/",
+      "text": "\n\n\nThe request / response that are contrary to the Web firewall security policies have been blocked.\nDetect time\t2026-12-21 15:47:27\nDetect client IP\t20.169.52.162\nDetect URL\thttp://www.funddoctor.co.kr/\n\n",
+      "ok": true,
       "hasCode": false,
       "hasFields": false
     },
@@ -56,8 +58,10 @@
       "url": "http://www.funddoctor.co.kr/afn/fund/fdlist.jsp?fund_cd=KR5234472706",
       "xhr": [],
       "notes": [],
-      "ok": false,
-      "error": "TimeoutError: page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"http://www.funddoctor.co.kr/afn/fund/fdlist.jsp?fund_cd=KR5234472706\", waiting until \"domcontentloaded\"\n",
+      "title": "",
+      "finalUrl": "https://www.funddoctor.co.kr/afn/fund/fdlist.jsp?fund_cd=KR5234472706",
+      "text": "\n\n\nThe request / response that are contrary to the Web firewall security policies have been blocked.\nDetect time\t2026-12-21 15:47:33\nDetect client IP\t20.169.52.162\nDetect URL\thttps://www.funddoctor.co.kr/afn/fund/fdlist.jsp\n\n",
+      "ok": true,
       "hasCode": false,
       "hasFields": false
     }
@@ -69,9 +73,9 @@
       "name": "IBK그랑프리국공채MMF법인투자신탁 1[국공채]",
       "company": "아이비케이자산운용",
       "type": "MMF",
-      "basePrice": 1027.88,
-      "aum": 12241353239796,
-      "nav": 12582646191477,
+      "basePrice": 1027.98,
+      "aum": 12230287199318,
+      "nav": 12572535567677,
       "feeMin": 0.093,
       "feeMax": 0.168,
       "classes": [
@@ -107,9 +111,9 @@
       "name": "우리큰만족법인MMF 1(국공채)",
       "company": "우리자산운용",
       "type": "MMF",
-      "basePrice": 1003.42,
-      "aum": 10800978043507,
-      "nav": 10837957914298,
+      "basePrice": 1003.53,
+      "aum": 10660609171642,
+      "nav": 10698195655001,
       "feeMin": 0.078,
       "feeMax": 0.098,
       "classes": [
@@ -126,50 +130,25 @@
       ]
     },
     {
-      "code": "KR5105409225",
-      "name": "삼성MMF법인 1",
-      "company": "삼성자산운용",
+      "code": "KR5223385430",
+      "name": "KB법인용MMF I-1(운용)",
+      "company": "케이비자산운용",
       "type": "MMF",
-      "basePrice": 1030.42,
-      "aum": 10136858765039,
-      "nav": 10445255490529,
-      "feeMin": 0.05,
+      "basePrice": 1008.86,
+      "aum": 10504913647624,
+      "nav": 10597967083569,
+      "feeMin": 0.06,
       "feeMax": 0.09,
       "classes": [
         {
-          "code": "K55105BT4374",
-          "name": "삼성MMF법인 1Cpe(퇴직연금)",
-          "fee": 0.065
-        },
-        {
-          "code": "K55105C15281",
-          "name": "삼성MMF법인 1Cf",
-          "fee": 0.06
-        },
-        {
-          "code": "K55105CF8214",
-          "name": "삼성MMF법인 1Cw",
-          "fee": 0.051
-        },
-        {
-          "code": "K55105EK0410",
-          "name": "삼성MMF법인 1_Ce",
-          "fee": 0.07
-        },
-        {
-          "code": "KR5105AG8837",
-          "name": "삼성MMF법인 1_C",
+          "code": "K55223BU0616",
+          "name": "KB법인용MMF I-1C",
           "fee": 0.09
         },
         {
-          "code": "KR5105AG8845",
-          "name": "삼성MMF법인 1_Cp(퇴직연금)",
-          "fee": 0.08
-        },
-        {
-          "code": "KR5105AQ9601",
-          "name": "삼성MMF법인 1_직판f",
-          "fee": 0.05
+          "code": "K55223BU0624",
+          "name": "KB법인용MMF I-1 C-F",
+          "fee": 0.06
         }
       ]
     },
@@ -178,9 +157,9 @@
       "name": "피델리티글로벌테크놀로지증권자투자신탁(주식-재간접형)",
       "company": "피델리티자산운용",
       "type": "해외주식형",
-      "basePrice": 5301.99,
-      "aum": 920704256417,
-      "nav": 4266554263255,
+      "basePrice": 5296.52,
+      "aum": 920540378425,
+      "nav": 4261327768494,
       "feeMin": 0.162,
       "feeMax": 1.362,
       "classes": [
@@ -271,9 +250,9 @@
       "name": "신영밸류고배당증권자투자신탁(주식)운용",
       "company": "신영자산운용",
       "type": "국내주식형",
-      "basePrice": 2215.86,
-      "aum": 818145282291,
-      "nav": 1812892641958,
+      "basePrice": 2262.73,
+      "aum": 817813130913,
+      "nav": 1850493616232,
       "feeMin": 0.45,
       "feeMax": 1.35,
       "classes": [
@@ -362,7 +341,7 @@
   ],
   "summary": {
     "sites": 6,
-    "opened": 0,
+    "opened": 2,
     "withXhr": 0,
     "showingCode": [],
     "showingFields": []
