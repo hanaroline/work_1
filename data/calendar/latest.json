@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-19 09:48 KST",
- "builtAtUtc": "2026-12-19T00:48:05Z",
+ "builtAt": "2026-12-21 10:10 KST",
+ "builtAtUtc": "2026-12-21T01:10:22Z",
  "window": {
-  "from": "2026-11-04",
-  "to": "2028-05-02"
+  "from": "2026-11-06",
+  "to": "2028-05-04"
  },
  "note": "증시 일정 캘린더. confirmed 는 official(공식 확인) · websearch(검색 교차 확인) · tentative(기관이 잠정으로 공표) · estimate(제공사 추정 구간) · rule(규칙으로 만든 날짜) 다. 확정이 아닌 것은 화면에서 배지로 구분한다.",
  "confirmed_legend": {
@@ -21,16 +21,16 @@
   "rule": "Derived from the usual release cadence — not confirmed"
  },
  "counts": {
-  "policy": 57,
-  "indicator": 166,
-  "earnings": 265,
+  "policy": 56,
+  "indicator": 165,
+  "earnings": 264,
   "conference": 8,
-  "supply": 36,
+  "supply": 37,
   "holiday": 87,
   "other": 1,
-  "total": 620,
+  "total": 618,
   "confirmed": {
-   "official": 399,
+   "official": 397,
    "websearch": 9,
    "tentative": 0,
    "estimate": 0,
@@ -97,20 +97,20 @@
    "series_days": 400
   },
   "fed_implied": {
-   "contract_price": 95.47,
-   "implied_rate_pct": 4.53,
-   "quote_date": "2026-12-18",
+   "contract_price": 95.65,
+   "implied_rate_pct": 4.35,
+   "quote_date": "2026-12-21",
    "note": "해당 결제월의 평균 연방기금금리 기대치. policy_rate_us.effr 와 견주십시오 — 단기 국채와 견주면 안 됩니다(국채는 정책금리 위에서 거래되는 게 보통)",
    "source": "CBOT 30일 연방기금 금리선물 (ZQ=F)",
    "effr_pct": 4.14,
-   "vs_effr_bp": 39,
+   "vs_effr_bp": 21,
    "perf": {
-    "w1": 46.0,
-    "m1": 65.4,
-    "m3": 78.0,
-    "m6": 90.6,
-    "y1": 80.9,
-    "ytd": 80.9,
+    "w1": 27.8,
+    "m1": 47.1,
+    "m3": 60.6,
+    "m6": 72.3,
+    "y1": 62.6,
+    "ytd": 62.6,
     "unit": "bp",
     "basis": "내재금리(100 − 가격) 기준. 선물 가격 등락률에서 되짚었다"
    }
@@ -139,25 +139,25 @@
    "ktb10y": 3.677,
    "perf": {
     "ktb1y": {
-     "w1": 1.0,
-     "m1": 3.5,
-     "m3": 0.0,
+     "w1": 0.9,
+     "m1": 5.0,
+     "m3": -0.6,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb5y": {
-     "w1": 1.3,
-     "m1": -22.8,
-     "m3": -61.4,
+     "w1": 1.8,
+     "m1": -11.7,
+     "m3": -66.4,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb10y": {
-     "w1": 3.5,
-     "m1": -29.8,
-     "m3": -78.9,
+     "w1": 5.4,
+     "m1": -18.0,
+     "m3": -78.0,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
@@ -171,9 +171,9 @@
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "call": {
-     "w1": 0.2,
-     "m1": 23.6,
-     "m3": 27.6,
+     "w1": -0.6,
+     "m1": 22.7,
+     "m3": 26.8,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
@@ -196,7 +196,7 @@
     }
    }
   },
-  "asof_kst": "2026-12-19 09:31:06"
+  "asof_kst": "2026-12-21 10:07:58"
  },
  "holidays": [
   {
@@ -3087,7 +3087,7 @@
    "source_en": "Federal Reserve — FOMC meeting calendars",
    "minutes_rule_en": "Minutes three weeks after the meeting, 14:00 local",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-19"
+   "fetched_at": "2026-12-21"
   },
   {
    "key": "bok",
@@ -3126,7 +3126,7 @@
    "source_en": "ECB — Meetings of the Governing Council and the General Council",
    "projections_note_en": "ECB staff macroeconomic projections accompany the March, June, September and December meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-19"
+   "fetched_at": "2026-12-21"
   },
   {
    "key": "boj",
@@ -3144,7 +3144,7 @@
    "source_en": "Bank of Japan — Monetary Policy Meetings",
    "projections_note_en": "The quarterly Outlook Report accompanies the January, April, July and October meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-19"
+   "fetched_at": "2026-12-21"
   },
   {
    "key": "boe",
@@ -3162,7 +3162,7 @@
    "source_en": "Bank of England — Upcoming MPC dates",
    "projections_note_en": "A Monetary Policy Report and press conference accompany the February, April (May), July (August) and November meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-19"
+   "fetched_at": "2026-12-21"
   },
   {
    "key": "pboc",
@@ -3566,108 +3566,6 @@
   }
  ],
  "events": [
-  {
-   "id": "indicator-us-ism-svc-2026-11-04",
-   "date": "2026-11-04",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 2,
-   "title_ko": "미국 ISM 서비스업 PMI",
-   "title_en": "US ISM Services PMI",
-   "org": "美 공급관리협회 (ISM)",
-   "org_en": "Institute for Supply Management",
-   "detail_ko": "통상 매월 셋째 영업일 10:00 ET",
-   "detail_en": "Usually the third business day of the month, 10:00 ET",
-   "time_local": "10:00",
-   "tz": "America/New_York",
-   "time_kst": "2026-11-05 00:00",
-   "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/",
-   "source": "美 공급관리협회 (ISM)",
-   "source_en": "Institute for Supply Management",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-ism-svc"
-   ]
-  },
-  {
-   "id": "policy-boe-2026-11-05",
-   "date": "2026-11-05",
-   "end_date": null,
-   "country": "gb",
-   "category": "policy",
-   "importance": 2,
-   "title_ko": "영란은행 통화정책위원회 (BOE MPC) 정책금리 결정",
-   "title_en": "Bank of England (MPC) rate decision",
-   "org": "영란은행 통화정책위원회 (BOE MPC)",
-   "org_en": "Bank of England (MPC)",
-   "detail_ko": "기자회견 · 경제전망 동시 발표",
-   "detail_en": "press conference · projections released",
-   "time_local": "12:00",
-   "tz": "Europe/London",
-   "time_kst": "2026-11-05 21:00",
-   "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
-   "source": "Bank of England — Upcoming MPC dates",
-   "source_en": "Bank of England — Upcoming MPC dates",
-   "confirmed": "official",
-   "tags": [
-    "central-bank",
-    "boe",
-    "sep"
-   ]
-  },
-  {
-   "id": "indicator-us-claims-2026-11-05",
-   "date": "2026-11-05",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "미국 신규 실업수당 청구건수 (주간)",
-   "title_en": "US Initial Jobless Claims",
-   "org": "美 노동부 (DOL)",
-   "org_en": "Department of Labor",
-   "detail_ko": "매주 목요일 08:30 ET",
-   "detail_en": "Every Thursday, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2026-11-05 22:30",
-   "url": "https://www.dol.gov/ui/data.pdf",
-   "source": "美 노동부 (DOL)",
-   "source_en": "Department of Labor",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-claims"
-   ]
-  },
-  {
-   "id": "earnings-WBD-2026-11-05",
-   "date": "2026-11-05",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "워너브러더스디스커버리 실적발표",
-   "title_en": "Warner Bros. Discovery earnings",
-   "org": "WBD",
-   "org_en": "WBD",
-   "detail_ko": "회사 IR 공지가 원문이다",
-   "detail_en": "The company's IR notice is the record",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://finance.yahoo.com/quote/WBD",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "WBD"
-   ]
-  },
   {
    "id": "indicator-us-empsit-2026-11-06",
    "date": "2026-11-06",
@@ -4903,32 +4801,6 @@
    ]
   },
   {
-   "id": "earnings-MU-2026-12-17",
-   "date": "2026-12-17",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "마이크론 실적발표",
-   "title_en": "Micron Technology earnings",
-   "org": "MU",
-   "org_en": "MU",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://investors.micron.com/",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "MU"
-   ]
-  },
-  {
    "id": "indicator-us-claims-2026-12-17",
    "date": "2026-12-17",
    "end_date": null,
@@ -4951,58 +4823,6 @@
    "tags": [
     "indicator",
     "us-claims"
-   ]
-  },
-  {
-   "id": "earnings-CTAS-2026-12-17",
-   "date": "2026-12-17",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "신타스 실적발표",
-   "title_en": "Cintas earnings",
-   "org": "CTAS",
-   "org_en": "CTAS",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://www.cintas.com/company/investor_information/highlights.aspx",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "CTAS"
-   ]
-  },
-  {
-   "id": "earnings-ACN-2026-12-17",
-   "date": "2026-12-17",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "액센츄어 실적발표",
-   "title_en": "Accenture earnings",
-   "org": "ACN",
-   "org_en": "ACN",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://investor.accenture.com/phoenix.zhtml?c=129731&p=irol-irhome",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "ACN"
    ]
   },
   {
@@ -7518,32 +7338,6 @@
    ]
   },
   {
-   "id": "earnings-GLW-2027-01-26",
-   "date": "2027-01-26",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "코닝 실적발표",
-   "title_en": "Corning earnings",
-   "org": "GLW",
-   "org_en": "GLW",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://www.corning.com/investor_relations/index.aspx",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "GLW"
-   ]
-  },
-  {
    "id": "earnings-TXN-2027-01-26",
    "date": "2027-01-26",
    "end_date": null,
@@ -8216,6 +8010,32 @@
     "earnings",
     "us",
     "GM"
+   ]
+  },
+  {
+   "id": "earnings-GLW-2027-01-27",
+   "date": "2027-01-27",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "코닝 실적발표",
+   "title_en": "Corning earnings",
+   "org": "GLW",
+   "org_en": "GLW",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://www.corning.com/investor_relations/index.aspx",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "GLW"
    ]
   },
   {
@@ -12646,32 +12466,6 @@
    ]
   },
   {
-   "id": "earnings-AEP-2027-02-11",
-   "date": "2027-02-11",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "아메리칸일렉트릭파워 실적발표",
-   "title_en": "American Electric Power earnings",
-   "org": "AEP",
-   "org_en": "AEP",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://www.aep.com/investors/",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "AEP"
-   ]
-  },
-  {
    "id": "earnings-AMAT-2027-02-11",
    "date": "2027-02-11",
    "end_date": null,
@@ -13134,6 +12928,31 @@
     "earnings",
     "us",
     "NEM"
+   ]
+  },
+  {
+   "id": "indicator-us-claims-2027-02-18",
+   "date": "2027-02-18",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 신규 실업수당 청구건수 (주간)",
+   "title_en": "US Initial Jobless Claims",
+   "org": "美 노동부 (DOL)",
+   "org_en": "Department of Labor",
+   "detail_ko": "매주 목요일 08:30 ET",
+   "detail_en": "Every Thursday, 08:30 ET",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-02-18 22:30",
+   "url": "https://www.dol.gov/ui/data.pdf",
+   "source": "美 노동부 (DOL)",
+   "source_en": "Department of Labor",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "us-claims"
    ]
   },
   {
@@ -13858,6 +13677,32 @@
     "earnings",
     "us",
     "SO"
+   ]
+  },
+  {
+   "id": "earnings-AEP-2027-02-25",
+   "date": "2027-02-25",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "아메리칸일렉트릭파워 실적발표",
+   "title_en": "American Electric Power earnings",
+   "org": "AEP",
+   "org_en": "AEP",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "https://www.aep.com/investors/",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "AEP"
    ]
   },
   {
@@ -14826,6 +14671,32 @@
    ]
   },
   {
+   "id": "earnings-ACN-2027-03-18",
+   "date": "2027-03-18",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "액센츄어 실적발표",
+   "title_en": "Accenture earnings",
+   "org": "ACN",
+   "org_en": "ACN",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://investor.accenture.com/phoenix.zhtml?c=129731&p=irol-irhome",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "ACN"
+   ]
+  },
+  {
    "id": "sp-quarterly-rebalance-2027-03-19",
    "date": "2027-03-19",
    "end_date": null,
@@ -15000,6 +14871,58 @@
    "tags": [
     "indicator",
     "eu-pmi"
+   ]
+  },
+  {
+   "id": "earnings-MU-2027-03-24",
+   "date": "2027-03-24",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "마이크론 실적발표",
+   "title_en": "Micron Technology earnings",
+   "org": "MU",
+   "org_en": "MU",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://investors.micron.com/",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "MU"
+   ]
+  },
+  {
+   "id": "earnings-CTAS-2027-03-24",
+   "date": "2027-03-24",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "신타스 실적발표",
+   "title_en": "Cintas earnings",
+   "org": "CTAS",
+   "org_en": "CTAS",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://www.cintas.com/company/investor_information/highlights.aspx",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "CTAS"
    ]
   },
   {
@@ -17526,6 +17449,31 @@
    "tags": [
     "central-bank",
     "boe"
+   ]
+  },
+  {
+   "id": "us-option-expiry-2027-06-17",
+   "date": "2027-06-17",
+   "end_date": null,
+   "country": "us",
+   "category": "supply",
+   "importance": 1,
+   "title_ko": "미국 주식·지수 옵션 만기일",
+   "title_en": "US equity & index option expiry",
+   "org": "Cboe — trading hours & expirations",
+   "org_en": "Cboe — trading hours & expirations",
+   "detail_ko": "매월 세 번째 금요일 · 만기 주에 변동성이 커진다",
+   "detail_en": "The third Friday of every month · Volatility picks up during expiry week",
+   "time_local": null,
+   "tz": null,
+   "time_kst": null,
+   "url": "https://www.cboe.com/about/hours/us-options/",
+   "source": "Cboe — trading hours & expirations",
+   "source_en": "Cboe — trading hours & expirations",
+   "confirmed": "rule",
+   "tags": [
+    "supply",
+    "us-option-expiry"
    ]
   },
   {
