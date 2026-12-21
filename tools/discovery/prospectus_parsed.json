@@ -105910,5 +105910,118 @@
         }
       }
     ]
+  },
+  "20261221000039": {
+    "rcpNo": "20261221000039",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000039",
+    "range": "4151~4151",
+    "offer": "2026-12-23 ~ 2026-12-23",
+    "count": 1,
+    "items": [
+      {
+        "title": "미래에셋증권 제4151회 파생결합사채(주가연계파생결합사채)(낮은위험)",
+        "no": 4151,
+        "riskLabel": "낮은위험",
+        "riskGrade": null,
+        "instrument": "파생결합사채",
+        "principalProtected": true,
+        "underlyings": [
+          "KOSPI200",
+          "삼성전자"
+        ],
+        "issueSize": 30000000000,
+        "offerStart": "2026-12-23",
+        "offerEnd": "2026-12-23",
+        "coolStart": null,
+        "coolEnd": null,
+        "coolingFrom": null,
+        "coolingTo": null,
+        "confirmBy": null,
+        "confirmNote": null,
+        "payDate": "2026-12-23",
+        "minAmount": 10000,
+        "minAmountCcy": "KRW",
+        "recordingRight": false,
+        "riskSummaryDoc": false,
+        "maxLossNotice": false,
+        "issueDate": "2026-12-23",
+        "maturityDate": "2027-12-23",
+        "maturityEvalDate": "2027-12-21",
+        "baseDate": "2026-12-23",
+        "currency": "KRW",
+        "faceValue": 10000,
+        "fairValue": 10025.9,
+        "fairValueDate": "2026-12-18",
+        "fairValueGap": 0.26,
+        "volatility": [
+          {
+            "asset": "KOSPI200",
+            "vol": 48.04
+          },
+          {
+            "asset": "삼성전자",
+            "vol": 58.65
+          }
+        ],
+        "correlation": [
+          {
+            "pair": "KOSPI200 · 삼성전자",
+            "rho": 0.9618
+          }
+        ],
+        "schedule": [],
+        "lizard": null,
+        "monthlyIncome": null,
+        "midPeriod": "발행일 익 영업일부터 중도상환 신청 불가능일을 제외한 모든 영업일(단, 조기/만기 상환평가 확정시 중도상환 신청 불가)",
+        "maturityBarrier": 500,
+        "maturityRate": 4.431,
+        "maturityPayLabel": "연 4.4310%",
+        "maturityPrincipalOnly": false,
+        "knockIn": null,
+        "knockInBasis": null,
+        "annualRate": 4.431,
+        "docMaxRate": 4.431,
+        "simulation": [
+          {
+            "label": "만기상환1",
+            "ret": "4.431%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "만기상환2",
+            "ret": "4.43%",
+            "count": 5166,
+            "share": 100
+          },
+          {
+            "label": "손실",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "진행중",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "Total",
+            "ret": null,
+            "count": 5166,
+            "share": 100
+          }
+        ],
+        "simRange": {
+          "from": "2005-01-03",
+          "to": "2025-12-10"
+        },
+        "simRuns": 5166,
+        "simFirst": null,
+        "simLoss": 0,
+        "targetMarket": null
+      }
+    ]
   }
 }
