@@ -1,4 +1,4 @@
-<!-- 덤프: 2026-12-17 23:18 KST -->
+<!-- 덤프: 2026-12-22 14:35 KST -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -59,16 +59,16 @@
 <link rel="preload" href="https://hkstatic.hankyung.com/resource/common/library/slick/v1.8.1/slick.css" as="style">
 <link rel="preload" href="https://hkstatic.hankyung.com/plugin/swiper/css/swiper.min.css" as="style">
 
-<link rel="preload" href="https://hkstatic.hankyung.com/css/www/w/common.ui.all.css?v=202612171458" as="style">
-<link rel="preload" href="https://hkstatic.hankyung.com/resource/www/globalmarket/css/w/globalmarket.css?v=202612171458" as="style">
+<link rel="preload" href="https://hkstatic.hankyung.com/css/www/w/common.ui.all.css?v=202612211741" as="style">
+<link rel="preload" href="https://hkstatic.hankyung.com/resource/www/globalmarket/css/w/globalmarket.css?v=202612211741" as="style">
 
 <link rel="stylesheet" href="https://hkstatic.hankyung.com/resource/common/font/NotoSans/NotoSans.css">
 
 <link rel="stylesheet" href="https://hkstatic.hankyung.com/resource/common/library/slick/v1.8.1/slick.css">
 <link rel="stylesheet" href="https://hkstatic.hankyung.com/plugin/swiper/css/swiper.min.css">
 
-<link rel="stylesheet" href="https://hkstatic.hankyung.com/css/www/w/common.ui.all.css?v=202612171458">
-<link rel="stylesheet" href="https://hkstatic.hankyung.com/resource/www/globalmarket/css/w/globalmarket.css?v=202612171458">
+<link rel="stylesheet" href="https://hkstatic.hankyung.com/css/www/w/common.ui.all.css?v=202612211741">
+<link rel="stylesheet" href="https://hkstatic.hankyung.com/resource/www/globalmarket/css/w/globalmarket.css?v=202612211741">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -101,10 +101,10 @@
 
 <script src="https://hkstatic.hankyung.com/plugin/swiper/js/swiper.min.js"></script>
 
-<script src="https://hkstatic.hankyung.com/js/www/w/mark-pm.js?v=202612171458"></script>
+<script src="https://hkstatic.hankyung.com/js/www/w/mark-pm.js?v=202612211741"></script>
 
 <script>window.GATrackingData = {title: `한경글로벌마켓`}</script>
-    <script src="https://hkstatic.hankyung.com/resource/www/common/js/gtm/tracking.js?v=202612171458" async></script>
+    <script src="https://hkstatic.hankyung.com/resource/www/common/js/gtm/tracking.js?v=202612211741" async></script>
 
 <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
 <script>
@@ -181,13 +181,14 @@ googletag.cmd.push(function() {
 		<span class="blind">통합검색</span>
 	</button>
 	<div class="hk-top__search__layer">
-		<form action="https://search.hankyung.com/apps.frm/search.total" method="get">
+		<form action="/search" method="get">
 			<fieldset>
+				<input type="hidden" name="tab" value="news" />
 				<legend>한국경제 통합검색</legend>
 				<div class="layer__inner">
 					<div class="search__input__wrap">
 						<div class="search__input">
-							<input type="search" name="query" placeholder="뉴스 · 종목 검색" aria-label="검색어 입력" autocomplete="off" class="inp-field" value="">
+							<input type="search" name="q" placeholder="뉴스 · 종목 검색" aria-label="검색어 입력" autocomplete="off" class="inp-field" value="">
 							<button type="button" class="btn-inp-reset" style="display: none;">
 								<span class="blind">검색어 삭제</span>
 								<i class="icon--cir-x"></i>
@@ -868,13 +869,18 @@ $(function () {
                 <!-- 탑기사 -->
                 <article class="news-item main-headline">
                     <div class="thumb">
-                        <a href="https://www.hankyung.com/article/2026121770507">
-                            <img src="https://img.hankyung.com/photo/202612/AD.46638481.1.jpg" alt="美, 중국차 판매금지법 상원서 만장일치 가결…中 &quot;권익 수호할 것&quot;">
+                        <a href="https://www.hankyung.com/article/2026122241676">
+                            <img src="https://img.hankyung.com/photo/202612/AD.46811907.1.jpg" alt="산타랠리 기대 키우나…기술주 반등에 나흘째 상승 [뉴욕증시 브리핑]">
                         </a>
                     </div>
                     <div class="txt-cont">
+                        <div class="news-item__meta">
+                            <a href="/premium9/0102005" class="news-item__series">
+                                <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9-light.svg" alt="PREMIUM9" class="icon-premium9">투자 인사이트
+                            </a>
+                        </div>
                         <h2 class="news-tit">
-                            <a href="https://www.hankyung.com/article/2026121770507" data-pm="N">美, 중국차 판매금지법 상원서 만장일치 가결…中 "권익 수호할 것"</a>
+                            <a href="https://www.hankyung.com/article/2026122241676" data-pm="P9F">산타랠리 기대 키우나…기술주 반등에 나흘째 상승 [뉴욕증시 브리핑]</a>
                         </h2>
                     </div>
                 </article>
@@ -891,12 +897,36 @@ $(function () {
                             </a>
                         </div>
                         <h2 class="news-tit">
-                            <a href="https://www.hankyung.com/article/202612175003i" data-pm="P9P">반등 주인공, 또 마이클 버리…지금은 '베어마켓 랠리'? [김현석의 월스트리트나우]</a>
+                            <a href="https://www.hankyung.com/article/202612224110i" data-pm="P9P">12% 급락하다 크게 회복한 앤트로픽…버리 "공매도 할 때 됐다" [김현석의 월스트리트나우]</a>
                         </h2>
                     </div>
                     <div class="thumb">
-                        <a href="https://www.hankyung.com/article/202612175003i">
-                            <img src="https://img.hankyung.com/photo/202612/01.46771192.1.jpg" alt="반등 주인공, 또 마이클 버리…지금은 &#039;베어마켓 랠리&#039;? [김현석의 월스트리트나우]">
+                        <a href="https://www.hankyung.com/article/202612224110i">
+                            <img src="https://img.hankyung.com/photo/202612/01.46816495.1.jpg" alt="12% 급락하다 크게 회복한 앤트로픽…버리 &quot;공매도 할 때 됐다&quot; [김현석의 월스트리트나우]">
+                        </a>
+                    </div>
+                </article>
+                <article class="news-item">
+                    <div class="txt-cont">
+                        <h2 class="news-tit">
+                            <a href="https://www.hankyung.com/article/2026122243025" data-pm="N">미 의회, '대중 반도체 수출통제법' 통과…트럼프 서명만 남아</a>
+                        </h2>
+                    </div>
+                    <div class="thumb">
+                        <a href="https://www.hankyung.com/article/2026122243025">
+                            <img src="https://img.hankyung.com/photo/202612/B20240421070300857.jpg" alt="미 의회, &#039;대중 반도체 수출통제법&#039; 통과…트럼프 서명만 남아">
+                        </a>
+                    </div>
+                </article>
+                <article class="news-item">
+                    <div class="txt-cont">
+                        <h2 class="news-tit">
+                            <a href="https://www.hankyung.com/article/2026122242717" data-pm="N">샘 올트먼의 수상한 행보…400억 들여 생존형 저택 짓는다</a>
+                        </h2>
+                    </div>
+                    <div class="thumb">
+                        <a href="https://www.hankyung.com/article/2026122242717">
+                            <img src="https://img.hankyung.com/photo/202612/ZA.46758442.1.jpg" alt="샘 올트먼의 수상한 행보…400억 들여 생존형 저택 짓는다">
                         </a>
                     </div>
                 </article>
@@ -908,36 +938,12 @@ $(function () {
                             </a>
                         </div>
                         <h2 class="news-tit">
-                            <a href="https://www.hankyung.com/article/202612176381i" data-pm="P9P">'빅쇼트' 버리도 상승 베팅했지만…불안한 엔비디아</a>
+                            <a href="https://www.hankyung.com/article/202612224297i" data-pm="P9P">S&P500, 4거래일간 6.6% 급등…'산타랠리' 가능할까</a>
                         </h2>
                     </div>
                     <div class="thumb">
-                        <a href="https://www.hankyung.com/article/202612176381i">
-                            <img src="https://img.hankyung.com/photo/202612/01.46776879.1.jpg" alt="&#039;빅쇼트&#039; 버리도 상승 베팅했지만…불안한 엔비디아">
-                        </a>
-                    </div>
-                </article>
-                <article class="news-item">
-                    <div class="txt-cont">
-                        <h2 class="news-tit">
-                            <a href="https://www.hankyung.com/article/2026121768407" data-pm="N">"학부모 몰래 챗봇 켰다가"…구글 1조4000억 물어낸다</a>
-                        </h2>
-                    </div>
-                    <div class="thumb">
-                        <a href="https://www.hankyung.com/article/2026121768407">
-                            <img src="https://img.hankyung.com/photo/202612/ZA.46690601.1.jpg" alt="&quot;학부모 몰래 챗봇 켰다가&quot;…구글 1조4000억 물어낸다">
-                        </a>
-                    </div>
-                </article>
-                <article class="news-item">
-                    <div class="txt-cont">
-                        <h2 class="news-tit">
-                            <a href="https://www.hankyung.com/article/2026121765277" data-pm="N">美 재무장관 "Fed, 백미러만 본다"…과잉 긴축 경계 목소리</a>
-                        </h2>
-                    </div>
-                    <div class="thumb">
-                        <a href="https://www.hankyung.com/article/2026121765277">
-                            <img src="https://img.hankyung.com/photo/202612/ZA.46769675.1.jpg" alt="美 재무장관 &quot;Fed, 백미러만 본다&quot;…과잉 긴축 경계 목소리">
+                        <a href="https://www.hankyung.com/article/202612224297i">
+                            <img src="https://img.hankyung.com/photo/202612/01.46816558.1.jpg" alt="S&amp;P500, 4거래일간 6.6% 급등…&#039;산타랠리&#039; 가능할까">
                         </a>
                     </div>
                 </article>
@@ -978,10 +984,10 @@ $(function () {
                                         </a>
                                     </div>
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/202612175003i" data-pm="P9P">반등 주인공, 또 마이클 버리…지금은 '베어마켓 랠리'?</a>
+                                        <a href="https://www.hankyung.com/article/202612224110i" data-pm="P9P">12% 급락하다 크게 회복한 앤트로픽…버리 "공매도 할 때 됐다"</a>
                                     </h2>
-                                    <p class="lead">상승세가 지켜졌습니다. 지난 이틀처럼 한때 오름세를 반납하기도 했는데요. &#39;빅쇼트&#39; 마이클 버리가 엔비디아 풋옵션을 정리하고 콜옵션을 샀다는 소식에 저가 매수세가 유입됐습니다. 은행주도 12거래일 내림세를 마감했고요. 3대 지수가 모두 올랐습니다. 그러나...</p>
-                                    <p class="txt-date">2026.12.17 08:30</p>
+                                    <p class="lead">조용한 분위기였습니다. 3대 주요 지수 모두 상승세를 이어가며 지난주 후반 시작된 랠리를 이어갔습니다. 다만 오름 폭은 상대적으로 완만했고요. 반도체와 데이터센터 주식은 내림세를 보였습니다. 앤트로픽도 나스닥100 지수 편입 첫날 한때 최대 12% 급락하는 등 고전했습...</p>
+                                    <p class="txt-date">2026.12.22 08:51</p>
                                 </div>
                             </div>
                         </div>
@@ -1013,12 +1019,12 @@ $(function () {
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide item">
                                     <div class="iframe-youtube">
-                                        <iframe width="560" height="315" src="https://www.youtube.com/embed/voCmYUvu1Rk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                        <iframe width="560" height="315" src="https://www.youtube.com/embed/VBPoLwWhPTU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                                     </div>
                                 </div>
                                 <div class="swiper-slide item">
                                     <div class="iframe-youtube">
-                                        <iframe width="560" height="315" src="https://www.youtube.com/embed/53GtwIi8YoE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                        <iframe width="560" height="315" src="https://www.youtube.com/embed/AT-RfvwPWck" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                                     </div>
                                 </div>
                                 <div class="swiper-slide item">
@@ -1072,6 +1078,45 @@ $(function () {
                         <!-- 기사순서가 위에서 부터 순서대로 1,2 그 다음줄 3,4 순서인 경우 -->
                         <div class="news-item-group grid-column-2">
                             <article class="news-item ">
+                                <div class="txt-cont">
+                                    <h2 class="news-tit">
+                                        <a href="https://www.hankyung.com/article/2026121886157" data-pm="N">일본은행, 기준금리 1.5%로 인상…31년 만에 최고</a>
+                                    </h2>
+                                    <p class="txt-date">2026.12.18 12:00</p>
+                                </div>
+                                <div class="thumb">
+                                    <a href="https://www.hankyung.com/article/2026121886157">
+                                        <img src="https://img.hankyung.com/photo/202612/ZK.46786042.3.jpg" alt="일본은행, 기준금리 1.5%로 인상…31년 만에 최고">
+                                    </a>
+                                </div>
+                            </article>
+                            <article class="news-item ">
+                                <div class="news-item__meta">
+                                    <a href="/premium9/0101003" class="news-item__series">
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9-light.svg" alt="PREMIUM9" class="icon-premium9">글로벌 시장 브리핑
+                                    </a>
+                                </div>
+                                <div class="txt-cont">
+                                    <h2 class="news-tit">
+                                        <a href="https://www.hankyung.com/article/202612177531i" data-pm="P9F">美 주택시장 얼어붙었는데…실업수당 청구는 57년 만에 최저</a>
+                                    </h2>
+                                    <p class="txt-date">2026.12.17 23:51</p>
+                                </div>
+                                <div class="thumb">
+                                    <a href="https://www.hankyung.com/article/202612177531i">
+                                        <img src="https://img.hankyung.com/photo/202612/99.33821601.3.jpg" alt="美 주택시장 얼어붙었는데…실업수당 청구는 57년 만에 최저">
+                                    </a>
+                                </div>
+                            </article>
+                            <article class="news-item ">
+                                <div class="txt-cont">
+                                    <h2 class="news-tit">
+                                        <a href="https://www.hankyung.com/article/202612177515i" data-pm="N">美 이어 유럽도 금리 인상…내년 물가 전망 대폭 상향</a>
+                                    </h2>
+                                    <p class="txt-date">2026.12.17 23:24</p>
+                                </div>
+                            </article>
+                            <article class="news-item ">
                                 <div class="news-item__meta">
                                     <a href="/premium9/0101003" class="news-item__series">
                                         <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">글로벌 시장 브리핑
@@ -1082,11 +1127,6 @@ $(function () {
                                         <a href="https://www.hankyung.com/article/202612162296i" data-pm="P9P">뉴욕연은 총재 “AI發 인플레 장기화…내년 추가 금리 인상 필요”</a>
                                     </h2>
                                     <p class="txt-date">2026.12.16 04:53</p>
-                                </div>
-                                <div class="thumb">
-                                    <a href="https://www.hankyung.com/article/202612162296i">
-                                        <img src="https://img.hankyung.com/photo/202612/01.46758548.3.jpg" alt="뉴욕연은 총재 “AI發 인플레 장기화…내년 추가 금리 인상 필요”">
-                                    </a>
                                 </div>
                             </article>
                             <article class="news-item ">
@@ -1101,11 +1141,6 @@ $(function () {
                                     </h2>
                                     <p class="txt-date">2026.12.15 23:02</p>
                                 </div>
-                                <div class="thumb">
-                                    <a href="https://www.hankyung.com/article/202612152218i">
-                                        <img src="https://img.hankyung.com/photo/202612/01.46756630.3.jpg" alt="美 생산자물가 5개월만에 하락세…전월 대비 0.1% 내려">
-                                    </a>
-                                </div>
                             </article>
                             <article class="news-item ">
                                 <div class="txt-cont">
@@ -1113,35 +1148,6 @@ $(function () {
                                         <a href="https://www.hankyung.com/article/2026121518881" data-pm="N">은퇴 임박한 미국인들, 증시 부진에 '노심초사'</a>
                                     </h2>
                                     <p class="txt-date">2026.12.15 17:59</p>
-                                </div>
-                            </article>
-                            <article class="news-item ">
-                                <div class="news-item__meta">
-                                    <a href="/premium9/0103001" class="news-item__series">
-                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">핫픽! 미국주식
-                                    </a>
-                                </div>
-                                <div class="txt-cont">
-                                    <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/202612125426i" data-pm="P9P">엔비디아, 지금 살 때?…테슬라 로보택시 2030년 긍정 전망</a>
-                                    </h2>
-                                    <p class="txt-date">2026.12.12 00:02</p>
-                                </div>
-                            </article>
-                            <article class="news-item ">
-                                <div class="txt-cont">
-                                    <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121137817" data-pm="N">"워시한테 실망" 금리 인상에 분노한 트럼프…Fed 또 때렸다</a>
-                                    </h2>
-                                    <p class="txt-date">2026.12.11 09:49</p>
-                                </div>
-                            </article>
-                            <article class="news-item ">
-                                <div class="txt-cont">
-                                    <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121030937" data-pm="N">美 11월 소비자물가 전년 대비 3.7%↑…예상치 부합</a>
-                                    </h2>
-                                    <p class="txt-date">2026.12.10 22:36</p>
                                 </div>
                             </article>
                         </div>
@@ -1158,61 +1164,76 @@ $(function () {
                         <!-- 기사순서가 위에서 부터 순서대로 1,2 그 다음줄 3,4 순서인 경우 -->
                         <div class="news-item-group grid-column-2">
                             <article class="news-item ">
+                                <div class="news-item__meta">
+                                    <a href="/premium9/0101003" class="news-item__series">
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">글로벌 시장 브리핑
+                                    </a>
+                                </div>
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121646411" data-pm="N">TSMC, '삼성 안방' 텍사스에 반도체공장 짓는다</a>
+                                        <a href="https://www.hankyung.com/article/202612225129i" data-pm="P9P">아이맥스는 듄, 어벤져스는 돌비…티켓값은 누가 가져갔나</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.16 18:20</p>
+                                    <p class="txt-date">2026.12.22 12:22</p>
                                 </div>
                                 <div class="thumb">
-                                    <a href="https://www.hankyung.com/article/2026121646411">
-                                        <img src="https://img.hankyung.com/photo/202612/AA.46767561.3.jpg" alt="TSMC, &#039;삼성 안방&#039; 텍사스에 반도체공장 짓는다">
+                                    <a href="https://www.hankyung.com/article/202612225129i">
+                                        <img src="https://img.hankyung.com/photo/202612/ZA.46814388.3.jpg" alt="아이맥스는 듄, 어벤져스는 돌비…티켓값은 누가 가져갔나">
                                     </a>
                                 </div>
                             </article>
                             <article class="news-item ">
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121518791" data-pm="N">519조 무역적자 본 EU…'탈중국 파트너'로 韓·日 찍었다</a>
+                                        <a href="https://www.hankyung.com/article/202612225106i" data-pm="N">알다가도 모르겠네…역대급 흥행에도 극장 주가 떨어진 이유</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.15 17:51</p>
+                                    <p class="txt-date">2026.12.22 12:12</p>
                                 </div>
                                 <div class="thumb">
-                                    <a href="https://www.hankyung.com/article/2026121518791">
-                                        <img src="https://img.hankyung.com/photo/202612/AA.46755763.3.jpg" alt="519조 무역적자 본 EU…&#039;탈중국 파트너&#039;로 韓·日 찍었다">
+                                    <a href="https://www.hankyung.com/article/202612225106i">
+                                        <img src="https://img.hankyung.com/photo/202612/ZA.46783010.3.jpg" alt="알다가도 모르겠네…역대급 흥행에도 극장 주가 떨어진 이유">
                                     </a>
                                 </div>
                             </article>
                             <article class="news-item ">
+                                <div class="news-item__meta">
+                                    <a href="/premium9/0101003" class="news-item__series">
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">글로벌 시장 브리핑
+                                    </a>
+                                </div>
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121771811" data-pm="N">EU, 한국 車부품 '유럽산 인정' 이틀 만에 급제동…수출 타격 우려</a>
+                                        <a href="https://www.hankyung.com/article/202612224916i" data-pm="P9P">트럼프 반대에도…美 의회, 대중 반도체 규제 강화법 만장일치</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.17 17:57</p>
+                                    <p class="txt-date">2026.12.22 11:41</p>
+                                </div>
+                            </article>
+                            <article class="news-item ">
+                                <div class="news-item__meta">
+                                    <a href="/premium9/0101001" class="news-item__series">
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">모닝 글로벌 뉴스
+                                    </a>
+                                </div>
+                                <div class="txt-cont">
+                                    <h2 class="news-tit">
+                                        <a href="https://www.hankyung.com/article/202612224462i" data-pm="P9P">젠슨 황 "값비싼 교훈 얻었다"… 이사회 감독 강화·기술 보호 체계 정비 약속</a>
+                                    </h2>
+                                    <p class="txt-date">2026.12.22 09:15</p>
                                 </div>
                             </article>
                             <article class="news-item ">
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121522141" data-pm="N">'자율주행' 테슬라, 유럽 전역 달린다</a>
+                                        <a href="https://www.hankyung.com/article/202612224191H" data-pm="N">직원들에 재차 사과한 젠슨 황…"뼈아픈 교훈을 얻었다"</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.16 01:23</p>
+                                    <p class="txt-date">2026.12.22 07:57</p>
                                 </div>
                             </article>
                             <article class="news-item ">
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121519671" data-pm="N">보조금에 도로·용수까지…SK 'TSMC급 혜택' 받을까</a>
+                                        <a href="https://www.hankyung.com/article/2026122136321" data-pm="N">'6조→1조' 반의 반토막…잘나가던 中 로봇에 무슨 일이</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.15 17:47</p>
-                                </div>
-                            </article>
-                            <article class="news-item ">
-                                <div class="txt-cont">
-                                    <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121518761" data-pm="N">EU 전기차 보조금, 공장없는 日은 배제</a>
-                                    </h2>
-                                    <p class="txt-date">2026.12.15 17:33</p>
+                                    <p class="txt-date">2026.12.21 17:55</p>
                                 </div>
                             </article>
                         </div>
@@ -1230,85 +1251,85 @@ $(function () {
                         <div class="news-item-group grid-column-2">
                             <article class="news-item ">
                                 <div class="news-item__meta">
-                                    <a href="/premium9/0103001" class="news-item__series">
-                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">핫픽! 미국주식
+                                    <a href="/premium9/0102005" class="news-item__series">
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">투자 인사이트
                                     </a>
                                 </div>
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/202612177480i" data-pm="P9P">빌 애크먼 “美 주식 터무니없이 싸다”…기술주에 몰리는 저가 매수세</a>
+                                        <a href="https://www.hankyung.com/article/202612213246i" data-pm="P9P">올해의 인물로 뽑히면 주가 하락하는 '타임지의 저주', 앤트로픽은 피해갈 수 있을까?</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.17 21:58</p>
+                                    <p class="txt-date">2026.12.22 14:26</p>
                                 </div>
                                 <div class="thumb">
-                                    <a href="https://www.hankyung.com/article/202612177480i">
-                                        <img src="https://img.hankyung.com/photo/202612/01.46743975.3.jpg" alt="빌 애크먼 “美 주식 터무니없이 싸다”…기술주에 몰리는 저가 매수세">
+                                    <a href="https://www.hankyung.com/article/202612213246i">
+                                        <img src="https://img.hankyung.com/photo/202612/01.46812919.3.jpg" alt="올해의 인물로 뽑히면 주가 하락하는 &#039;타임지의 저주&#039;, 앤트로픽은 피해갈 수 있을까?">
+                                    </a>
+                                </div>
+                            </article>
+                            <article class="news-item ">
+                                <div class="txt-cont">
+                                    <h2 class="news-tit">
+                                        <a href="https://www.hankyung.com/article/202612224026i" data-pm="N">다시 고개 드는 AI주 강세론…월가, 일제히 랠리 베팅</a>
+                                    </h2>
+                                    <p class="txt-date">2026.12.22 01:11</p>
+                                </div>
+                                <div class="thumb">
+                                    <a href="https://www.hankyung.com/article/202612224026i">
+                                        <img src="https://img.hankyung.com/photo/202612/01.46814673.3.jpg" alt="다시 고개 드는 AI주 강세론…월가, 일제히 랠리 베팅">
                                     </a>
                                 </div>
                             </article>
                             <article class="news-item ">
                                 <div class="news-item__meta">
                                     <a href="/premium9/0103001" class="news-item__series">
-                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9-light.svg" alt="PREMIUM9" class="icon-premium9">핫픽! 미국주식
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">핫픽! 미국주식
                                     </a>
                                 </div>
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/202612175841i" data-pm="P9F">"AI 거품 터져도 살아남는다"…세계 큰손들 '이 주식' 찍었다</a>
+                                        <a href="https://www.hankyung.com/article/202612212667i" data-pm="P9P">팬데믹 때 팔았던 항공주 다시 담는 버크셔…델타항공 지분 10% 돌파</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.17 11:05</p>
-                                </div>
-                                <div class="thumb">
-                                    <a href="https://www.hankyung.com/article/202612175841i">
-                                        <img src="https://img.hankyung.com/photo/202612/01.46773801.3.jpg" alt="&quot;AI 거품 터져도 살아남는다&quot;…세계 큰손들 &#039;이 주식&#039; 찍었다">
-                                    </a>
+                                    <p class="txt-date">2026.12.21 13:54</p>
                                 </div>
                             </article>
                             <article class="news-item ">
                                 <div class="news-item__meta">
                                     <a href="/premium9/0101001" class="news-item__series">
-                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9-light.svg" alt="PREMIUM9" class="icon-premium9">모닝 글로벌 뉴스
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">모닝 글로벌 뉴스
                                     </a>
                                 </div>
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026121751076" data-pm="P9F">반도체주 랠리에 3대 지수 상승…나스닥 1.48%↑</a>
+                                        <a href="https://www.hankyung.com/article/2026122012131" data-pm="P9P">뉴욕·상하이 증시, 산타랠리 기대하는 뉴욕증시</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.17 07:13</p>
-                                </div>
-                            </article>
-                            <article class="news-item ">
-                                <div class="txt-cont">
-                                    <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/202612174948i" data-pm="N">"코 막고라도 엔비디아 보유해야"…메모리는 여전히 불안</a>
-                                    </h2>
-                                    <p class="txt-date">2026.12.17 00:45</p>
+                                    <p class="txt-date">2026.12.20 18:02</p>
                                 </div>
                             </article>
                             <article class="news-item ">
                                 <div class="news-item__meta">
-                                    <a href="/premium9/0103001" class="news-item__series">
-                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">핫픽! 미국주식
+                                    <a href="/premium9/0102005" class="news-item__series">
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">투자 인사이트
                                     </a>
                                 </div>
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/202612174945i" data-pm="P9P">AI 거품보다 무서운 사이버 공격…월가가 꼽은 내년 최대 리스크</a>
+                                        <a href="https://www.hankyung.com/article/202612163985i" data-pm="P9P">한·미 성장률 올리는데 중국은 감속… ‘안정’ 택한 2027년 투자 해법은</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.17 00:26</p>
+                                    <p class="txt-date">2026.12.20 09:00</p>
                                 </div>
                             </article>
                             <article class="news-item ">
                                 <div class="news-item__meta">
-                                    <a href="/premium9/0103001" class="news-item__series">
-                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">핫픽! 미국주식
+                                    <a href="/premium9/0103002" class="news-item__series">
+                                        <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9.svg" alt="PREMIUM9" class="icon-premium9">월스트리트나우
                                     </a>
                                 </div>
                                 <div class="txt-cont">
                                     <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/202612174937i" data-pm="P9P">애플과 85억달러 계약에 마이크론 6% 급등…엔비디아도 반등</a>
+                                        <a href="https://www.hankyung.com/article/202612199903i" data-pm="P9P">야데니 "바닥 찾았다"…산타 랠리에 'FOMO' 가세</a>
                                     </h2>
-                                    <p class="txt-date">2026.12.17 00:10</p>
+                                    <p class="txt-date">2026.12.19 08:39</p>
                                 </div>
                             </article>
                         </div>
@@ -1324,6 +1345,19 @@ $(function () {
 
                         <!-- 기사순서가 위에서 부터 순서대로 1,2 그 다음줄 3,4 순서인 경우 -->
                         <div class="news-item-group grid-column-2">
+                            <article class="news-item ">
+                                <div class="txt-cont">
+                                    <h2 class="news-tit">
+                                        <a href="https://www.hankyung.com/article/2026121876667" data-pm="N">중동 유조선 피격에…국제유가 4% 넘게 급등</a>
+                                    </h2>
+                                    <p class="txt-date">2026.12.18 07:21</p>
+                                </div>
+                                <div class="thumb">
+                                    <a href="https://www.hankyung.com/article/2026121876667">
+                                        <img src="https://img.hankyung.com/photo/202612/01.46489491.3.jpg" alt="중동 유조선 피격에…국제유가 4% 넘게 급등">
+                                    </a>
+                                </div>
+                            </article>
                             <article class="news-item ">
                                 <div class="news-item__meta">
                                     <a href="/premium9/0104003" class="news-item__series">
@@ -1343,6 +1377,14 @@ $(function () {
                                 </div>
                             </article>
                             <article class="news-item ">
+                                <div class="txt-cont">
+                                    <h2 class="news-tit">
+                                        <a href="https://www.hankyung.com/article/2026122136301" data-pm="N">중동 포성 커지자 유가 90달러 재돌파</a>
+                                    </h2>
+                                    <p class="txt-date">2026.12.21 17:55</p>
+                                </div>
+                            </article>
+                            <article class="news-item ">
                                 <div class="news-item__meta">
                                     <a href="/premium9/0101003" class="news-item__series">
                                         <img src="https://hkstatic.hankyung.com/resource/www/common/img/icon/icon-premium9-light.svg" alt="PREMIUM9" class="icon-premium9">글로벌 시장 브리핑
@@ -1353,11 +1395,6 @@ $(function () {
                                         <a href="https://www.hankyung.com/article/202612125431i" data-pm="P9F">국제유가 6% 급락…수요 둔화에 중동 공급 확대 겹쳐</a>
                                     </h2>
                                     <p class="txt-date">2026.12.12 00:29</p>
-                                </div>
-                                <div class="thumb">
-                                    <a href="https://www.hankyung.com/article/202612125431i">
-                                        <img src="https://img.hankyung.com/photo/202612/01.46716015.3.jpg" alt="국제유가 6% 급락…수요 둔화에 중동 공급 확대 겹쳐">
-                                    </a>
                                 </div>
                             </article>
                             <article class="news-item ">
@@ -1374,22 +1411,6 @@ $(function () {
                                         <a href="https://www.hankyung.com/article/2026120623871" data-pm="N">안전자산 옛말…金, 증시와 동반 하락</a>
                                     </h2>
                                     <p class="txt-date">2026.12.06 18:01</p>
-                                </div>
-                            </article>
-                            <article class="news-item ">
-                                <div class="txt-cont">
-                                    <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026120489556" data-pm="N">1억 주고 샀다가 2500만원 날렸다…꼴찌 추락 '굴욕'</a>
-                                    </h2>
-                                    <p class="txt-date">2026.12.04 13:23</p>
-                                </div>
-                            </article>
-                            <article class="news-item ">
-                                <div class="txt-cont">
-                                    <h2 class="news-tit">
-                                        <a href="https://www.hankyung.com/article/2026112587617" data-pm="N">"이젠 기름값 좀 떨어지려나"…중동 긴장 속 공급증가 조짐</a>
-                                    </h2>
-                                    <p class="txt-date">2026.11.25 09:59</p>
                                 </div>
                             </article>
                         </div>
@@ -1414,8 +1435,8 @@ $(function () {
                                             종목코드
                                         </div>
                                         <div class="item-data">
-                                            <p class="stock-name ellip">자빌</p>
-                                            <p class="symbol txt-en ellip">JBL</p>
+                                            <p class="stock-name ellip">코스타 그룹</p>
+                                            <p class="symbol txt-en ellip">CSGP</p>
                                         </div>
                                     </div>
                                     <div class="item-data-group">
@@ -1424,7 +1445,7 @@ $(function () {
                                                 종가
                                             </div>
                                             <div class="item-data up">
-                                                <span class="quote-val txt-num">287.42</span>
+                                                <span class="quote-val txt-num">33.13</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
@@ -1432,13 +1453,13 @@ $(function () {
                                                 등락률
                                             </div>
                                             <div class="item-data up">
-                                                <span class="txt-num">+20.99%</span>
+                                                <span class="txt-num">+8.77%</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <a href="https://www.hankyung.com/globalmarket/equities/americas/jbl" class="stock-item-link">
-                                    <span class="blind">자빌 종목 자세히 보기</span>
+                                <a href="https://www.hankyung.com/globalmarket/equities/americas/csgp" class="stock-item-link">
+                                    <span class="blind">코스타 그룹 종목 자세히 보기</span>
                                 </a>
                             </li>
                             <li class="stock-item-row">
@@ -1448,8 +1469,8 @@ $(function () {
                                             종목코드
                                         </div>
                                         <div class="item-data">
-                                            <p class="stock-name ellip">시에나</p>
-                                            <p class="symbol txt-en ellip">CIEN</p>
+                                            <p class="stock-name ellip">제너럴 모터스</p>
+                                            <p class="symbol txt-en ellip">GM</p>
                                         </div>
                                     </div>
                                     <div class="item-data-group">
@@ -1458,7 +1479,7 @@ $(function () {
                                                 종가
                                             </div>
                                             <div class="item-data up">
-                                                <span class="quote-val txt-num">279.42</span>
+                                                <span class="quote-val txt-num">91.43</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
@@ -1466,13 +1487,13 @@ $(function () {
                                                 등락률
                                             </div>
                                             <div class="item-data up">
-                                                <span class="txt-num">+13.68%</span>
+                                                <span class="txt-num">+7.44%</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <a href="https://www.hankyung.com/globalmarket/equities/americas/cien" class="stock-item-link">
-                                    <span class="blind">시에나 종목 자세히 보기</span>
+                                <a href="https://www.hankyung.com/globalmarket/equities/americas/gm" class="stock-item-link">
+                                    <span class="blind">제너럴 모터스 종목 자세히 보기</span>
                                 </a>
                             </li>
                             <li class="stock-item-row">
@@ -1482,8 +1503,8 @@ $(function () {
                                             종목코드
                                         </div>
                                         <div class="item-data">
-                                            <p class="stock-name ellip">Everpure, Inc. Class A</p>
-                                            <p class="symbol txt-en ellip">P</p>
+                                            <p class="stock-name ellip">비스트라 에너지</p>
+                                            <p class="symbol txt-en ellip">VST</p>
                                         </div>
                                     </div>
                                     <div class="item-data-group">
@@ -1492,7 +1513,7 @@ $(function () {
                                                 종가
                                             </div>
                                             <div class="item-data up">
-                                                <span class="quote-val txt-num">121.16</span>
+                                                <span class="quote-val txt-num">148.90</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
@@ -1500,13 +1521,13 @@ $(function () {
                                                 등락률
                                             </div>
                                             <div class="item-data up">
-                                                <span class="txt-num">+11.88%</span>
+                                                <span class="txt-num">+6.46%</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <a href="https://www.hankyung.com/globalmarket/equities/americas/p" class="stock-item-link">
-                                    <span class="blind">Everpure, Inc. Class A 종목 자세히 보기</span>
+                                <a href="https://www.hankyung.com/globalmarket/equities/americas/vst" class="stock-item-link">
+                                    <span class="blind">비스트라 에너지 종목 자세히 보기</span>
                                 </a>
                             </li>
                             <li class="stock-item-row">
@@ -1516,8 +1537,8 @@ $(function () {
                                             종목코드
                                         </div>
                                         <div class="item-data">
-                                            <p class="stock-name ellip">샌디스크</p>
-                                            <p class="symbol txt-en ellip">SNDK</p>
+                                            <p class="stock-name ellip">트윌리오</p>
+                                            <p class="symbol txt-en ellip">TWLO</p>
                                         </div>
                                     </div>
                                     <div class="item-data-group">
@@ -1526,7 +1547,7 @@ $(function () {
                                                 종가
                                             </div>
                                             <div class="item-data up">
-                                                <span class="quote-val txt-num">92.01</span>
+                                                <span class="quote-val txt-num">178.33</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
@@ -1534,13 +1555,13 @@ $(function () {
                                                 등락률
                                             </div>
                                             <div class="item-data up">
-                                                <span class="txt-num">+11.87%</span>
+                                                <span class="txt-num">+5.58%</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <a href="https://www.hankyung.com/globalmarket/equities/americas/sndk" class="stock-item-link">
-                                    <span class="blind">샌디스크 종목 자세히 보기</span>
+                                <a href="https://www.hankyung.com/globalmarket/equities/americas/twlo" class="stock-item-link">
+                                    <span class="blind">트윌리오 종목 자세히 보기</span>
                                 </a>
                             </li>
                             <li class="stock-item-row">
@@ -1550,8 +1571,8 @@ $(function () {
                                             종목코드
                                         </div>
                                         <div class="item-data">
-                                            <p class="stock-name ellip">시게이트 테크놀로지 홀딩스</p>
-                                            <p class="symbol txt-en ellip">STX</p>
+                                            <p class="stock-name ellip">포드 모터</p>
+                                            <p class="symbol txt-en ellip">F</p>
                                         </div>
                                     </div>
                                     <div class="item-data-group">
@@ -1560,7 +1581,7 @@ $(function () {
                                                 종가
                                             </div>
                                             <div class="item-data up">
-                                                <span class="quote-val txt-num">567.56</span>
+                                                <span class="quote-val txt-num">12.50</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
@@ -1568,13 +1589,13 @@ $(function () {
                                                 등락률
                                             </div>
                                             <div class="item-data up">
-                                                <span class="txt-num">+11.14%</span>
+                                                <span class="txt-num">+5.40%</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <a href="https://www.hankyung.com/globalmarket/equities/americas/stx" class="stock-item-link">
-                                    <span class="blind">시게이트 테크놀로지 홀딩스 종목 자세히 보기</span>
+                                <a href="https://www.hankyung.com/globalmarket/equities/americas/f" class="stock-item-link">
+                                    <span class="blind">포드 모터 종목 자세히 보기</span>
                                 </a>
                             </li>
                         </ul>
@@ -1607,7 +1628,7 @@ $(function () {
                                                 종가
                                             </div>
                                             <div class="item-data up">
-                                                <span class="quote-val txt-num">123.28</span>
+                                                <span class="quote-val txt-num">141.44</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
@@ -1615,7 +1636,7 @@ $(function () {
                                                 등락률
                                             </div>
                                             <div class="item-data up">
-                                                <span class="txt-num">+3.41%</span>
+                                                <span class="txt-num">+0.16%</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1640,16 +1661,16 @@ $(function () {
                                             <div class="item-tit">
                                                 종가
                                             </div>
-                                            <div class="item-data up">
-                                                <span class="quote-val txt-num">92.01</span>
+                                            <div class="item-data down">
+                                                <span class="quote-val txt-num">91.85</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
                                             <div class="item-tit">
                                                 등락률
                                             </div>
-                                            <div class="item-data up">
-                                                <span class="txt-num">+11.87%</span>
+                                            <div class="item-data down">
+                                                <span class="txt-num">-0.51%</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1675,7 +1696,7 @@ $(function () {
                                                 종가
                                             </div>
                                             <div class="item-data up">
-                                                <span class="quote-val txt-num">53.65</span>
+                                                <span class="quote-val txt-num">59.20</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
@@ -1683,7 +1704,7 @@ $(function () {
                                                 등락률
                                             </div>
                                             <div class="item-data up">
-                                                <span class="txt-num">+4.54%</span>
+                                                <span class="txt-num">+0.68%</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1699,8 +1720,8 @@ $(function () {
                                             종목코드
                                         </div>
                                         <div class="item-data">
-                                            <p class="stock-name ellip">화이자</p>
-                                            <p class="symbol txt-en ellip">PFE</p>
+                                            <p class="stock-name ellip">포드 모터</p>
+                                            <p class="symbol txt-en ellip">F</p>
                                         </div>
                                     </div>
                                     <div class="item-data-group">
@@ -1708,22 +1729,22 @@ $(function () {
                                             <div class="item-tit">
                                                 종가
                                             </div>
-                                            <div class="item-data down">
-                                                <span class="quote-val txt-num">25.50</span>
+                                            <div class="item-data up">
+                                                <span class="quote-val txt-num">12.50</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
                                             <div class="item-tit">
                                                 등락률
                                             </div>
-                                            <div class="item-data down">
-                                                <span class="txt-num">-4.10%</span>
+                                            <div class="item-data up">
+                                                <span class="txt-num">+5.40%</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <a href="https://www.hankyung.com/globalmarket/equities/americas/pfe" class="stock-item-link">
-                                    <span class="blind">화이자 종목 자세히 보기</span>
+                                <a href="https://www.hankyung.com/globalmarket/equities/americas/f" class="stock-item-link">
+                                    <span class="blind">포드 모터 종목 자세히 보기</span>
                                 </a>
                             </li>
                             <li class="stock-item-row">
@@ -1733,8 +1754,8 @@ $(function () {
                                             종목코드
                                         </div>
                                         <div class="item-data">
-                                            <p class="stock-name ellip">뱅크오브아메리카</p>
-                                            <p class="symbol txt-en ellip">BAC</p>
+                                            <p class="stock-name ellip">넷플릭스</p>
+                                            <p class="symbol txt-en ellip">NFLX</p>
                                         </div>
                                     </div>
                                     <div class="item-data-group">
@@ -1743,7 +1764,7 @@ $(function () {
                                                 종가
                                             </div>
                                             <div class="item-data up">
-                                                <span class="quote-val txt-num">44.78</span>
+                                                <span class="quote-val txt-num">63.07</span>
                                             </div>
                                         </div>
                                         <div class="item item-quote-change-per txt-rt">
@@ -1751,13 +1772,13 @@ $(function () {
                                                 등락률
                                             </div>
                                             <div class="item-data up">
-                                                <span class="txt-num">+1.29%</span>
+                                                <span class="txt-num">+2.50%</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <a href="https://www.hankyung.com/globalmarket/equities/americas/bac" class="stock-item-link">
-                                    <span class="blind">뱅크오브아메리카 종목 자세히 보기</span>
+                                <a href="https://www.hankyung.com/globalmarket/equities/americas/nflx" class="stock-item-link">
+                                    <span class="blind">넷플릭스 종목 자세히 보기</span>
                                 </a>
                             </li>
                         </ul>
@@ -1776,7 +1797,7 @@ $(function () {
     </div>
 </div>
 
-<script src="/resource/js/globalmarket/main.js?v=202612171458"></script>
+<script src="/resource/js/globalmarket/main.js?v=202612211741"></script>
             <!-- // 콘텐츠 영역 -->
 
             <!-- 콘텐츠 하단 공통 안내문구 -->
