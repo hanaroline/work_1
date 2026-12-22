@@ -6,7 +6,8 @@
 「너무 반복된다」는 말을 세는 수로 바꾼다. 문장 단위로 잘라
 ① 오늘 판 안에서 그대로 겹치는 문장,
 ② 어제 판과 글자까지 같은 문장,
-③ 절을 넘나들며 되풀이되는 사실(수치·고유명사)
+③ 절을 넘나들며 되풀이되는 사실(수치·고유명사),
+④ 절을 넘나드는 서술 겹침(글자 4-그램 35% 이상인 문장 짝)
 을 각각 센다.
 """
 import io, re, sys, html
@@ -87,3 +88,45 @@ for nm, pat in FACT:
     hit = sorted({k for k, t in secs if re.search(pat, t)})
     if len(hit) > 1:
         print("   %-10s %2d개 절 — %s" % (nm, len(hit), " ".join(hit)))
+
+# ④ 절을 넘나드는 **서술 겹침** — 글자까지 같지는 않아도 같은 사실을 다른 절이 거의
+# 같은 말로 다시 하는 자리(2026-12-19 「중복 줄이기」). 글자 4-그램이 짧은 쪽의
+# 35% 이상 겹치는 문장 짝을 센다. 표 머리처럼 짧은 줄은 sents() 가 이미 거른다.
+# 고객 응대가 심층·오늘의 핵심을 되풀이하던 것이 주로 여기서 잡힌다 — 응대는
+# 「(심층 ②)」처럼 가리키고 판단·신호·「지금은」에 글을 쓰십시오(지침 §7).
+print()
+print("== 절을 넘나드는 서술 겹침 (글자 4-그램 35% 이상 — 같은 사실을 두 절이 다시 말함)")
+
+
+def grams(s):
+    # 한국어는 조사가 붙어 단어 n-그램이 잘 안 겹친다 — 빈칸을 뺀 글자 4-그램으로 잰다.
+    t = re.sub(r"\s+", "", s)
+    return {t[i:i + 4] for i in range(len(t) - 3)}
+
+
+SKIP = {"머리"}
+def is_prose(s):
+    # 표 머리(「종목 Name … 검증 Verified」)와 영어 문장은 뺀다 — 한글이 글자의 70% 넘는 줄만.
+    ko = len(re.findall(r"[가-힣]", s))
+    la = len(re.findall(r"[A-Za-z]", s))
+    return ko >= 25 and ko >= 0.7 * (ko + la) and "Verified" not in s
+
+
+prose = [(k, s, grams(s)) for k, s in all_s
+         if k not in SKIP and len(s) >= 40 and is_prose(s)
+         and not re.search(r"생성형 AI|generative AI", s)]
+pairs = []
+for i in range(len(prose)):
+    ki, si, gi = prose[i]
+    if len(gi) < 20:
+        continue
+    for j in range(i + 1, len(prose)):
+        kj, sj, gj = prose[j]
+        if kj == ki or len(gj) < 20:
+            continue
+        ov = len(gi & gj) / min(len(gi), len(gj))
+        if ov >= 0.35:
+            pairs.append((ov, ki, kj, si))
+print("   %d짝" % len(pairs))
+for ov, a, b, s in sorted(pairs, reverse=True)[:12]:
+    print("   %.2f [%s·%s] %s" % (ov, a, b, s[:80]))

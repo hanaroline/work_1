@@ -60,6 +60,9 @@ YAHOO_INDEX = {
     # 코스피200 현물 — 선물(naver_futures)에는 일별 계열이 없어 기간 수익률을
     # 낼 수 없다. 선물을 이야기할 때 되짚을 기준이 여기 있어야 한다.
     "kospi200": "^KS200",
+    # 한국 주식 ETF(뉴욕 상장) — 07:00 KST 에 이미 끝나 있는 「한국 주식의 마지막
+    # 가격」이다. 모닝 판 「개장 전 지표」가 오늘 시초가 방향을 가늠하는 데 쓴다.
+    "ewy": "EWY",
 }
 
 # 값이 「가격」이 아니라 「금리(%)」인 심볼. 기간 변화를 수익률(%)이 아니라
@@ -685,6 +688,27 @@ def _perf(bars, last_close, as_bp=False):
     return out or None
 
 
+def _pos1y(bars, last_close):
+    """지난 1년 일봉 종가 가운데 오늘 값의 자리(백분위).
+
+    브리핑 「위험 신호판」이 쓴다 — VIX 25 가 높은지 낮은지는 숫자만 봐서는
+    모른다. 지난 1년 종가 중 오늘보다 낮거나 같은 날의 비율(%)을 낸다.
+    표본(n)과 구간(lo·hi·from)을 함께 실어 화면이 「지난 1년 N거래일 중」이라고
+    정직하게 적게 한다. 1년이 다 차지 않으면(n<200) 싣지 않는다.
+    """
+    if not bars or last_close is None:
+        return None
+    d0 = bars[-1][0]
+    start = _months_before(d0, 12)
+    win = [c for dt, c in bars if dt > start and c is not None]
+    if len(win) < 200:
+        return None
+    below = sum(1 for c in win if c <= last_close)
+    return {"pct": round(below / len(win) * 100, 1), "n": len(win),
+            "lo": _num(min(win)), "hi": _num(max(win)),
+            "from": next(dt for dt, c in bars if dt > start).isoformat()}
+
+
 def yahoo_quote(symbol):
     """일봉 2개를 받아 종가·전일대비·OHLC·거래량을 만든다.
 
@@ -775,6 +799,9 @@ def yahoo_quote(symbol):
     perf = _perf(bars, close, as_bp=symbol in YIELD_SYMBOLS)
     if perf:
         out["perf"] = perf
+    pos = _pos1y(bars, close)
+    if pos:
+        out["pos1y"] = pos
     if symbol in YIELD_SYMBOLS:
         out["quote_kind"] = "yield_pct"    # 값 자체가 % 다. 등락은 bp 로 읽는다.
         if change is not None:
