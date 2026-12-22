@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-21 10:10 KST",
- "builtAtUtc": "2026-12-21T01:10:22Z",
+ "builtAt": "2026-12-22 14:34 KST",
+ "builtAtUtc": "2026-12-22T05:34:10Z",
  "window": {
-  "from": "2026-11-06",
-  "to": "2028-05-04"
+  "from": "2026-11-07",
+  "to": "2028-05-05"
  },
  "note": "증시 일정 캘린더. confirmed 는 official(공식 확인) · websearch(검색 교차 확인) · tentative(기관이 잠정으로 공표) · estimate(제공사 추정 구간) · rule(규칙으로 만든 날짜) 다. 확정이 아닌 것은 화면에서 배지로 구분한다.",
  "confirmed_legend": {
@@ -22,19 +22,19 @@
  },
  "counts": {
   "policy": 56,
-  "indicator": 165,
+  "indicator": 163,
   "earnings": 264,
   "conference": 8,
   "supply": 37,
   "holiday": 87,
   "other": 1,
-  "total": 618,
+  "total": 616,
   "confirmed": {
-   "official": 397,
+   "official": 396,
    "websearch": 9,
    "tentative": 0,
    "estimate": 0,
-   "rule": 212
+   "rule": 211
   }
  },
  "sources": {
@@ -78,10 +78,10 @@
  "context": {
   "policy_rate_us": {
    "effr_pct": 4.14,
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "percentile_1": 4.11,
    "percentile_99": 4.2,
-   "volume_bn_usd": 88,
+   "volume_bn_usd": 86,
    "note": "실효 연방기금금리. 하루 지연 공표라 시세일보다 하루 이르다",
    "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr",
    "perf": {
@@ -92,20 +92,20 @@
     "y1": 50.0,
     "ytd": 50.0,
     "unit": "bp",
-    "from": "2025-05-14"
+    "from": "2025-05-15"
    },
    "series_days": 400
   },
   "fed_implied": {
    "contract_price": 95.65,
    "implied_rate_pct": 4.35,
-   "quote_date": "2026-12-21",
+   "quote_date": "2026-12-22",
    "note": "해당 결제월의 평균 연방기금금리 기대치. policy_rate_us.effr 와 견주십시오 — 단기 국채와 견주면 안 됩니다(국채는 정책금리 위에서 거래되는 게 보통)",
    "source": "CBOT 30일 연방기금 금리선물 (ZQ=F)",
    "effr_pct": 4.14,
    "vs_effr_bp": 21,
    "perf": {
-    "w1": 27.8,
+    "w1": 28.8,
     "m1": 47.1,
     "m3": 60.6,
     "m6": 72.3,
@@ -116,7 +116,7 @@
    }
   },
   "rates_kr": {
-   "call": 3.301,
+   "call": 3.266,
    "cd91": 3.42,
    "cofix_new": 3.74,
    "cofix_balance": 3.38,
@@ -134,30 +134,21 @@
     "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100213 bytes)",
     "nds/south-korea-10-year-bond-yield -> HTTP Error 403: Forbidden"
    ],
-   "ktb1y": 3.67,
-   "ktb5y": 3.611,
-   "ktb10y": 3.677,
+   "ktb1y": 3.668,
+   "ktb5y": 3.6,
    "perf": {
     "ktb1y": {
-     "w1": 0.9,
-     "m1": 5.0,
+     "w1": 1.7,
+     "m1": 4.8,
      "m3": -0.6,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb5y": {
-     "w1": 1.8,
-     "m1": -11.7,
-     "m3": -66.4,
-     "unit": "bp",
-     "from": "2026-08-14",
-     "basis": "네이버 시장지표 누적본(history.json) 대비"
-    },
-    "ktb10y": {
-     "w1": 5.4,
-     "m1": -18.0,
-     "m3": -78.0,
+     "w1": 4.5,
+     "m1": -12.8,
+     "m3": -66.7,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
@@ -171,9 +162,9 @@
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "call": {
-     "w1": -0.6,
-     "m1": 22.7,
-     "m3": 26.8,
+     "w1": -4.9,
+     "m1": 19.2,
+     "m3": 18.8,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
@@ -196,7 +187,7 @@
     }
    }
   },
-  "asof_kst": "2026-12-21 10:07:58"
+  "asof_kst": "2026-12-22 12:14:47"
  },
  "holidays": [
   {
@@ -3087,7 +3078,7 @@
    "source_en": "Federal Reserve — FOMC meeting calendars",
    "minutes_rule_en": "Minutes three weeks after the meeting, 14:00 local",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-21"
+   "fetched_at": "2026-12-22"
   },
   {
    "key": "bok",
@@ -3126,7 +3117,7 @@
    "source_en": "ECB — Meetings of the Governing Council and the General Council",
    "projections_note_en": "ECB staff macroeconomic projections accompany the March, June, September and December meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-21"
+   "fetched_at": "2026-12-22"
   },
   {
    "key": "boj",
@@ -3144,7 +3135,7 @@
    "source_en": "Bank of Japan — Monetary Policy Meetings",
    "projections_note_en": "The quarterly Outlook Report accompanies the January, April, July and October meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-21"
+   "fetched_at": "2026-12-22"
   },
   {
    "key": "boe",
@@ -3162,7 +3153,7 @@
    "source_en": "Bank of England — Upcoming MPC dates",
    "projections_note_en": "A Monetary Policy Report and press conference accompany the February, April (May), July (August) and November meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-21"
+   "fetched_at": "2026-12-22"
   },
   {
    "key": "pboc",
@@ -3566,56 +3557,6 @@
   }
  ],
  "events": [
-  {
-   "id": "indicator-us-empsit-2026-11-06",
-   "date": "2026-11-06",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
-   "title_en": "US Employment Situation",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
-   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2026-11-06 22:30",
-   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "official",
-   "tags": [
-    "indicator",
-    "us-empsit"
-   ]
-  },
-  {
-   "id": "indicator-kr-bop-2026-11-06",
-   "date": "2026-11-06",
-   "end_date": null,
-   "country": "kr",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "한국 국제수지 (경상수지)",
-   "title_en": "Korea Balance of Payments",
-   "org": "한국은행",
-   "org_en": "Bank of Korea",
-   "detail_ko": "통상 매월 초순 08:00",
-   "detail_en": "Usually in the first third of the month, 08:00",
-   "time_local": "08:00",
-   "tz": "Asia/Seoul",
-   "time_kst": "2026-11-06 08:00",
-   "url": "https://www.bok.or.kr/portal/bbs/P0000559/list.do?menuNo=200690",
-   "source": "한국은행",
-   "source_en": "Bank of Korea",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "kr-bop"
-   ]
-  },
   {
    "id": "conf-aha-2026",
    "date": "2026-11-07",
