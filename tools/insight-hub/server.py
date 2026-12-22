@@ -306,7 +306,7 @@ def shelves_all() -> list:
 EVENT_KINDS = ["설명회", "교육", "상품 출시", "기타"]
 # 관리자가 언제든 끌 수 있는 새 기능. 끄면 화면은 이 기능을 넣기 전 모습으로 돌아가고, 써 둔 자료는 지우지 않고 그대로 둔다.
 FEATURES = {"notice": "📢 공지 게시판", "lib": "📁 상품·판매 자료실", "cal": "📅 일정 공유", "gurus": "🧭 투자 대가 노트", "rumor": "🗞 증시 풍문 정리"}
-FEATURES_DEFAULT_OFF: set = set()   # 관리자가 켜기 전까지 꺼져 있는 기능(시험 기능 — checklist.py 가 채운다)
+FEATURES_DEFAULT_OFF: set = {"rumor"}   # 관리자가 켜기 전까지 꺼져 있는 기능(풍문 정리 + 시험 기능 — checklist.py 가 더 채운다)
 
 # 투자 대가 노트 — 저장소의 데이터 가지(gurus-data)에 매일 올라오는 완성 화면을 받아 로그인한 직원에게만 보여 준다.
 # 다시 배포하지 않아도 새 판이 보이게, 여기서는 받아서 잠깐(GURUS_TTL) 들고 있기만 한다.
@@ -3391,12 +3391,18 @@ class Handler(BaseHTTPRequestHandler):
         """새 기능 켜기·끄기(관리자). 끄면 기존 화면으로 돌아가고, 써 둔 자료는 그대로 남는다."""
         u = self.need_user(admin=True)
         d = self.body_json()
-        cur = features()
+        # 바꾼 기능만 적어 둔다 — 손대지 않은 기능까지 지금 값으로 박아 두면 나중에 기본값을 바꿔도 따라가지 않는다
+        r = q("SELECT value FROM app_settings WHERE key=?", ("features",), one=True)
+        try:
+            raw = json.loads(r["value"]) if r and r["value"] else {}
+        except ValueError:
+            raw = {}
         for k in FEATURES:
             if k in d:
-                cur[k] = bool(d[k])
+                raw[k] = bool(d[k])
         x("INSERT INTO app_settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
-          ("features", json.dumps(cur)))
+          ("features", json.dumps(raw)))
+        cur = features()
         print(f"[관리] 새 기능 설정 변경: {cur} (by {u['name']})", file=sys.stderr)
         self.send_json(200, {"features": cur})
 
