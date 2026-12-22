@@ -5,55 +5,55 @@
    "unit": "억원",
    "breadth": {
     "limit_up": 0,
-    "advancing": 389,
-    "unchanged": 50,
-    "declining": 468,
+    "advancing": 486,
+    "unchanged": 45,
+    "declining": 377,
     "limit_down": 0
    },
-   "bizdate": "20261218",
+   "bizdate": "20261222",
    "investor_flows": {
-    "retail": -2451.0,
-    "foreign": -2675.0,
-    "institution": 4440.0
+    "retail": 10009.0,
+    "foreign": -11294.0,
+    "institution": 61.0
    },
    "program_trading": {
-    "arb": 848.0,
-    "non_arb": 3793.0,
-    "total": 4641.0
+    "arb": -178.0,
+    "non_arb": -5763.0,
+    "total": -5940.0
    },
    "intraday": {
-    "high": 5236.44,
-    "low": 5113.76
+    "high": 5289.79,
+    "low": 5152.49
    },
    "fifty_two_week": {
     "high": 9385.59,
-    "low": 3997.05
+    "low": 4106.62
    }
   },
   "kosdaq": {
    "source_url": "https://m.stock.naver.com/api/index/KOSDAQ/integration",
    "unit": "억원",
    "breadth": {
-    "limit_up": 6,
-    "advancing": 936,
-    "unchanged": 95,
-    "declining": 716,
-    "limit_down": 0
+    "limit_up": 5,
+    "advancing": 578,
+    "unchanged": 102,
+    "declining": 1069,
+    "limit_down": 1
    },
-   "bizdate": "20261218",
+   "bizdate": "20261222",
    "investor_flows": {
-    "retail": -1537.0,
-    "foreign": 797.0,
-    "institution": 1035.0
+    "retail": 3131.0,
+    "foreign": -1463.0,
+    "institution": -1492.0
    },
    "program_trading": {
-    "arb": 107.0,
-    "non_arb": 706.0,
-    "total": 813.0
+    "arb": -63.0,
+    "non_arb": -1768.0,
+    "total": -1831.0
    },
    "intraday": {
-    "high": 756.89,
-    "low": 742.03
+    "high": 759.99,
+    "low": 741.34
    },
    "fifty_two_week": {
     "high": 1229.42,
@@ -61,623 +61,434 @@
    }
   }
  },
- "internals_bizdate": "20261218",
+ "internals_bizdate": "20261222",
  "sectors": [
   {
-   "name": "건강관리기술",
-   "change_pct": 6.58,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 13,
-   "declining": 0,
-   "unchanged": 0,
-   "total": 13
-  },
-  {
    "name": "가구",
-   "change_pct": 6.15,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 4,
-   "declining": 4,
-   "unchanged": 3,
-   "total": 11
-  },
-  {
-   "name": "소프트웨어",
-   "change_pct": 5.42,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 43,
-   "declining": 25,
-   "unchanged": 12,
-   "total": 80
-  },
-  {
-   "name": "조선",
-   "change_pct": 4.25,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 24,
-   "declining": 7,
-   "unchanged": 2,
-   "total": 33
-  },
-  {
-   "name": "생물공학",
-   "change_pct": 4.05,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 43,
-   "declining": 16,
-   "unchanged": 3,
-   "total": 62
-  },
-  {
-   "name": "건설",
-   "change_pct": 3.56,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 37,
-   "declining": 26,
-   "unchanged": 11,
-   "total": 74
-  },
-  {
-   "name": "자동차부품",
-   "change_pct": 3.26,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 81,
-   "declining": 55,
-   "unchanged": 12,
-   "total": 148
-  },
-  {
-   "name": "생명과학도구및서비스",
-   "change_pct": 3.03,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 27,
-   "declining": 14,
-   "unchanged": 4,
-   "total": 45
-  },
-  {
-   "name": "컴퓨터와주변기기",
-   "change_pct": 2.76,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 13,
-   "declining": 6,
-   "unchanged": 2,
-   "total": 21
-  },
-  {
-   "name": "자동차",
-   "change_pct": 2.63,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 10,
-   "declining": 2,
-   "unchanged": 1,
-   "total": 13
-  },
-  {
-   "name": "문구류",
-   "change_pct": 2.61,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 1,
-   "declining": 0,
-   "unchanged": 0,
-   "total": 1
-  },
-  {
-   "name": "건강관리업체및서비스",
-   "change_pct": 2.09,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 23,
-   "declining": 4,
-   "unchanged": 2,
-   "total": 29
-  },
-  {
-   "name": "항공화물운송과물류",
-   "change_pct": 2.05,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 9,
-   "declining": 4,
-   "unchanged": 0,
-   "total": 13
-  },
-  {
-   "name": "카드",
-   "change_pct": 2.04,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 1,
-   "declining": 0,
-   "unchanged": 0,
-   "total": 1
-  },
-  {
-   "name": "핸드셋",
-   "change_pct": 1.42,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 32,
-   "declining": 20,
-   "unchanged": 3,
-   "total": 55
-  },
-  {
-   "name": "에너지장비및서비스",
-   "change_pct": 1.34,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 24,
-   "declining": 12,
-   "unchanged": 3,
-   "total": 39
-  },
-  {
-   "name": "기계",
-   "change_pct": 1.32,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 47,
-   "declining": 48,
-   "unchanged": 10,
-   "total": 105
-  },
-  {
-   "name": "복합기업",
-   "change_pct": 1.29,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 13,
-   "declining": 10,
-   "unchanged": 2,
-   "total": 25
-  },
-  {
-   "name": "철강",
-   "change_pct": 1.28,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 33,
-   "declining": 25,
-   "unchanged": 3,
-   "total": 61
-  },
-  {
-   "name": "양방향미디어와서비스",
-   "change_pct": 1.28,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 10,
-   "declining": 5,
-   "unchanged": 0,
-   "total": 15
-  },
-  {
-   "name": "건강관리장비와용품",
-   "change_pct": 1.2,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 59,
-   "declining": 33,
-   "unchanged": 14,
-   "total": 106
-  },
-  {
-   "name": "은행",
-   "change_pct": 1.16,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 9,
-   "declining": 2,
-   "unchanged": 0,
-   "total": 11
-  },
-  {
-   "name": "증권",
-   "change_pct": 1.13,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 22,
-   "declining": 16,
-   "unchanged": 1,
-   "total": 39
-  },
-  {
-   "name": "복합유틸리티",
-   "change_pct": 1.08,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 1,
-   "declining": 0,
-   "unchanged": 0,
-   "total": 1
-  },
-  {
-   "name": "디스플레이장비및부품",
-   "change_pct": 0.91,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 38,
-   "declining": 29,
-   "unchanged": 5,
-   "total": 72
-  },
-  {
-   "name": "디스플레이패널",
-   "change_pct": 0.85,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
-   "declining": 1,
-   "unchanged": 2,
-   "total": 6
-  },
-  {
-   "name": "교육서비스",
-   "change_pct": 0.82,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 16,
-   "declining": 3,
-   "unchanged": 5,
-   "total": 24
-  },
-  {
-   "name": "통신장비",
-   "change_pct": 0.81,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 33,
-   "declining": 14,
-   "unchanged": 7,
-   "total": 54
-  },
-  {
-   "name": "손해보험",
-   "change_pct": 0.81,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 8,
-   "declining": 4,
-   "unchanged": 0,
-   "total": 12
-  },
-  {
-   "name": "다각화된통신서비스",
-   "change_pct": 0.74,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 2,
-   "declining": 1,
-   "unchanged": 0,
-   "total": 3
-  },
-  {
-   "name": "식품과기본식료품소매",
-   "change_pct": 0.7,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 5,
-   "declining": 2,
-   "unchanged": 0,
-   "total": 7
-  },
-  {
-   "name": "비철금속",
-   "change_pct": 0.68,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 16,
-   "declining": 11,
-   "unchanged": 4,
-   "total": 31
-  },
-  {
-   "name": "전문소매",
-   "change_pct": 0.68,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 2,
-   "declining": 2,
-   "unchanged": 1,
-   "total": 5
-  },
-  {
-   "name": "무역회사와판매업체",
-   "change_pct": 0.67,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
-   "declining": 4,
-   "unchanged": 1,
-   "total": 8
-  },
-  {
-   "name": "전기장비",
-   "change_pct": 0.64,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 18,
-   "declining": 16,
-   "unchanged": 3,
-   "total": 37
-  },
-  {
-   "name": "섬유,의류,신발,호화품",
-   "change_pct": 0.63,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 45,
-   "declining": 33,
-   "unchanged": 6,
-   "total": 84
-  },
-  {
-   "name": "생명보험",
-   "change_pct": 0.62,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 1,
-   "declining": 2,
-   "unchanged": 0,
-   "total": 3
-  },
-  {
-   "name": "광고",
-   "change_pct": 0.6,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 15,
-   "declining": 1,
-   "unchanged": 4,
-   "total": 20
-  },
-  {
-   "name": "항공사",
-   "change_pct": 0.52,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 1,
-   "declining": 6,
-   "unchanged": 2,
-   "total": 9
-  },
-  {
-   "name": "건축제품",
-   "change_pct": 0.44,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 8,
-   "declining": 2,
-   "unchanged": 1,
-   "total": 11
-  },
-  {
-   "name": "담배",
-   "change_pct": 0.44,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 1,
-   "declining": 0,
-   "unchanged": 0,
-   "total": 1
-  },
-  {
-   "name": "기타",
-   "change_pct": 0.4,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 855,
-   "declining": 671,
-   "unchanged": 37,
-   "total": 1563
-  },
-  {
-   "name": "게임엔터테인먼트",
-   "change_pct": 0.35,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 21,
-   "declining": 9,
-   "unchanged": 4,
-   "total": 34
-  },
-  {
-   "name": "호텔,레스토랑,레저",
-   "change_pct": 0.28,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 10,
-   "declining": 7,
-   "unchanged": 3,
-   "total": 20
-  },
-  {
-   "name": "다각화된소비자서비스",
-   "change_pct": 0.28,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
-   "declining": 0,
-   "unchanged": 0,
-   "total": 3
-  },
-  {
-   "name": "전자제품",
-   "change_pct": 0.27,
+   "change_pct": 3.09,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
    "advancing": 7,
-   "declining": 9,
-   "unchanged": 0,
-   "total": 16
-  },
-  {
-   "name": "무선통신서비스",
-   "change_pct": 0.26,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 4,
-   "declining": 0,
-   "unchanged": 0,
-   "total": 4
-  },
-  {
-   "name": "가정용기기와용품",
-   "change_pct": 0.21,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 11,
-   "declining": 7,
-   "unchanged": 1,
-   "total": 19
-  },
-  {
-   "name": "판매업체",
-   "change_pct": 0.19,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
    "declining": 3,
-   "unchanged": 3,
-   "total": 9
+   "unchanged": 1,
+   "total": 11
   },
   {
    "name": "우주항공과국방",
-   "change_pct": 0.17,
+   "change_pct": 2.99,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 22,
-   "declining": 16,
+   "advancing": 24,
+   "declining": 14,
    "unchanged": 0,
    "total": 38
   },
   {
-   "name": "전자장비와기기",
-   "change_pct": 0.05,
+   "name": "백화점과일반상점",
+   "change_pct": 2.97,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 50,
-   "declining": 48,
-   "unchanged": 6,
-   "total": 104
-  },
-  {
-   "name": "레저용장비와제품",
-   "change_pct": 0.0,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 8,
-   "declining": 4,
-   "unchanged": 0,
-   "total": 12
-  },
-  {
-   "name": "종이와목재",
-   "change_pct": -0.07,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 6,
-   "declining": 8,
+   "advancing": 12,
+   "declining": 2,
    "unchanged": 0,
    "total": 14
   },
   {
-   "name": "화학",
-   "change_pct": -0.1,
+   "name": "창업투자",
+   "change_pct": 2.7,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 49,
-   "declining": 63,
-   "unchanged": 9,
-   "total": 121
-  },
-  {
-   "name": "상업서비스와공급품",
-   "change_pct": -0.1,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 16,
-   "declining": 9,
-   "unchanged": 5,
-   "total": 30
-  },
-  {
-   "name": "운송인프라",
-   "change_pct": -0.15,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 5,
-   "declining": 2,
-   "unchanged": 1,
-   "total": 8
-  },
-  {
-   "name": "방송과엔터테인먼트",
-   "change_pct": -0.19,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 30,
-   "declining": 19,
-   "unchanged": 10,
-   "total": 59
-  },
-  {
-   "name": "가정용품",
-   "change_pct": -0.26,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 5,
-   "declining": 6,
-   "unchanged": 1,
-   "total": 12
-  },
-  {
-   "name": "음료",
-   "change_pct": -0.29,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 8,
-   "declining": 6,
-   "unchanged": 2,
-   "total": 16
+   "advancing": 38,
+   "declining": 25,
+   "unchanged": 23,
+   "total": 86
   },
   {
    "name": "제약",
-   "change_pct": -0.32,
+   "change_pct": 2.59,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 111,
-   "declining": 42,
-   "unchanged": 19,
+   "advancing": 71,
+   "declining": 87,
+   "unchanged": 14,
    "total": 172
   },
   {
-   "name": "기타금융",
-   "change_pct": -0.36,
+   "name": "방송과엔터테인먼트",
+   "change_pct": 2.32,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
-   "declining": 2,
+   "advancing": 21,
+   "declining": 29,
+   "unchanged": 9,
+   "total": 59
+  },
+  {
+   "name": "섬유,의류,신발,호화품",
+   "change_pct": 2.29,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 49,
+   "declining": 25,
+   "unchanged": 10,
+   "total": 84
+  },
+  {
+   "name": "소프트웨어",
+   "change_pct": 1.96,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 30,
+   "declining": 41,
+   "unchanged": 10,
+   "total": 81
+  },
+  {
+   "name": "사무용전자제품",
+   "change_pct": 1.54,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 1,
+   "declining": 0,
+   "unchanged": 0,
+   "total": 1
+  },
+  {
+   "name": "식품과기본식료품소매",
+   "change_pct": 1.29,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 4,
+   "declining": 1,
    "unchanged": 2,
    "total": 7
   },
   {
-   "name": "반도체와반도체장비",
-   "change_pct": -0.44,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 66,
-   "declining": 102,
-   "unchanged": 12,
-   "total": 180
-  },
-  {
-   "name": "도로와철도운송",
-   "change_pct": -0.56,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
-   "declining": 4,
-   "unchanged": 1,
-   "total": 8
-  },
-  {
-   "name": "건축자재",
-   "change_pct": -0.65,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 21,
-   "declining": 22,
-   "unchanged": 7,
-   "total": 50
-  },
-  {
-   "name": "백화점과일반상점",
-   "change_pct": -0.66,
+   "name": "해운사",
+   "change_pct": 1.28,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
    "advancing": 4,
-   "declining": 9,
+   "declining": 6,
    "unchanged": 1,
-   "total": 14
+   "total": 11
   },
   {
-   "name": "IT서비스",
-   "change_pct": -0.72,
+   "name": "식품",
+   "change_pct": 1.24,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 57,
-   "declining": 53,
-   "unchanged": 10,
-   "total": 120
+   "advancing": 56,
+   "declining": 27,
+   "unchanged": 7,
+   "total": 90
   },
   {
-   "name": "해운사",
-   "change_pct": -0.79,
+   "name": "다각화된통신서비스",
+   "change_pct": 1.15,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
-   "declining": 8,
+   "advancing": 1,
+   "declining": 2,
+   "unchanged": 0,
+   "total": 3
+  },
+  {
+   "name": "가스유틸리티",
+   "change_pct": 1.01,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 8,
+   "declining": 3,
    "unchanged": 0,
    "total": 11
   },
   {
-   "name": "포장재",
-   "change_pct": -0.91,
+   "name": "비철금속",
+   "change_pct": 1.0,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 17,
+   "declining": 12,
+   "unchanged": 2,
+   "total": 31
+  },
+  {
+   "name": "건축제품",
+   "change_pct": 0.94,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 6,
+   "declining": 4,
+   "unchanged": 1,
+   "total": 11
+  },
+  {
+   "name": "음료",
+   "change_pct": 0.82,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 7,
+   "declining": 4,
+   "unchanged": 5,
+   "total": 16
+  },
+  {
+   "name": "레저용장비와제품",
+   "change_pct": 0.82,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 6,
+   "declining": 4,
+   "unchanged": 2,
+   "total": 12
+  },
+  {
+   "name": "게임엔터테인먼트",
+   "change_pct": 0.81,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
    "advancing": 14,
-   "declining": 11,
+   "declining": 15,
+   "unchanged": 5,
+   "total": 34
+  },
+  {
+   "name": "철강",
+   "change_pct": 0.76,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 37,
+   "declining": 21,
+   "unchanged": 3,
+   "total": 61
+  },
+  {
+   "name": "포장재",
+   "change_pct": 0.71,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 19,
+   "declining": 6,
    "unchanged": 2,
    "total": 27
   },
   {
+   "name": "생명과학도구및서비스",
+   "change_pct": 0.66,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 25,
+   "declining": 15,
+   "unchanged": 5,
+   "total": 45
+  },
+  {
+   "name": "운송인프라",
+   "change_pct": 0.63,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 7,
+   "declining": 1,
+   "unchanged": 0,
+   "total": 8
+  },
+  {
+   "name": "자동차",
+   "change_pct": 0.6,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 9,
+   "declining": 1,
+   "unchanged": 3,
+   "total": 13
+  },
+  {
+   "name": "광고",
+   "change_pct": 0.55,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 12,
+   "declining": 5,
+   "unchanged": 3,
+   "total": 20
+  },
+  {
+   "name": "조선",
+   "change_pct": 0.4,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 11,
+   "declining": 19,
+   "unchanged": 3,
+   "total": 33
+  },
+  {
+   "name": "항공화물운송과물류",
+   "change_pct": 0.39,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 9,
+   "declining": 4,
+   "unchanged": 0,
+   "total": 13
+  },
+  {
+   "name": "출판",
+   "change_pct": 0.37,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 4,
+   "declining": 2,
+   "unchanged": 0,
+   "total": 6
+  },
+  {
+   "name": "무역회사와판매업체",
+   "change_pct": 0.35,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 4,
+   "declining": 2,
+   "unchanged": 2,
+   "total": 8
+  },
+  {
+   "name": "카드",
+   "change_pct": 0.34,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 1,
+   "declining": 0,
+   "unchanged": 0,
+   "total": 1
+  },
+  {
+   "name": "가정용품",
+   "change_pct": 0.32,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 5,
+   "declining": 5,
+   "unchanged": 2,
+   "total": 12
+  },
+  {
+   "name": "기타금융",
+   "change_pct": 0.32,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 4,
+   "declining": 2,
+   "unchanged": 1,
+   "total": 7
+  },
+  {
+   "name": "복합유틸리티",
+   "change_pct": 0.3,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 1,
+   "declining": 0,
+   "unchanged": 0,
+   "total": 1
+  },
+  {
+   "name": "도로와철도운송",
+   "change_pct": 0.14,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 2,
+   "declining": 5,
+   "unchanged": 1,
+   "total": 8
+  },
+  {
+   "name": "은행",
+   "change_pct": 0.08,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 5,
+   "declining": 4,
+   "unchanged": 2,
+   "total": 11
+  },
+  {
+   "name": "손해보험",
+   "change_pct": -0.02,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 3,
+   "declining": 9,
+   "unchanged": 0,
+   "total": 12
+  },
+  {
+   "name": "화장품",
+   "change_pct": -0.05,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 21,
+   "declining": 38,
+   "unchanged": 6,
+   "total": 65
+  },
+  {
+   "name": "건축자재",
+   "change_pct": -0.05,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 22,
+   "declining": 25,
+   "unchanged": 3,
+   "total": 50
+  },
+  {
+   "name": "교육서비스",
+   "change_pct": -0.18,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 9,
+   "declining": 12,
+   "unchanged": 3,
+   "total": 24
+  },
+  {
+   "name": "판매업체",
+   "change_pct": -0.25,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 5,
+   "declining": 2,
+   "unchanged": 2,
+   "total": 9
+  },
+  {
+   "name": "상업서비스와공급품",
+   "change_pct": -0.28,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 11,
+   "declining": 11,
+   "unchanged": 8,
+   "total": 30
+  },
+  {
+   "name": "생물공학",
+   "change_pct": -0.34,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 21,
+   "declining": 34,
+   "unchanged": 7,
+   "total": 62
+  },
+  {
+   "name": "자동차부품",
+   "change_pct": -0.36,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 72,
+   "declining": 66,
+   "unchanged": 10,
+   "total": 148
+  },
+  {
+   "name": "전문소매",
+   "change_pct": -0.47,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 1,
+   "declining": 3,
+   "unchanged": 0,
+   "total": 4
+  },
+  {
+   "name": "복합기업",
+   "change_pct": -0.48,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 17,
+   "declining": 6,
+   "unchanged": 2,
+   "total": 25
+  },
+  {
+   "name": "호텔,레스토랑,레저",
+   "change_pct": -0.5,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 9,
+   "declining": 11,
+   "unchanged": 0,
+   "total": 20
+  },
+  {
+   "name": "증권",
+   "change_pct": -0.52,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 13,
+   "declining": 24,
+   "unchanged": 2,
+   "total": 39
+  },
+  {
    "name": "부동산",
-   "change_pct": -0.93,
+   "change_pct": -0.53,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
    "advancing": 12,
    "declining": 12,
@@ -685,62 +496,35 @@
    "total": 29
   },
   {
-   "name": "식품",
-   "change_pct": -0.98,
+   "name": "가정용기기와용품",
+   "change_pct": -0.53,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 44,
-   "declining": 38,
-   "unchanged": 8,
-   "total": 90
-  },
-  {
-   "name": "전기제품",
-   "change_pct": -1.19,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 27,
-   "declining": 28,
-   "unchanged": 12,
-   "total": 67
-  },
-  {
-   "name": "가스유틸리티",
-   "change_pct": -1.64,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 2,
-   "declining": 4,
-   "unchanged": 5,
-   "total": 11
-  },
-  {
-   "name": "인터넷과카탈로그소매",
-   "change_pct": -1.64,
-   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
-   "declining": 3,
+   "advancing": 9,
+   "declining": 10,
    "unchanged": 0,
-   "total": 6
+   "total": 19
   },
   {
-   "name": "화장품",
-   "change_pct": -1.95,
+   "name": "양방향미디어와서비스",
+   "change_pct": -0.62,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 21,
-   "declining": 39,
-   "unchanged": 5,
-   "total": 65
+   "advancing": 5,
+   "declining": 8,
+   "unchanged": 2,
+   "total": 15
   },
   {
-   "name": "출판",
-   "change_pct": -1.95,
+   "name": "종이와목재",
+   "change_pct": -0.74,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 2,
-   "declining": 4,
-   "unchanged": 0,
-   "total": 6
+   "advancing": 5,
+   "declining": 7,
+   "unchanged": 2,
+   "total": 14
   },
   {
-   "name": "사무용전자제품",
-   "change_pct": -1.96,
+   "name": "담배",
+   "change_pct": -0.75,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
    "advancing": 0,
    "declining": 1,
@@ -748,33 +532,249 @@
    "total": 1
   },
   {
-   "name": "석유와가스",
-   "change_pct": -2.21,
+   "name": "화학",
+   "change_pct": -0.76,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 11,
-   "declining": 7,
-   "unchanged": 1,
-   "total": 19
+   "advancing": 61,
+   "declining": 55,
+   "unchanged": 5,
+   "total": 121
   },
   {
-   "name": "창업투자",
-   "change_pct": -2.64,
+   "name": "건설",
+   "change_pct": -0.77,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 29,
+   "declining": 35,
+   "unchanged": 10,
+   "total": 74
+  },
+  {
+   "name": "IT서비스",
+   "change_pct": -0.89,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 56,
+   "declining": 54,
+   "unchanged": 10,
+   "total": 120
+  },
+  {
+   "name": "건강관리장비와용품",
+   "change_pct": -1.04,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
    "advancing": 36,
-   "declining": 22,
-   "unchanged": 28,
-   "total": 86
+   "declining": 55,
+   "unchanged": 15,
+   "total": 106
+  },
+  {
+   "name": "핸드셋",
+   "change_pct": -1.12,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 22,
+   "declining": 31,
+   "unchanged": 2,
+   "total": 55
+  },
+  {
+   "name": "에너지장비및서비스",
+   "change_pct": -1.14,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 11,
+   "declining": 24,
+   "unchanged": 4,
+   "total": 39
+  },
+  {
+   "name": "무선통신서비스",
+   "change_pct": -1.16,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 1,
+   "declining": 3,
+   "unchanged": 0,
+   "total": 4
+  },
+  {
+   "name": "기계",
+   "change_pct": -1.19,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 27,
+   "declining": 69,
+   "unchanged": 9,
+   "total": 105
+  },
+  {
+   "name": "컴퓨터와주변기기",
+   "change_pct": -1.21,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 9,
+   "declining": 9,
+   "unchanged": 3,
+   "total": 21
+  },
+  {
+   "name": "기타",
+   "change_pct": -1.22,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 703,
+   "declining": 834,
+   "unchanged": 33,
+   "total": 1570
+  },
+  {
+   "name": "항공사",
+   "change_pct": -1.33,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 0,
+   "declining": 7,
+   "unchanged": 2,
+   "total": 9
+  },
+  {
+   "name": "다각화된소비자서비스",
+   "change_pct": -1.36,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 1,
+   "declining": 2,
+   "unchanged": 0,
+   "total": 3
+  },
+  {
+   "name": "전자제품",
+   "change_pct": -1.5,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 5,
+   "declining": 11,
+   "unchanged": 0,
+   "total": 16
+  },
+  {
+   "name": "건강관리업체및서비스",
+   "change_pct": -1.73,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 12,
+   "declining": 17,
+   "unchanged": 0,
+   "total": 29
+  },
+  {
+   "name": "인터넷과카탈로그소매",
+   "change_pct": -2.01,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 1,
+   "declining": 5,
+   "unchanged": 0,
+   "total": 6
+  },
+  {
+   "name": "통신장비",
+   "change_pct": -2.03,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 15,
+   "declining": 32,
+   "unchanged": 7,
+   "total": 54
+  },
+  {
+   "name": "디스플레이패널",
+   "change_pct": -2.07,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 2,
+   "declining": 2,
+   "unchanged": 2,
+   "total": 6
+  },
+  {
+   "name": "문구류",
+   "change_pct": -2.21,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 0,
+   "declining": 1,
+   "unchanged": 0,
+   "total": 1
+  },
+  {
+   "name": "생명보험",
+   "change_pct": -2.22,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 1,
+   "declining": 2,
+   "unchanged": 0,
+   "total": 3
+  },
+  {
+   "name": "디스플레이장비및부품",
+   "change_pct": -2.28,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 24,
+   "declining": 44,
+   "unchanged": 4,
+   "total": 72
   },
   {
    "name": "전기유틸리티",
-   "change_pct": -2.73,
+   "change_pct": -2.6,
    "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
-   "advancing": 3,
-   "declining": 1,
+   "advancing": 1,
+   "declining": 3,
    "unchanged": 0,
    "total": 4
+  },
+  {
+   "name": "전기제품",
+   "change_pct": -3.1,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 10,
+   "declining": 48,
+   "unchanged": 9,
+   "total": 67
+  },
+  {
+   "name": "석유와가스",
+   "change_pct": -3.12,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 6,
+   "declining": 10,
+   "unchanged": 3,
+   "total": 19
+  },
+  {
+   "name": "전기장비",
+   "change_pct": -3.32,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 6,
+   "declining": 29,
+   "unchanged": 3,
+   "total": 38
+  },
+  {
+   "name": "건강관리기술",
+   "change_pct": -4.79,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 0,
+   "declining": 13,
+   "unchanged": 0,
+   "total": 13
+  },
+  {
+   "name": "반도체와반도체장비",
+   "change_pct": -5.22,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 19,
+   "declining": 161,
+   "unchanged": 0,
+   "total": 180
+  },
+  {
+   "name": "전자장비와기기",
+   "change_pct": -5.94,
+   "source_url": "https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=100",
+   "advancing": 29,
+   "declining": 71,
+   "unchanged": 4,
+   "total": 104
   }
  ],
- "sectors_bizdate": "20261218",
- "saved_at_kst": "2026-12-18 22:42:48"
+ "sectors_bizdate": "20261222",
+ "saved_at_kst": "2026-12-22 23:35:26"
 }
