@@ -2081,6 +2081,28 @@ def _process(pid: int) -> None:
                                                                     "data": base64.b64encode(blob_get(m["path"])).decode()}})
                     if extra:
                         content.append({"type": "text", "text": f"이미지 {1 + len(extra)}장은 한 자료입니다. 순서대로 이어 읽고 하나로 정리하십시오."})
+                if p["url"] and not youtube_id(p["url"]):   # 첨부 + 링크: 링크 본문도 함께 읽는다(못 읽으면 첨부로만 정리)
+                    set_status(pid, "working", "첨부와 함께 넣은 링크를 읽는 중")
+                    try:
+                        data, ctype, final = fetch(p["url"])
+                        if "pdf" in ctype.lower() or data[:5] == b"%PDF-":
+                            raise QuickStop("링크가 PDF")
+                        art = extract_article(decode_html(data, ctype))
+                        ltext, llabel = art["text"], "함께_넣은_링크의_기사_본문"
+                        if is_facebook(final) or is_facebook(p["url"]):
+                            ltext, art["title"] = facebook_post(art)
+                            llabel = "함께_넣은_링크의_페이스북_게시글_글"
+                        elif len(ltext) < MIN_TEXT_CHARS:
+                            raise QuickStop("본문 짧음")
+                        lmeta = {"주소": p["url"], "제목": art["title"], "매체": art["site"], "게시일": art["published"]}
+                        blk, n = text_block(llabel, ltext, lmeta)
+                        content.append({"type": "text", "text": blk})
+                        notes += n
+                        notes.append("첨부와 함께 넣은 링크의 본문도 읽어 함께 정리했습니다.")
+                    except Exception as e:   # 링크가 막혀도 글은 멈추지 않는다
+                        print(f"[run {pid}] 함께 넣은 링크 읽기 실패: {str(e)[:120]}", file=sys.stderr)
+                        notes.append("함께 넣은 링크의 본문은 읽지 못했습니다(로그인·유료·차단) — 첨부"
+                                     + ("와 붙여 넣은 글" if p["pasted_text"] else "") + "로만 정리했습니다.")
                 if p["pasted_text"]:
                     blk, n = text_block("직원이_붙여넣은_본문", p["pasted_text"], meta)
                     content.append({"type": "text", "text": blk})
@@ -3319,6 +3341,8 @@ class Handler(BaseHTTPRequestHandler):
         if kind == "video" and pasted:
             engine = text_engine()  # 영상 대본을 붙여넣었으면 글로 정리한다
             kind = "text"
+        if kind in ("image", "pdf") and (d.get("title") or "").strip():   # 글 + 첨부: 직원이 붙인 제목을 쓴다
+            title = re.sub(r"\s+", " ", d["title"]).strip()[:200]
         return {"url": url or None, "kind": kind, "engine": engine, "pasted": pasted or None, "file_name": file_name,
                 "file_path": file_path, "file_type": file_type, "title": title, "site": site, "more": more}
 
