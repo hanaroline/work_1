@@ -303,6 +303,8 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
 .installbar .x{border:0;background:none;color:var(--faint);font-size:18px;cursor:pointer;padding:4px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:10px;font-size:13.5px;z-index:50;max-width:90vw}
 .quick{display:flex;gap:6px;margin:0 0 8px}
+.quick{flex-wrap:wrap}
+.quick #qRumor{flex:1 1 100%;text-align:left;padding:9px 12px;overflow:hidden;text-overflow:ellipsis}
 .quick #qCheck{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800;box-shadow:0 2px 8px rgba(14,159,154,.35)}
 .quick #qCheck:active{filter:brightness(.92)}
 .quick #qCheck.fresh{animation:qpulse 1.8s ease-out infinite}
@@ -316,6 +318,10 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
 .pins .nb{font-size:11.5px;font-weight:800;color:#fff;background:var(--like);border-radius:999px;padding:1px 7px;flex:none}
 .kb.notice{background:var(--warn-bg);color:var(--warn)}
 .nbody{white-space:pre-wrap;line-height:1.6;margin:6px 0 4px;font-size:15px}
+.addon{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:4px 14px 12px}
+.addon .addh{font-weight:700;margin-top:10px}
+.addon .addh small{font-weight:400;color:var(--sub)}
+.pick2.left{justify-content:flex-start;margin-top:10px}
 .pasted{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .pasted summary{cursor:pointer;font-weight:600;color:var(--accent,#0f8f80)}
 .pasted .nbody{max-height:60vh;overflow:auto;-webkit-user-select:text;user-select:text}
@@ -548,7 +554,7 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
       <div class="bcard" id="brief" aria-live="polite"><div class="t">✦ 오늘의 브리핑</div><div class="wait">불러오는 중…</div></div>
       <button class="askbar" type="button" id="askOpen"><span>💬 <b>룸 자료로 물어보기</b> — 「요즘 반도체 의견 어때?」</span><span class="ar">›</span></button>
     </div>
-    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qCheck" hidden>🏛 종목 점검</button></div>
+    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qRumor">🗞 풍문 정리</button><button type="button" id="qCheck" hidden>🏛 종목 점검</button></div>
     <div class="pins" id="pins"></div><!--/quick-->
     <div class="tabs2" id="fKind" role="group" aria-label="자료 종류">
       <button type="button" data-k="" aria-pressed="true">전체</button>
@@ -628,14 +634,14 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
       <input class="field" type="text" id="tTitle" maxlength="200" placeholder="비워 두면 AI가 제목을 붙입니다">
       <div class="lbl"><label for="tText">본문</label> <small id="tCount"></small></div>
       <textarea class="field" id="tText" rows="10" style="min-height:220px" placeholder="메모, 카톡·메일로 받은 글, 회의 내용 등을 쓰거나 붙여넣어 주세요"></textarea>
-      <div class="hint">링크나 파일 없이 글만 올립니다. AI가 이 글을 읽고 요약·핵심 정리를 붙입니다. 고객 이름·계좌번호 같은 개인정보는 넣지 마세요.</div>
+      <div class="hint">글을 올립니다(아래에서 그림을 함께 붙일 수 있습니다). AI가 이 글을 읽고 요약·핵심 정리를 붙입니다. 고객 이름·계좌번호 같은 개인정보는 넣지 마세요.</div>
     </div>
     <div data-for="youtube" class="hidden">
-      <div class="lbl"><label for="yUrl">유튜브 주소</label><button type="button" class="pasteBtn" data-into="#yUrl">방금 복사한 링크 넣기</button></div>
+      <div class="lbl"><label for="yUrl">유튜브 · 페이스북 주소</label><button type="button" class="pasteBtn" data-into="#yUrl">방금 복사한 링크 넣기</button></div>
       <input class="field" type="url" id="yUrl" placeholder="https://youtu.be/..." inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
       <div class="lbl"><label for="yText">영상 자막</label> <small>(선택)</small></div>
       <textarea class="field" id="yText" placeholder="비공개·일부공개 영상이면 ‘스크립트 표시’ → 자막 전체를 붙여넣어 주세요"></textarea>
-      <div class="hint">공개 영상은 주소만 넣으면 Gemini가 영상을 직접 보고 정리합니다(몇 분 걸릴 수 있습니다). 자막을 붙이면 그 자막으로 정리합니다.</div>
+      <div class="hint">공개 영상은 주소만 넣으면 Gemini가 영상을 직접 보고 정리합니다(몇 분 걸릴 수 있습니다). 자막을 붙이면 그 자막으로 정리합니다.<br>페이스북은 영상을 볼 수 없어 <b>공개 게시물의 글</b>만 읽고 정리합니다 — 영상 내용까지 담으려면 자막을 붙여넣어 주세요.</div>
     </div>
     <div data-for="image" class="hidden">
       <div class="lbl">이미지</div>
@@ -662,6 +668,25 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
         <div class="fileline hidden" id="pdfLine"></div>
         <div class="fileline hidden" id="keepPdf"></div>
       </label>
+    </div>
+
+    <div id="xFile" class="addon hidden">
+      <div class="addh">＋ 함께 올리기 <small>(선택)</small></div>
+      <div class="lbl"><label for="xText">설명 글</label> <small>(선택)</small></div>
+      <textarea class="field" id="xText" placeholder="자료에 대한 설명, 메모, 카톡·메일로 받은 글 등 — AI가 첨부와 함께 읽습니다"></textarea>
+      <div class="lbl"><label for="xUrl">참고 링크</label> <small>(선택)</small><button type="button" class="pasteBtn" data-into="#xUrl">방금 복사한 링크 넣기</button></div>
+      <input class="field" type="url" id="xUrl" placeholder="https:// 관련 기사 주소" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="hint">링크를 넣으면 AI가 그 기사 본문도 함께 읽습니다. 사이트가 막혀 있으면 첨부만으로 정리하고 카드에 알려 드립니다.</div>
+    </div>
+    <div id="xImg" class="addon hidden">
+      <div class="addh">＋ 그림 함께 올리기 <small>(선택 · 최대 10장)</small></div>
+      <div class="pick2 left">
+        <label class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg>사진에서 선택<input type="file" id="xPhoto" accept="image/*" multiple hidden></label>
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>파일에서 찾기<input type="file" id="xFilePick" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif" multiple hidden></label>
+      </div>
+      <div class="fileline hidden" id="keepImg2"></div>
+      <div class="preview" id="preview2"></div>
+      <div class="hint">차트·표 캡처 등을 함께 넣으면 AI가 글과 그림을 한 자료로 읽고 정리합니다.</div>
     </div>
 
     <div class="lbl"><label for="wm">WM 한마디 코멘트</label> <small>(선택)</small></div>
@@ -727,6 +752,8 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
     <div id="aiStatus" class="note"></div>
     <div class="sec">새 기능 켜기·끄기</div>
     <div class="feat" id="featBox"></div>
+    <div class="sec">🗞 증시 풍문 정리 (고정 자리)</div>
+    <div id="rumorBox" class="feat"></div>
     <div class="sec">저장 공간</div>
     <div id="dbUsage"></div>
     <div class="sec">직원 초대</div>
@@ -900,7 +927,7 @@ async function boot() {
   if (!r.user) { showAuth(); if (location.hash.startsWith("#join")) setTab(true); return; }
   state.me = r.user; state.cats = r.categories || [];
   state.shelves = r.shelves || []; state.eventKinds = r.event_kinds || [];
-  state.features = r.features || {}; applyFeatures(); setTimeout(gurusCheck, 0);
+  state.features = r.features || {}; applyFeatures(); setTimeout(gurusCheck, 0); setTimeout(rumorCheck, 0);
   shelfFill($("#shelfIn"), "자료실에 넣지 않음", "");
   $("#shelfIn").onchange = () => { const s = $("#shelfIn"); if (s.value === SHELF_NEW) { const v = askShelf(); shelfFill(s, "자료실에 넣지 않음", v || ""); } };
   $("#evKind").replaceChildren(...state.eventKinds.map(v => h("option", { value: v, text: v })));
@@ -999,10 +1026,10 @@ async function loadFeed(more = false) {
 $("#loadMore").onclick = () => loadFeed(true);
 
 // ── 새 기능 켜기·끄기(관리자가 끄면 기존 화면으로) ──
-const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)", research: "🔬 종목 점검 · 심층 리서치 탭 (4대가 관점 · Gemini · 시험)" };
+const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", rumor: "🗞 증시 풍문 정리", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)", research: "🔬 종목 점검 · 심층 리서치 탭 (4대가 관점 · Gemini · 시험)" };
 const featOn = k => !state.features || state.features[k] !== false;
 function applyFeatures() {
-  $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus");
+  $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus"); $("#qRumor").hidden = !featOn("rumor");
   $("#qCheck").hidden = !(state.features && (state.features.checklist === true || state.features.research === true));  // 시험 기능: 켜야만 보인다
   checkFresh();
   $(".quick").hidden = !Object.keys(FEAT).some(featOn);
@@ -1019,8 +1046,8 @@ function featBox() {
     catch (e) { toast(e.message); featBox(); }
   };
   box.replaceChildren(...Object.entries(FEAT).filter(([k]) => !state.features || k in state.features).map(([k, t]) => h("label", {}, h("input", { type: "checkbox", checked: featOn(k), onchange: e => save({ [k]: e.target.checked }) }), t)),
-    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, checklist: false, research: false }); } }),
-      h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true }) })),
+    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가·풍문 정리를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, rumor: false, checklist: false, research: false }); } }),
+      h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true, rumor: true }) })),
     h("div", { class: "hint2", text: "끄면 그 기능의 단추·창이 사라져 기존 화면으로 돌아갑니다. 써 둔 내용은 지우지 않으니 언제든 다시 켤 수 있습니다." }));
 }
 
@@ -1131,6 +1158,7 @@ function aiLine(p) {
 function titleOf(p, s) {
   if (p.title_edit) return p.title_edit;  // 관리자가 고친 제목
   if (p.kind === "text" && !p.url && p.source_title) return p.source_title;  // 직원이 직접 붙인 제목
+  if (p.has_file && p.source_title && p.file_name && p.source_title !== p.file_name.replace(/\.[^.]+$/, "")) return p.source_title;
   if (s.title) return s.title;
   if (p.source_title) return p.source_title;
   if (p.file_name) return p.file_name;
@@ -1638,6 +1666,47 @@ function checkFresh() {
   if (!b.querySelector(".new")) b.append(h("span", { class: "new", text: "NEW" }));
 }
 $("#qCheck").onclick = () => { location.href = "/checklist"; };
+// 증시 풍문 정리 — 고정 자리. 관리자가 판을 손으로 올린다(저절로 바뀌지 않음). 단추에 판 날짜, 새 판이면 NEW
+const RV_KEY = "rumorSeen";
+let rumorVer = "";
+const rumorEd = m => m ? (m.date ? `${+m.date.slice(5, 7)}/${+m.date.slice(8, 10)} 판` : "판 날짜 미확인") : "";
+async function rumorCheck() {
+  if (!featOn("rumor") || !state.me) return;
+  let m = null;
+  try { m = (await api("/api/rumor")).rumor; } catch { return; }
+  state.rumor = m;
+  const b = $("#qRumor");
+  b.replaceChildren("🗞 풍문 정리" + (m ? ` · ${rumorEd(m)}` : ""));
+  rumorVer = m ? String(m.at) : "";
+  if (rumorVer && lsGet(RV_KEY) !== rumorVer) b.append(h("span", { class: "new", text: "NEW" }));
+  if ($("#rumorBox") && state.me.role === "admin") rumorBox();
+}
+$("#qRumor").onclick = () => { if (rumorVer) try { localStorage.setItem(RV_KEY, rumorVer); } catch {} location.href = "/rumor"; };
+function rumorBox() {
+  const box = $("#rumorBox"); if (!box) return;
+  if (!featOn("rumor")) { box.replaceChildren(h("div", { class: "hint2", text: "위에서 「🗞 증시 풍문 정리」를 켜면 여기서 판을 올립니다." })); return; }
+  const m = state.rumor, inp = h("input", { type: "file", accept: ".html,.htm,text/html" }), st = h("div", { class: "hint2", role: "status" });
+  const say2 = t => { st.textContent = t; toast(t); };
+  const go = h("button", { class: "btn small", type: "button", text: "이 파일로 갈아 끼우기", onclick: async () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return say2("올릴 판 HTML 파일을 고르세요");
+    if (!/\.html?$/i.test(f.name)) return say2("HTML 파일(.html)만 올릴 수 있습니다");
+    go.disabled = true; st.textContent = "올리는 중…";
+    try {
+      const up = await uploadFile(f, true); up.type = "text/html";
+      state.rumor = (await api("/api/rumor", { method: "POST", body: { file: up } })).rumor;
+      toast(`올렸습니다 — ${rumorEd(state.rumor)}`); rumorCheck();
+    } catch (e) { say2(e.message); go.disabled = false; }
+  } });
+  const del = m ? h("button", { class: "btn small", type: "button", text: "판 내리기", onclick: async () => {
+    if (!confirm("걸려 있는 풍문 정리 판을 내릴까요?\n고정 자리는 남고, 직원 화면에는 「아직 올린 판이 없습니다」가 보입니다.")) return;
+    try { state.rumor = (await api("/api/rumor", { method: "DELETE" })).rumor; toast("내렸습니다"); rumorCheck(); } catch (e) { say2(e.message); }
+  } }) : null;
+  box.replaceChildren(
+    h("div", { class: "hint2", text: m ? `지금 걸린 판: ${rumorEd(m)} · 올린 시각 ${new Date(m.at * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} · ${m.by} · ${(m.size / 1048576).toFixed(2)}MB` : "아직 올린 판이 없습니다." }),
+    h("div", { class: "row" }, inp, go, ...(del ? [del] : [])), st,
+    h("div", { class: "hint2", text: "받은 판(한미-주요기업-풍문정리-YYYY-MM-DD.html)을 그대로 올리면 직전 판과 바뀝니다. 판 날짜는 파일 이름에서 읽습니다. 저절로 바뀌지 않으니, 새 판을 받을 때마다 손으로 올려 주십시오. 로그인한 직원만 열 수 있습니다." }));
+}
 $("#qGurus").onclick = () => { try { localStorage.setItem(GV_KEY, gurusVer || "1"); } catch {} gurusBadge(false); location.href = "/gurus"; };
 $("#nForm").onsubmit = async e => {
   e.preventDefault();
@@ -1805,7 +1874,9 @@ function setKind(k) {
   kind = k;
   for (const b of $("#seg").children) b.setAttribute("aria-pressed", String(b.dataset.k === k));
   for (const d of document.querySelectorAll("[data-for]")) d.classList.toggle("hidden", d.dataset.for !== k);
-  say(""); keepLines(); validate();
+  $("#xFile").classList.toggle("hidden", !(k === "image" || k === "pdf"));
+  $("#xImg").classList.toggle("hidden", !(k === "article" || k === "text"));
+  say(""); drawPreview(); validate();
   if (!editing) try { localStorage.setItem("ih_kind", k); } catch (_) {}
 }
 // ── 올린 글 고치기: 시트를 그 글의 자료로 채워 연다 ──
@@ -1813,6 +1884,7 @@ const keepKind = () => editing && editing.has_file && (editing.kind === "image" 
 function keepLines() {
   const k = keepKind(), n = editing ? editing.files_n || 1 : 0;
   $("#keepImg").classList.toggle("hidden", !(k === "image" && !imgs.length));
+  $("#keepImg2").classList.add("hidden");
   $("#keepImg").textContent = k === "image" ? `🖼 지금 올라가 있는 이미지 ${n}장을 그대로 둡니다 · 새로 고르면 그것으로 바뀝니다` : "";
   $("#keepPdf").classList.toggle("hidden", !(k === "pdf" && !pdf));
   $("#keepPdf").textContent = k === "pdf" ? `📄 지금 파일 그대로: ${editing.file_name || "PDF"} · 새로 고르면 바뀝니다` : "";
@@ -1827,6 +1899,7 @@ async function startEdit(id) {
   if (k === "youtube") { $("#yUrl").value = p.url || ""; $("#yText").value = p.pasted || ""; }
   else if (k === "text") { $("#tTitle").value = p.title_edit || p.source_title || ""; $("#tText").value = p.pasted || ""; $("#tText").dispatchEvent(new Event("input")); }
   else if (k === "article") { $("#aUrl").value = p.url || ""; $("#aText").value = p.pasted || ""; }
+  else { $("#xUrl").value = p.url || ""; $("#xText").value = p.pasted || ""; }
   $("#wm").value = p.note || "";
   if (featOn("lib")) shelfFill($("#shelfIn"), "자료실에 넣지 않음", p.shelf || "");
   $("#editBar").classList.remove("hidden"); $("#sheetTitle").textContent = "올린 글 고치기";
@@ -1873,7 +1946,8 @@ function dropImg(i) { URL.revokeObjectURL(imgs[i].url); imgs.splice(i, 1); drawP
 function clearImgs() { for (const m of imgs) URL.revokeObjectURL(m.url); imgs = []; drawPreview(); }
 function drawPreview() {
   keepLines();
-  const box = $("#preview"); box.textContent = "";
+  $("#preview").textContent = ""; $("#preview2").textContent = "";
+  const box = kind === "image" ? $("#preview") : $("#preview2"); box.textContent = "";
   box.classList.toggle("many", imgs.length > 1);
   imgs.forEach((m, i) => box.append(h("div", { class: "thumb" }, h("img", { src: m.url, alt: `고른 이미지 ${i + 1}` }),
     h("button", { type: "button", "aria-label": `${i + 1}번째 이미지 빼기`, text: "✕", onclick: () => dropImg(i) }))));
@@ -1881,6 +1955,8 @@ function drawPreview() {
 }
 $("#imgPhoto").onchange = e => { pickImages(e.target.files); e.target.value = ""; };
 $("#imgFile").onchange = e => { pickImages(e.target.files); e.target.value = ""; };
+$("#xPhoto").onchange = e => { pickImages(e.target.files); e.target.value = ""; };
+$("#xFilePick").onchange = e => { pickImages(e.target.files); e.target.value = ""; };
 $("#pdfFile").onchange = e => {
   const f = e.target.files[0], lim = state.maxUpload || 3e6;
   if (f && f.size > lim) { pdf = null; say(`PDF가 ${Math.round(lim / 1048576)}MB를 넘습니다. 필요한 쪽만 캡처해 ‘스크린샷’으로 올리거나 PDF 주소를 ‘기사 URL’에 넣어 주세요.`, true); }
@@ -1891,14 +1967,14 @@ $("#pdfFile").onchange = e => {
 };
 
 function hasMaterial() {
-  if (kind === "article") return !!($("#aUrl").value.trim() || $("#aText").value.trim());
+  if (kind === "article") return !!($("#aUrl").value.trim() || $("#aText").value.trim() || imgs.length);
   if (kind === "youtube") return !!$("#yUrl").value.trim();
   if (kind === "image") return imgs.length > 0 || keepKind() === "image";
-  if (kind === "text") return $("#tText").value.trim().length > 0;
+  if (kind === "text") return $("#tText").value.trim().length > 0 || imgs.length > 0;
   return !!pdf || keepKind() === "pdf";
 }
 function validate() { $("#submit").disabled = sending || !$("#agree").checked || !hasMaterial(); }
-for (const id of ["#aUrl", "#yUrl", "#aText", "#yText", "#tText"]) $(id).addEventListener("input", validate);
+for (const id of ["#aUrl", "#yUrl", "#aText", "#yText", "#tText", "#xText", "#xUrl"]) $(id).addEventListener("input", validate);
 // 입력칸을 누르면 휴대폰이 예전에 넣었던 주소를 추천해 잘못 올라가는 일이 있어, 클립보드에서 바로 넣는 단추를 둔다
 for (const b of document.querySelectorAll(".pasteBtn")) b.addEventListener("click", async () => {
   try {
@@ -2017,17 +2093,34 @@ async function pdfViewer(p) {
   }
 }
 const isYT = u => /(?:youtube\.com\/(?:watch|shorts|live|embed)|youtu\.be\/)/i.test(u);
+const isFB = u => /^(?:https?:\/\/)?(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i.test(u);
 
 $("#submit").onclick = async () => {
   if (sending) return;
   const body = { note: $("#wm").value.trim() };
   if ($("#shelfIn").value && $("#shelfIn").value !== SHELF_NEW) body.shelf = $("#shelfIn").value;
   else if (editing) body.shelf = "";  // 고칠 때 비워 두면 자료실에서 뺀다
+  if (kind === "image" || kind === "pdf") {   // 첨부 + 설명 글 · 참고 링크
+    const xu = $("#xUrl").value.trim();
+    if (xu && isYT(xu)) { say("참고 링크에 유튜브 영상은 넣을 수 없습니다. 영상은 ‘유튜브’ 탭으로 따로 올려 주세요.", true); return; }
+    body.url = xu; body.text = $("#xText").value.trim();
+  }
+  const withImgs = (kind === "article" || kind === "text") && imgs.length;
+  if (withImgs && isYT($("#aUrl").value.trim()) && kind === "article") { say("유튜브 영상과 그림은 함께 올릴 수 없습니다. 영상은 ‘유튜브’ 탭으로 올려 주세요.", true); return; }
   if (kind === "article") { body.url = $("#aUrl").value.trim(); body.text = $("#aText").value.trim(); }
   else if (kind === "text") { body.text = $("#tText").value.trim(); body.title = $("#tTitle").value.trim(); }
-  else if (kind === "youtube") {
+  if (withImgs) {
+    const tot = imgs.reduce((a, m) => a + m.file.size, 0);
+    if (imgs.length > 1 && tot > 15.5e6) { say("이미지를 합친 크기가 너무 큽니다. 장수를 줄여 주세요.", true); return; }
+    sending = true; validate();
+    try {
+      body.files = [];
+      for (let i = 0; i < imgs.length; i++) { say(`사진 올리는 중… ${i + 1}/${imgs.length}`); body.files.push(await uploadFile(imgs[i].file, true)); }
+    } catch (e) { say(e.message, true); sending = false; validate(); return; }
+  }
+  if (kind === "youtube") {
     body.url = $("#yUrl").value.trim(); body.text = $("#yText").value.trim();
-    if (!isYT(body.url)) { say("유튜브 주소가 아닙니다. (youtube.com/watch?v=… 또는 youtu.be/…)", true); return; }
+    if (!isYT(body.url) && !isFB(body.url)) { say("유튜브·페이스북 주소가 아닙니다. (youtube.com/watch?v=… · youtu.be/… · facebook.com/…)", true); return; }
   } else if (kind === "image" && !imgs.length && keepKind() === "image") body.keep_files = true;
   else if (kind === "pdf" && !pdf && keepKind() === "pdf") body.keep_files = true;
   else if (kind === "image") {
@@ -2041,7 +2134,7 @@ $("#submit").onclick = async () => {
         body.files.push(await uploadFile(imgs[i].file, imgs.length > 1));
       }
     } catch (e) { say(e.message, true); sending = false; validate(); return; }
-  } else {
+  } else if (kind === "pdf") {
     const f = pdf;
     if (f.size > (state.maxUpload || 3e6)) { say(`파일이 ${Math.round(state.maxUpload / 1048576)}MB를 넘습니다.`, true); return; }
     sending = true; validate();
@@ -2072,7 +2165,7 @@ async function submitPost(body) {
   }
 }
 function resetForm() {
-  for (const id of ["#aUrl", "#aText", "#yUrl", "#yText", "#tTitle", "#tText", "#wm", "#shelfIn"]) $(id).value = "";
+  for (const id of ["#aUrl", "#aText", "#yUrl", "#yText", "#tTitle", "#tText", "#xText", "#xUrl", "#wm", "#shelfIn"]) $(id).value = "";
   $("#tCount").textContent = "";
   clearImgs();
   pdf = null; $("#pdfFile").value = ""; $("#pdfLine").classList.add("hidden");
@@ -2130,7 +2223,7 @@ function showUsage(s) {
 async function loadAdmin() {
   const r = await api("/api/admin/users"), ai = r.ai;
   $("#aiStatus").textContent = `Claude: ${ai.claude ? "연결됨" : "키 없음"} (${ai.claude_model}) · Gemini: ${ai.gemini ? "연결됨" : "키 없음"} (${ai.gemini_model}) · 대기 ${r.queue}건 · 🔔 알림 켠 사람 ${r.users.filter(u => u.push && u.active).length}명`;
-  showUsage(r.storage); featBox();
+  showUsage(r.storage); featBox(); rumorBox();
   const il = $("#invList"); il.textContent = "";
   if (!r.invites.length) il.append(h("div", { class: "caution", text: "없음" }));
   else il.append(h("table", {}, h("tbody", {}, r.invites.map(i => h("tr", {}, h("td", { text: i.name }), h("td", { text: i.role === "admin" ? "관리자" : "직원" }),
