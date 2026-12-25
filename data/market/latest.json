@@ -1,6 +1,6 @@
 {
-  "generated_at_kst": "2026-12-25 10:21:24",
-  "generated_at_utc": "2026-12-25 01:21:24",
+  "generated_at_kst": "2026-12-25 10:51:16",
+  "generated_at_utc": "2026-12-25 01:51:16",
   "sources": {
     "yahoo:kospi": {
       "ok": true
@@ -588,16 +588,13 @@
       "ok": true
     },
     "daily:KOSPI": {
-      "ok": false,
-      "error": "URLError: <urlopen error timed out>"
+      "ok": true
     },
     "daily:KOSDAQ": {
-      "ok": false,
-      "error": "URLError: <urlopen error timed out>"
+      "ok": true
     },
     "daily:KPI200": {
-      "ok": false,
-      "error": "URLError: <urlopen error timed out>"
+      "ok": true
     },
     "naver:vkospi": {
       "ok": false,
@@ -694,6 +691,12 @@
       ],
       "history_rows": 94
     },
+    "derived:supply_bands:kospi": {
+      "ok": true
+    },
+    "derived:supply_bands:kosdaq": {
+      "ok": true
+    },
     "derived:earnings": {
       "ok": true,
       "found": 0
@@ -765,22 +768,22 @@
     "usdkrw": {
       "symbol": "KRW=X",
       "date": "2026-12-25",
-      "close": 1333.1899,
+      "close": 1333.0601,
       "open": 1332.98,
       "high": 1334.24,
       "low": 1332.45,
       "volume": 0,
       "prev_close": 1336.25,
-      "change": -3.0601,
-      "change_pct": -0.229,
+      "change": -3.1899,
+      "change_pct": -0.2387,
       "currency": "KRW",
       "perf": {
-        "w1": -0.42,
-        "m1": -0.7,
-        "m3": -2.5,
-        "m6": -13.79,
-        "y1": -9.84,
-        "ytd": -7.28,
+        "w1": -0.43,
+        "m1": -0.71,
+        "m3": -2.51,
+        "m6": -13.8,
+        "y1": -9.85,
+        "ytd": -7.29,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -975,27 +978,27 @@
     "usdjpy": {
       "symbol": "JPY=X",
       "date": "2026-12-25",
-      "close": 161.908,
+      "close": 161.869,
       "open": 161.934,
       "high": 161.981,
       "low": 161.83,
       "volume": 0,
       "prev_close": 161.809,
-      "change": 0.099,
-      "change_pct": 0.0612,
+      "change": 0.06,
+      "change_pct": 0.0371,
       "currency": "JPY",
       "perf": {
-        "w1": 0.26,
-        "m1": 1.66,
-        "m3": 1.95,
-        "m6": 0.06,
-        "y1": 3.67,
-        "ytd": 3.51,
+        "w1": 0.23,
+        "m1": 1.64,
+        "m3": 1.93,
+        "m6": 0.04,
+        "y1": 3.65,
+        "ytd": 3.49,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 91.9,
+        "pct": 91.5,
         "n": 260,
         "lo": 152.453,
         "hi": 163.864,
@@ -1009,7 +1012,7 @@
       "open": 81.18,
       "high": 81.43,
       "low": 80.24,
-      "volume": 81784,
+      "volume": 81783,
       "prev_close": 81.29,
       "change": -0.36,
       "change_pct": -0.4429,
@@ -1285,7 +1288,7 @@
       "date": "2026-12-24",
       "close": 5.5135,
       "open": 5.5005,
-      "high": 5.548,
+      "high": 5.5475,
       "low": 5.473,
       "volume": 19811,
       "prev_close": 5.411,
@@ -1343,19 +1346,19 @@
     "nikkei": {
       "symbol": "^N225",
       "date": "2026-12-25",
-      "close": 60467.25,
+      "close": 60467.9297,
       "open": 60493.3594,
       "high": 60722.8516,
       "low": 60279.5703,
       "volume": 0,
       "prev_close": 60196.6289,
-      "change": 270.6211,
-      "change_pct": 0.4496,
+      "change": 271.3008,
+      "change_pct": 0.4507,
       "currency": "JPY",
       "perf": {
         "w1": -0.02,
         "m1": 6.06,
-        "m3": -8.89,
+        "m3": -8.88,
         "m6": -16.44,
         "y1": 19.96,
         "ytd": 20.12,
@@ -1403,33 +1406,32 @@
     },
     "shanghai": {
       "symbol": "000001.SS",
-      "date": "2026-12-24",
-      "close": 3583.724,
-      "open": 3578.3489,
-      "high": 3586.2715,
-      "low": 3568.0854,
-      "volume": 3716819132,
+      "date": "2026-12-25",
+      "close": 3592.2595,
+      "open": 3577.8311,
+      "high": 3592.5249,
+      "low": 3577.8311,
+      "volume": 66239104,
       "prev_close": 3578.627,
-      "change": 5.097,
-      "change_pct": 0.1424,
+      "change": 13.6326,
+      "change_pct": 0.3809,
       "currency": "CNY",
-      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
-        "w1": -0.89,
-        "m1": 1.0,
-        "m3": -7.83,
+        "w1": -0.76,
+        "m1": 3.33,
+        "m3": -7.62,
         "m6": -12.82,
-        "y1": -9.06,
-        "ytd": -9.7,
+        "y1": -9.28,
+        "ytd": -9.49,
         "unit": "%",
-        "from": "2024-12-24"
+        "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 3.3,
-        "n": 242,
+        "pct": 4.1,
+        "n": 241,
         "lo": 3476.47,
         "hi": 4242.5718,
-        "from": "2025-12-25"
+        "from": "2025-12-26"
       }
     },
     "taiwan": {
@@ -1474,7 +1476,7 @@
       "prev_close": 6241.5,
       "change": 15.6899,
       "change_pct": 0.2514,
-      "currency": "EUR",
+      "currency": null,
       "perf": {
         "w1": 3.4,
         "m1": 4.22,
@@ -1557,27 +1559,27 @@
     "eurusd": {
       "symbol": "EURUSD=X",
       "date": "2026-12-25",
-      "close": 1.0702,
+      "close": 1.0703,
       "open": 1.0708,
       "high": 1.0714,
       "low": 1.0699,
       "volume": 0,
       "prev_close": 1.0675,
-      "change": 0.0027,
-      "change_pct": 0.2568,
+      "change": 0.0029,
+      "change_pct": 0.2676,
       "currency": "USD",
       "perf": {
-        "w1": -0.27,
-        "m1": -2.37,
-        "m3": -5.91,
-        "m6": -5.81,
-        "y1": -9.27,
-        "ytd": -8.9,
+        "w1": -0.26,
+        "m1": -2.36,
+        "m3": -5.9,
+        "m6": -5.8,
+        "y1": -9.26,
+        "ytd": -8.89,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 1.5,
+        "pct": 1.9,
         "n": 260,
         "lo": 1.0672,
         "hi": 1.2018,
@@ -1587,27 +1589,27 @@
     "usdcny": {
       "symbol": "CNY=X",
       "date": "2026-12-25",
-      "close": 6.6693,
+      "close": 6.6802,
       "open": 6.6693,
-      "high": 6.678,
-      "low": 6.6693,
+      "high": 6.6815,
+      "low": 6.6688,
       "volume": 0,
       "prev_close": 6.7052,
-      "change": -0.0359,
-      "change_pct": -0.5354,
+      "change": -0.025,
+      "change_pct": -0.3728,
       "currency": "CNY",
       "perf": {
-        "w1": -0.54,
-        "m1": 0.08,
-        "m3": -0.62,
-        "m6": -1.78,
-        "y1": -5.1,
-        "ytd": -4.67,
+        "w1": -0.37,
+        "m1": 0.24,
+        "m3": -0.46,
+        "m6": -1.62,
+        "y1": -4.95,
+        "ytd": -4.52,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 7.7,
+        "pct": 15.4,
         "n": 260,
         "lo": 6.648,
         "hi": 7.028,
@@ -1617,22 +1619,22 @@
     "btc": {
       "symbol": "BTC-USD",
       "date": "2026-12-25",
-      "close": 49418.2305,
+      "close": 49500.2305,
       "open": 49192.8125,
       "high": 49489.4297,
       "low": 49099.4258,
-      "volume": 34043768832,
+      "volume": 34086948864,
       "prev_close": 46998.7852,
-      "change": 2419.4453,
-      "change_pct": 5.1479,
+      "change": 2501.4453,
+      "change_pct": 5.3224,
       "currency": "USD",
       "perf": {
-        "w1": 8.13,
-        "m1": -18.15,
-        "m3": -41.19,
-        "m6": -17.25,
-        "y1": -43.35,
-        "ytd": -43.53,
+        "w1": 8.31,
+        "m1": -18.02,
+        "m3": -41.1,
+        "m6": -17.12,
+        "y1": -43.26,
+        "ytd": -43.43,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -1891,27 +1893,27 @@
     "eth": {
       "symbol": "ETH-USD",
       "date": "2026-12-25",
-      "close": 1564.26,
+      "close": 1567.48,
       "open": 1560.1012,
       "high": 1566.4341,
       "low": 1555.7148,
-      "volume": 11509485568,
+      "volume": 11383752704,
       "prev_close": 1524.1122,
-      "change": 40.1478,
-      "change_pct": 2.6342,
+      "change": 43.3678,
+      "change_pct": 2.8454,
       "currency": "USD",
       "perf": {
-        "w1": 3.27,
-        "m1": -7.48,
-        "m3": -41.86,
-        "m6": -0.04,
-        "y1": -46.13,
-        "ytd": -47.28,
+        "w1": 3.48,
+        "m1": -7.29,
+        "m3": -41.74,
+        "m6": 0.17,
+        "y1": -46.02,
+        "ytd": -47.17,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 5.8,
+        "pct": 6.0,
         "n": 364,
         "lo": 1327.8859,
         "hi": 3354.7227,
@@ -1951,14 +1953,14 @@
     "usdtwd": {
       "symbol": "TWD=X",
       "date": "2026-12-25",
-      "close": 32.982,
+      "close": 32.983,
       "open": 32.984,
       "high": 33.028,
       "low": 32.981,
       "volume": 0,
       "prev_close": 33.0537,
-      "change": -0.0717,
-      "change_pct": -0.2169,
+      "change": -0.0707,
+      "change_pct": -0.2139,
       "currency": "TWD",
       "perf": {
         "w1": -0.35,
@@ -1966,7 +1968,7 @@
         "m3": 3.7,
         "m6": 3.52,
         "y1": 4.74,
-        "ytd": 5.56,
+        "ytd": 5.57,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -1981,27 +1983,27 @@
     "gbpusd": {
       "symbol": "GBPUSD=X",
       "date": "2026-12-25",
-      "close": 1.2782,
+      "close": 1.2785,
       "open": 1.279,
       "high": 1.2791,
       "low": 1.2772,
       "volume": 0,
       "prev_close": 1.275,
-      "change": 0.0031,
-      "change_pct": 0.2467,
+      "change": 0.0035,
+      "change_pct": 0.271,
       "currency": "USD",
       "perf": {
-        "w1": -0.08,
-        "m1": -2.52,
-        "m3": -3.25,
-        "m6": -3.08,
-        "y1": -5.42,
-        "ytd": -5.09,
+        "w1": -0.06,
+        "m1": -2.49,
+        "m3": -3.22,
+        "m6": -3.06,
+        "y1": -5.39,
+        "ytd": -5.07,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 1.5,
+        "pct": 1.9,
         "n": 260,
         "lo": 1.275,
         "hi": 1.3825,
@@ -2105,7 +2107,7 @@
       "open": 50557.0,
       "high": 50921.0,
       "low": 50533.0,
-      "volume": 28332,
+      "volume": 28331,
       "prev_close": 50484.0,
       "change": 396.0,
       "change_pct": 0.7844,
@@ -2199,7 +2201,15 @@
       "prev_close": 798.56,
       "change": 5.05,
       "change_pct": 0.6324,
-      "currency": "KRW"
+      "currency": null,
+      "perf": {
+        "w1": 1.61,
+        "m1": 3.2,
+        "unit": "%",
+        "from": "2026-09-30",
+        "basis": "다음 금융 KPI200 일별시세 (야후 ^KS200 은 일봉 이력이 짧다)"
+      },
+      "perf_note": "KPI200 일별시세가 60행(2026-09-30부터)뿐이라 m3·m6·y1·ytd 는 되짚지 못했다"
     },
     "ewy": {
       "symbol": "EWY",
@@ -4305,22 +4315,22 @@
     "audusd": {
       "symbol": "AUDUSD=X",
       "date": "2026-12-25",
-      "close": 0.6518,
+      "close": 0.6519,
       "open": 0.652,
       "high": 0.6523,
       "low": 0.6517,
       "volume": 0,
       "prev_close": 0.6503,
-      "change": 0.0015,
-      "change_pct": 0.236,
+      "change": 0.0016,
+      "change_pct": 0.249,
       "currency": "USD",
       "perf": {
-        "w1": 1.12,
-        "m1": -1.74,
-        "m3": -6.99,
-        "m6": -5.54,
-        "y1": -2.74,
-        "ytd": -2.68,
+        "w1": 1.14,
+        "m1": -1.73,
+        "m3": -6.97,
+        "m6": -5.52,
+        "y1": -2.72,
+        "ytd": -2.67,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -4335,27 +4345,27 @@
     "usdchf": {
       "symbol": "CHF=X",
       "date": "2026-12-25",
-      "close": 0.8618,
+      "close": 0.8627,
       "open": 0.8636,
       "high": 0.864,
-      "low": 0.8616,
+      "low": 0.8614,
       "volume": 0,
       "prev_close": 0.8654,
-      "change": -0.0036,
-      "change_pct": -0.4183,
+      "change": -0.0027,
+      "change_pct": -0.3131,
       "currency": "CHF",
       "perf": {
-        "w1": -0.57,
-        "m1": 3.11,
-        "m3": 4.08,
-        "m6": 6.33,
-        "y1": 9.44,
-        "ytd": 8.85,
+        "w1": -0.47,
+        "m1": 3.22,
+        "m3": 4.19,
+        "m6": 6.44,
+        "y1": 9.56,
+        "ytd": 8.97,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 96.2,
+        "pct": 96.5,
         "n": 260,
         "lo": 0.7632,
         "hi": 0.8726,
@@ -5246,7 +5256,7 @@
       "date": "2026-12-24",
       "close": 466.63,
       "open": 464.74,
-      "high": 466.84,
+      "high": 466.79,
       "low": 462.58,
       "volume": 7264202,
       "prev_close": 460.21,
@@ -5458,7 +5468,7 @@
       "close": 393.52,
       "open": 399.0,
       "high": 399.41,
-      "low": 393.03,
+      "low": 393.0,
       "volume": 13762933,
       "prev_close": 394.02,
       "change": -0.5,
@@ -5491,7 +5501,7 @@
       "close": 760.19,
       "open": 764.835,
       "high": 783.1237,
-      "low": 755.34,
+      "low": 755.28,
       "volume": 15601336,
       "prev_close": 771.03,
       "change": -10.84,
@@ -5916,7 +5926,7 @@
       "date": "2026-12-24",
       "close": 373.2,
       "open": 371.2,
-      "high": 375.0,
+      "high": 374.95,
       "low": 371.2,
       "volume": 129851,
       "prev_close": 372.3,
@@ -5982,22 +5992,22 @@
     "도요타": {
       "symbol": "7203.T",
       "date": "2026-12-25",
-      "close": 3559.0,
+      "close": 3561.0,
       "open": 3572.0,
       "high": 3595.0,
-      "low": 3556.0,
-      "volume": 2963100,
+      "low": 3554.0,
+      "volume": 3408900,
       "prev_close": 3551.0,
-      "change": 8.0,
-      "change_pct": 0.2253,
+      "change": 10.0,
+      "change_pct": 0.2816,
       "currency": "JPY",
       "perf": {
-        "w1": 7.39,
-        "m1": 4.49,
-        "m3": 19.05,
-        "m6": 31.79,
-        "y1": 5.48,
-        "ytd": 6.05,
+        "w1": 7.45,
+        "m1": 4.55,
+        "m3": 19.12,
+        "m6": 31.86,
+        "y1": 5.54,
+        "ytd": 6.11,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -6014,27 +6024,27 @@
     "미쓰비시UFJ": {
       "symbol": "8306.T",
       "date": "2026-12-25",
-      "close": 3045.0,
+      "close": 3047.0,
       "open": 3054.0,
       "high": 3057.0,
       "low": 3027.0,
-      "volume": 6033100,
+      "volume": 6570500,
       "prev_close": 3061.0,
-      "change": -16.0,
-      "change_pct": -0.5227,
+      "change": -14.0,
+      "change_pct": -0.4574,
       "currency": "JPY",
       "perf": {
-        "w1": 1.58,
-        "m1": -2.47,
-        "m3": -18.01,
-        "m6": -5.82,
-        "y1": 22.56,
-        "ytd": 22.14,
+        "w1": 1.65,
+        "m1": -2.4,
+        "m3": -17.96,
+        "m6": -5.75,
+        "y1": 22.64,
+        "ytd": 22.22,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 43.0,
+        "pct": 43.8,
         "n": 242,
         "lo": 2485.5,
         "hi": 3799.0,
@@ -6046,22 +6056,22 @@
     "소니": {
       "symbol": "6758.T",
       "date": "2026-12-25",
-      "close": 4286.0,
+      "close": 4291.0,
       "open": 4277.0,
       "high": 4316.0,
       "low": 4264.0,
-      "volume": 1724100,
+      "volume": 1957100,
       "prev_close": 4262.0,
-      "change": 24.0,
-      "change_pct": 0.5631,
+      "change": 29.0,
+      "change_pct": 0.6804,
       "currency": "JPY",
       "perf": {
-        "w1": 4.95,
-        "m1": -5.03,
-        "m3": 15.53,
-        "m6": 34.06,
-        "y1": 6.12,
-        "ytd": 6.51,
+        "w1": 5.07,
+        "m1": -4.92,
+        "m3": 15.66,
+        "m6": 34.22,
+        "y1": 6.24,
+        "ytd": 6.64,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -6078,27 +6088,27 @@
     "히타치": {
       "symbol": "6501.T",
       "date": "2026-12-25",
-      "close": 5885.0,
+      "close": 5898.0,
       "open": 5897.0,
       "high": 5963.0,
-      "low": 5885.0,
-      "volume": 1434000,
+      "low": 5883.0,
+      "volume": 1572900,
       "prev_close": 5877.0,
-      "change": 8.0,
-      "change_pct": 0.1361,
+      "change": 21.0,
+      "change_pct": 0.3573,
       "currency": "JPY",
       "perf": {
-        "w1": 3.45,
-        "m1": 18.67,
-        "m3": 6.3,
-        "m6": 29.23,
-        "y1": 18.65,
-        "ytd": 20.05,
+        "w1": 3.67,
+        "m1": 18.94,
+        "m3": 6.54,
+        "m6": 29.51,
+        "y1": 18.91,
+        "ytd": 20.32,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 99.2,
+        "pct": 99.6,
         "n": 242,
         "lo": 4464.0,
         "hi": 5899.0,
@@ -6110,27 +6120,27 @@
     "패스트리테일링": {
       "symbol": "9983.T",
       "date": "2026-12-25",
-      "close": 76330.0,
+      "close": 76490.0,
       "open": 76030.0,
       "high": 76540.0,
       "low": 75740.0,
-      "volume": 151200,
+      "volume": 172900,
       "prev_close": 76050.0,
-      "change": 280.0,
-      "change_pct": 0.3682,
+      "change": 440.0,
+      "change_pct": 0.5786,
       "currency": "JPY",
       "perf": {
-        "w1": -0.29,
-        "m1": -11.42,
-        "m3": 11.24,
-        "m6": -9.45,
-        "y1": 36.11,
-        "ytd": 34.05,
+        "w1": -0.08,
+        "m1": -11.23,
+        "m3": 11.47,
+        "m6": -9.26,
+        "y1": 36.39,
+        "ytd": 34.33,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 63.6,
+        "pct": 64.0,
         "n": 242,
         "lo": 56390.0,
         "hi": 87900.0,
@@ -6142,27 +6152,27 @@
     "리크루트": {
       "symbol": "6098.T",
       "date": "2026-12-25",
-      "close": 16435.0,
+      "close": 16465.0,
       "open": 16400.0,
       "high": 16490.0,
       "low": 16375.0,
-      "volume": 333000,
+      "volume": 376700,
       "prev_close": 16290.0,
-      "change": 145.0,
-      "change_pct": 0.8901,
+      "change": 175.0,
+      "change_pct": 1.0743,
       "currency": "JPY",
       "perf": {
-        "w1": -0.99,
-        "m1": -3.44,
-        "m3": 0.61,
-        "m6": 46.22,
-        "y1": 80.41,
-        "ytd": 85.77,
+        "w1": -0.81,
+        "m1": -3.26,
+        "m3": 0.8,
+        "m6": 46.49,
+        "y1": 80.74,
+        "ytd": 86.11,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 70.2,
+        "pct": 71.1,
         "n": 242,
         "lo": 6114.0,
         "hi": 19200.0,
@@ -6174,22 +6184,22 @@
     "미쓰이스미토모": {
       "symbol": "8316.T",
       "date": "2026-12-25",
-      "close": 2951.0,
+      "close": 2954.0,
       "open": 2960.0,
       "high": 2963.0,
       "low": 2936.0,
-      "volume": 4034600,
+      "volume": 4357900,
       "prev_close": 2972.0,
-      "change": -21.0,
-      "change_pct": -0.7066,
+      "change": -18.0,
+      "change_pct": -0.6057,
       "currency": "JPY",
       "perf": {
-        "w1": 1.79,
-        "m1": -1.34,
-        "m3": -14.7,
-        "m6": -6.91,
-        "y1": 16.02,
-        "ytd": 17.08,
+        "w1": 1.9,
+        "m1": -1.24,
+        "m3": -14.61,
+        "m6": -6.81,
+        "y1": 16.14,
+        "ytd": 17.2,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -6206,22 +6216,22 @@
     "소프트뱅크그룹": {
       "symbol": "9984.T",
       "date": "2026-12-25",
-      "close": 4516.0,
+      "close": 4503.0,
       "open": 4469.0,
       "high": 4565.0,
       "low": 4450.0,
-      "volume": 22847600,
+      "volume": 27544200,
       "prev_close": 4517.0,
-      "change": -1.0,
-      "change_pct": -0.0221,
+      "change": -14.0,
+      "change_pct": -0.3099,
       "currency": "JPY",
       "perf": {
-        "w1": 6.79,
-        "m1": 67.48,
-        "m3": -26.57,
-        "m6": -36.56,
-        "y1": 3.31,
-        "ytd": 2.64,
+        "w1": 6.48,
+        "m1": 66.99,
+        "m3": -26.78,
+        "m6": -36.74,
+        "y1": 3.01,
+        "ytd": 2.34,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -6238,22 +6248,22 @@
     "어드반테스트": {
       "symbol": "6857.T",
       "date": "2026-12-25",
-      "close": 26935.0,
+      "close": 26875.0,
       "open": 26725.0,
       "high": 27085.0,
       "low": 26650.0,
-      "volume": 3889600,
+      "volume": 4769400,
       "prev_close": 27225.0,
-      "change": -290.0,
-      "change_pct": -1.0652,
+      "change": -350.0,
+      "change_pct": -1.2856,
       "currency": "JPY",
       "perf": {
-        "w1": -8.02,
-        "m1": 13.43,
-        "m3": -20.78,
-        "m6": -24.97,
-        "y1": 36.07,
-        "ytd": 37.18,
+        "w1": -8.23,
+        "m1": 13.18,
+        "m3": -20.96,
+        "m6": -25.14,
+        "y1": 35.77,
+        "ytd": 36.87,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -6270,22 +6280,22 @@
     "미쓰비시상사": {
       "symbol": "8058.T",
       "date": "2026-12-25",
-      "close": 5028.0,
+      "close": 5024.0,
       "open": 5051.0,
       "high": 5068.0,
-      "low": 5023.0,
-      "volume": 870200,
+      "low": 5014.0,
+      "volume": 1059500,
       "prev_close": 5055.0,
-      "change": -27.0,
-      "change_pct": -0.5341,
+      "change": -31.0,
+      "change_pct": -0.6133,
       "currency": "JPY",
       "perf": {
-        "w1": 1.35,
-        "m1": -0.18,
-        "m3": 3.48,
-        "m6": 14.27,
-        "y1": 42.72,
-        "ytd": 40.21,
+        "w1": 1.27,
+        "m1": -0.26,
+        "m3": 3.4,
+        "m6": 14.18,
+        "y1": 42.61,
+        "ytd": 40.1,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -6302,22 +6312,22 @@
     "도쿄일렉트론": {
       "symbol": "8035.T",
       "date": "2026-12-25",
-      "close": 8049.0,
+      "close": 8053.0,
       "open": 8015.0,
       "high": 8093.0,
       "low": 7945.0,
-      "volume": 4132800,
+      "volume": 4761600,
       "prev_close": 8165.0,
-      "change": -116.0,
-      "change_pct": -1.4207,
+      "change": -112.0,
+      "change_pct": -1.3717,
       "currency": "JPY",
       "perf": {
-        "w1": -6.47,
-        "m1": 2.86,
-        "m3": -28.8,
-        "m6": -46.58,
-        "y1": 19.1,
-        "ytd": 17.26,
+        "w1": -6.43,
+        "m1": 2.91,
+        "m3": -28.76,
+        "m6": -46.56,
+        "y1": 19.16,
+        "ytd": 17.32,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -6334,27 +6344,27 @@
     "키옥시아": {
       "symbol": "285A.T",
       "date": "2026-12-25",
-      "close": 8843.0,
+      "close": 8768.0,
       "open": 8840.0,
       "high": 8945.0,
       "low": 8671.0,
-      "volume": 35874800,
+      "volume": 45684500,
       "prev_close": 8920.0,
-      "change": -77.0,
-      "change_pct": -0.8632,
+      "change": -152.0,
+      "change_pct": -1.704,
       "currency": "JPY",
       "perf": {
-        "w1": -8.11,
-        "m1": 28.25,
-        "m3": -52.44,
-        "m6": -74.45,
-        "y1": 145.75,
-        "ytd": 154.23,
+        "w1": -8.88,
+        "m1": 27.16,
+        "m3": -52.84,
+        "m6": -74.67,
+        "y1": 143.67,
+        "ytd": 152.07,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 33.9,
+        "pct": 33.5,
         "n": 242,
         "lo": 3478.3333,
         "hi": 36233.332,
@@ -6399,20 +6409,20 @@
     },
     "창신메모리": {
       "symbol": "688825.SS",
-      "date": "2026-12-24",
-      "close": 37.41,
-      "open": 37.2,
-      "high": 37.47,
-      "low": 36.8,
-      "volume": 119771125,
-      "prev_close": 37.22,
-      "change": 0.19,
-      "change_pct": 0.5105,
+      "date": "2026-12-25",
+      "close": 37.2,
+      "open": 37.1,
+      "high": 37.21,
+      "low": 37.0,
+      "volume": 6130729,
+      "prev_close": 37.41,
+      "change": -0.21,
+      "change_pct": -0.5613,
       "currency": "CNY",
       "perf": {
-        "w1": -7.68,
-        "m1": 3.17,
-        "m3": -33.43,
+        "w1": -10.1,
+        "m1": 10.71,
+        "m3": -33.81,
         "unit": "%",
         "from": "2026-07-27"
       },
@@ -6485,32 +6495,32 @@
     },
     "귀주모태": {
       "symbol": "600519.SS",
-      "date": "2026-12-24",
-      "close": 1526.75,
-      "open": 1529.5699,
-      "high": 1538.0,
+      "date": "2026-12-25",
+      "close": 1532.5,
+      "open": 1518.75,
+      "high": 1533.02,
       "low": 1518.0,
-      "volume": 2036232,
-      "prev_close": 1535.84,
-      "change": -9.09,
-      "change_pct": -0.5919,
+      "volume": 206928,
+      "prev_close": 1526.75,
+      "change": 5.75,
+      "change_pct": 0.3766,
       "currency": "CNY",
       "perf": {
-        "w1": 0.98,
-        "m1": 4.57,
-        "m3": 23.42,
-        "m6": 26.42,
-        "y1": 8.98,
-        "ytd": 10.86,
+        "w1": 1.06,
+        "m1": 3.91,
+        "m3": 23.89,
+        "m6": 26.43,
+        "y1": 8.37,
+        "ytd": 11.28,
         "unit": "%",
-        "from": "2024-12-24"
+        "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 97.5,
+        "pct": 97.9,
         "n": 242,
         "lo": 1168.63,
         "hi": 1555.0,
-        "from": "2025-12-25"
+        "from": "2025-12-26"
       },
       "note_ko": "백주(마오타이) 1위. 중국 소비심리의 대표 지표",
       "note_en": "The top baijiu maker; a bellwether for Chinese consumption"
@@ -6613,32 +6623,32 @@
     },
     "CATL": {
       "symbol": "300750.SZ",
-      "date": "2026-12-24",
-      "close": 206.41,
-      "open": 209.71,
-      "high": 210.36,
-      "low": 206.2,
-      "volume": 26357653,
-      "prev_close": 209.72,
-      "change": -3.31,
-      "change_pct": -1.5783,
+      "date": "2026-12-25",
+      "close": 206.9,
+      "open": 209.0,
+      "high": 207.77,
+      "low": 206.02,
+      "volume": 1584912,
+      "prev_close": 206.41,
+      "change": 0.49,
+      "change_pct": 0.2374,
       "currency": "CNY",
       "perf": {
-        "w1": -0.15,
-        "m1": -9.22,
-        "m3": -29.67,
-        "m6": -47.79,
-        "y1": -45.05,
-        "ytd": -43.8,
+        "w1": 0.78,
+        "m1": -0.73,
+        "m3": -29.51,
+        "m6": -48.52,
+        "y1": -44.53,
+        "ytd": -43.66,
         "unit": "%",
-        "from": "2024-12-24"
+        "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 4.5,
+        "pct": 5.4,
         "n": 242,
         "lo": 199.58,
         "hi": 460.0,
-        "from": "2025-12-25"
+        "from": "2025-12-26"
       },
       "note_ko": "세계 1위 배터리 제조사. 국내 배터리사의 최대 경쟁자",
       "note_en": "The world's largest battery maker; Korea's chief rival"
@@ -6709,32 +6719,32 @@
     },
     "캠브리콘": {
       "symbol": "688256.SS",
-      "date": "2026-12-24",
-      "close": 888.82,
-      "open": 897.0,
-      "high": 900.99,
-      "low": 865.0,
-      "volume": 8259601,
-      "prev_close": 895.0,
-      "change": -6.18,
-      "change_pct": -0.6905,
+      "date": "2026-12-25",
+      "close": 892.14,
+      "open": 880.06,
+      "high": 894.0,
+      "low": 880.06,
+      "volume": 467149,
+      "prev_close": 888.82,
+      "change": 3.32,
+      "change_pct": 0.3735,
       "currency": "CNY",
       "perf": {
-        "w1": -6.15,
-        "m1": -8.37,
-        "m3": -18.57,
-        "m6": -38.83,
-        "y1": -0.14,
-        "ytd": -2.3,
+        "w1": -5.09,
+        "m1": -1.74,
+        "m3": -18.26,
+        "m6": -40.72,
+        "y1": 0.75,
+        "ytd": -1.94,
         "unit": "%",
-        "from": "2024-12-24"
+        "from": "2024-12-25"
       },
       "pos1y": {
         "pct": 26.9,
         "n": 242,
         "lo": 651.8792,
         "hi": 1595.55,
-        "from": "2025-12-25"
+        "from": "2025-12-26"
       },
       "note_ko": "중국 AI 가속기 칩 설계사",
       "note_en": "Chinese designer of AI accelerator chips"
@@ -6991,13 +7001,23 @@
     "note": "기대인플레이션(브레이크이븐) = 명목 국채금리 − 물가연동채(TIPS) 실질금리",
     "source_url": "https://home.treasury.gov (명목·실질 곡선 차)",
     "perf": {
-      "ust30y": {
-        "w1": 2.0,
+      "ust5y": {
+        "w1": 5.0,
         "m1": 5.0,
-        "m3": -10.0,
-        "m6": 1.0,
-        "y1": -5.0,
-        "ytd": -6.0,
+        "m3": -17.0,
+        "m6": -3.0,
+        "y1": -8.0,
+        "ytd": -10.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust10y": {
+        "w1": 4.0,
+        "m1": 5.0,
+        "m3": -16.0,
+        "m6": -1.0,
+        "y1": -7.0,
+        "ytd": -8.0,
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       },
@@ -7021,23 +7041,13 @@
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       },
-      "ust5y": {
-        "w1": 5.0,
+      "ust30y": {
+        "w1": 2.0,
         "m1": 5.0,
-        "m3": -17.0,
-        "m6": -3.0,
-        "y1": -8.0,
-        "ytd": -10.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
-      "ust10y": {
-        "w1": 4.0,
-        "m1": 5.0,
-        "m3": -16.0,
-        "m6": -1.0,
-        "y1": -7.0,
-        "ytd": -8.0,
+        "m3": -10.0,
+        "m6": 1.0,
+        "y1": -5.0,
+        "ytd": -6.0,
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       }
@@ -7069,6 +7079,738 @@
       "from": "2025-05-20"
     },
     "series_days": 400
+  },
+  "index_daily": {
+    "kospi": {
+      "code": "KOSPI",
+      "unit": {
+        "volume": "천주",
+        "value": "백만원"
+      },
+      "series": [
+        {
+          "date": "2026-12-24",
+          "close": 5246.43,
+          "change_pct": 0.44,
+          "volume_k_shares": 166544,
+          "value_mn_krw": 10979438.0
+        },
+        {
+          "date": "2026-12-23",
+          "close": 5223.44,
+          "change_pct": 0.97,
+          "volume_k_shares": 207095,
+          "value_mn_krw": 12823497.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 5173.41,
+          "change_pct": -2.21,
+          "volume_k_shares": 169452,
+          "value_mn_krw": 12016258.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 5290.34,
+          "change_pct": 2.72,
+          "volume_k_shares": 207619,
+          "value_mn_krw": 15608180.0
+        },
+        {
+          "date": "2026-12-18",
+          "close": 5150.48,
+          "change_pct": -0.06,
+          "volume_k_shares": 227718,
+          "value_mn_krw": 17512801.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 5153.66,
+          "change_pct": 2.26,
+          "volume_k_shares": 211023,
+          "value_mn_krw": 13738220.0
+        },
+        {
+          "date": "2026-12-16",
+          "close": 5039.69,
+          "change_pct": 0.59,
+          "volume_k_shares": 252765,
+          "value_mn_krw": 15053438.0
+        },
+        {
+          "date": "2026-12-15",
+          "close": 5010.04,
+          "change_pct": -2.36,
+          "volume_k_shares": 232421,
+          "value_mn_krw": 17036864.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 5131.24,
+          "change_pct": 1.32,
+          "volume_k_shares": 185555,
+          "value_mn_krw": 12778449.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 5064.32,
+          "change_pct": -5.36,
+          "volume_k_shares": 213598,
+          "value_mn_krw": 15232939.0
+        },
+        {
+          "date": "2026-12-10",
+          "close": 5351.09,
+          "change_pct": 1.71,
+          "volume_k_shares": 260332,
+          "value_mn_krw": 20652144.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 5260.88,
+          "change_pct": -1.27,
+          "volume_k_shares": 202342,
+          "value_mn_krw": 12688208.0
+        },
+        {
+          "date": "2026-12-08",
+          "close": 5328.41,
+          "change_pct": 2.0,
+          "volume_k_shares": 213744,
+          "value_mn_krw": 15013235.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 5223.94,
+          "change_pct": -0.34,
+          "volume_k_shares": 198678,
+          "value_mn_krw": 15648284.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 5241.55,
+          "change_pct": -5.01,
+          "volume_k_shares": 261714,
+          "value_mn_krw": 26045701.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 5518.27,
+          "change_pct": 3.17,
+          "volume_k_shares": 280400,
+          "value_mn_krw": 19261333.0
+        },
+        {
+          "date": "2026-12-02",
+          "close": 5348.86,
+          "change_pct": 1.22,
+          "volume_k_shares": 288742,
+          "value_mn_krw": 18468551.0
+        },
+        {
+          "date": "2026-12-01",
+          "close": 5284.58,
+          "change_pct": 1.21,
+          "volume_k_shares": 249028,
+          "value_mn_krw": 19943631.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 5221.17,
+          "change_pct": 6.21,
+          "volume_k_shares": 255468,
+          "value_mn_krw": 25800460.0
+        },
+        {
+          "date": "2026-11-27",
+          "close": 4915.68,
+          "change_pct": 4.34,
+          "volume_k_shares": 187629,
+          "value_mn_krw": 13511015.0
+        }
+      ],
+      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=20&market=KOSPI&pagination=true"
+    },
+    "kosdaq": {
+      "code": "KOSDAQ",
+      "unit": {
+        "volume": "천주",
+        "value": "백만원"
+      },
+      "series": [
+        {
+          "date": "2026-12-24",
+          "close": 737.23,
+          "change_pct": -0.45,
+          "volume_k_shares": 537538,
+          "value_mn_krw": 7542546.0
+        },
+        {
+          "date": "2026-12-23",
+          "close": 740.53,
+          "change_pct": -0.5,
+          "volume_k_shares": 544374,
+          "value_mn_krw": 7488896.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 744.27,
+          "change_pct": -1.97,
+          "volume_k_shares": 611023,
+          "value_mn_krw": 7553509.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 759.19,
+          "change_pct": 1.64,
+          "volume_k_shares": 652428,
+          "value_mn_krw": 9226386.0
+        },
+        {
+          "date": "2026-12-18",
+          "close": 746.92,
+          "change_pct": 0.47,
+          "volume_k_shares": 528409,
+          "value_mn_krw": 8164306.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 743.46,
+          "change_pct": 1.49,
+          "volume_k_shares": 516882,
+          "value_mn_krw": 7537136.0
+        },
+        {
+          "date": "2026-12-16",
+          "close": 732.52,
+          "change_pct": -1.08,
+          "volume_k_shares": 545837,
+          "value_mn_krw": 7758776.0
+        },
+        {
+          "date": "2026-12-15",
+          "close": 740.52,
+          "change_pct": 0.86,
+          "volume_k_shares": 506972,
+          "value_mn_krw": 7214763.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 734.17,
+          "change_pct": 3.71,
+          "volume_k_shares": 605975,
+          "value_mn_krw": 6809989.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 707.88,
+          "change_pct": -3.53,
+          "volume_k_shares": 530156,
+          "value_mn_krw": 7896415.0
+        },
+        {
+          "date": "2026-12-10",
+          "close": 733.78,
+          "change_pct": 1.26,
+          "volume_k_shares": 718114,
+          "value_mn_krw": 10160873.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 724.63,
+          "change_pct": -0.67,
+          "volume_k_shares": 591670,
+          "value_mn_krw": 6758873.0
+        },
+        {
+          "date": "2026-12-08",
+          "close": 729.53,
+          "change_pct": 3.15,
+          "volume_k_shares": 593039,
+          "value_mn_krw": 6741702.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 707.27,
+          "change_pct": -0.58,
+          "volume_k_shares": 664778,
+          "value_mn_krw": 7220257.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 711.39,
+          "change_pct": -5.92,
+          "volume_k_shares": 731999,
+          "value_mn_krw": 9343718.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 756.13,
+          "change_pct": 3.27,
+          "volume_k_shares": 687645,
+          "value_mn_krw": 7334248.0
+        },
+        {
+          "date": "2026-12-02",
+          "close": 732.2,
+          "change_pct": 0.07,
+          "volume_k_shares": 572607,
+          "value_mn_krw": 6655376.0
+        },
+        {
+          "date": "2026-12-01",
+          "close": 731.72,
+          "change_pct": -0.66,
+          "volume_k_shares": 588323,
+          "value_mn_krw": 7137678.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 736.55,
+          "change_pct": 3.89,
+          "volume_k_shares": 557119,
+          "value_mn_krw": 7349902.0
+        },
+        {
+          "date": "2026-11-27",
+          "close": 708.99,
+          "change_pct": 8.13,
+          "volume_k_shares": 520313,
+          "value_mn_krw": 6794677.0
+        }
+      ],
+      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=20&market=KOSDAQ&pagination=true"
+    },
+    "kpi200": {
+      "code": "KPI200",
+      "unit": {
+        "volume": "천주",
+        "value": "백만원"
+      },
+      "series": [
+        {
+          "date": "2026-12-24",
+          "close": 803.61,
+          "change_pct": 0.63,
+          "volume_k_shares": 74064,
+          "value_mn_krw": 9542243.0
+        },
+        {
+          "date": "2026-12-23",
+          "close": 798.56,
+          "change_pct": 0.83,
+          "volume_k_shares": 102502,
+          "value_mn_krw": 11116940.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 792.02,
+          "change_pct": -2.69,
+          "volume_k_shares": 76652,
+          "value_mn_krw": 10423280.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 813.95,
+          "change_pct": 2.92,
+          "volume_k_shares": 99963,
+          "value_mn_krw": 14065460.0
+        },
+        {
+          "date": "2026-12-18",
+          "close": 790.88,
+          "change_pct": 0.01,
+          "volume_k_shares": 120242,
+          "value_mn_krw": 16052077.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 790.84,
+          "change_pct": 2.46,
+          "volume_k_shares": 92801,
+          "value_mn_krw": 12348126.0
+        },
+        {
+          "date": "2026-12-16",
+          "close": 771.85,
+          "change_pct": 0.78,
+          "volume_k_shares": 99306,
+          "value_mn_krw": 13666722.0
+        },
+        {
+          "date": "2026-12-15",
+          "close": 765.87,
+          "change_pct": -2.49,
+          "volume_k_shares": 135985,
+          "value_mn_krw": 15749417.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 785.42,
+          "change_pct": 1.19,
+          "volume_k_shares": 93281,
+          "value_mn_krw": 11629105.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 776.22,
+          "change_pct": -5.79,
+          "volume_k_shares": 110226,
+          "value_mn_krw": 13645020.0
+        },
+        {
+          "date": "2026-12-10",
+          "close": 823.9,
+          "change_pct": 1.88,
+          "volume_k_shares": 141568,
+          "value_mn_krw": 18601129.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 808.73,
+          "change_pct": -1.65,
+          "volume_k_shares": 85735,
+          "value_mn_krw": 11252495.0
+        },
+        {
+          "date": "2026-12-08",
+          "close": 822.32,
+          "change_pct": 1.87,
+          "volume_k_shares": 94110,
+          "value_mn_krw": 13451866.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 807.24,
+          "change_pct": -0.67,
+          "volume_k_shares": 102172,
+          "value_mn_krw": 14048781.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 812.65,
+          "change_pct": -5.26,
+          "volume_k_shares": 144953,
+          "value_mn_krw": 23523825.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 857.73,
+          "change_pct": 3.18,
+          "volume_k_shares": 136609,
+          "value_mn_krw": 17118119.0
+        },
+        {
+          "date": "2026-12-02",
+          "close": 831.29,
+          "change_pct": 1.31,
+          "volume_k_shares": 121997,
+          "value_mn_krw": 16136299.0
+        },
+        {
+          "date": "2026-12-01",
+          "close": 820.56,
+          "change_pct": 1.3,
+          "volume_k_shares": 133005,
+          "value_mn_krw": 18101069.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 810.01,
+          "change_pct": 6.79,
+          "volume_k_shares": 149279,
+          "value_mn_krw": 23656094.0
+        },
+        {
+          "date": "2026-11-27",
+          "close": 758.51,
+          "change_pct": 4.32,
+          "volume_k_shares": 91007,
+          "value_mn_krw": 11936270.0
+        },
+        {
+          "date": "2026-11-26",
+          "close": 727.08,
+          "change_pct": 0.45,
+          "volume_k_shares": 82444,
+          "value_mn_krw": 11640981.0
+        },
+        {
+          "date": "2026-11-25",
+          "close": 723.81,
+          "change_pct": -7.05,
+          "volume_k_shares": 105673,
+          "value_mn_krw": 16511074.0
+        },
+        {
+          "date": "2026-11-24",
+          "close": 778.68,
+          "change_pct": 6.55,
+          "volume_k_shares": 106861,
+          "value_mn_krw": 14283409.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 730.83,
+          "change_pct": -3.24,
+          "volume_k_shares": 112239,
+          "value_mn_krw": 14325535.0
+        },
+        {
+          "date": "2026-11-20",
+          "close": 755.34,
+          "change_pct": -5.53,
+          "volume_k_shares": 99237,
+          "value_mn_krw": 13180155.0
+        },
+        {
+          "date": "2026-11-19",
+          "close": 799.57,
+          "change_pct": 1.51,
+          "volume_k_shares": 87560,
+          "value_mn_krw": 11730047.0
+        },
+        {
+          "date": "2026-11-18",
+          "close": 787.71,
+          "change_pct": 2.2,
+          "volume_k_shares": 101359,
+          "value_mn_krw": 13904269.0
+        },
+        {
+          "date": "2026-11-17",
+          "close": 770.74,
+          "change_pct": -2.63,
+          "volume_k_shares": 91489,
+          "value_mn_krw": 13222046.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 791.56,
+          "change_pct": -4.03,
+          "volume_k_shares": 98893,
+          "value_mn_krw": 14443091.0
+        },
+        {
+          "date": "2026-11-13",
+          "close": 824.78,
+          "change_pct": -1.05,
+          "volume_k_shares": 115942,
+          "value_mn_krw": 14093054.0
+        },
+        {
+          "date": "2026-11-12",
+          "close": 833.57,
+          "change_pct": -0.57,
+          "volume_k_shares": 137288,
+          "value_mn_krw": 19026943.0
+        },
+        {
+          "date": "2026-11-11",
+          "close": 838.32,
+          "change_pct": 2.95,
+          "volume_k_shares": 115183,
+          "value_mn_krw": 15278598.0
+        },
+        {
+          "date": "2026-11-10",
+          "close": 814.31,
+          "change_pct": 4.62,
+          "volume_k_shares": 121807,
+          "value_mn_krw": 15017945.0
+        },
+        {
+          "date": "2026-11-09",
+          "close": 778.35,
+          "change_pct": -0.62,
+          "volume_k_shares": 119249,
+          "value_mn_krw": 16790508.0
+        },
+        {
+          "date": "2026-11-06",
+          "close": 783.23,
+          "change_pct": -6.51,
+          "volume_k_shares": 172323,
+          "value_mn_krw": 26548312.0
+        },
+        {
+          "date": "2026-11-05",
+          "close": 837.78,
+          "change_pct": -5.79,
+          "volume_k_shares": 150907,
+          "value_mn_krw": 21389539.0
+        },
+        {
+          "date": "2026-11-04",
+          "close": 889.25,
+          "change_pct": 0.4,
+          "volume_k_shares": 156725,
+          "value_mn_krw": 21675424.0
+        },
+        {
+          "date": "2026-11-03",
+          "close": 885.67,
+          "change_pct": -3.8,
+          "volume_k_shares": 103614,
+          "value_mn_krw": 13068463.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 920.63,
+          "change_pct": 2.32,
+          "volume_k_shares": 104630,
+          "value_mn_krw": 14103491.0
+        },
+        {
+          "date": "2026-10-30",
+          "close": 899.78,
+          "change_pct": -3.86,
+          "volume_k_shares": 114455,
+          "value_mn_krw": 18112869.0
+        },
+        {
+          "date": "2026-10-29",
+          "close": 935.87,
+          "change_pct": -1.11,
+          "volume_k_shares": 161778,
+          "value_mn_krw": 23917290.0
+        },
+        {
+          "date": "2026-10-28",
+          "close": 946.4,
+          "change_pct": 7.41,
+          "volume_k_shares": 116994,
+          "value_mn_krw": 19145248.0
+        },
+        {
+          "date": "2026-10-27",
+          "close": 881.07,
+          "change_pct": 3.47,
+          "volume_k_shares": 102524,
+          "value_mn_krw": 14858975.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 851.51,
+          "change_pct": -1.31,
+          "volume_k_shares": 85992,
+          "value_mn_krw": 11770717.0
+        },
+        {
+          "date": "2026-10-23",
+          "close": 862.77,
+          "change_pct": 0.55,
+          "volume_k_shares": 107934,
+          "value_mn_krw": 15870482.0
+        },
+        {
+          "date": "2026-10-22",
+          "close": 858.02,
+          "change_pct": -3.71,
+          "volume_k_shares": 97278,
+          "value_mn_krw": 13212319.0
+        },
+        {
+          "date": "2026-10-21",
+          "close": 891.04,
+          "change_pct": 3.76,
+          "volume_k_shares": 102867,
+          "value_mn_krw": 16750133.0
+        },
+        {
+          "date": "2026-10-20",
+          "close": 858.78,
+          "change_pct": -3.65,
+          "volume_k_shares": 100186,
+          "value_mn_krw": 15068226.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 891.3,
+          "change_pct": 1.5,
+          "volume_k_shares": 129226,
+          "value_mn_krw": 17958828.0
+        },
+        {
+          "date": "2026-10-16",
+          "close": 878.16,
+          "change_pct": 2.03,
+          "volume_k_shares": 126059,
+          "value_mn_krw": 18737706.0
+        },
+        {
+          "date": "2026-10-15",
+          "close": 860.7,
+          "change_pct": -8.13,
+          "volume_k_shares": 166590,
+          "value_mn_krw": 25711298.0
+        },
+        {
+          "date": "2026-10-14",
+          "close": 936.82,
+          "change_pct": -0.56,
+          "volume_k_shares": 141258,
+          "value_mn_krw": 18944700.0
+        },
+        {
+          "date": "2026-10-13",
+          "close": 942.07,
+          "change_pct": -6.25,
+          "volume_k_shares": 155902,
+          "value_mn_krw": 25129348.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 1004.92,
+          "change_pct": -3.79,
+          "volume_k_shares": 146301,
+          "value_mn_krw": 20179433.0
+        },
+        {
+          "date": "2026-10-08",
+          "close": 1044.52,
+          "change_pct": -2.71,
+          "volume_k_shares": 139638,
+          "value_mn_krw": 22343383.0
+        },
+        {
+          "date": "2026-10-07",
+          "close": 1073.63,
+          "change_pct": -2.03,
+          "volume_k_shares": 104999,
+          "value_mn_krw": 18187091.0
+        },
+        {
+          "date": "2026-10-06",
+          "close": 1095.83,
+          "change_pct": -1.19,
+          "volume_k_shares": 111191,
+          "value_mn_krw": 17850833.0
+        },
+        {
+          "date": "2026-10-02",
+          "close": 1109.05,
+          "change_pct": 0.41,
+          "volume_k_shares": 107864,
+          "value_mn_krw": 13929036.0
+        },
+        {
+          "date": "2026-10-01",
+          "close": 1104.48,
+          "change_pct": 2.09,
+          "volume_k_shares": 138539,
+          "value_mn_krw": 15939799.0
+        },
+        {
+          "date": "2026-09-30",
+          "close": 1081.82,
+          "change_pct": -0.58,
+          "volume_k_shares": 139037,
+          "value_mn_krw": 18216437.0
+        }
+      ],
+      "source_url": "https://finance.daum.net/api/market_index/days?page=1&perPage=60&market=KOSPI_200&pagination=true"
+    }
   },
   "fed_implied": {
     "contract_price": 95.83,
@@ -9830,12 +10572,12 @@
       "COFIX 신잔액"
     ],
     "ktb10y_errors": [
-      "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100714 bytes)"
+      "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100714 bytes)",
+      "nds/south-korea-10-year-bond-yield -> HTTP Error 403: Forbidden"
     ],
-    "ktb10y": 3.642,
-    "ktb10y_source": "https://kr.investing.com/rates-bonds/south-korea-10-year-bond-yield",
     "ktb1y": 3.652,
     "ktb5y": 3.543,
+    "ktb10y": 3.642,
     "perf": {
       "ktb1y": {
         "w1": -0.4,
@@ -11858,18 +12600,18 @@
         "name_en": "KRW/USD",
         "symbol": "KRW=X",
         "date": "2026-12-25",
-        "close": 1333.1899,
+        "close": 1333.0601,
         "prev_close": 1336.25,
-        "change": -3.0601,
-        "change_pct": -0.229,
+        "change": -3.1899,
+        "change_pct": -0.2387,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.42,
-          "m1": -0.7,
-          "m3": -2.5,
-          "m6": -13.79,
-          "y1": -9.84,
-          "ytd": -7.28,
+          "w1": -0.43,
+          "m1": -0.71,
+          "m3": -2.51,
+          "m6": -13.8,
+          "y1": -9.85,
+          "ytd": -7.29,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -11882,17 +12624,17 @@
         "name_en": "KRW/100JPY",
         "symbol": "KRW=X ÷ JPY=X",
         "date": "2026-12-25",
-        "close": 823.42,
+        "close": 823.54,
         "prev_close": 825.82,
-        "change": -2.39,
-        "change_pct": -0.29,
+        "change": -2.28,
+        "change_pct": -0.2757,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": -0.68,
-          "m1": -2.32,
+          "w1": -0.66,
+          "m1": -2.31,
           "m3": -4.36,
-          "m6": -13.84,
-          "y1": -13.03,
+          "m6": -13.83,
+          "y1": -13.02,
           "ytd": -10.42,
           "unit": "%",
           "from": "2024-12-25"
@@ -11908,18 +12650,18 @@
         "name_en": "KRW/CNY",
         "symbol": "KRW=X ÷ CNY=X",
         "date": "2026-12-25",
-        "close": 199.8995,
+        "close": 199.5539,
         "prev_close": 199.2856,
-        "change": 0.6139,
-        "change_pct": 0.308,
+        "change": 0.2683,
+        "change_pct": 0.1346,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.12,
-          "m1": -0.78,
-          "m3": -1.89,
-          "m6": -12.23,
-          "y1": -4.99,
-          "ytd": -2.74,
+          "w1": -0.06,
+          "m1": -0.95,
+          "m3": -2.06,
+          "m6": -12.38,
+          "y1": -5.16,
+          "ytd": -2.9,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -11932,10 +12674,10 @@
         "name_en": "KRW/EUR",
         "symbol": "KRW=X × EURUSD=X",
         "date": "2026-12-25",
-        "close": 1426.7798,
+        "close": 1426.7742,
         "prev_close": 1426.4469,
-        "change": 0.333,
-        "change_pct": 0.0233,
+        "change": 0.3274,
+        "change_pct": 0.0229,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
           "w1": -0.69,
@@ -11956,18 +12698,18 @@
         "name_en": "KRW/BRL",
         "symbol": "KRW=X ÷ BRL=X",
         "date": "2026-12-25",
-        "close": 236.2974,
+        "close": 236.2744,
         "prev_close": 236.7055,
-        "change": -0.4081,
-        "change_pct": -0.1724,
+        "change": -0.4311,
+        "change_pct": -0.1821,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": -0.04,
-          "m1": 3.91,
-          "m3": -10.3,
-          "m6": -20.63,
-          "y1": -11.82,
-          "ytd": -10.01,
+          "w1": -0.05,
+          "m1": 3.9,
+          "m3": -10.31,
+          "m6": -20.64,
+          "y1": -11.83,
+          "ytd": -10.02,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -11980,18 +12722,18 @@
         "name_en": "KRW/AUD",
         "symbol": "KRW=X × AUDUSD=X",
         "date": "2026-12-25",
-        "close": 868.9732,
+        "close": 869.0219,
         "prev_close": 868.9634,
-        "change": 0.0098,
-        "change_pct": 0.0011,
+        "change": 0.0585,
+        "change_pct": 0.0067,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.7,
+          "w1": 0.71,
           "m1": -2.43,
-          "m3": -9.32,
-          "m6": -18.57,
-          "y1": -12.31,
-          "ytd": -9.76,
+          "m3": -9.31,
+          "m6": -18.56,
+          "y1": -12.3,
+          "ytd": -9.77,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12028,18 +12770,18 @@
         "name_en": "EUR/USD",
         "symbol": "EURUSD=X",
         "date": "2026-12-25",
-        "close": 1.0702,
+        "close": 1.0703,
         "prev_close": 1.0675,
-        "change": 0.0027,
-        "change_pct": 0.2568,
+        "change": 0.0029,
+        "change_pct": 0.2676,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.27,
-          "m1": -2.37,
-          "m3": -5.91,
-          "m6": -5.81,
-          "y1": -9.27,
-          "ytd": -8.9,
+          "w1": -0.26,
+          "m1": -2.36,
+          "m3": -5.9,
+          "m6": -5.8,
+          "y1": -9.26,
+          "ytd": -8.89,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12052,18 +12794,18 @@
         "name_en": "USD/JPY",
         "symbol": "JPY=X",
         "date": "2026-12-25",
-        "close": 161.908,
+        "close": 161.869,
         "prev_close": 161.809,
-        "change": 0.099,
-        "change_pct": 0.0612,
+        "change": 0.06,
+        "change_pct": 0.0371,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.26,
-          "m1": 1.66,
-          "m3": 1.95,
-          "m6": 0.06,
-          "y1": 3.67,
-          "ytd": 3.51,
+          "w1": 0.23,
+          "m1": 1.64,
+          "m3": 1.93,
+          "m6": 0.04,
+          "y1": 3.65,
+          "ytd": 3.49,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12076,18 +12818,18 @@
         "name_en": "USD/CNY",
         "symbol": "CNY=X",
         "date": "2026-12-25",
-        "close": 6.6693,
+        "close": 6.6802,
         "prev_close": 6.7052,
-        "change": -0.0359,
-        "change_pct": -0.5354,
+        "change": -0.025,
+        "change_pct": -0.3728,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.54,
-          "m1": 0.08,
-          "m3": -0.62,
-          "m6": -1.78,
-          "y1": -5.1,
-          "ytd": -4.67,
+          "w1": -0.37,
+          "m1": 0.24,
+          "m3": -0.46,
+          "m6": -1.62,
+          "y1": -4.95,
+          "ytd": -4.52,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12124,18 +12866,18 @@
         "name_en": "GBP/USD",
         "symbol": "GBPUSD=X",
         "date": "2026-12-25",
-        "close": 1.2782,
+        "close": 1.2785,
         "prev_close": 1.275,
-        "change": 0.0031,
-        "change_pct": 0.2467,
+        "change": 0.0035,
+        "change_pct": 0.271,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.08,
-          "m1": -2.52,
-          "m3": -3.25,
-          "m6": -3.08,
-          "y1": -5.42,
-          "ytd": -5.09,
+          "w1": -0.06,
+          "m1": -2.49,
+          "m3": -3.22,
+          "m6": -3.06,
+          "y1": -5.39,
+          "ytd": -5.07,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12148,18 +12890,18 @@
         "name_en": "USD/CHF",
         "symbol": "CHF=X",
         "date": "2026-12-25",
-        "close": 0.8618,
+        "close": 0.8627,
         "prev_close": 0.8654,
-        "change": -0.0036,
-        "change_pct": -0.4183,
+        "change": -0.0027,
+        "change_pct": -0.3131,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.57,
-          "m1": 3.11,
-          "m3": 4.08,
-          "m6": 6.33,
-          "y1": 9.44,
-          "ytd": 8.85,
+          "w1": -0.47,
+          "m1": 3.22,
+          "m3": 4.19,
+          "m6": 6.44,
+          "y1": 9.56,
+          "ytd": 8.97,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12172,10 +12914,10 @@
         "name_en": "USD/TWD",
         "symbol": "TWD=X",
         "date": "2026-12-25",
-        "close": 32.982,
+        "close": 32.983,
         "prev_close": 33.0537,
-        "change": -0.0717,
-        "change_pct": -0.2169,
+        "change": -0.0707,
+        "change_pct": -0.2139,
         "basis": "야후 직접",
         "perf": {
           "w1": -0.35,
@@ -12183,7 +12925,7 @@
           "m3": 3.7,
           "m6": 3.52,
           "y1": 4.74,
-          "ytd": 5.56,
+          "ytd": 5.57,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12242,6 +12984,124 @@
     "note": "원화 크로스는 원/달러에서 계산한 재정환율입니다. 국내 고시 환율과 소수점 아래에서 다를 수 있습니다.",
     "source": "Yahoo Finance 일봉 (기간은 달력 기준, 휴장이면 직전 거래일)"
   },
+  "supply_bands": {
+    "kospi": {
+      "bands": [
+        {
+          "low": 4915.68,
+          "high": 5016.11,
+          "value_mn_krw": 30547879,
+          "days": 2,
+          "share_pct": 9.3
+        },
+        {
+          "low": 5016.11,
+          "high": 5116.54,
+          "value_mn_krw": 30286377,
+          "days": 2,
+          "share_pct": 9.2
+        },
+        {
+          "low": 5116.54,
+          "high": 5216.98,
+          "value_mn_krw": 56045728,
+          "days": 4,
+          "share_pct": 17.0
+        },
+        {
+          "low": 5216.98,
+          "high": 5317.41,
+          "value_mn_krw": 139537399,
+          "days": 8,
+          "share_pct": 42.3
+        },
+        {
+          "low": 5317.41,
+          "high": 5417.84,
+          "value_mn_krw": 54133930,
+          "days": 3,
+          "share_pct": 16.4
+        },
+        {
+          "low": 5417.84,
+          "high": 5518.27,
+          "value_mn_krw": 19261333,
+          "days": 1,
+          "share_pct": 5.8
+        }
+      ],
+      "sessions": 20,
+      "last_close": 5246.43,
+      "heaviest": {
+        "low": 5216.98,
+        "high": 5317.41,
+        "value_mn_krw": 139537399,
+        "days": 8,
+        "share_pct": 42.3
+      },
+      "overhead_share_pct": 22.3,
+      "basis": "일별 종가를 지수대로 묶고 거래대금을 더한 값. **진짜 매물대가 아니라 근사**다 — 가격대별 거래량 분포는 무료 원천이 없다",
+      "note_ko": "최근 %d영업일 거래대금이 어느 지수대에 쌓였는지"
+    },
+    "kosdaq": {
+      "bands": [
+        {
+          "low": 707.27,
+          "high": 715.92,
+          "value_mn_krw": 31255067,
+          "days": 4,
+          "share_pct": 20.5
+        },
+        {
+          "low": 715.92,
+          "high": 724.58,
+          "value_mn_krw": 0,
+          "days": 0,
+          "share_pct": 0.0
+        },
+        {
+          "low": 724.58,
+          "high": 733.23,
+          "value_mn_krw": 35052405,
+          "days": 5,
+          "share_pct": 23.0
+        },
+        {
+          "low": 733.23,
+          "high": 741.88,
+          "value_mn_krw": 46566969,
+          "days": 6,
+          "share_pct": 30.5
+        },
+        {
+          "low": 741.88,
+          "high": 750.54,
+          "value_mn_krw": 23254951,
+          "days": 3,
+          "share_pct": 15.2
+        },
+        {
+          "low": 750.54,
+          "high": 759.19,
+          "value_mn_krw": 16560634,
+          "days": 2,
+          "share_pct": 10.8
+        }
+      ],
+      "sessions": 20,
+      "last_close": 737.23,
+      "heaviest": {
+        "low": 733.23,
+        "high": 741.88,
+        "value_mn_krw": 46566969,
+        "days": 6,
+        "share_pct": 30.5
+      },
+      "overhead_share_pct": 26.1,
+      "basis": "일별 종가를 지수대로 묶고 거래대금을 더한 값. **진짜 매물대가 아니라 근사**다 — 가격대별 거래량 분포는 무료 원천이 없다",
+      "note_ko": "최근 %d영업일 거래대금이 어느 지수대에 쌓였는지"
+    }
+  },
   "earnings": {
     "items": [],
     "count": 0,
@@ -12249,7 +13109,7 @@
     "basis": "그날 수집한 기사 본문에서 회사 이름과 실적 표현이 같은 문장에 있는 대목만 뽑았다. 문장은 원문 그대로다"
   },
   "summary": {
-    "sources_tried": 224,
-    "sources_ok": 211
+    "sources_tried": 226,
+    "sources_ok": 216
   }
 }

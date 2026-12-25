@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-25 10:23:33 KST
+세션을 지닌 채 API 부르기 2026-12-25 10:52:35 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102772 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89492 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8843 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"243","officeHname":"이코노미스트","articleId":"0000107591","title":"증권사만 웃나…AI 쓰는 개미들 매매 빈도 50배↑","datetime":"2026-12-25 09:52:14","type":"1","subcontent":"인공지능(AI)을 활용해 주식을 거래하는 개
+        HTTP 200 · 8826 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"277","officeHname":"아시아경제","articleId":"0005861006","title":"'5천피'로 내려앉은 증시…국민연금, 국내주식 '한시 확대' 끝낸다","datetime":"2026-12-25 10:24:04","type":"1","subcontent":"국민연금이 국내 주식 투자 비
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8843 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"243","officeHname":"이코노미스트","articleId":"0000107591","title":"증권사만 웃나…AI 쓰는 개미들 매매 빈도 50배↑","datetime":"2026-12-25 09:52:14","type":"1","subcontent":"인공지능(AI)을 활용해 주식을 거래하는 개
+        HTTP 200 · 8826 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"277","officeHname":"아시아경제","articleId":"0005861006","title":"'5천피'로 내려앉은 증시…국민연금, 국내주식 '한시 확대' 끝낸다","datetime":"2026-12-25 10:24:04","type":"1","subcontent":"국민연금이 국내 주식 투자 비
         남김: data/market/raw/session_list.json
 
 ### 시장지표
