@@ -1,6 +1,6 @@
 {
-  "generated_at_kst": "2026-12-25 23:36:46",
-  "generated_at_utc": "2026-12-25 14:36:46",
+  "generated_at_kst": "2026-12-26 07:32:07",
+  "generated_at_utc": "2026-12-25 22:32:07",
   "sources": {
     "yahoo:kospi": {
       "ok": true
@@ -766,27 +766,27 @@
     "usdkrw": {
       "symbol": "KRW=X",
       "date": "2026-12-25",
-      "close": 1342.14,
+      "close": 1332.78,
       "open": 1332.98,
-      "high": 1342.14,
+      "high": 1342.3,
       "low": 1332.45,
       "volume": 0,
       "prev_close": 1336.25,
-      "change": 5.89,
-      "change_pct": 0.4408,
+      "change": -3.47,
+      "change_pct": -0.2597,
       "currency": "KRW",
       "perf": {
-        "w1": 0.25,
-        "m1": -0.04,
-        "m3": -1.84,
-        "m6": -13.21,
-        "y1": -9.23,
-        "ytd": -6.66,
+        "w1": -0.45,
+        "m1": -0.74,
+        "m3": -2.53,
+        "m6": -13.82,
+        "y1": -9.87,
+        "ytd": -7.31,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 18.5,
+        "pct": 8.8,
         "n": 260,
         "lo": 1311.71,
         "hi": 1554.48,
@@ -1344,15 +1344,16 @@
     "nikkei": {
       "symbol": "^N225",
       "date": "2026-12-25",
-      "close": 60245.0391,
+      "close": 60245.04,
       "open": 60493.3594,
       "high": 60722.8516,
       "low": 60153.6211,
       "volume": 0,
       "prev_close": 60615.3906,
-      "change": -370.3516,
+      "change": -370.3506,
       "change_pct": -0.611,
       "currency": "JPY",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.39,
         "m1": 5.67,
@@ -1404,15 +1405,16 @@
     "shanghai": {
       "symbol": "000001.SS",
       "date": "2026-12-25",
-      "close": 3557.7366,
+      "close": 3557.737,
       "open": 3577.8311,
       "high": 3600.3928,
       "low": 3555.5923,
       "volume": 4266460232,
       "prev_close": 3583.7241,
-      "change": -25.9875,
-      "change_pct": -0.7252,
+      "change": -25.9871,
+      "change_pct": -0.7251,
       "currency": "CNY",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -1.71,
         "m1": 2.34,
@@ -1472,7 +1474,7 @@
       "prev_close": 6241.5,
       "change": 15.6899,
       "change_pct": 0.2514,
-      "currency": "EUR",
+      "currency": null,
       "perf": {
         "w1": 3.4,
         "m1": 4.22,
@@ -1554,27 +1556,27 @@
     "eurusd": {
       "symbol": "EURUSD=X",
       "date": "2026-12-25",
-      "close": 1.0716,
+      "close": 1.0704,
       "open": 1.0708,
       "high": 1.0716,
       "low": 1.0697,
       "volume": 0,
       "prev_close": 1.0675,
-      "change": 0.0041,
-      "change_pct": 0.3858,
+      "change": 0.003,
+      "change_pct": 0.2783,
       "currency": "USD",
       "perf": {
-        "w1": -0.14,
-        "m1": -2.25,
-        "m3": -5.79,
-        "m6": -5.68,
-        "y1": -9.15,
-        "ytd": -8.78,
+        "w1": -0.25,
+        "m1": -2.35,
+        "m3": -5.89,
+        "m6": -5.79,
+        "y1": -9.25,
+        "ytd": -8.88,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 2.3,
+        "pct": 1.9,
         "n": 260,
         "lo": 1.0672,
         "hi": 1.2018,
@@ -1584,27 +1586,27 @@
     "usdcny": {
       "symbol": "CNY=X",
       "date": "2026-12-25",
-      "close": 6.6703,
+      "close": 6.6713,
       "open": 6.6693,
       "high": 6.6866,
       "low": 6.6688,
       "volume": 0,
       "prev_close": 6.7052,
-      "change": -0.0349,
-      "change_pct": -0.5205,
+      "change": -0.0339,
+      "change_pct": -0.5056,
       "currency": "CNY",
       "perf": {
-        "w1": -0.52,
-        "m1": 0.09,
-        "m3": -0.61,
-        "m6": -1.76,
-        "y1": -5.09,
-        "ytd": -4.66,
+        "w1": -0.51,
+        "m1": 0.11,
+        "m3": -0.59,
+        "m6": -1.75,
+        "y1": -5.08,
+        "ytd": -4.64,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 9.6,
+        "pct": 10.4,
         "n": 260,
         "lo": 6.648,
         "hi": 7.028,
@@ -1614,22 +1616,22 @@
     "btc": {
       "symbol": "BTC-USD",
       "date": "2026-12-25",
-      "close": 49420.5898,
+      "close": 49934.8984,
       "open": 49192.8125,
       "high": 50582.8398,
       "low": 49099.4258,
-      "volume": 34962771968,
+      "volume": 26795855872,
       "prev_close": 49187.4961,
-      "change": 233.0938,
-      "change_pct": 0.4739,
+      "change": 747.4023,
+      "change_pct": 1.5195,
       "currency": "USD",
       "perf": {
-        "w1": 8.13,
-        "m1": -18.15,
-        "m3": -41.19,
-        "m6": -17.25,
-        "y1": -43.35,
-        "ytd": -43.53,
+        "w1": 9.26,
+        "m1": -17.3,
+        "m3": -40.58,
+        "m6": -16.39,
+        "y1": -42.76,
+        "ytd": -42.94,
         "unit": "%",
         "from": "2024-12-25"
       },
@@ -1884,27 +1886,27 @@
     "eth": {
       "symbol": "ETH-USD",
       "date": "2026-12-25",
-      "close": 1578.0,
+      "close": 1592.5,
       "open": 1560.1012,
       "high": 1621.7766,
       "low": 1555.7148,
-      "volume": 12173171712,
+      "volume": 8974222336,
       "prev_close": 1559.9957,
-      "change": 18.0043,
-      "change_pct": 1.1541,
+      "change": 32.5043,
+      "change_pct": 2.0836,
       "currency": "USD",
       "perf": {
-        "w1": 4.17,
-        "m1": -6.67,
-        "m3": -41.35,
-        "m6": 0.84,
-        "y1": -45.65,
-        "ytd": -46.82,
+        "w1": 5.13,
+        "m1": -5.81,
+        "m3": -40.81,
+        "m6": 1.77,
+        "y1": -45.15,
+        "ytd": -46.33,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 7.7,
+        "pct": 7.9,
         "n": 365,
         "lo": 1327.8859,
         "hi": 3354.7227,
@@ -1944,27 +1946,27 @@
     "usdtwd": {
       "symbol": "TWD=X",
       "date": "2026-12-25",
-      "close": 32.989,
+      "close": 32.983,
       "open": 32.984,
       "high": 33.028,
       "low": 32.949,
       "volume": 0,
       "prev_close": 33.0537,
-      "change": -0.0647,
-      "change_pct": -0.1957,
+      "change": -0.0707,
+      "change_pct": -0.2139,
       "currency": "TWD",
       "perf": {
-        "w1": -0.33,
-        "m1": 0.21,
-        "m3": 3.72,
-        "m6": 3.54,
-        "y1": 4.76,
-        "ytd": 5.59,
+        "w1": -0.35,
+        "m1": 0.19,
+        "m3": 3.7,
+        "m6": 3.52,
+        "y1": 4.74,
+        "ytd": 5.57,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 94.2,
+        "pct": 93.8,
         "n": 260,
         "lo": 31.1103,
         "hi": 33.189,
@@ -1974,27 +1976,27 @@
     "gbpusd": {
       "symbol": "GBPUSD=X",
       "date": "2026-12-25",
-      "close": 1.2792,
+      "close": 1.2796,
       "open": 1.279,
       "high": 1.2798,
       "low": 1.2772,
       "volume": 0,
       "prev_close": 1.275,
-      "change": 0.0041,
-      "change_pct": 0.3249,
+      "change": 0.0046,
+      "change_pct": 0.3621,
       "currency": "USD",
       "perf": {
-        "w1": -0.01,
-        "m1": -2.44,
-        "m3": -3.17,
-        "m6": -3.0,
-        "y1": -5.34,
-        "ytd": -5.02,
+        "w1": 0.03,
+        "m1": -2.41,
+        "m3": -3.14,
+        "m6": -2.97,
+        "y1": -5.31,
+        "ytd": -4.98,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 1.9,
+        "pct": 2.3,
         "n": 260,
         "lo": 1.275,
         "hi": 1.3825,
@@ -2192,7 +2194,7 @@
       "prev_close": 798.56,
       "change": 5.05,
       "change_pct": 0.6324,
-      "currency": "KRW",
+      "currency": null,
       "perf": {
         "w1": 1.61,
         "m1": 3.2,
@@ -4275,27 +4277,27 @@
     "usdbrl": {
       "symbol": "BRL=X",
       "date": "2026-12-25",
-      "close": 5.6474,
+      "close": 5.6436,
       "open": 5.642,
       "high": 5.6487,
       "low": 5.642,
       "volume": 0,
       "prev_close": 5.6452,
-      "change": 0.0022,
-      "change_pct": 0.039,
+      "change": -0.0016,
+      "change_pct": -0.0283,
       "currency": "BRL",
       "perf": {
-        "w1": -0.29,
-        "m1": -4.35,
-        "m3": 8.8,
-        "m6": 8.73,
-        "y1": 2.34,
-        "ytd": 3.13,
+        "w1": -0.36,
+        "m1": -4.41,
+        "m3": 8.73,
+        "m6": 8.65,
+        "y1": 2.27,
+        "ytd": 3.06,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
-        "pct": 91.2,
+        "pct": 90.8,
         "n": 260,
         "lo": 4.9064,
         "hi": 5.948,
@@ -6584,7 +6586,7 @@
       "symbol": "300750.SZ",
       "date": "2026-12-25",
       "close": 206.4,
-      "open": 209.0,
+      "open": 206.2,
       "high": 208.78,
       "low": 205.6,
       "volume": 24143828,
@@ -6960,36 +6962,6 @@
     "note": "기대인플레이션(브레이크이븐) = 명목 국채금리 − 물가연동채(TIPS) 실질금리",
     "source_url": "https://home.treasury.gov (명목·실질 곡선 차)",
     "perf": {
-      "ust10y": {
-        "w1": 4.0,
-        "m1": 5.0,
-        "m3": -16.0,
-        "m6": -1.0,
-        "y1": -7.0,
-        "ytd": -8.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
-      "ust5y": {
-        "w1": 5.0,
-        "m1": 5.0,
-        "m3": -17.0,
-        "m6": -3.0,
-        "y1": -8.0,
-        "ytd": -10.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
-      "ust7y": {
-        "w1": 5.0,
-        "m1": 4.0,
-        "m3": -17.0,
-        "m6": -3.0,
-        "y1": -8.0,
-        "ytd": -9.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
       "ust20y": {
         "w1": 2.0,
         "m1": 5.0,
@@ -7007,6 +6979,36 @@
         "m6": 1.0,
         "y1": -5.0,
         "ytd": -6.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust7y": {
+        "w1": 5.0,
+        "m1": 4.0,
+        "m3": -17.0,
+        "m6": -3.0,
+        "y1": -8.0,
+        "ytd": -9.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust10y": {
+        "w1": 4.0,
+        "m1": 5.0,
+        "m3": -16.0,
+        "m6": -1.0,
+        "y1": -7.0,
+        "ytd": -8.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust5y": {
+        "w1": 5.0,
+        "m1": 5.0,
+        "m3": -17.0,
+        "m6": -3.0,
+        "y1": -8.0,
+        "ytd": -10.0,
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       }
@@ -9504,7 +9506,7 @@
       "bank": -16,
       "other_fin": 47,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.23",
@@ -9520,7 +9522,7 @@
       "bank": -11,
       "other_fin": -839,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.22",
@@ -9536,7 +9538,7 @@
       "bank": 49,
       "other_fin": 29,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.21",
@@ -9552,7 +9554,7 @@
       "bank": 10,
       "other_fin": 65,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.18",
@@ -9568,7 +9570,7 @@
       "bank": 16,
       "other_fin": 80,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.17",
@@ -9584,7 +9586,7 @@
       "bank": -13,
       "other_fin": 65,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.16",
@@ -9600,7 +9602,7 @@
       "bank": -20,
       "other_fin": 84,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.15",
@@ -9616,7 +9618,7 @@
       "bank": 5,
       "other_fin": 176,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.14",
@@ -9632,7 +9634,7 @@
       "bank": 17,
       "other_fin": 106,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.11",
@@ -9648,7 +9650,7 @@
       "bank": 1,
       "other_fin": 125,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.10",
@@ -9664,7 +9666,7 @@
       "bank": 3,
       "other_fin": 113,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.09",
@@ -9680,7 +9682,7 @@
       "bank": 26,
       "other_fin": 136,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.08",
@@ -9696,7 +9698,7 @@
       "bank": 41,
       "other_fin": 124,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.07",
@@ -9712,7 +9714,7 @@
       "bank": 58,
       "other_fin": 116,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.04",
@@ -9728,7 +9730,7 @@
       "bank": 26,
       "other_fin": 79,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.03",
@@ -9744,7 +9746,7 @@
       "bank": 5,
       "other_fin": 53,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.02",
@@ -9760,7 +9762,7 @@
       "bank": 49,
       "other_fin": 69,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.01",
@@ -9776,7 +9778,7 @@
       "bank": 3,
       "other_fin": 49,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.30",
@@ -9792,7 +9794,7 @@
       "bank": 62,
       "other_fin": 129,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.27",
@@ -9808,7 +9810,7 @@
       "bank": 22,
       "other_fin": 125,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.26",
@@ -9824,7 +9826,7 @@
       "bank": 76,
       "other_fin": -46,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.25",
@@ -9840,7 +9842,7 @@
       "bank": -53,
       "other_fin": -69,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.24",
@@ -9856,7 +9858,7 @@
       "bank": -30,
       "other_fin": -153,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.23",
@@ -9872,7 +9874,7 @@
       "bank": -27,
       "other_fin": -312,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.20",
@@ -9888,7 +9890,7 @@
       "bank": -11,
       "other_fin": -85,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.19",
@@ -9904,7 +9906,7 @@
       "bank": 5,
       "other_fin": -14,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.18",
@@ -9920,7 +9922,7 @@
       "bank": -46,
       "other_fin": 95,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.17",
@@ -9936,7 +9938,7 @@
       "bank": -38,
       "other_fin": -306,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.16",
@@ -9952,7 +9954,7 @@
       "bank": -29,
       "other_fin": 3,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.13",
@@ -9968,7 +9970,7 @@
       "bank": 12,
       "other_fin": 134,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSPI&bizdate=20261226&startIdx=0&pageSize=30"
     }
   ],
   "investors_kosdaq": [
@@ -9986,7 +9988,7 @@
       "bank": -3,
       "other_fin": -43,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.23",
@@ -10002,7 +10004,7 @@
       "bank": -26,
       "other_fin": -42,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.22",
@@ -10018,7 +10020,7 @@
       "bank": -14,
       "other_fin": -71,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.21",
@@ -10034,7 +10036,7 @@
       "bank": -19,
       "other_fin": -85,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.18",
@@ -10050,7 +10052,7 @@
       "bank": -27,
       "other_fin": -48,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.17",
@@ -10066,7 +10068,7 @@
       "bank": -44,
       "other_fin": -10,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.16",
@@ -10082,7 +10084,7 @@
       "bank": -18,
       "other_fin": -18,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.15",
@@ -10098,7 +10100,7 @@
       "bank": -25,
       "other_fin": -80,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.14",
@@ -10114,7 +10116,7 @@
       "bank": -33,
       "other_fin": -82,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.11",
@@ -10130,7 +10132,7 @@
       "bank": -111,
       "other_fin": -605,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.10",
@@ -10146,7 +10148,7 @@
       "bank": -72,
       "other_fin": -37,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.09",
@@ -10162,7 +10164,7 @@
       "bank": -3,
       "other_fin": -22,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.08",
@@ -10178,7 +10180,7 @@
       "bank": -3,
       "other_fin": -25,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.07",
@@ -10194,7 +10196,7 @@
       "bank": -18,
       "other_fin": -16,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.04",
@@ -10210,7 +10212,7 @@
       "bank": -17,
       "other_fin": -11,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.03",
@@ -10226,7 +10228,7 @@
       "bank": -27,
       "other_fin": -46,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.02",
@@ -10242,7 +10244,7 @@
       "bank": -40,
       "other_fin": 1,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.12.01",
@@ -10258,7 +10260,7 @@
       "bank": 2,
       "other_fin": -12,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.30",
@@ -10274,7 +10276,7 @@
       "bank": -21,
       "other_fin": -8,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.27",
@@ -10290,7 +10292,7 @@
       "bank": -26,
       "other_fin": 9,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.26",
@@ -10306,7 +10308,7 @@
       "bank": -26,
       "other_fin": 22,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.25",
@@ -10322,7 +10324,7 @@
       "bank": -4,
       "other_fin": 10,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.24",
@@ -10338,7 +10340,7 @@
       "bank": -34,
       "other_fin": -22,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.23",
@@ -10354,7 +10356,7 @@
       "bank": -9,
       "other_fin": -5,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.20",
@@ -10370,7 +10372,7 @@
       "bank": -12,
       "other_fin": -26,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.19",
@@ -10386,7 +10388,7 @@
       "bank": -12,
       "other_fin": -8,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.18",
@@ -10402,7 +10404,7 @@
       "bank": -36,
       "other_fin": -39,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.17",
@@ -10418,7 +10420,7 @@
       "bank": -33,
       "other_fin": -17,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.16",
@@ -10434,7 +10436,7 @@
       "bank": -8,
       "other_fin": -30,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     },
     {
       "date": "26.11.13",
@@ -10450,7 +10452,7 @@
       "bank": -6,
       "other_fin": -10,
       "unit": "억원",
-      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261225&startIdx=0&pageSize=30"
+      "source_url": "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=KRX&marketType=KOSDAQ&bizdate=20261226&startIdx=0&pageSize=30"
     }
   ],
   "market_internals": {
@@ -10597,7 +10599,7 @@
     }
   },
   "usdkrw_naver": {
-    "rate": 1339.5,
+    "rate": 1340.0,
     "source_url": "https://stock.naver.com/api/securityService/marketindex/majors/exchange",
     "note": "매매기준율"
   },
@@ -10646,8 +10648,8 @@
         }
       ],
       "perf": {
-        "m1": 3.2,
-        "m3": -2.2,
+        "m1": 2.4,
+        "m3": -1.5,
         "ytd": 110.2,
         "unit": "bp",
         "basis": "일별 실측 대비 (한국은행 ECOS 817Y002)",
@@ -10698,10 +10700,10 @@
         }
       ],
       "perf": {
-        "m1": -18.6,
-        "m3": -58.4,
-        "m6": -35.4,
-        "y1": 45.7,
+        "m1": -16.7,
+        "m3": -55.0,
+        "m6": -31.4,
+        "y1": 49.3,
         "ytd": 51.7,
         "unit": "bp",
         "basis": "일별 실측 대비 (한국은행 ECOS 817Y002)",
@@ -10752,8 +10754,8 @@
         }
       ],
       "perf": {
-        "m1": -18.5,
-        "m3": -72.4,
+        "m1": -16.8,
+        "m3": -67.7,
         "ytd": 31.7,
         "unit": "bp",
         "basis": "일별 실측 대비 (한국은행 ECOS 817Y002)",
@@ -10804,10 +10806,10 @@
         }
       ],
       "perf": {
-        "m1": -21.5,
-        "m3": -81.9,
-        "m6": -55.3,
-        "y1": 28.3,
+        "m1": -18.5,
+        "m3": -75.0,
+        "m6": -52.9,
+        "y1": 26.3,
         "ytd": 28.8,
         "unit": "bp",
         "basis": "일별 실측 대비 (한국은행 ECOS 817Y002)",
@@ -10858,8 +10860,8 @@
         }
       ],
       "perf": {
-        "m1": -19.1,
-        "m3": -54.2,
+        "m1": -17.1,
+        "m3": -51.7,
         "ytd": 66.6,
         "unit": "bp",
         "basis": "일별 실측 대비 (한국은행 ECOS 817Y002)",
@@ -12559,18 +12561,18 @@
         "name_en": "KRW/USD",
         "symbol": "KRW=X",
         "date": "2026-12-25",
-        "close": 1342.14,
+        "close": 1332.78,
         "prev_close": 1336.25,
-        "change": 5.89,
-        "change_pct": 0.4408,
+        "change": -3.47,
+        "change_pct": -0.2597,
         "basis": "야후 직접",
         "perf": {
-          "w1": 0.25,
-          "m1": -0.04,
-          "m3": -1.84,
-          "m6": -13.21,
-          "y1": -9.23,
-          "ytd": -6.66,
+          "w1": -0.45,
+          "m1": -0.74,
+          "m3": -2.53,
+          "m6": -13.82,
+          "y1": -9.87,
+          "ytd": -7.31,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12583,18 +12585,18 @@
         "name_en": "KRW/100JPY",
         "symbol": "KRW=X ÷ JPY=X",
         "date": "2026-12-25",
-        "close": 829.51,
+        "close": 823.72,
         "prev_close": 825.82,
-        "change": 3.69,
-        "change_pct": 0.4464,
+        "change": -2.1,
+        "change_pct": -0.2541,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.06,
-          "m1": -1.6,
-          "m3": -3.65,
-          "m6": -13.21,
-          "y1": -12.38,
-          "ytd": -9.76,
+          "w1": -0.64,
+          "m1": -2.29,
+          "m3": -4.33,
+          "m6": -13.82,
+          "y1": -13.0,
+          "ytd": -10.39,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12609,18 +12611,18 @@
         "name_en": "KRW/CNY",
         "symbol": "KRW=X ÷ CNY=X",
         "date": "2026-12-25",
-        "close": 201.2113,
+        "close": 199.7782,
         "prev_close": 199.2856,
-        "change": 1.9257,
-        "change_pct": 0.9663,
+        "change": 0.4925,
+        "change_pct": 0.2471,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.77,
-          "m1": -0.13,
-          "m3": -1.24,
-          "m6": -11.66,
-          "y1": -4.36,
-          "ytd": -2.1,
+          "w1": 0.06,
+          "m1": -0.85,
+          "m3": -1.95,
+          "m6": -12.28,
+          "y1": -5.05,
+          "ytd": -2.8,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12633,18 +12635,18 @@
         "name_en": "KRW/EUR",
         "symbol": "KRW=X × EURUSD=X",
         "date": "2026-12-25",
-        "close": 1438.2372,
+        "close": 1426.6077,
         "prev_close": 1426.4469,
-        "change": 11.7903,
-        "change_pct": 0.8266,
+        "change": 0.1608,
+        "change_pct": 0.0113,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.11,
-          "m1": -2.29,
-          "m3": -7.52,
-          "m6": -18.14,
-          "y1": -17.54,
-          "ytd": -14.86,
+          "w1": -0.7,
+          "m1": -3.07,
+          "m3": -8.27,
+          "m6": -18.81,
+          "y1": -18.21,
+          "ytd": -15.54,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12657,18 +12659,18 @@
         "name_en": "KRW/BRL",
         "symbol": "KRW=X ÷ BRL=X",
         "date": "2026-12-25",
-        "close": 237.6563,
+        "close": 236.1578,
         "prev_close": 236.7055,
-        "change": 0.9507,
-        "change_pct": 0.4017,
+        "change": -0.5477,
+        "change_pct": -0.2314,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 0.54,
-          "m1": 4.51,
-          "m3": -9.78,
-          "m6": -20.18,
-          "y1": -11.31,
-          "ytd": -9.49,
+          "w1": -0.09,
+          "m1": 3.84,
+          "m3": -10.36,
+          "m6": -20.68,
+          "y1": -11.87,
+          "ytd": -10.06,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12681,18 +12683,18 @@
         "name_en": "KRW/AUD",
         "symbol": "KRW=X × AUDUSD=X",
         "date": "2026-12-25",
-        "close": 875.8806,
+        "close": 869.7722,
         "prev_close": 868.9634,
-        "change": 6.9172,
-        "change_pct": 0.796,
+        "change": 0.8089,
+        "change_pct": 0.0931,
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
-          "w1": 1.49,
-          "m1": -1.67,
-          "m3": -8.59,
-          "m6": -17.92,
-          "y1": -11.62,
-          "ytd": -9.06,
+          "w1": 0.78,
+          "m1": -2.36,
+          "m3": -9.24,
+          "m6": -18.5,
+          "y1": -12.24,
+          "ytd": -9.69,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12729,18 +12731,18 @@
         "name_en": "EUR/USD",
         "symbol": "EURUSD=X",
         "date": "2026-12-25",
-        "close": 1.0716,
+        "close": 1.0704,
         "prev_close": 1.0675,
-        "change": 0.0041,
-        "change_pct": 0.3858,
+        "change": 0.003,
+        "change_pct": 0.2783,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.14,
-          "m1": -2.25,
-          "m3": -5.79,
-          "m6": -5.68,
-          "y1": -9.15,
-          "ytd": -8.78,
+          "w1": -0.25,
+          "m1": -2.35,
+          "m3": -5.89,
+          "m6": -5.79,
+          "y1": -9.25,
+          "ytd": -8.88,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12777,18 +12779,18 @@
         "name_en": "USD/CNY",
         "symbol": "CNY=X",
         "date": "2026-12-25",
-        "close": 6.6703,
+        "close": 6.6713,
         "prev_close": 6.7052,
-        "change": -0.0349,
-        "change_pct": -0.5205,
+        "change": -0.0339,
+        "change_pct": -0.5056,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.52,
-          "m1": 0.09,
-          "m3": -0.61,
-          "m6": -1.76,
-          "y1": -5.09,
-          "ytd": -4.66,
+          "w1": -0.51,
+          "m1": 0.11,
+          "m3": -0.59,
+          "m6": -1.75,
+          "y1": -5.08,
+          "ytd": -4.64,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12801,18 +12803,18 @@
         "name_en": "USD/BRL",
         "symbol": "BRL=X",
         "date": "2026-12-25",
-        "close": 5.6474,
+        "close": 5.6436,
         "prev_close": 5.6452,
-        "change": 0.0022,
-        "change_pct": 0.039,
+        "change": -0.0016,
+        "change_pct": -0.0283,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.29,
-          "m1": -4.35,
-          "m3": 8.8,
-          "m6": 8.73,
-          "y1": 2.34,
-          "ytd": 3.13,
+          "w1": -0.36,
+          "m1": -4.41,
+          "m3": 8.73,
+          "m6": 8.65,
+          "y1": 2.27,
+          "ytd": 3.06,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12825,18 +12827,18 @@
         "name_en": "GBP/USD",
         "symbol": "GBPUSD=X",
         "date": "2026-12-25",
-        "close": 1.2792,
+        "close": 1.2796,
         "prev_close": 1.275,
-        "change": 0.0041,
-        "change_pct": 0.3249,
+        "change": 0.0046,
+        "change_pct": 0.3621,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.01,
-          "m1": -2.44,
-          "m3": -3.17,
-          "m6": -3.0,
-          "y1": -5.34,
-          "ytd": -5.02,
+          "w1": 0.03,
+          "m1": -2.41,
+          "m3": -3.14,
+          "m6": -2.97,
+          "y1": -5.31,
+          "ytd": -4.98,
           "unit": "%",
           "from": "2024-12-25"
         },
@@ -12873,18 +12875,18 @@
         "name_en": "USD/TWD",
         "symbol": "TWD=X",
         "date": "2026-12-25",
-        "close": 32.989,
+        "close": 32.983,
         "prev_close": 33.0537,
-        "change": -0.0647,
-        "change_pct": -0.1957,
+        "change": -0.0707,
+        "change_pct": -0.2139,
         "basis": "야후 직접",
         "perf": {
-          "w1": -0.33,
-          "m1": 0.21,
-          "m3": 3.72,
-          "m6": 3.54,
-          "y1": 4.76,
-          "ytd": 5.59,
+          "w1": -0.35,
+          "m1": 0.19,
+          "m3": 3.7,
+          "m6": 3.52,
+          "y1": 4.74,
+          "ytd": 5.57,
           "unit": "%",
           "from": "2024-12-25"
         },
