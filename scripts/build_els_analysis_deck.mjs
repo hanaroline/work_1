@@ -132,7 +132,11 @@ const stockAnswer = !stockRec
     ], { x: M + i * 2.55, y: 4.96, w: 2.45, h: 0.62, fontFace: F, color: WHITE, valign: 'top', lineSpacing: 15, margin: 0 });
   });
 
-  s.addText((A.onOfferNow === 0
+  // 홈페이지 상태 조회가 실패한 날은 건수가 null 이다 — "진행중 null건" 이 표지에 찍혔다(2026-12-25).
+  // 분석자료(HTML)처럼 건수를 비우고, 확인하지 못했다고 적는다.
+  s.addText((A.onOfferNow == null
+    ? `홈페이지 청약 상태는 확인하지 못했습니다(목록 조회 실패).`
+    : A.onOfferNow === 0
     ? `홈페이지 확인 ${stamp(A.checkedAt)} — 현재 청약 진행중 0건. 이 회차는 ${A.offer[0]}부터 열립니다.`
     : `홈페이지 확인 ${stamp(A.checkedAt)} — 현재 청약 진행중 ${A.onOfferNow}건.`)
     + (A.plan.hasCooling ? `  개인 일반투자자 청약 마감은 ${dayLabel(A.plan.retailEnd)}입니다.` : ''), {
