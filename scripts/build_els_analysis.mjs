@@ -385,7 +385,7 @@ whyItems.push(`<b>값어치가 깎여서.</b> 제${CW.priced.no}회는 수익률
   // 제값 받는 상품이 몇 안 되는 주에는 거꾸로 내려간다(2026-12-18: 0.91 → 0.00).
   + (+f1(CR.vol.fair.r, 2) > +f1(CR.vol.all.r, 2)
     ? ` 이렇게 값어치가 많이 깎인 ${coupon.n - coupon.nFair}종만 빼도 수익률과 변동성의 관계가 ${f1(CR.vol.all.r, 2)}에서 <b>${f1(CR.vol.fair.r, 2)}</b>로 올라갑니다. 바꿔 말하면 <b>"높은 수익률 = 높은 위험"은 제값 받는 상품에서만 통합니다.</b>`
-    : ` 값어치가 많이 깎인 ${coupon.n - coupon.nFair}종을 빼면 수익률과 변동성의 관계는 ${f1(CR.vol.all.r, 2)}에서 ${f1(CR.vol.fair.r, 2)}로 오히려 내려갑니다 — 남는 상품이 너무 적어 이번 주에는 이 숫자로 결론을 내리지 않습니다.`));
+    : ` 값어치가 많이 깎인 ${coupon.n - coupon.nFair}종을 빼면 수익률과 변동성의 관계는 ${f1(CR.vol.all.r, 2)}에서 ${f1(CR.vol.fair.r, 2)}로 오히려 내려갑니다 — 이번 주에는 깎인 상품을 빼도 관계가 세지지 않으므로, "높은 수익률 = 높은 위험"이 제값 받는 상품에서만 통한다고 말할 수는 없습니다.`));
 if (CW.fx) {
   whyItems.push(`<b>돈의 종류가 달라서.</b> 제${CW.fx.fx.no}회(${CW.fx.fx.currency})는 수익률 ${f1(CW.fx.fx.annualRate, 1)}%에 손실 확률이 ${f1(CW.fx.fx.mcLoss, 1)}%로, 기초자산이 똑같은 원화 제${CW.fx.krw.no}회(${f1(CW.fx.krw.annualRate, 1)}%, ${f1(CW.fx.krw.mcLoss, 1)}%)보다 <b>더 주면서 덜 위험해 보입니다.</b> ${CW.fx.fx.currency} 이자가 수익률에 섞여 든 것이고, 대신 <b>이 손실 확률에 잡히지 않는 환율 위험</b>이 붙기 때문입니다.`);
 }

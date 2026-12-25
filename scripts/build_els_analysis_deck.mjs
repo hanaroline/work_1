@@ -499,7 +499,7 @@ if (A.plan.hasCooling) {
         // 관계가 실제로 오를 때만 "올라갑니다" 라고 쓴다(2026-12-18: 0.91 → 0.00).
         + (+f1(C.rho.vol.fair.r, 2) > +f1(C.rho.vol.all.r, 2)
           ? `많이 깎인 ${C.n - C.nFair}종만 빼도 수익률과 변동성의 관계가 ${f1(C.rho.vol.all.r, 2)} → ${f1(C.rho.vol.fair.r, 2)}로 올라갑니다. 이 법칙은 제값 받는 상품에서만 통합니다.`
-          : `많이 깎인 ${C.n - C.nFair}종을 빼면 수익률과 변동성의 관계는 ${f1(C.rho.vol.all.r, 2)} → ${f1(C.rho.vol.fair.r, 2)}로 오히려 내려갑니다. 남는 상품이 너무 적어 이번 주에는 결론을 내리지 않습니다.`) },
+          : `많이 깎인 ${C.n - C.nFair}종을 빼면 수익률과 변동성의 관계는 ${f1(C.rho.vol.all.r, 2)} → ${f1(C.rho.vol.fair.r, 2)}로 오히려 내려갑니다. 이번 주에는 깎인 상품을 빼도 관계가 세지지 않아, 제값 받는 상품에서만 통한다고 말할 수 없습니다.`) },
     CW2.fx && { n: '③', k: '돈의 종류가 달라서', c: ACTIVE,
       t: `제${CW2.fx.fx.no}회(${CW2.fx.fx.currency})는 연 ${f1(CW2.fx.fx.annualRate)}%에 손실 확률이 ${f1(CW2.fx.fx.mcLoss)}%로, 기초자산이 똑같은 원화 제${CW2.fx.krw.no}회(${f1(CW2.fx.krw.annualRate)}% · ${f1(CW2.fx.krw.mcLoss)}%)보다 더 주면서 덜 위험해 보입니다.\n\n`
         + `${CW2.fx.fx.currency} 이자가 수익률에 섞여 들어간 것이고, 대신 이 손실 확률에 잡히지 않는 환율 위험이 따로 붙기 때문입니다.\n\n`
@@ -510,7 +510,7 @@ if (A.plan.hasCooling) {
   const y0 = head(s, '그래서 어디서 갈라지나',
     `수익률과 손실 확률이 어긋나는 이유는 이번 회차에서 ${NUMW[cards.length - 1] || `${cards.length}가지`}입니다. 이번 회차 데이터에서 그대로 확인됩니다.`);
   // 민감도 표(CS)가 없는 주에는 아래가 비므로 상자를 늘린다 — 2026-12-11 ① 상자 글이 테두리 밖으로 넘쳤다
-  const cardH = CS ? 2.30 : 3.40;
+  const cardH = CS ? 2.40 : 3.40;   // 2026-12-25: 다섯 줄이면 2.30 에서 마지막 줄이 테두리에 걸렸다
   cards.forEach((c, i) => {
     const x = M + i * (cw + 0.3);
     s.addShape(pres.ShapeType.rect, { x, y: y0, w: cw, h: cardH, fill: { color: WHITE }, line: { color: HAIR, width: 1 } });
