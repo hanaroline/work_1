@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-25T12:32:45.847Z",
-  "dataUpdatedAt": "2026-12-25T12:32:45.377Z",
+  "at": "2026-12-25T15:09:07.695Z",
+  "dataUpdatedAt": "2026-12-25T15:09:07.171Z",
   "total": 1391,
   "counts": {
     "error": 0,
-    "warn": 2197,
+    "warn": 2194,
     "info": 1322
   },
   "errorEtfCount": 0,
@@ -85,7 +85,7 @@
     {
       "rule": "D1-등락률-불일치",
       "sev": "warn",
-      "count": 844,
+      "count": 841,
       "examples": [
         {
           "sev": "warn",
@@ -143,7 +143,7 @@
           "d1": 0
         }
       ],
-      "etfCount": 844
+      "etfCount": 841
     },
     {
       "rule": "유형평균-한종목이흔듦",
@@ -829,7 +829,7 @@
           "id": "HK:2823",
           "code": "2823",
           "market": "HK",
-          "name": "iShares FTSE China A50 ETF",
+          "name": "iShares Asia Trust - iShares FTSE A50 China Index ETF",
           "detail": "ter 없음"
         },
         {
@@ -838,7 +838,7 @@
           "id": "HK:2801",
           "code": "2801",
           "market": "HK",
-          "name": "iShares Core MSCI China ETF",
+          "name": "iShares Asia Trust - iShares Core MSCI China Index ETF",
           "detail": "ter 없음"
         },
         {
@@ -935,7 +935,7 @@
           "id": "HK:3040",
           "code": "3040",
           "market": "HK",
-          "name": "Global X MSCI China ETF",
+          "name": "Global X ETF Series - Global X MSCI China ETF",
           "detail": "aum 없음"
         },
         {
@@ -944,7 +944,7 @@
           "id": "HK:3110",
           "code": "3110",
           "market": "HK",
-          "name": "Global X Hang Seng High Dividend Yield ETF",
+          "name": "Global X ETF Series - Global X Hang Seng High Dividend Yield ETF",
           "detail": "aum 없음"
         },
         {
@@ -953,7 +953,7 @@
           "id": "SS:510300",
           "code": "510300",
           "market": "SS",
-          "name": "Huatai-PB CSI 300 ETF",
+          "name": "Huatai-PineBridge CSI 300 ETF",
           "detail": "aum 없음"
         },
         {
@@ -962,7 +962,7 @@
           "id": "SS:510050",
           "code": "510050",
           "market": "SS",
-          "name": "ChinaAMC China 50 ETF",
+          "name": "China 50 ETF",
           "detail": "aum 없음"
         }
       ],
@@ -37864,11 +37864,22 @@
       "id": "HK:2800",
       "code": "2800",
       "market": "HK",
-      "name": "Tracker Fund of Hong Kong",
+      "name": "Tracker Fund Of Hong Kong",
       "detail": "분배율 3.3% 인데 1년 총수익률(-11.46%)이 시장가(-11.46%)와 같다 — 원천에 분배 이력이 없어 그만큼 낮게 나온다",
       "dividendYield": 3.3,
       "tr": -11.46,
       "price": -11.46
+    },
+    {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "HK:2800",
+      "code": "2800",
+      "market": "HK",
+      "name": "Tracker Fund Of Hong Kong",
+      "detail": "등락률 0.35% vs price.D1 0%",
+      "changeRate": 0.35,
+      "d1": 0
     },
     {
       "sev": "warn",
@@ -37887,7 +37898,7 @@
       "id": "HK:3033",
       "code": "3033",
       "market": "HK",
-      "name": "CSOP Hang Seng TECH Index ETF",
+      "name": "CSOP ETF Series - CSOP Hang Seng TECH Index ETF",
       "detail": "등락률 0.68% vs price.D1 0%",
       "changeRate": 0.68,
       "d1": 0
@@ -37909,7 +37920,7 @@
       "id": "HK:2823",
       "code": "2823",
       "market": "HK",
-      "name": "iShares FTSE China A50 ETF",
+      "name": "iShares Asia Trust - iShares FTSE A50 China Index ETF",
       "detail": "ter 없음"
     },
     {
@@ -37918,9 +37929,20 @@
       "id": "HK:2823",
       "code": "2823",
       "market": "HK",
-      "name": "iShares FTSE China A50 ETF",
+      "name": "iShares Asia Trust - iShares FTSE A50 China Index ETF",
       "detail": "등락률 -0.21% vs price.D1 0%",
       "changeRate": -0.21,
+      "d1": 0
+    },
+    {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "HK:2822",
+      "code": "2822",
+      "market": "HK",
+      "name": "CSOP ETF Series - CSOP FTSE China A50 ETF",
+      "detail": "등락률 -0.23% vs price.D1 0%",
+      "changeRate": -0.23,
       "d1": 0
     },
     {
@@ -37929,7 +37951,7 @@
       "id": "HK:3040",
       "code": "3040",
       "market": "HK",
-      "name": "Global X MSCI China ETF",
+      "name": "Global X ETF Series - Global X MSCI China ETF",
       "detail": "aum 없음"
     },
     {
@@ -37938,13 +37960,24 @@
       "id": "HK:3010",
       "code": "3010",
       "market": "HK",
-      "name": "iShares Core MSCI Asia ex Japan ETF",
+      "name": "iShares Asia Trust - iShares Core MSCI AC Asia ex Japan Index ETF",
       "detail": "Y5: 총수익률 6% vs 시장가 4.01% → 누적 내포분배율 9.94% (공시 분배율 0.49%)",
       "period": "Y5",
       "price": 4.01,
       "tr": 6,
       "impliedCumPct": 9.94,
       "dividendYield": 0.49
+    },
+    {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "HK:3010",
+      "code": "3010",
+      "market": "HK",
+      "name": "iShares Asia Trust - iShares Core MSCI AC Asia ex Japan Index ETF",
+      "detail": "등락률 0.99% vs price.D1 0%",
+      "changeRate": 0.99,
+      "d1": 0
     },
     {
       "sev": "info",
@@ -37956,6 +37989,17 @@
       "detail": "상위 편입종목이 비어 있다"
     },
     {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "HK:2840",
+      "code": "2840",
+      "market": "HK",
+      "name": "SPDR Gold Shares",
+      "detail": "등락률 0.69% vs price.D1 0%",
+      "changeRate": 0.69,
+      "d1": 0
+    },
+    {
       "sev": "info",
       "rule": "보유종목-없음",
       "id": "HK:3081",
@@ -37963,6 +38007,17 @@
       "market": "HK",
       "name": "Value Gold ETF",
       "detail": "상위 편입종목이 비어 있다"
+    },
+    {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "HK:3081",
+      "code": "3081",
+      "market": "HK",
+      "name": "Value Gold ETF",
+      "detail": "등락률 0.65% vs price.D1 0%",
+      "changeRate": 0.65,
+      "d1": 0
     },
     {
       "sev": "warn",
@@ -37981,8 +38036,19 @@
       "id": "HK:3110",
       "code": "3110",
       "market": "HK",
-      "name": "Global X Hang Seng High Dividend Yield ETF",
+      "name": "Global X ETF Series - Global X Hang Seng High Dividend Yield ETF",
       "detail": "aum 없음"
+    },
+    {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "HK:3110",
+      "code": "3110",
+      "market": "HK",
+      "name": "Global X ETF Series - Global X Hang Seng High Dividend Yield ETF",
+      "detail": "등락률 0.34% vs price.D1 0%",
+      "changeRate": 0.34,
+      "d1": 0
     },
     {
       "sev": "info",
@@ -37990,8 +38056,19 @@
       "id": "HK:2801",
       "code": "2801",
       "market": "HK",
-      "name": "iShares Core MSCI China ETF",
+      "name": "iShares Asia Trust - iShares Core MSCI China Index ETF",
       "detail": "ter 없음"
+    },
+    {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "HK:2801",
+      "code": "2801",
+      "market": "HK",
+      "name": "iShares Asia Trust - iShares Core MSCI China Index ETF",
+      "detail": "등락률 0.38% vs price.D1 0%",
+      "changeRate": 0.38,
+      "d1": 0
     },
     {
       "sev": "warn",
@@ -37999,7 +38076,7 @@
       "id": "HK:3037",
       "code": "3037",
       "market": "HK",
-      "name": "CSOP Hang Seng Index ETF",
+      "name": "CSOP ETF Series III - CSOP Hang Seng Index ETF",
       "detail": "등락률 0.18% vs price.D1 0%",
       "changeRate": 0.18,
       "d1": 0
@@ -38244,7 +38321,7 @@
       "id": "SS:510300",
       "code": "510300",
       "market": "SS",
-      "name": "Huatai-PB CSI 300 ETF",
+      "name": "Huatai-PineBridge CSI 300 ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38253,7 +38330,7 @@
       "id": "SS:510300",
       "code": "510300",
       "market": "SS",
-      "name": "Huatai-PB CSI 300 ETF",
+      "name": "Huatai-PineBridge CSI 300 ETF",
       "detail": "aum 없음"
     },
     {
@@ -38262,7 +38339,7 @@
       "id": "SS:510300",
       "code": "510300",
       "market": "SS",
-      "name": "Huatai-PB CSI 300 ETF",
+      "name": "Huatai-PineBridge CSI 300 ETF",
       "detail": "ter 없음"
     },
     {
@@ -38271,7 +38348,7 @@
       "id": "SS:510050",
       "code": "510050",
       "market": "SS",
-      "name": "ChinaAMC China 50 ETF",
+      "name": "China 50 ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38280,7 +38357,7 @@
       "id": "SS:510050",
       "code": "510050",
       "market": "SS",
-      "name": "ChinaAMC China 50 ETF",
+      "name": "China 50 ETF",
       "detail": "aum 없음"
     },
     {
@@ -38289,19 +38366,8 @@
       "id": "SS:510050",
       "code": "510050",
       "market": "SS",
-      "name": "ChinaAMC China 50 ETF",
+      "name": "China 50 ETF",
       "detail": "ter 없음"
-    },
-    {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SS:510050",
-      "code": "510050",
-      "market": "SS",
-      "name": "ChinaAMC China 50 ETF",
-      "detail": "등락률 -0.14% vs price.D1 -0.42%",
-      "changeRate": -0.14,
-      "d1": -0.42
     },
     {
       "sev": "info",
@@ -38309,7 +38375,7 @@
       "id": "SS:510500",
       "code": "510500",
       "market": "SS",
-      "name": "China Southern CSI 500 Index ETF",
+      "name": "China CSI 500 ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38318,7 +38384,7 @@
       "id": "SS:510500",
       "code": "510500",
       "market": "SS",
-      "name": "China Southern CSI 500 Index ETF",
+      "name": "China CSI 500 ETF",
       "detail": "aum 없음"
     },
     {
@@ -38327,19 +38393,8 @@
       "id": "SS:510500",
       "code": "510500",
       "market": "SS",
-      "name": "China Southern CSI 500 Index ETF",
+      "name": "China CSI 500 ETF",
       "detail": "ter 없음"
-    },
-    {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SS:510500",
-      "code": "510500",
-      "market": "SS",
-      "name": "China Southern CSI 500 Index ETF",
-      "detail": "등락률 -1.27% vs price.D1 -0.73%",
-      "changeRate": -1.27,
-      "d1": -0.73
     },
     {
       "sev": "info",
@@ -38347,7 +38402,7 @@
       "id": "SS:512100",
       "code": "512100",
       "market": "SS",
-      "name": "China Southern CSI 1000 Index ETF",
+      "name": "China Southern CSI 1000 ETF Fund",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38356,7 +38411,7 @@
       "id": "SS:512100",
       "code": "512100",
       "market": "SS",
-      "name": "China Southern CSI 1000 Index ETF",
+      "name": "China Southern CSI 1000 ETF Fund",
       "detail": "aum 없음"
     },
     {
@@ -38365,19 +38420,8 @@
       "id": "SS:512100",
       "code": "512100",
       "market": "SS",
-      "name": "China Southern CSI 1000 Index ETF",
+      "name": "China Southern CSI 1000 ETF Fund",
       "detail": "ter 없음"
-    },
-    {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SS:512100",
-      "code": "512100",
-      "market": "SS",
-      "name": "China Southern CSI 1000 Index ETF",
-      "detail": "등락률 -2.06% vs price.D1 -0.78%",
-      "changeRate": -2.06,
-      "d1": -0.78
     },
     {
       "sev": "info",
@@ -38385,7 +38429,7 @@
       "id": "SS:588000",
       "code": "588000",
       "market": "SS",
-      "name": "ChinaAMC SSE STAR 50 ETF",
+      "name": "China AMC SSE Science and Technology Innovation Board 50 ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38394,7 +38438,7 @@
       "id": "SS:588000",
       "code": "588000",
       "market": "SS",
-      "name": "ChinaAMC SSE STAR 50 ETF",
+      "name": "China AMC SSE Science and Technology Innovation Board 50 ETF",
       "detail": "aum 없음"
     },
     {
@@ -38403,7 +38447,7 @@
       "id": "SS:588000",
       "code": "588000",
       "market": "SS",
-      "name": "ChinaAMC SSE STAR 50 ETF",
+      "name": "China AMC SSE Science and Technology Innovation Board 50 ETF",
       "detail": "ter 없음"
     },
     {
@@ -38412,7 +38456,7 @@
       "id": "SS:588080",
       "code": "588080",
       "market": "SS",
-      "name": "E Fund SSE STAR 50 ETF",
+      "name": "E Fund Management Company - Star 50 ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38421,7 +38465,7 @@
       "id": "SS:588080",
       "code": "588080",
       "market": "SS",
-      "name": "E Fund SSE STAR 50 ETF",
+      "name": "E Fund Management Company - Star 50 ETF",
       "detail": "aum 없음"
     },
     {
@@ -38430,7 +38474,7 @@
       "id": "SS:588080",
       "code": "588080",
       "market": "SS",
-      "name": "E Fund SSE STAR 50 ETF",
+      "name": "E Fund Management Company - Star 50 ETF",
       "detail": "ter 없음"
     },
     {
@@ -38439,7 +38483,7 @@
       "id": "SS:512880",
       "code": "512880",
       "market": "SS",
-      "name": "Guotai CSI Security Agency ETF",
+      "name": "Guotai CSI All Share Investment Banking and Brokerage ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38448,7 +38492,7 @@
       "id": "SS:512880",
       "code": "512880",
       "market": "SS",
-      "name": "Guotai CSI Security Agency ETF",
+      "name": "Guotai CSI All Share Investment Banking and Brokerage ETF",
       "detail": "aum 없음"
     },
     {
@@ -38457,7 +38501,7 @@
       "id": "SS:512880",
       "code": "512880",
       "market": "SS",
-      "name": "Guotai CSI Security Agency ETF",
+      "name": "Guotai CSI All Share Investment Banking and Brokerage ETF",
       "detail": "ter 없음"
     },
     {
@@ -38466,7 +38510,7 @@
       "id": "SS:512480",
       "code": "512480",
       "market": "SS",
-      "name": "CPIC CSI Fully Semiconductor ETF",
+      "name": "GTJA Allianz CSI All-share Semi-conductor Product and Equipment ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38475,7 +38519,7 @@
       "id": "SS:512480",
       "code": "512480",
       "market": "SS",
-      "name": "CPIC CSI Fully Semiconductor ETF",
+      "name": "GTJA Allianz CSI All-share Semi-conductor Product and Equipment ETF",
       "detail": "aum 없음"
     },
     {
@@ -38484,7 +38528,7 @@
       "id": "SS:512480",
       "code": "512480",
       "market": "SS",
-      "name": "CPIC CSI Fully Semiconductor ETF",
+      "name": "GTJA Allianz CSI All-share Semi-conductor Product and Equipment ETF",
       "detail": "ter 없음"
     },
     {
@@ -38493,7 +38537,7 @@
       "id": "SS:512690",
       "code": "512690",
       "market": "SS",
-      "name": "Penghua China Secs Wine ETF",
+      "name": "Penghua CSI Alcohol ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38502,7 +38546,7 @@
       "id": "SS:512690",
       "code": "512690",
       "market": "SS",
-      "name": "Penghua China Secs Wine ETF",
+      "name": "Penghua CSI Alcohol ETF",
       "detail": "aum 없음"
     },
     {
@@ -38511,7 +38555,7 @@
       "id": "SS:512690",
       "code": "512690",
       "market": "SS",
-      "name": "Penghua China Secs Wine ETF",
+      "name": "Penghua CSI Alcohol ETF",
       "detail": "ter 없음"
     },
     {
@@ -38520,7 +38564,7 @@
       "id": "SS:512170",
       "code": "512170",
       "market": "SS",
-      "name": "Hwabao WP CSI Medical ETF",
+      "name": "Hwabao CSI Medical ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38529,7 +38573,7 @@
       "id": "SS:512170",
       "code": "512170",
       "market": "SS",
-      "name": "Hwabao WP CSI Medical ETF",
+      "name": "Hwabao CSI Medical ETF",
       "detail": "aum 없음"
     },
     {
@@ -38538,7 +38582,7 @@
       "id": "SS:512170",
       "code": "512170",
       "market": "SS",
-      "name": "Hwabao WP CSI Medical ETF",
+      "name": "Hwabao CSI Medical ETF",
       "detail": "ter 없음"
     },
     {
@@ -38547,7 +38591,7 @@
       "id": "SS:515790",
       "code": "515790",
       "market": "SS",
-      "name": "Huatai-PB CSI Photovoltaic Industry ETF",
+      "name": "Pinebridge CSI Photovaltic Index ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38556,7 +38600,7 @@
       "id": "SS:515790",
       "code": "515790",
       "market": "SS",
-      "name": "Huatai-PB CSI Photovoltaic Industry ETF",
+      "name": "Pinebridge CSI Photovaltic Index ETF",
       "detail": "aum 없음"
     },
     {
@@ -38565,7 +38609,7 @@
       "id": "SS:515790",
       "code": "515790",
       "market": "SS",
-      "name": "Huatai-PB CSI Photovoltaic Industry ETF",
+      "name": "Pinebridge CSI Photovaltic Index ETF",
       "detail": "ter 없음"
     },
     {
@@ -38574,7 +38618,7 @@
       "id": "SS:516160",
       "code": "516160",
       "market": "SS",
-      "name": "China Southern CSI New Energy ETF",
+      "name": "China Southern Asset Management Co. Ltd. - China Southern CSI New Energy ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38583,7 +38627,7 @@
       "id": "SS:516160",
       "code": "516160",
       "market": "SS",
-      "name": "China Southern CSI New Energy ETF",
+      "name": "China Southern Asset Management Co. Ltd. - China Southern CSI New Energy ETF",
       "detail": "aum 없음"
     },
     {
@@ -38592,7 +38636,7 @@
       "id": "SS:516160",
       "code": "516160",
       "market": "SS",
-      "name": "China Southern CSI New Energy ETF",
+      "name": "China Southern Asset Management Co. Ltd. - China Southern CSI New Energy ETF",
       "detail": "ter 없음"
     },
     {
@@ -38601,7 +38645,7 @@
       "id": "SS:518880",
       "code": "518880",
       "market": "SS",
-      "name": "Huaan Gold ETF Fund",
+      "name": "Huaan Yifu Gold Exchange Traded Fund",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38610,7 +38654,7 @@
       "id": "SS:518880",
       "code": "518880",
       "market": "SS",
-      "name": "Huaan Gold ETF Fund",
+      "name": "Huaan Yifu Gold Exchange Traded Fund",
       "detail": "aum 없음"
     },
     {
@@ -38619,19 +38663,8 @@
       "id": "SS:518880",
       "code": "518880",
       "market": "SS",
-      "name": "Huaan Gold ETF Fund",
+      "name": "Huaan Yifu Gold Exchange Traded Fund",
       "detail": "ter 없음"
-    },
-    {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SS:518880",
-      "code": "518880",
-      "market": "SS",
-      "name": "Huaan Gold ETF Fund",
-      "detail": "등락률 -0.86% vs price.D1 0.43%",
-      "changeRate": -0.86,
-      "d1": 0.43
     },
     {
       "sev": "info",
@@ -38666,7 +38699,7 @@
       "id": "SS:513050",
       "code": "513050",
       "market": "SS",
-      "name": "E Fund CSI China Ovsea Net 50 QDII-ETF",
+      "name": "E Fund CSI Overseas China Internet 50 ETF Index Fund",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38675,7 +38708,7 @@
       "id": "SS:513050",
       "code": "513050",
       "market": "SS",
-      "name": "E Fund CSI China Ovsea Net 50 QDII-ETF",
+      "name": "E Fund CSI Overseas China Internet 50 ETF Index Fund",
       "detail": "aum 없음"
     },
     {
@@ -38684,19 +38717,8 @@
       "id": "SS:513050",
       "code": "513050",
       "market": "SS",
-      "name": "E Fund CSI China Ovsea Net 50 QDII-ETF",
+      "name": "E Fund CSI Overseas China Internet 50 ETF Index Fund",
       "detail": "ter 없음"
-    },
-    {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SS:513050",
-      "code": "513050",
-      "market": "SS",
-      "name": "E Fund CSI China Ovsea Net 50 QDII-ETF",
-      "detail": "등락률 -0.56% vs price.D1 -0.78%",
-      "changeRate": -0.56,
-      "d1": -0.78
     },
     {
       "sev": "info",
@@ -38704,7 +38726,7 @@
       "id": "SS:513100",
       "code": "513100",
       "market": "SS",
-      "name": "Guotai NASDAQ 100 ETF(QDII-ETF)",
+      "name": "Guotai Nasdaq 100 Exchange Traded Fund (QDII-ETF)",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38713,7 +38735,7 @@
       "id": "SS:513100",
       "code": "513100",
       "market": "SS",
-      "name": "Guotai NASDAQ 100 ETF(QDII-ETF)",
+      "name": "Guotai Nasdaq 100 Exchange Traded Fund (QDII-ETF)",
       "detail": "aum 없음"
     },
     {
@@ -38722,19 +38744,8 @@
       "id": "SS:513100",
       "code": "513100",
       "market": "SS",
-      "name": "Guotai NASDAQ 100 ETF(QDII-ETF)",
+      "name": "Guotai Nasdaq 100 Exchange Traded Fund (QDII-ETF)",
       "detail": "ter 없음"
-    },
-    {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SS:513100",
-      "code": "513100",
-      "market": "SS",
-      "name": "Guotai NASDAQ 100 ETF(QDII-ETF)",
-      "detail": "등락률 0.45% vs price.D1 1.76%",
-      "changeRate": 0.45,
-      "d1": 1.76
     },
     {
       "sev": "info",
@@ -38764,23 +38775,12 @@
       "detail": "ter 없음"
     },
     {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SZ:159915",
-      "code": "159915",
-      "market": "SZ",
-      "name": "E Fund ChiNext ETF",
-      "detail": "등락률 -2.17% vs price.D1 -1.65%",
-      "changeRate": -2.17,
-      "d1": -1.65
-    },
-    {
       "sev": "info",
       "rule": "보유종목-없음",
       "id": "SZ:159949",
       "code": "159949",
       "market": "SZ",
-      "name": "Huaan ChiNext 50 ETF",
+      "name": "Huaan ChiNext 50 Exchange-traded Open-ended Index Securities Investment Fund",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38789,7 +38789,7 @@
       "id": "SZ:159949",
       "code": "159949",
       "market": "SZ",
-      "name": "Huaan ChiNext 50 ETF",
+      "name": "Huaan ChiNext 50 Exchange-traded Open-ended Index Securities Investment Fund",
       "detail": "aum 없음"
     },
     {
@@ -38798,19 +38798,8 @@
       "id": "SZ:159949",
       "code": "159949",
       "market": "SZ",
-      "name": "Huaan ChiNext 50 ETF",
+      "name": "Huaan ChiNext 50 Exchange-traded Open-ended Index Securities Investment Fund",
       "detail": "ter 없음"
-    },
-    {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SZ:159949",
-      "code": "159949",
-      "market": "SZ",
-      "name": "Huaan ChiNext 50 ETF",
-      "detail": "등락률 -2.55% vs price.D1 -2.35%",
-      "changeRate": -2.55,
-      "d1": -2.35
     },
     {
       "sev": "info",
@@ -38818,7 +38807,7 @@
       "id": "SZ:159919",
       "code": "159919",
       "market": "SZ",
-      "name": "Harvest CSI 300 ETF",
+      "name": "Harvest SZSE SME-CHINEXT 300 Transactional Open-End Index Fund",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38827,7 +38816,7 @@
       "id": "SZ:159919",
       "code": "159919",
       "market": "SZ",
-      "name": "Harvest CSI 300 ETF",
+      "name": "Harvest SZSE SME-CHINEXT 300 Transactional Open-End Index Fund",
       "detail": "aum 없음"
     },
     {
@@ -38836,7 +38825,7 @@
       "id": "SZ:159919",
       "code": "159919",
       "market": "SZ",
-      "name": "Harvest CSI 300 ETF",
+      "name": "Harvest SZSE SME-CHINEXT 300 Transactional Open-End Index Fund",
       "detail": "ter 없음"
     },
     {
@@ -38845,7 +38834,7 @@
       "id": "SZ:159901",
       "code": "159901",
       "market": "SZ",
-      "name": "E Fund SZSE100 ETF",
+      "name": "E Fund SZSE 100 Index Tradable Open-Ended ETF Securities Investment Fund",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38854,7 +38843,7 @@
       "id": "SZ:159901",
       "code": "159901",
       "market": "SZ",
-      "name": "E Fund SZSE100 ETF",
+      "name": "E Fund SZSE 100 Index Tradable Open-Ended ETF Securities Investment Fund",
       "detail": "aum 없음"
     },
     {
@@ -38863,7 +38852,7 @@
       "id": "SZ:159901",
       "code": "159901",
       "market": "SZ",
-      "name": "E Fund SZSE100 ETF",
+      "name": "E Fund SZSE 100 Index Tradable Open-Ended ETF Securities Investment Fund",
       "detail": "ter 없음"
     },
     {
@@ -38894,23 +38883,12 @@
       "detail": "ter 없음"
     },
     {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SZ:159928",
-      "code": "159928",
-      "market": "SZ",
-      "name": "China Universal Consumer Staples Index ETF",
-      "detail": "등락률 0.41% vs price.D1 -0.41%",
-      "changeRate": 0.41,
-      "d1": -0.41
-    },
-    {
       "sev": "info",
       "rule": "보유종목-없음",
       "id": "SZ:159995",
       "code": "159995",
       "market": "SZ",
-      "name": "ChinaAMC CNI Semiconductor Chips ETF",
+      "name": "ChinaAMC CNI Semi-conductor Chip ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38919,7 +38897,7 @@
       "id": "SZ:159995",
       "code": "159995",
       "market": "SZ",
-      "name": "ChinaAMC CNI Semiconductor Chips ETF",
+      "name": "ChinaAMC CNI Semi-conductor Chip ETF",
       "detail": "aum 없음"
     },
     {
@@ -38928,7 +38906,7 @@
       "id": "SZ:159995",
       "code": "159995",
       "market": "SZ",
-      "name": "ChinaAMC CNI Semiconductor Chips ETF",
+      "name": "ChinaAMC CNI Semi-conductor Chip ETF",
       "detail": "ter 없음"
     },
     {
@@ -38937,7 +38915,7 @@
       "id": "SZ:159992",
       "code": "159992",
       "market": "SZ",
-      "name": "Yinhua CSI Brand Name Drug Industry ETF",
+      "name": "Yinhua Fund Management Co Ltd - Yinhua CSI Brand Name Drug Industry ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38946,7 +38924,7 @@
       "id": "SZ:159992",
       "code": "159992",
       "market": "SZ",
-      "name": "Yinhua CSI Brand Name Drug Industry ETF",
+      "name": "Yinhua Fund Management Co Ltd - Yinhua CSI Brand Name Drug Industry ETF",
       "detail": "aum 없음"
     },
     {
@@ -38955,7 +38933,7 @@
       "id": "SZ:159992",
       "code": "159992",
       "market": "SZ",
-      "name": "Yinhua CSI Brand Name Drug Industry ETF",
+      "name": "Yinhua Fund Management Co Ltd - Yinhua CSI Brand Name Drug Industry ETF",
       "detail": "ter 없음"
     },
     {
@@ -38964,7 +38942,7 @@
       "id": "SZ:159781",
       "code": "159781",
       "market": "SZ",
-      "name": "E Fund CSI STAR&CHINEXT 50 ETF",
+      "name": "E Fund CSI STAR&CHINEXT 50 Index ETF",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -38973,7 +38951,7 @@
       "id": "SZ:159781",
       "code": "159781",
       "market": "SZ",
-      "name": "E Fund CSI STAR&CHINEXT 50 ETF",
+      "name": "E Fund CSI STAR&CHINEXT 50 Index ETF",
       "detail": "aum 없음"
     },
     {
@@ -38982,7 +38960,7 @@
       "id": "SZ:159781",
       "code": "159781",
       "market": "SZ",
-      "name": "E Fund CSI STAR&CHINEXT 50 ETF",
+      "name": "E Fund CSI STAR&CHINEXT 50 Index ETF",
       "detail": "ter 없음"
     },
     {
@@ -38991,7 +38969,7 @@
       "id": "SZ:159941",
       "code": "159941",
       "market": "SZ",
-      "name": "GF NASDAQ 100 ETF QDII",
+      "name": "GF NASDAQ-100 Etf",
       "detail": "상위 편입종목이 비어 있다"
     },
     {
@@ -39000,7 +38978,7 @@
       "id": "SZ:159941",
       "code": "159941",
       "market": "SZ",
-      "name": "GF NASDAQ 100 ETF QDII",
+      "name": "GF NASDAQ-100 Etf",
       "detail": "aum 없음"
     },
     {
@@ -39009,19 +38987,8 @@
       "id": "SZ:159941",
       "code": "159941",
       "market": "SZ",
-      "name": "GF NASDAQ 100 ETF QDII",
+      "name": "GF NASDAQ-100 Etf",
       "detail": "ter 없음"
-    },
-    {
-      "sev": "warn",
-      "rule": "D1-등락률-불일치",
-      "id": "SZ:159941",
-      "code": "159941",
-      "market": "SZ",
-      "name": "GF NASDAQ 100 ETF QDII",
-      "detail": "등락률 0.84% vs price.D1 3.08%",
-      "changeRate": 0.84,
-      "d1": 3.08
     },
     {
       "sev": "info",
