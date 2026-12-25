@@ -578,11 +578,36 @@ for (const [key, members] of Object.entries(cohorts)) {
                     detail: `최신 기준일 ${newest} · 직전 영업일 ${expected} (차이 ${lagDays}일)` });
   }
   // 대다수가 최신인지도 본다. 일부만 갱신되면 화면에서 서로 다른 날을 견주게 된다.
-  const atNewest = ETFS.filter((e) => e.retAsOf === newest).length;
+  //
+  // 시장마다 쉬는 날이 다르다. 12/25 는 한국·미국·홍콩이 쉬고 일본·중국은
+  // 열었다 — 전체 최신일(12/25)로만 세면 한국 1,197종목이 모두 '뒤진' 것이 되어
+  // 멀쩡한 수집이 막혔다. 그래서 그 시장의 최신일이 전체 최신일보다 4일 안쪽
+  // 으로만 뒤졌으면(휴장) 그 시장의 최신일에 있는 종목도 최신으로 센다.
+  const marketNewest = {};
+  for (const e of ETFS) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(e.retAsOf))) continue;
+    if (!marketNewest[e.market] || e.retAsOf > marketNewest[e.market]) marketNewest[e.market] = e.retAsOf;
+  }
+  const holidayOk = (m) => marketNewest[m] && newest
+    && (Date.parse(newest) - Date.parse(marketNewest[m])) / dayMs <= 4;
+  const atNewest = ETFS.filter((e) => e.retAsOf === newest
+    || (holidayOk(e.market) && e.retAsOf === marketNewest[e.market])).length;
   const ratio = ETFS.length ? atNewest / ETFS.length : 0;
   if (newest && ratio < 0.8) {
     findings.push({ sev: 'error', rule: '자료-기준일제각각', id: '-', code: '-', market: '-', name: '(전체)',
-                    detail: `최신 기준일(${newest}) 종목이 ${atNewest}/${ETFS.length} (${(ratio * 100).toFixed(0)}%) 뿐이다` });
+                    detail: `최신 기준일(${newest}, 휴장 시장은 그 시장 최신일) 종목이 ${atNewest}/${ETFS.length} (${(ratio * 100).toFixed(0)}%) 뿐이다` });
+  }
+  // 시장 안에서도 본다. 12/21 수집은 미국 121종목 중 106종목이 12/01 에 멈춘 채
+  // 전체 비율(92%)만 넘어 저장됐다. 10종목 이상인 시장은 그 시장 최신일에
+  // 80% 이상이 있어야 한다.
+  for (const [m, d] of Object.entries(marketNewest)) {
+    const all = ETFS.filter((e) => e.market === m);
+    if (all.length < 10) continue;
+    const at = all.filter((e) => e.retAsOf === d).length;
+    if (at / all.length < 0.8) {
+      findings.push({ sev: 'error', rule: '자료-기준일제각각', id: '-', code: '-', market: m, name: `(${m} 전체)`,
+                      detail: `${m} 최신 기준일(${d}) 종목이 ${at}/${all.length} (${(at / all.length * 100).toFixed(0)}%) 뿐이다` });
+    }
   }
 
   // ── 아직 안 끝난 세션의 값이 섞였나 ──────────────────────────────────────
