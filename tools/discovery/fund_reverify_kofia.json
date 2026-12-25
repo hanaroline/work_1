@@ -1,21 +1,31 @@
 {
-  "at": "2026-12-21T06:43:56.536Z",
+  "at": "2026-12-25T12:37:21.946Z",
   "attempts": [
     {
       "label": "전자공시 첫 화면",
       "url": "https://dis.kofia.or.kr/",
       "method": "GET",
-      "ok": false,
-      "error": "TypeError: fetch failed",
-      "ms": 10521
+      "status": 200,
+      "finalUrl": "https://dis.kofia.or.kr/",
+      "contentType": "text/html",
+      "bytes": 536,
+      "encoding": "utf8",
+      "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\r\n<html>\r\n<head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=EUC-KR\">\r\n<title>Insert title here</title>\r\n<script type=\"text/javascript\" src=\"/js/com/disCommon.js\"></script>\r\n<script type=\"text/javascript\">\r\nwindow.onload = function () {\r\n\t//location.href = menuLinkUrl + \"?w2xPath=/wq/main/intro.xml\";\r\n\tlocation.href = menuLinkUrl + \"?w2xPath=/wq/main/main.xml\";  \r\n}\r\n</script>\r\n</head>\r\n<body>\r\n\r\n</body>\r\n</html>\n",
+      "ok": true,
+      "ms": 1499
     },
     {
       "label": "전자공시 펀드공시",
       "url": "https://dis.kofia.or.kr/websquare/index.jsp?w2xPath=/wq/fundann/DISFundAnnPop.xml",
       "method": "GET",
-      "ok": false,
-      "error": "TypeError: fetch failed",
-      "ms": 10494
+      "status": 200,
+      "finalUrl": "https://dis.kofia.or.kr/websquare/index.jsp?w2xPath=/wq/fundann/DISFundAnnPop.xml",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 2182,
+      "encoding": "utf8",
+      "head": "\n\n\n\n\n\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:ev='http://www.w3.org/2001/xml-events' xmlns:w2='http://www.inswave.com/websquare' xmlns:xf='http://www.w3.org/2002/xforms' lang=\"ko\" xml:lang=\"ko\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"/>\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"/>\n\t\t<meta name=\"viewport\" content=\"width=1095\"/>\n\t\t<title>\t금융투자협회 </title>\n\t\t\n\t\t<script type=\"text/javascript\">\n\t\t\n\t\t</script>\n\t\t\n\t\t\n\t\t\n\t\t<script type=\"text/javascript\">\n\t\t\ttry{\n\t\t\t\n\t\t\t\t\tif( !!document.implementation && !!document.implementation.createDocument && navigator.userAgent.match(/Opera/i) == null && document.implementation.hasFeature(\"XPath\", \"3.0\") ) {\n\t\t\t\t\t\t\tDocument.prototype.selectNodes = function(path, xNode)\t{\n\t\t\t\t\t\t\t\tif",
+      "ok": true,
+      "ms": 184
     },
     {
       "label": "펀드다모아 첫 화면",
@@ -23,7 +33,7 @@
       "method": "GET",
       "ok": false,
       "error": "TypeError: fetch failed",
-      "ms": 10496
+      "ms": 948
     },
     {
       "label": "펀드다모아 검색(추정)",
@@ -31,7 +41,7 @@
       "method": "GET",
       "ok": false,
       "error": "TypeError: fetch failed",
-      "ms": 10491
+      "ms": 10492
     },
     {
       "label": "금투협 본사이트",
@@ -39,15 +49,20 @@
       "method": "GET",
       "ok": false,
       "error": "TypeError: fetch failed",
-      "ms": 10495
+      "ms": 10489
     },
     {
       "label": "전자공시 조회 API(추정, POST)",
       "url": "https://dis.kofia.or.kr/proframeWeb/XMLSERVICES/",
       "method": "POST",
-      "ok": false,
-      "error": "TypeError: fetch failed",
-      "ms": 10495
+      "status": 200,
+      "finalUrl": "https://dis.kofia.or.kr/proframeWeb/XMLSERVICES/",
+      "contentType": "application/json;charset=UTF-8",
+      "bytes": 0,
+      "encoding": "utf8",
+      "head": "",
+      "ok": true,
+      "ms": 1295
     },
     {
       "label": "미래에셋자산운용",
@@ -60,7 +75,7 @@
       "encoding": "utf8",
       "head": "<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>안내</title><style>html,body{height:100%;margin:0}body{display:flex;align-items:center;justify-content:center;background:#f5f6f8;color:#1f2733;font-family:\"Malgun Gothic\",\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif;text-align:center}main{padding:48px 24px;max-width:560px}.t{font-size:20px;font-weight:700;margin:0 0 8px}.d{font-size:15px;color:#5a6473;margin:0}hr{border:0;border-top:1px solid #dde1e6;margin:28px auto;width:120px}</style></head><body><main><p class=\"t\">요청하신 페이지를 표시할 수 없습니다.</p><p class=\"d\">잠시 후 다시 시도해 주세요.</p><hr><p class=\"t\">The requested page cannot be displayed.</p><p class=\"d\">Please try again later.</p></main></body></html>",
       "ok": false,
-      "ms": 374
+      "ms": 630
     },
     {
       "label": "삼성자산운용",
@@ -69,11 +84,11 @@
       "status": 403,
       "finalUrl": "https://www.samsungfund.com/fund/main.do",
       "contentType": "text/html; charset=UTF-8",
-      "bytes": 4550,
+      "bytes": 4549,
       "encoding": "utf8",
       "head": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/cf.errors.css\" />\n<!--[if lt IE 9]><link rel=\"stylesheet\" id='cf_styles-ie-css' href=\"/cdn-cgi/styles/cf.errors.ie.css\" /><![endif]-->\n<style>body{margin:0;padding:0}</style>\n\n\n<!--[if gte IE 10",
       "ok": false,
-      "ms": 578
+      "ms": 1817
     },
     {
       "label": "네이버 펀드 화면(원천 자체)",
@@ -82,11 +97,11 @@
       "status": 200,
       "finalUrl": "https://stock.naver.com/domestic/fund/KR5234472706/total",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 106935,
+      "bytes": 106936,
       "encoding": "utf8",
-      "head": "<!DOCTYPE html><html lang=\"ko\" class=\"\" data-theme=\"light\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><meta name=\"viewport\" content=\"width=1366, initial-scale=1.0, user-scalable=yes\"/><link rel=\"preload\" as=\"image\" href=\"https://ssl.pstatic.net/imgstock/fn/real/logo/brand/domestic/StockCommonFUND.svg\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261217-8fc49b5/_next/static/chunks/0ddedx51w41xk.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261217-8fc49b5/_next/static/chunks/18u5neo2kykt4.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261217-8fc49b5/_next/static/chunks/1wk0oix5loxus.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261217-8fc49b5/_next/st",
+      "head": "<!DOCTYPE html><html lang=\"ko\" class=\"\" data-theme=\"light\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><meta name=\"viewport\" content=\"width=1366, initial-scale=1.0, user-scalable=yes\"/><link rel=\"preload\" as=\"image\" href=\"https://ssl.pstatic.net/imgstock/fn/real/logo/brand/domestic/StockCommonFUND.svg\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261223-7bc71f5/_next/static/chunks/14dmm4c2osiaq.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261223-7bc71f5/_next/static/chunks/0tm643ohwhphg.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261223-7bc71f5/_next/static/chunks/3qb49yeawsrcw.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261223-7bc71f5/_next/st",
       "ok": true,
-      "ms": 828
+      "ms": 1340
     },
     {
       "label": "FnGuide 펀드",
@@ -95,24 +110,24 @@
       "status": 200,
       "finalUrl": "https://www.fnguide.com/",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 120332,
+      "bytes": 119528,
       "encoding": "utf8",
       "head": "\r\n<!DOCTYPE html>\r\n<html lang=\"ko\">\r\n<head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <!--Str : favicon -->\r\n    <link rel=\"icon\" href=\"/favicon.ico?v=20251020\">\r\n    <!--End : favicon -->\r\n    <!--Str : apple-touch-icon -->\r\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon-180.png\">\r\n    <link rel=\"apple-touch-icon\" sizes=\"167x167\" href=\"/apple-touch-icon-167.png\">\r\n    <link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"/apple-touch-icon-152.png\">\r\n    <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\"> <!-- fallback -->\r\n    <!--End : apple-touch-icon -->\r\n    <!--Str : og Setting-->\r\n    <meta property=\"og:title\" content=\"FnGuide\">\r\n    <meta property=\"og:description\" content=\"FnGuide\">\r\n    <meta property=\"og:image\" content=\"https://www.fnguide.com/images/img/og-img.png\">\r\n    <meta ",
       "ok": true,
-      "ms": 1249
+      "ms": 1462
     },
     {
       "label": "에프앤가이드 펀드닥터",
       "url": "http://www.funddoctor.co.kr/",
       "method": "GET",
       "status": 200,
-      "finalUrl": "http://www.funddoctor.co.kr/",
-      "contentType": "text/html",
-      "bytes": 370,
+      "finalUrl": "https://www.funddoctor.co.kr/",
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 42168,
       "encoding": "utf8",
-      "head": "<br>\r\n<br>\r\n<center>\r\n<h2>\r\nThe request / response that are contrary to the Web firewall security policies have been blocked.\r\n</h2>\r\n<table>\r\n<tr>\r\n<td>Detect time</td>\r\n<td>2026-12-21 15:45:05</td>\r\n</tr>\r\n<tr>\r\n<td>Detect client IP</td>\r\n<td>20.169.52.162</td>\r\n</tr>\r\n<tr>\r\n<td>Detect URL</td>\r\n<td>http://www.funddoctor.co.kr/</td>\r\n</tr>\r\n</table>\r\n</center>\r\n<br>",
+      "head": "\r\n<!DOCTYPE html>\r\n<html>\r\n<body>\r\n<!-- Google Tag Manager -->\r\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\r\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\r\n})(window,document,'script','dataLayer','GTM-WSBDNCL');</script>\r\n<!-- End Google Tag Manager -->\r\n<!-- 2019.12.26 김사랑 추가 Google Tag Manager >\r\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\r\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\r\n})(window,document,'script','dataLayer','GTM-KQP52TQ');</script>\r\n<End Google Tag Manager -->\r\n\r",
       "ok": true,
-      "ms": 1574
+      "ms": 4111
     }
   ],
   "errors": [],
@@ -122,9 +137,9 @@
       "name": "IBK그랑프리국공채MMF법인투자신탁 1[국공채]",
       "company": "아이비케이자산운용",
       "type": "MMF",
-      "basePrice": 1027.98,
-      "aum": 12230287199318,
-      "nav": 12572535567677,
+      "basePrice": 1028.61,
+      "aum": 11696970145340,
+      "nav": 12031573769312,
       "feeMin": 0.093,
       "feeMax": 0.168,
       "classSample": [
@@ -150,9 +165,9 @@
       "name": "우리큰만족법인MMF 1(국공채)",
       "company": "우리자산운용",
       "type": "MMF",
-      "basePrice": 1003.53,
-      "aum": 10660609171642,
-      "nav": 10698195655001,
+      "basePrice": 1004.14,
+      "aum": 9682854037120,
+      "nav": 9722957132095,
       "feeMin": 0.078,
       "feeMax": 0.098,
       "classSample": [
@@ -173,9 +188,9 @@
       "name": "KB법인용MMF I-1(운용)",
       "company": "케이비자산운용",
       "type": "MMF",
-      "basePrice": 1008.86,
-      "aum": 10504913647624,
-      "nav": 10597967083569,
+      "basePrice": 1009.49,
+      "aum": 9188985853930,
+      "nav": 9276164078419,
       "feeMin": 0.06,
       "feeMax": 0.09,
       "classSample": [
@@ -192,13 +207,36 @@
       ]
     },
     {
+      "code": "KR5103373936",
+      "name": "한화골드법인MMF-KM3(국공채)",
+      "company": "한화자산운용",
+      "type": "MMF",
+      "basePrice": 1016.86,
+      "aum": 7057415445561,
+      "nav": 7176411602482,
+      "feeMin": 0.06,
+      "feeMax": 0.1,
+      "classSample": [
+        {
+          "code": "K55213D38804",
+          "name": "한화골드법인MMF-KM3(국공채)종류C",
+          "fee": 0.1
+        },
+        {
+          "code": "K55213D38812",
+          "name": "한화골드법인MMF-KM3(국공채)종류C-W",
+          "fee": 0.06
+        }
+      ]
+    },
+    {
       "code": "KR5102161936",
       "name": "하나신종MMF(S-29)",
       "company": "하나자산운용",
       "type": "MMF",
-      "basePrice": 1023.91,
-      "aum": 7859111004795,
-      "nav": 8047045162491,
+      "basePrice": 1024.55,
+      "aum": 6635560593003,
+      "nav": 6798467582111,
       "feeMin": 0.094,
       "feeMax": 0.132,
       "classSample": [
@@ -217,35 +255,12 @@
           "name": "하나신종MMF(S-29)ClassC-e"
         }
       ]
-    },
-    {
-      "code": "KR5103373936",
-      "name": "한화골드법인MMF-KM3(국공채)",
-      "company": "한화자산운용",
-      "type": "MMF",
-      "basePrice": 1016.24,
-      "aum": 7589320883776,
-      "nav": 7712597128381,
-      "feeMin": 0.06,
-      "feeMax": 0.1,
-      "classSample": [
-        {
-          "code": "K55213D38804",
-          "name": "한화골드법인MMF-KM3(국공채)종류C",
-          "fee": 0.1
-        },
-        {
-          "code": "K55213D38812",
-          "name": "한화골드법인MMF-KM3(국공채)종류C-W",
-          "fee": 0.06
-        }
-      ]
     }
   ],
   "summary": {
     "attempted": 11,
-    "reached": 3,
-    "blocked": 8,
+    "reached": 6,
+    "blocked": 5,
     "usableForComparison": 0,
     "usableLabels": []
   },
