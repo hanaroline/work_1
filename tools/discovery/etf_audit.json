@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-25T15:09:07.695Z",
-  "dataUpdatedAt": "2026-12-25T15:09:07.171Z",
+  "at": "2026-12-26T01:48:33.448Z",
+  "dataUpdatedAt": "2026-12-26T01:48:33.077Z",
   "total": 1391,
   "counts": {
     "error": 0,
-    "warn": 2194,
+    "warn": 2199,
     "info": 1322
   },
   "errorEtfCount": 0,
@@ -85,7 +85,7 @@
     {
       "rule": "D1-등락률-불일치",
       "sev": "warn",
-      "count": 841,
+      "count": 846,
       "examples": [
         {
           "sev": "warn",
@@ -143,7 +143,7 @@
           "d1": 0
         }
       ],
-      "etfCount": 841
+      "etfCount": 846
     },
     {
       "rule": "유형평균-한종목이흔듦",
@@ -1020,7 +1020,7 @@
           "code": "0259R0",
           "market": "KR",
           "name": "ACE 글로벌메모리반도체TOP3채권혼합액티브",
-          "detail": "야후 일봉이 없어 네이버 시장가 수익률로 채웠다 — 총수익률이 아니다 (3칸, 기준일 2026-12-23)",
+          "detail": "야후 일봉이 없어 네이버 시장가 수익률로 채웠다 — 총수익률이 아니다 (3칸, 기준일 2026-12-24)",
           "periods": 3
         }
       ],
@@ -29895,7 +29895,7 @@
       "code": "0259R0",
       "market": "KR",
       "name": "ACE 글로벌메모리반도체TOP3채권혼합액티브",
-      "detail": "야후 일봉이 없어 네이버 시장가 수익률로 채웠다 — 총수익률이 아니다 (3칸, 기준일 2026-12-23)",
+      "detail": "야후 일봉이 없어 네이버 시장가 수익률로 채웠다 — 총수익률이 아니다 (3칸, 기준일 2026-12-24)",
       "periods": 3
     },
     {
@@ -38154,6 +38154,17 @@
       "detail": "ter 없음"
     },
     {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "JP:2516",
+      "code": "2516",
+      "market": "JP",
+      "name": "TSE Growth 250 ETF",
+      "detail": "등락률 -1.45% vs price.D1 0%",
+      "changeRate": -1.45,
+      "d1": 0
+    },
+    {
       "sev": "info",
       "rule": "총보수-없음",
       "id": "JP:1545",
@@ -38170,6 +38181,17 @@
       "market": "JP",
       "name": "Listed Index Fund US Equity (NASDAQ100) No Currency Hedge",
       "detail": "ter 없음"
+    },
+    {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "JP:2568",
+      "code": "2568",
+      "market": "JP",
+      "name": "Listed Index Fund US Equity (NASDAQ100) No Currency Hedge",
+      "detail": "등락률 -0.26% vs price.D1 0%",
+      "changeRate": -0.26,
+      "d1": 0
     },
     {
       "sev": "info",
@@ -38190,6 +38212,17 @@
       "detail": "ter 없음"
     },
     {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "JP:1655",
+      "code": "1655",
+      "market": "JP",
+      "name": "iShares S&P 500 ETF",
+      "detail": "등락률 0.3% vs price.D1 0%",
+      "changeRate": 0.3,
+      "d1": 0
+    },
+    {
       "sev": "info",
       "rule": "총보수-없음",
       "id": "JP:1657",
@@ -38199,6 +38232,17 @@
       "detail": "ter 없음"
     },
     {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "JP:1657",
+      "code": "1657",
+      "market": "JP",
+      "name": "iShares Core MSCI Kokusai ETF",
+      "detail": "등락률 0.24% vs price.D1 0%",
+      "changeRate": 0.24,
+      "d1": 0
+    },
+    {
       "sev": "info",
       "rule": "총보수-없음",
       "id": "JP:2559",
@@ -38206,6 +38250,17 @@
       "market": "JP",
       "name": "MAXIS World Equity (MSCI ACWI) ETF",
       "detail": "ter 없음"
+    },
+    {
+      "sev": "warn",
+      "rule": "D1-등락률-불일치",
+      "id": "JP:2559",
+      "code": "2559",
+      "market": "JP",
+      "name": "MAXIS World Equity (MSCI ACWI) ETF",
+      "detail": "등락률 0.45% vs price.D1 0%",
+      "changeRate": 0.45,
+      "d1": 0
     },
     {
       "sev": "info",
