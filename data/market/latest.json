@@ -1,6 +1,6 @@
 {
-  "generated_at_kst": "2026-12-26 07:32:07",
-  "generated_at_utc": "2026-12-25 22:32:07",
+  "generated_at_kst": "2026-12-26 10:12:26",
+  "generated_at_utc": "2026-12-26 01:12:26",
   "sources": {
     "yahoo:kospi": {
       "ok": true
@@ -775,6 +775,7 @@
       "change": -3.47,
       "change_pct": -0.2597,
       "currency": "KRW",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.45,
         "m1": -0.74,
@@ -985,6 +986,7 @@
       "change": -0.009,
       "change_pct": -0.0056,
       "currency": "JPY",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": 0.19,
         "m1": 1.59,
@@ -1562,13 +1564,14 @@
       "low": 1.0697,
       "volume": 0,
       "prev_close": 1.0675,
-      "change": 0.003,
-      "change_pct": 0.2783,
+      "change": 0.0029,
+      "change_pct": 0.2751,
       "currency": "USD",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.25,
-        "m1": -2.35,
-        "m3": -5.89,
+        "m1": -2.36,
+        "m3": -5.9,
         "m6": -5.79,
         "y1": -9.25,
         "ytd": -8.88,
@@ -1595,6 +1598,7 @@
       "change": -0.0339,
       "change_pct": -0.5056,
       "currency": "CNY",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.51,
         "m1": 0.11,
@@ -1615,32 +1619,32 @@
     },
     "btc": {
       "symbol": "BTC-USD",
-      "date": "2026-12-25",
-      "close": 49934.8984,
-      "open": 49192.8125,
-      "high": 50582.8398,
-      "low": 49099.4258,
-      "volume": 26795855872,
+      "date": "2026-12-26",
+      "close": 49776.4414,
+      "open": 49857.8828,
+      "high": 49904.9062,
+      "low": 49705.9414,
+      "volume": 25853110272,
       "prev_close": 49187.4961,
-      "change": 747.4023,
-      "change_pct": 1.5195,
+      "change": 588.9453,
+      "change_pct": 1.1973,
       "currency": "USD",
       "perf": {
-        "w1": 9.26,
-        "m1": -17.3,
-        "m3": -40.58,
-        "m6": -16.39,
-        "y1": -42.76,
-        "ytd": -42.94,
+        "w1": 5.8,
+        "m1": -17.72,
+        "m3": -41.03,
+        "m6": -17.06,
+        "y1": -42.98,
+        "ytd": -43.12,
         "unit": "%",
-        "from": "2024-12-25"
+        "from": "2024-12-26"
       },
       "pos1y": {
         "pct": 5.8,
-        "n": 365,
+        "n": 364,
         "lo": 43018.3359,
         "hi": 96929.3281,
-        "from": "2025-12-26"
+        "from": "2025-12-27"
       }
     },
     "stoxx600": {
@@ -1885,32 +1889,32 @@
     },
     "eth": {
       "symbol": "ETH-USD",
-      "date": "2026-12-25",
-      "close": 1592.5,
-      "open": 1560.1012,
-      "high": 1621.7766,
-      "low": 1555.7148,
-      "volume": 8974222336,
+      "date": "2026-12-26",
+      "close": 1584.71,
+      "open": 1587.8922,
+      "high": 1588.1127,
+      "low": 1582.0345,
+      "volume": 9089898496,
       "prev_close": 1559.9957,
-      "change": 32.5043,
-      "change_pct": 2.0836,
+      "change": 24.7142,
+      "change_pct": 1.5843,
       "currency": "USD",
       "perf": {
-        "w1": 5.13,
-        "m1": -5.81,
-        "m3": -40.81,
-        "m6": 1.77,
-        "y1": -45.15,
-        "ytd": -46.33,
+        "w1": 1.37,
+        "m1": -6.1,
+        "m3": -41.2,
+        "m6": 0.51,
+        "y1": -45.84,
+        "ytd": -46.59,
         "unit": "%",
-        "from": "2024-12-25"
+        "from": "2024-12-26"
       },
       "pos1y": {
-        "pct": 7.9,
-        "n": 365,
+        "pct": 8.0,
+        "n": 364,
         "lo": 1327.8859,
         "hi": 3354.7227,
-        "from": "2025-12-26"
+        "from": "2025-12-27"
       }
     },
     "platinum": {
@@ -1955,6 +1959,7 @@
       "change": -0.0707,
       "change_pct": -0.2139,
       "currency": "TWD",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.35,
         "m1": 0.19,
@@ -1983,8 +1988,9 @@
       "volume": 0,
       "prev_close": 1.275,
       "change": 0.0046,
-      "change_pct": 0.3621,
+      "change_pct": 0.359,
       "currency": "USD",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": 0.03,
         "m1": -2.41,
@@ -4286,6 +4292,7 @@
       "change": -0.0016,
       "change_pct": -0.0283,
       "currency": "BRL",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.36,
         "m1": -4.41,
@@ -4306,7 +4313,7 @@
     },
     "audusd": {
       "symbol": "AUDUSD=X",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "close": 0.6526,
       "open": 0.652,
       "high": 0.6526,
@@ -4318,20 +4325,20 @@
       "currency": "USD",
       "perf": {
         "w1": 1.24,
-        "m1": -1.63,
+        "m1": -1.54,
         "m3": -6.88,
         "m6": -5.43,
-        "y1": -2.63,
+        "y1": -2.68,
         "ytd": -2.57,
         "unit": "%",
         "from": "2024-12-25"
       },
       "pos1y": {
         "pct": 4.2,
-        "n": 260,
+        "n": 259,
         "lo": 0.6392,
         "hi": 0.7255,
-        "from": "2025-12-26"
+        "from": "2025-12-29"
       }
     },
     "usdchf": {
@@ -4346,6 +4353,7 @@
       "change": -0.0043,
       "change_pct": -0.4992,
       "currency": "CHF",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.66,
         "m1": 3.03,
@@ -4376,6 +4384,7 @@
       "change": 0.081,
       "change_pct": 0.0872,
       "currency": "INR",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": 0.69,
         "m1": 0.13,
@@ -4406,6 +4415,7 @@
       "change": -70.0,
       "change_pct": -0.2686,
       "currency": "VND",
+      "quote_basis": "meta.regularMarketPrice (일봉 종가 미기재)",
       "perf": {
         "w1": -0.48,
         "m1": 0.83,
@@ -6992,16 +7002,6 @@
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       },
-      "ust10y": {
-        "w1": 4.0,
-        "m1": 5.0,
-        "m3": -16.0,
-        "m6": -1.0,
-        "y1": -7.0,
-        "ytd": -8.0,
-        "unit": "bp",
-        "basis": "명목 기간변화 − 실질 기간변화"
-      },
       "ust5y": {
         "w1": 5.0,
         "m1": 5.0,
@@ -7009,6 +7009,16 @@
         "m6": -3.0,
         "y1": -8.0,
         "ytd": -10.0,
+        "unit": "bp",
+        "basis": "명목 기간변화 − 실질 기간변화"
+      },
+      "ust10y": {
+        "w1": 4.0,
+        "m1": 5.0,
+        "m3": -16.0,
+        "m6": -1.0,
+        "y1": -7.0,
+        "ytd": -8.0,
         "unit": "bp",
         "basis": "명목 기간변화 − 실질 기간변화"
       }
@@ -10599,7 +10609,7 @@
     }
   },
   "usdkrw_naver": {
-    "rate": 1340.0,
+    "rate": 1340.2,
     "source_url": "https://stock.naver.com/api/securityService/marketindex/majors/exchange",
     "note": "매매기준율"
   },
@@ -12642,8 +12652,8 @@
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
           "w1": -0.7,
-          "m1": -3.07,
-          "m3": -8.27,
+          "m1": -3.08,
+          "m3": -8.28,
           "m6": -18.81,
           "y1": -18.21,
           "ytd": -15.54,
@@ -12690,14 +12700,15 @@
         "basis": "재정환율(USD 경유 계산)",
         "perf": {
           "w1": 0.78,
-          "m1": -2.36,
+          "m1": -2.27,
           "m3": -9.24,
           "m6": -18.5,
-          "y1": -12.24,
+          "y1": -12.29,
           "ytd": -9.69,
           "unit": "%",
           "from": "2024-12-25"
         },
+        "date_note": "두 다리의 기준일이 다르다: 2026-12-25 / 2026-12-26",
         "note_ko": "호주 자원·배당 상품의 환산 기준. 원자재 값과 같이 간다",
         "note_en": "Conversion base for Australian resource and dividend products; tracks commodities"
       },
@@ -12733,13 +12744,13 @@
         "date": "2026-12-25",
         "close": 1.0704,
         "prev_close": 1.0675,
-        "change": 0.003,
-        "change_pct": 0.2783,
+        "change": 0.0029,
+        "change_pct": 0.2751,
         "basis": "야후 직접",
         "perf": {
           "w1": -0.25,
-          "m1": -2.35,
-          "m3": -5.89,
+          "m1": -2.36,
+          "m3": -5.9,
           "m6": -5.79,
           "y1": -9.25,
           "ytd": -8.88,
@@ -12830,7 +12841,7 @@
         "close": 1.2796,
         "prev_close": 1.275,
         "change": 0.0046,
-        "change_pct": 0.3621,
+        "change_pct": 0.359,
         "basis": "야후 직접",
         "perf": {
           "w1": 0.03,
