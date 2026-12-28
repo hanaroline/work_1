@@ -481,6 +481,23 @@ disclosed('REST_FV_MIN', '공정가격(원)', `나머지 ${REST.length}종(원�
   }
 }
 
+// ── 홈페이지 청약 진행 건수 ─────────────────────────────────────────────────
+// 분석자료 1쪽·발표판 표지에 "청약 진행중 N건" 으로 찍힌다. 대장에 없던 값이라
+// 다른 주장과 숫자가 우연히 겹친 주만 역방향 대조를 통과했다(2026-12-28: 39건에서 걸림).
+if (A.onOfferNow != null) {
+  add({
+    id: 'OFFER_NOW_COUNT', kind: 'data_quality', metric: '청약 진행 건수',
+    text: '미래에셋증권 ELS/DLS 캘린더에서 청약 진행중인 상품 수(ELB 포함)',
+    value: A.onOfferNow, unit: '건',
+    series: '미래에셋증권 ELS/DLS 캘린더 목록 API (자체 수집)',
+    as_of: String(A.checkedAt || '').slice(0, 10) || FILED,
+    tier: 1, source_url: 'https://securities.miraeasset.com/hks/hks4022/n01.do',
+    verdict: 'confirmed', render: 'assert',
+    note: 'tools/discovery/offer_states.json 의 진행상태 01 건수',
+    printed_on: ['p1-asof'],
+  });
+}
+
 // ── 시세 이월 (백테스트 A 의 한계) ──────────────────────────────────────────
 if (STALE.length) {
   add({
