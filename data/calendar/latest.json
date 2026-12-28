@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-21 10:10 KST",
- "builtAtUtc": "2026-12-21T01:10:22Z",
+ "builtAt": "2026-12-28 10:10 KST",
+ "builtAtUtc": "2026-12-28T01:10:38Z",
  "window": {
-  "from": "2026-11-06",
-  "to": "2028-05-04"
+  "from": "2026-11-13",
+  "to": "2028-05-11"
  },
  "note": "증시 일정 캘린더. confirmed 는 official(공식 확인) · websearch(검색 교차 확인) · tentative(기관이 잠정으로 공표) · estimate(제공사 추정 구간) · rule(규칙으로 만든 날짜) 다. 확정이 아닌 것은 화면에서 배지로 구분한다.",
  "confirmed_legend": {
@@ -21,17 +21,17 @@
   "rule": "Derived from the usual release cadence — not confirmed"
  },
  "counts": {
-  "policy": 56,
-  "indicator": 165,
+  "policy": 57,
+  "indicator": 163,
   "earnings": 264,
-  "conference": 8,
-  "supply": 37,
+  "conference": 7,
+  "supply": 36,
   "holiday": 87,
   "other": 1,
-  "total": 618,
+  "total": 615,
   "confirmed": {
-   "official": 397,
-   "websearch": 9,
+   "official": 395,
+   "websearch": 8,
    "tentative": 0,
    "estimate": 0,
    "rule": 212
@@ -78,10 +78,10 @@
  "context": {
   "policy_rate_us": {
    "effr_pct": 4.14,
-   "date": "2026-12-17",
+   "date": "2026-12-23",
    "percentile_1": 4.11,
    "percentile_99": 4.2,
-   "volume_bn_usd": 88,
+   "volume_bn_usd": 99,
    "note": "실효 연방기금금리. 하루 지연 공표라 시세일보다 하루 이르다",
    "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr",
    "perf": {
@@ -92,31 +92,31 @@
     "y1": 50.0,
     "ytd": 50.0,
     "unit": "bp",
-    "from": "2025-05-14"
+    "from": "2025-05-20"
    },
    "series_days": 400
   },
   "fed_implied": {
-   "contract_price": 95.65,
-   "implied_rate_pct": 4.35,
-   "quote_date": "2026-12-21",
+   "contract_price": 95.83,
+   "implied_rate_pct": 4.17,
+   "quote_date": "2026-12-28",
    "note": "해당 결제월의 평균 연방기금금리 기대치. policy_rate_us.effr 와 견주십시오 — 단기 국채와 견주면 안 됩니다(국채는 정책금리 위에서 거래되는 게 보통)",
    "source": "CBOT 30일 연방기금 금리선물 (ZQ=F)",
    "effr_pct": 4.14,
-   "vs_effr_bp": 21,
+   "vs_effr_bp": 3,
    "perf": {
-    "w1": 27.8,
-    "m1": 47.1,
-    "m3": 60.6,
-    "m6": 72.3,
-    "y1": 62.6,
-    "ytd": 62.6,
+    "w1": 10.6,
+    "m1": 28.8,
+    "m3": 42.4,
+    "m6": 54.0,
+    "y1": 44.3,
+    "ytd": 44.3,
     "unit": "bp",
     "basis": "내재금리(100 − 가격) 기준. 선물 가격 등락률에서 되짚었다"
    }
   },
   "rates_kr": {
-   "call": 3.301,
+   "call": 3.277,
    "cd91": 3.42,
    "cofix_new": 3.74,
    "cofix_balance": 3.38,
@@ -131,55 +131,55 @@
     "COFIX 신잔액"
    ],
    "ktb10y_errors": [
-    "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100213 bytes)",
+    "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100714 bytes)",
     "nds/south-korea-10-year-bond-yield -> HTTP Error 403: Forbidden"
    ],
-   "ktb1y": 3.67,
-   "ktb5y": 3.611,
-   "ktb10y": 3.677,
+   "ktb1y": 3.652,
+   "ktb5y": 3.543,
+   "ktb10y": 3.642,
    "perf": {
     "ktb1y": {
-     "w1": 0.9,
-     "m1": 5.0,
-     "m3": -0.6,
+     "w1": -1.6,
+     "m1": -2.5,
+     "m3": -7.4,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb5y": {
-     "w1": 1.8,
-     "m1": -11.7,
-     "m3": -66.4,
+     "w1": -5.7,
+     "m1": -19.1,
+     "m3": -80.2,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb10y": {
-     "w1": 5.4,
-     "m1": -18.0,
-     "m3": -78.0,
+     "w1": -2.9,
+     "m1": -19.0,
+     "m3": -89.7,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "cd91": {
      "w1": 0.0,
-     "m1": 4.0,
-     "m3": 22.0,
+     "m1": 2.0,
+     "m3": 21.0,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "call": {
-     "w1": -0.6,
-     "m1": 22.7,
-     "m3": 26.8,
+     "w1": -1.4,
+     "m1": -4.4,
+     "m3": 22.9,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "cofix_new": {
-     "w1": 12.0,
+     "w1": 0.0,
      "m1": 12.0,
      "m3": 56.0,
      "unit": "bp",
@@ -187,7 +187,7 @@
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "cofix_balance": {
-     "w1": 12.0,
+     "w1": 0.0,
      "m1": 12.0,
      "m3": 33.0,
      "unit": "bp",
@@ -196,7 +196,7 @@
     }
    }
   },
-  "asof_kst": "2026-12-21 10:07:58"
+  "asof_kst": "2026-12-28 10:07:42"
  },
  "holidays": [
   {
@@ -3087,7 +3087,7 @@
    "source_en": "Federal Reserve — FOMC meeting calendars",
    "minutes_rule_en": "Minutes three weeks after the meeting, 14:00 local",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-21"
+   "fetched_at": "2026-12-28"
   },
   {
    "key": "bok",
@@ -3126,7 +3126,7 @@
    "source_en": "ECB — Meetings of the Governing Council and the General Council",
    "projections_note_en": "ECB staff macroeconomic projections accompany the March, June, September and December meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-21"
+   "fetched_at": "2026-12-28"
   },
   {
    "key": "boj",
@@ -3144,7 +3144,7 @@
    "source_en": "Bank of Japan — Monetary Policy Meetings",
    "projections_note_en": "The quarterly Outlook Report accompanies the January, April, July and October meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-21"
+   "fetched_at": "2026-12-28"
   },
   {
    "key": "boe",
@@ -3162,7 +3162,7 @@
    "source_en": "Bank of England — Upcoming MPC dates",
    "projections_note_en": "A Monetary Policy Report and press conference accompany the February, April (May), July (August) and November meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-21"
+   "fetched_at": "2026-12-28"
   },
   {
    "key": "pboc",
@@ -3566,207 +3566,6 @@
   }
  ],
  "events": [
-  {
-   "id": "indicator-us-empsit-2026-11-06",
-   "date": "2026-11-06",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
-   "title_en": "US Employment Situation",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
-   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2026-11-06 22:30",
-   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "official",
-   "tags": [
-    "indicator",
-    "us-empsit"
-   ]
-  },
-  {
-   "id": "indicator-kr-bop-2026-11-06",
-   "date": "2026-11-06",
-   "end_date": null,
-   "country": "kr",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "한국 국제수지 (경상수지)",
-   "title_en": "Korea Balance of Payments",
-   "org": "한국은행",
-   "org_en": "Bank of Korea",
-   "detail_ko": "통상 매월 초순 08:00",
-   "detail_en": "Usually in the first third of the month, 08:00",
-   "time_local": "08:00",
-   "tz": "Asia/Seoul",
-   "time_kst": "2026-11-06 08:00",
-   "url": "https://www.bok.or.kr/portal/bbs/P0000559/list.do?menuNo=200690",
-   "source": "한국은행",
-   "source_en": "Bank of Korea",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "kr-bop"
-   ]
-  },
-  {
-   "id": "conf-aha-2026",
-   "date": "2026-11-07",
-   "end_date": "2026-11-09",
-   "country": "us",
-   "category": "conference",
-   "importance": 2,
-   "title_ko": "미국심장협회 학술대회 (AHA Scientific Sessions 2026)",
-   "title_en": "AHA Scientific Sessions 2026",
-   "org": "AHA",
-   "org_en": "AHA",
-   "detail_ko": "심혈관 · 대사 · 시카고 (McCormick Place)",
-   "detail_en": "Cardiovascular, metabolic · Chicago, IL",
-   "time_local": null,
-   "tz": null,
-   "time_kst": null,
-   "url": "https://professional.heart.org/en/meetings",
-   "source": "American Heart Association — Meetings",
-   "source_en": "American Heart Association — Meetings",
-   "confirmed": "websearch",
-   "tags": [
-    "conference",
-    "bio",
-    "aha"
-   ]
-  },
-  {
-   "id": "indicator-cn-trade-2026-11-07",
-   "date": "2026-11-07",
-   "end_date": null,
-   "country": "cn",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "중국 수출입 (해관총서)",
-   "title_en": "China Trade Balance",
-   "org": "중국 해관총서",
-   "org_en": "General Administration of Customs China",
-   "detail_ko": "통상 매월 상순 — 발표 시각이 고정돼 있지 않다",
-   "detail_en": "Usually in the first third of the month — no fixed release time",
-   "time_local": null,
-   "tz": "Asia/Shanghai",
-   "time_kst": null,
-   "url": "http://english.customs.gov.cn/",
-   "source": "중국 해관총서",
-   "source_en": "General Administration of Customs China",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "cn-trade"
-   ]
-  },
-  {
-   "id": "indicator-us-cpi-2026-11-10",
-   "date": "2026-11-10",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "미국 소비자물가지수 (CPI)",
-   "title_en": "US Consumer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
-   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2026-11-10 22:30",
-   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "official",
-   "tags": [
-    "indicator",
-    "us-cpi"
-   ]
-  },
-  {
-   "id": "indicator-kr-employment-2026-11-11",
-   "date": "2026-11-11",
-   "end_date": null,
-   "country": "kr",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "한국 고용동향",
-   "title_en": "Korea Employment Trends",
-   "org": "통계청",
-   "org_en": "Statistics Korea",
-   "detail_ko": "통상 매월 중순 08:00",
-   "detail_en": "Usually mid-month, 08:00",
-   "time_local": "08:00",
-   "tz": "Asia/Seoul",
-   "time_kst": "2026-11-11 08:00",
-   "url": "https://kostat.go.kr/board.es?mid=a10301020600&bid=210",
-   "source": "통계청",
-   "source_en": "Statistics Korea",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "kr-employment"
-   ]
-  },
-  {
-   "id": "kr-option-expiry-2026-11-12",
-   "date": "2026-11-12",
-   "end_date": null,
-   "country": "kr",
-   "category": "supply",
-   "importance": 2,
-   "title_ko": "코스피200 옵션 만기일",
-   "title_en": "KOSPI 200 option expiry",
-   "org": "한국거래소 파생상품 상품명세",
-   "org_en": "Korea Exchange — derivatives contract specifications",
-   "detail_ko": "매월 두 번째 목요일 · 만기 전후로 프로그램 매매(차익거래 청산)가 몰려 지수가 흔들린다",
-   "detail_en": "The second Thursday of every month · Program trading (index-arbitrage unwinds) clusters around expiry and shakes the index",
-   "time_local": null,
-   "tz": null,
-   "time_kst": null,
-   "url": "https://global.krx.co.kr/contents/GLB/05/0505/0505010000/GLB0505010000.jsp",
-   "source": "한국거래소 파생상품 상품명세",
-   "source_en": "Korea Exchange — derivatives contract specifications",
-   "confirmed": "rule",
-   "tags": [
-    "supply",
-    "kr-option-expiry"
-   ]
-  },
-  {
-   "id": "indicator-us-claims-2026-11-12",
-   "date": "2026-11-12",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "미국 신규 실업수당 청구건수 (주간)",
-   "title_en": "US Initial Jobless Claims",
-   "org": "美 노동부 (DOL)",
-   "org_en": "Department of Labor",
-   "detail_ko": "매주 목요일 08:30 ET",
-   "detail_en": "Every Thursday, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2026-11-12 22:30",
-   "url": "https://www.dol.gov/ui/data.pdf",
-   "source": "美 노동부 (DOL)",
-   "source_en": "Department of Labor",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-claims"
-   ]
-  },
   {
    "id": "indicator-us-ppi-2026-11-13",
    "date": "2026-11-13",
@@ -5844,32 +5643,6 @@
    ]
   },
   {
-   "id": "earnings-UNH-2027-01-12",
-   "date": "2027-01-12",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "유나이티드헬스 실적발표",
-   "title_en": "UnitedHealth Group earnings",
-   "org": "UNH",
-   "org_en": "UNH",
-   "detail_ko": "회사 IR 공지가 원문이다",
-   "detail_en": "The company's IR notice is the record",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://finance.yahoo.com/quote/UNH",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "UNH"
-   ]
-  },
-  {
    "id": "indicator-us-cpi-2027-01-13",
    "date": "2027-01-13",
    "end_date": null,
@@ -6302,6 +6075,32 @@
     "earnings",
     "us",
     "BAC"
+   ]
+  },
+  {
+   "id": "earnings-UNH-2027-01-15",
+   "date": "2027-01-15",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "유나이티드헬스 실적발표",
+   "title_en": "UnitedHealth Group earnings",
+   "org": "UNH",
+   "org_en": "UNH",
+   "detail_ko": "회사 IR 공지가 원문이다",
+   "detail_en": "The company's IR notice is the record",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "https://finance.yahoo.com/quote/UNH",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "UNH"
    ]
   },
   {
@@ -7906,32 +7705,6 @@
     "earnings",
     "us",
     "APH"
-   ]
-  },
-  {
-   "id": "earnings-WM-2027-01-27",
-   "date": "2027-01-27",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "웨이스트매니지먼트 실적발표",
-   "title_en": "Waste Management earnings",
-   "org": "WM",
-   "org_en": "WM",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://investors.wm.com/phoenix.zhtml?c=119743&p=irol-IRHome",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "WM"
    ]
   },
   {
@@ -10003,6 +9776,32 @@
     "earnings",
     "us",
     "UBER"
+   ]
+  },
+  {
+   "id": "earnings-WM-2027-02-03",
+   "date": "2027-02-03",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "웨이스트매니지먼트 실적발표",
+   "title_en": "Waste Management earnings",
+   "org": "WM",
+   "org_en": "WM",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://investors.wm.com/phoenix.zhtml?c=119743&p=irol-IRHome",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "WM"
    ]
   },
   {
@@ -13651,6 +13450,31 @@
     "earnings",
     "us",
     "MNST"
+   ]
+  },
+  {
+   "id": "indicator-us-claims-2027-02-25",
+   "date": "2027-02-25",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 신규 실업수당 청구건수 (주간)",
+   "title_en": "US Initial Jobless Claims",
+   "org": "美 노동부 (DOL)",
+   "org_en": "Department of Labor",
+   "detail_ko": "매주 목요일 08:30 ET",
+   "detail_en": "Every Thursday, 08:30 ET",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-02-25 22:30",
+   "url": "https://www.dol.gov/ui/data.pdf",
+   "source": "美 노동부 (DOL)",
+   "source_en": "Department of Labor",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "us-claims"
    ]
   },
   {
@@ -17526,6 +17350,106 @@
     "conference",
     "bio",
     "ada"
+   ]
+  },
+  {
+   "id": "pboc-lpr-2027-06-21",
+   "date": "2027-06-21",
+   "end_date": null,
+   "country": "cn",
+   "category": "policy",
+   "importance": 2,
+   "title_ko": "중국 대출우대금리 (LPR) 고시",
+   "title_en": "China Loan Prime Rate fixing",
+   "org": "People's Bank of China",
+   "org_en": "People's Bank of China",
+   "detail_ko": "매월 20일 09:15(현지). 20일이 휴일이면 다음 영업일 · 중국의 실질 정책금리. 인민은행 MLF 조정 뒤 반영된다",
+   "detail_en": "The 20th of each month at 09:15 local time, moving to the next business day if the 20th is a holiday · China's effective policy rate; it follows any PBOC adjustment to the MLF",
+   "time_local": "09:15",
+   "tz": "Asia/Shanghai",
+   "time_kst": "2027-06-21 10:15",
+   "url": "https://www.pbc.gov.cn/en/3688229/index.html",
+   "source": "People's Bank of China",
+   "source_en": "People's Bank of China",
+   "confirmed": "rule",
+   "tags": [
+    "supply",
+    "pboc-lpr"
+   ]
+  },
+  {
+   "id": "indicator-cn-activity-2027-06-21",
+   "date": "2027-06-21",
+   "end_date": null,
+   "country": "cn",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "중국 월간 실물지표 (산업생산·소매판매·고정자산투자)",
+   "title_en": "China monthly activity data",
+   "org": "중국 국가통계국 (NBS)",
+   "org_en": "National Bureau of Statistics of China",
+   "detail_ko": "통상 매월 중순(15일 전후) 10:00",
+   "detail_en": "Usually mid-month, around the 15th, 10:00",
+   "time_local": "10:00",
+   "tz": "Asia/Shanghai",
+   "time_kst": "2027-06-21 11:00",
+   "url": "https://www.stats.gov.cn/english/PressRelease/",
+   "source": "중국 국가통계국 (NBS)",
+   "source_en": "National Bureau of Statistics of China",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "cn-activity"
+   ]
+  },
+  {
+   "id": "indicator-eu-pmi-2027-06-24",
+   "date": "2027-06-24",
+   "end_date": null,
+   "country": "eu",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "유로존 제조업·서비스업 PMI (속보)",
+   "title_en": "Euro area flash PMI",
+   "org": "S&P Global / HCOB",
+   "org_en": "S&P Global / HCOB",
+   "detail_ko": "통상 매월 하순(23일 전후)",
+   "detail_en": "Usually late in the month, around the 23rd",
+   "time_local": "10:00",
+   "tz": "Europe/Brussels",
+   "time_kst": "2027-06-24 17:00",
+   "url": "https://www.pmi.spglobal.com/",
+   "source": "S&P Global / HCOB",
+   "source_en": "S&P Global / HCOB",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "eu-pmi"
+   ]
+  },
+  {
+   "id": "indicator-jp-cpi-2027-06-25",
+   "date": "2027-06-25",
+   "end_date": null,
+   "country": "jp",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "일본 전국 소비자물가",
+   "title_en": "Japan National CPI",
+   "org": "총무성 통계국",
+   "org_en": "Statistics Bureau of Japan",
+   "detail_ko": "통상 매월 하순 08:30",
+   "detail_en": "Usually late in the month, 08:30",
+   "time_local": "08:30",
+   "tz": "Asia/Tokyo",
+   "time_kst": "2027-06-25 08:30",
+   "url": "https://www.stat.go.jp/english/data/cpi/index.html",
+   "source": "총무성 통계국",
+   "source_en": "Statistics Bureau of Japan",
+   "confirmed": "rule",
+   "tags": [
+    "indicator",
+    "jp-cpi"
    ]
   },
   {
