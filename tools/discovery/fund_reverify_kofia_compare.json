@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T12:39:24.650Z",
+  "at": "2026-12-28T07:45:07.051Z",
   "rows": [
     {
       "code": "KR5234472706",
@@ -18,7 +18,7 @@
         "classCount": 5
       },
       "found": false,
-      "kofiaText": "서비스 접속 차단\n현재 접속하신 단말에서는 접속이 불가능합니다.\nCode: 73\nSession ID: my2z9dc1-pgu9etlzgyz3lhq5mk5aa\nPowered by STCLab | © STCLab Inc.",
+      "kofiaText": "서비스 접속 차단\n현재 접속하신 단말에서는 접속이 불가능합니다.\nCode: 73\nSession ID: my6z2h7l-pjx83da92yy5nhevtzd7k\nPowered by STCLab | © STCLab Inc.",
       "kofia": {
         "basePrice": null,
         "baseDate": null,
@@ -51,7 +51,7 @@
         "classCount": 14
       },
       "found": false,
-      "kofiaText": "서비스 접속 차단\n현재 접속하신 단말에서는 접속이 불가능합니다.\nCode: 73\nSession ID: my2z9dc1-pgu9etlzgyz3lhq5mk5aa\nPowered by STCLab | © STCLab Inc.",
+      "kofiaText": "",
       "kofia": {
         "basePrice": null,
         "baseDate": null,
@@ -84,7 +84,7 @@
         "classCount": 3
       },
       "found": false,
-      "kofiaText": "서비스 접속 차단\n현재 접속하신 단말에서는 접속이 불가능합니다.\nCode: 73\nSession ID: my2z9dc1-pgu9etlzgyz3lhq5mk5aa\nPowered by STCLab | © STCLab Inc.",
+      "kofiaText": "",
       "kofia": {
         "basePrice": null,
         "baseDate": null,
@@ -182,7 +182,21 @@
         "feeMax": 1.362,
         "classCount": 16
       },
-      "error": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://dis.kofia.or.kr/websquare/index.jsp?w2xPath=/wq/com/popup/DISComFundSmry",
+      "found": false,
+      "kofiaText": "",
+      "kofia": {
+        "basePrice": null,
+        "baseDate": null,
+        "fundType": null,
+        "region": null,
+        "totalFee": null,
+        "inception": null,
+        "principalMn": null,
+        "netAssetMn": null,
+        "manager": null,
+        "feeSum": null,
+        "ter": null
+      },
       "cmp": {}
     },
     {
@@ -256,12 +270,12 @@
         "company": "이지스자산운용",
         "classCount": 1
       },
-      "error": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://dis.kofia.or.kr/websquare/index.jsp?w2xPath=/wq/com/popup/DISComFundSmryInfo.xml&companyCd=&standardC",
+      "error": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://dis.kofia.or.kr/websquare/index.jsp?w2xPath=/wq/com/popup/DISComFundSmry",
       "cmp": {}
     }
   ],
   "errors": [],
-  "dataUpdatedAt": "2026-12-25T12:32:44.467Z",
+  "dataUpdatedAt": "2026-12-28T07:38:28.030Z",
   "tally": {},
   "summary": {
     "targets": 10,
