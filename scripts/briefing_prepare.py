@@ -84,6 +84,29 @@ def _pos52(close, fw):
     return (close - lo) / (hi - lo) * 100.0
 
 
+def _hi52_foot(ks, ksi):
+    """국내 지수 표 꼬리말 — 52주 최고(네이버, 장중 고가)를 1년 일봉 종가와 맞춰 본다.
+
+    2026-12-29: 검사기가 최근 20거래일 종가만 보고 52주 최고 9,385.59 를
+    「20% 넘게 높다」고 경고했다. 야후 1년 일봉의 종가 최고(9,114.55)와 견주면
+    장중 고가라 조금 높을 뿐 같은 범위였다. 두 원천이 맞으면 그 사실을 적고,
+    안 맞을 때만 「검증 노트를 보십시오」로 보낸다."""
+    fw = (ksi or {}).get("fifty_two_week") or {}
+    nhi = fw.get("high")
+    yhi = ((ks or {}).get("pos1y") or {}).get("hi")
+    if nhi and yhi and yhi <= nhi <= yhi * 1.08:
+        a = "{:,.2f}".format(nhi)
+        b = "{:,.2f}".format(yhi)
+        return ("<strong>52주 최고 " + a + "</strong>는 네이버 표기(장중 고가)이며 "
+                "야후 1년 종가 최고 " + b + "와 맞춰 보았습니다.",
+                "<strong>52-week high " + a + "</strong> is Naver&rsquo;s intraday figure, "
+                "checked against Yahoo&rsquo;s 1-year closing high of " + b + ".")
+    return ("<strong>52주 최고는 네이버 지수 페이지 표기 그대로</strong>이며 1년 일봉 종가와 "
+            "맞춰 보지 못했습니다 &mdash; 검증 노트를 보십시오.",
+            "<strong>The 52-week high is as published by Naver</strong> and could not be checked "
+            "against 1-year daily closes &mdash; see the verification notes.")
+
+
 # 순매수·순매도 색 범례. 값은 eokc 가 부호대로 칠한다.
 FLOW_LEGEND_KO = ('<span class="up">빨강은 순매수</span>, '
                   '<span class="down">파랑은 순매도</span>입니다.')
@@ -324,6 +347,7 @@ def prepare(D, H, N, today, now, kind):
         "sec_top": sec_top, "sec_bot": sec_bot,
         "pos52_ks": _pos52(KS["close"], KSI["fifty_two_week"]),
         "pos52_kq": _pos52(KQ["close"], KQI["fifty_two_week"]),
+        "hi52_foot": _hi52_foot(KS, KSI),
         "kr_us_gap": gap,
         "why": N.d.get("why") or {},
         "price_of": lambda nm: (n(S[nm]["close"], 0) + "원" if nm in S else

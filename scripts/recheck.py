@@ -356,11 +356,15 @@ def check_derived(h, d):
                  % " 또는 ".join("%.1f%%" % p for p in cand))
         # 52주 고점이 최근 종가 흐름과 크게 다르면 표기 기준을 확인해야 한다
         ser = ((d.get("index_daily") or {}).get("kospi") or {}).get("series") or []
-        if ser:
-            hi = max(x["close"] for x in ser)
+        # 일봉 계열은 20거래일뿐이라 석 달 전 고점을 못 본다(2026-12-29 오탐).
+        # 1년 일봉 종가 최고(pos1y.hi)가 있으면 그것과 견준다.
+        yhi = (ks.get("pos1y") or {}).get("hi")
+        if ser or yhi:
+            hi = max([x["close"] for x in ser] + ([yhi] if yhi else []))
+            basis = "1년 일봉 종가 최고" if yhi and yhi >= max([x["close"] for x in ser] or [0]) else "최근 최고 종가"
             if f["high"] > hi * 1.2:
-                warn("52주 고점", "52주 최고 %s 가 최근 최고 종가 %s 보다 20%% 넘게 높습니다 — 표기 기준을 적으십시오"
-                     % ("{:,.2f}".format(f["high"]), "{:,.2f}".format(hi)))
+                warn("52주 고점", "52주 최고 %s 가 %s %s 보다 20%% 넘게 높습니다 — 표기 기준을 적으십시오"
+                     % ("{:,.2f}".format(f["high"]), basis, "{:,.2f}".format(hi)))
     if ks and kq:
         # 원천이 빠진 날은 breadth 가 통째로 없거나 일부 칸만 들어온다
         # (2026-09-10 이후 네이버 개편). 빌더는 그런 날에도 판을 내므로

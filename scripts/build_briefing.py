@@ -542,10 +542,7 @@ def sec_korea(C):
     ]
     breadth = tbl("시장의 폭 &mdash; " + DK(C["prev_kr"]), "Market breadth &mdash; " + DE(C["prev_kr"]),
                   br_head, br_rows, cls="data compact",
-                  foot_ko="<strong>52주 최고는 네이버 지수 페이지 표기 그대로</strong>이며 최근 종가 흐름과 "
-                          "차이가 큽니다 &mdash; 검증 노트를 보십시오 " + VF_N + ".",
-                  foot_en="<strong>The 52-week high is as published by Naver</strong> and sits far above recent "
-                          "closes &mdash; see the verification notes " + VF_N + ".")
+                  foot_ko=C["hi52_foot"][0], foot_en=C["hi52_foot"][1])
 
     kr_stk = _stock_table("국내 주요 종목 &mdash; " + DK(C["prev_kr"]) + " 마감, 단위 원",
                           "Korean stocks &mdash; " + DE(C["prev_kr"]) + " close, in won",
@@ -1481,10 +1478,7 @@ def _kr_snapshot_core(C, kr_idx, breadth):
     return tbl("국내 지수 &mdash; " + DK(C["prev_kr"], True) + " 마감",
                "Korean indices &mdash; " + DE(C["prev_kr"], True) + " close",
                head, rows, cls="data compact",
-               foot_ko="<strong>52주 최고는 네이버 지수 페이지 표기 그대로</strong>이며 최근 종가 흐름과 "
-                       "차이가 큽니다 &mdash; 검증 노트를 보십시오 " + VF_N + ".",
-               foot_en="<strong>The 52-week high is as published by Naver</strong> and sits far above recent "
-                       "closes &mdash; see the verification notes " + VF_N + ".")
+               foot_ko=C["hi52_foot"][0], foot_en=C["hi52_foot"][1])
 
 
 def _sector_kr_core(C, k=5):
