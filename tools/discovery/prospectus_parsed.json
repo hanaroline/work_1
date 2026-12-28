@@ -111833,5 +111833,428 @@
         "targetMarket": null
       }
     ]
+  },
+  "20261228000052": {
+    "rcpNo": "20261228000052",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000052",
+    "range": "4160~4162",
+    "offer": "2026-12-30 ~ 2026-12-30",
+    "count": 3,
+    "items": [
+      {
+        "title": "미래에셋증권 제4160회 파생결합사채(주가연계파생결합사채)(낮은위험)",
+        "no": 4160,
+        "riskLabel": "낮은위험",
+        "riskGrade": null,
+        "instrument": "파생결합사채",
+        "principalProtected": true,
+        "underlyings": [
+          "KOSPI200",
+          "삼성전자"
+        ],
+        "issueSize": 800000000000,
+        "offerStart": "2026-12-30",
+        "offerEnd": "2026-12-30",
+        "coolStart": null,
+        "coolEnd": null,
+        "coolingFrom": null,
+        "coolingTo": null,
+        "confirmBy": null,
+        "confirmNote": null,
+        "payDate": "2026-12-30",
+        "minAmount": 10000,
+        "minAmountCcy": "KRW",
+        "recordingRight": false,
+        "riskSummaryDoc": false,
+        "maxLossNotice": false,
+        "issueDate": "2026-12-30",
+        "maturityDate": "2027-12-30",
+        "maturityEvalDate": "2027-12-28",
+        "baseDate": "2026-12-30",
+        "currency": "KRW",
+        "faceValue": 10000,
+        "fairValue": 10035.33,
+        "fairValueDate": "2026-12-24",
+        "fairValueGap": 0.35,
+        "volatility": [
+          {
+            "asset": "KOSPI200",
+            "vol": 47.43
+          },
+          {
+            "asset": "삼성전자",
+            "vol": 57.87
+          }
+        ],
+        "correlation": [
+          {
+            "pair": "KOSPI200 · 삼성전자",
+            "rho": 0.9609
+          }
+        ],
+        "schedule": [],
+        "lizard": null,
+        "monthlyIncome": null,
+        "midPeriod": "발행일 익 영업일부터 중도상환 신청 불가능일을 제외한 모든 영업일(단, 조기/만기 상환평가 확정시 중도상환 신청 불가)",
+        "maturityBarrier": 500,
+        "maturityRate": 4.431,
+        "maturityPayLabel": "연 4.4310%",
+        "maturityPrincipalOnly": false,
+        "knockIn": null,
+        "knockInBasis": null,
+        "annualRate": 4.431,
+        "docMaxRate": 4.431,
+        "simulation": [
+          {
+            "label": "만기상환1",
+            "ret": "4.431%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "만기상환2",
+            "ret": "4.43%",
+            "count": 5170,
+            "share": 100
+          },
+          {
+            "label": "손실",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "진행중",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "Total",
+            "ret": null,
+            "count": 5170,
+            "share": 100
+          }
+        ],
+        "simRange": {
+          "from": "2005-01-03",
+          "to": "2025-12-16"
+        },
+        "simRuns": 5170,
+        "simFirst": null,
+        "simLoss": 0,
+        "targetMarket": null
+      },
+      {
+        "title": "미래에셋증권 제4161회 파생결합사채(주가연계파생결합사채)(낮은위험)",
+        "no": 4161,
+        "riskLabel": "낮은위험",
+        "riskGrade": null,
+        "instrument": "파생결합사채",
+        "principalProtected": true,
+        "underlyings": [
+          "KOSPI200",
+          "삼성전자"
+        ],
+        "issueSize": 50000000000,
+        "offerStart": "2026-12-30",
+        "offerEnd": "2026-12-30",
+        "coolStart": null,
+        "coolEnd": null,
+        "coolingFrom": null,
+        "coolingTo": null,
+        "confirmBy": null,
+        "confirmNote": null,
+        "payDate": "2026-12-30",
+        "minAmount": 10000,
+        "minAmountCcy": "KRW",
+        "recordingRight": false,
+        "riskSummaryDoc": false,
+        "maxLossNotice": false,
+        "issueDate": "2026-12-30",
+        "maturityDate": "2028-06-30",
+        "maturityEvalDate": "2028-06-28",
+        "baseDate": "2026-12-30",
+        "currency": "KRW",
+        "faceValue": 10000,
+        "fairValue": 10075.02,
+        "fairValueDate": "2026-12-24",
+        "fairValueGap": 0.75,
+        "volatility": [
+          {
+            "asset": "KOSPI200",
+            "vol": 45.37
+          },
+          {
+            "asset": "삼성전자",
+            "vol": 55.73
+          }
+        ],
+        "correlation": [
+          {
+            "pair": "KOSPI200 · 삼성전자",
+            "rho": 0.9609
+          }
+        ],
+        "schedule": [],
+        "lizard": null,
+        "monthlyIncome": null,
+        "midPeriod": "발행일 익 영업일부터 중도상환 신청 불가능일을 제외한 모든 영업일(단, 조기/만기 상환평가 확정시 중도상환 신청 불가)",
+        "maturityBarrier": 500,
+        "maturityRate": 6.9823,
+        "maturityPayLabel": "연 4.6506%",
+        "maturityPrincipalOnly": false,
+        "knockIn": null,
+        "knockInBasis": null,
+        "annualRate": 4.6506,
+        "docMaxRate": 6.9823,
+        "simulation": [
+          {
+            "label": "만기상환1",
+            "ret": "6.9823%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "만기상환2",
+            "ret": "6.9813%",
+            "count": 5045,
+            "share": 100
+          },
+          {
+            "label": "손실",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "진행중",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "Total",
+            "ret": null,
+            "count": 5045,
+            "share": 100
+          }
+        ],
+        "simRange": {
+          "from": "2005-01-03",
+          "to": "2025-06-16"
+        },
+        "simRuns": 5045,
+        "simFirst": null,
+        "simLoss": 0,
+        "targetMarket": null
+      },
+      {
+        "title": "미래에셋증권 제4162회 파생결합사채(주가연계파생결합사채)(낮은위험)",
+        "no": 4162,
+        "riskLabel": "낮은위험",
+        "riskGrade": null,
+        "instrument": "파생결합사채",
+        "principalProtected": true,
+        "underlyings": [
+          "KOSPI200",
+          "삼성전자"
+        ],
+        "issueSize": 10000000000,
+        "offerStart": "2026-12-30",
+        "offerEnd": "2026-12-30",
+        "coolStart": null,
+        "coolEnd": null,
+        "coolingFrom": null,
+        "coolingTo": null,
+        "confirmBy": null,
+        "confirmNote": null,
+        "payDate": "2026-12-30",
+        "minAmount": 10000,
+        "minAmountCcy": "KRW",
+        "recordingRight": false,
+        "riskSummaryDoc": false,
+        "maxLossNotice": false,
+        "issueDate": "2026-12-30",
+        "maturityDate": "2028-06-27",
+        "maturityEvalDate": "2028-06-23",
+        "baseDate": "2026-12-30",
+        "currency": "KRW",
+        "faceValue": 10000,
+        "fairValue": 10074.76,
+        "fairValueDate": "2026-12-24",
+        "fairValueGap": 0.75,
+        "volatility": [
+          {
+            "asset": "KOSPI200",
+            "vol": 45.44
+          },
+          {
+            "asset": "삼성전자",
+            "vol": 55.81
+          }
+        ],
+        "correlation": [
+          {
+            "pair": "KOSPI200 · 삼성전자",
+            "rho": 0.9609
+          }
+        ],
+        "schedule": [],
+        "lizard": null,
+        "monthlyIncome": null,
+        "midPeriod": "발행일 익 영업일부터 중도상환 신청 불가능일을 제외한 모든 영업일(단, 조기/만기 상환평가 확정시 중도상환 신청 불가)",
+        "maturityBarrier": 500,
+        "maturityRate": 6.9441,
+        "maturityPayLabel": "연 4.6506%",
+        "maturityPrincipalOnly": false,
+        "knockIn": null,
+        "knockInBasis": null,
+        "annualRate": 4.6506,
+        "docMaxRate": 6.9441,
+        "simulation": [
+          {
+            "label": "만기상환1",
+            "ret": "6.9441%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "만기상환2",
+            "ret": "6.9431%",
+            "count": 5045,
+            "share": 100
+          },
+          {
+            "label": "손실",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "진행중",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "Total",
+            "ret": null,
+            "count": 5045,
+            "share": 100
+          }
+        ],
+        "simRange": {
+          "from": "2005-01-03",
+          "to": "2025-06-16"
+        },
+        "simRuns": 5045,
+        "simFirst": null,
+        "simLoss": 0,
+        "targetMarket": null
+      }
+    ]
+  },
+  "20261228000151": {
+    "rcpNo": "20261228000151",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000151",
+    "range": "4164~4164",
+    "offer": "2027-01-05 ~ 2027-01-05",
+    "count": 1,
+    "items": [
+      {
+        "title": "미래에셋증권 제4164회 파생결합사채(주가연계파생결합사채)(낮은위험)(상품위험등급:5등급)",
+        "no": 4164,
+        "riskLabel": "낮은위험",
+        "riskGrade": 5,
+        "instrument": "파생결합사채",
+        "principalProtected": true,
+        "underlyings": [
+          "S&P500"
+        ],
+        "issueSize": null,
+        "offerStart": "2027-01-05",
+        "offerEnd": "2027-01-05",
+        "coolStart": null,
+        "coolEnd": null,
+        "coolingFrom": null,
+        "coolingTo": null,
+        "confirmBy": null,
+        "confirmNote": null,
+        "payDate": "2027-01-05",
+        "minAmount": 1000,
+        "minAmountCcy": "USD",
+        "recordingRight": false,
+        "riskSummaryDoc": false,
+        "maxLossNotice": false,
+        "issueDate": "2027-01-05",
+        "maturityDate": "2027-04-12",
+        "maturityEvalDate": "2027-04-08",
+        "baseDate": "2027-01-05",
+        "currency": "KRW",
+        "faceValue": 10000,
+        "fairValue": null,
+        "fairValueDate": "2026-12-24",
+        "volatility": [
+          {
+            "asset": "S&P500",
+            "vol": 18.9
+          }
+        ],
+        "correlation": [],
+        "schedule": [],
+        "lizard": null,
+        "monthlyIncome": null,
+        "midPeriod": "발행일 익 영업일부터 중도상환 신청 불가능일을 제외한 모든 영업일(단, 조기/만기 상환평가 확정시 중도상환 신청 불가)",
+        "maturityBarrier": null,
+        "maturityRate": null,
+        "maturityPayLabel": null,
+        "maturityPrincipalOnly": false,
+        "knockIn": null,
+        "knockInBasis": null,
+        "annualRate": null,
+        "docMaxRate": null,
+        "simulation": [
+          {
+            "label": "만기상환1",
+            "ret": "연 4.62%",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "만기상환2",
+            "ret": "연 4.61%",
+            "count": 5211,
+            "share": 100
+          },
+          {
+            "label": "손실",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "진행중",
+            "ret": null,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "label": "Total",
+            "ret": null,
+            "count": 5211,
+            "share": 100
+          }
+        ],
+        "simRange": {
+          "from": "2006-01-03",
+          "to": "2026-09-21"
+        },
+        "simRuns": 5211,
+        "simFirst": null,
+        "simLoss": 0,
+        "targetMarket": null
+      }
+    ]
   }
 }
