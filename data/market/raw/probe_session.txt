@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-29 13:12:32 KST
+세션을 지닌 채 API 부르기 2026-12-30 00:27:12 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102772 bytes
@@ -16,19 +16,19 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89492 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8876 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"021","officeHname":"문화일보","articleId":"0002843272","title":"정부 ‘코스피 부양’ 역설… 올해 외국인 48조 쓸어갈때 개미는 울었다","datetime":"2026-12-29 11:47:21","type":"1","subcontent":"이재명 정부가 부동산에 집중
+        HTTP 200 · 8855 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"009","officeHname":"매일경제","articleId":"0005784468","title":"TSMC 빼도 AI 생태계 탄탄...‘춘구’ 개미가 하락장 방어[2027 신년기획]","datetime":"2026-12-30 00:03:06","type":"1","subcontent":"반도체 투톱 뺀
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8876 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"021","officeHname":"문화일보","articleId":"0002843272","title":"정부 ‘코스피 부양’ 역설… 올해 외국인 48조 쓸어갈때 개미는 울었다","datetime":"2026-12-29 11:47:21","type":"1","subcontent":"이재명 정부가 부동산에 집중
+        HTTP 200 · 8855 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"009","officeHname":"매일경제","articleId":"0005784468","title":"TSMC 빼도 AI 생태계 탄탄...‘춘구’ 개미가 하락장 방어[2027 신년기획]","datetime":"2026-12-30 00:03:06","type":"1","subcontent":"반도체 투톱 뺀
         남김: data/market/raw/session_list.json
 
 ### 시장지표
     페이지 https://stock.naver.com/market/marketindex → HTTP 200 · 최종주소 https://stock.naver.com/market/marketindex · 99834 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/securityService/marketindex/metals
-        HTTP 200 · 21976 bytes · JSON!
+        HTTP 200 · 21979 bytes · JSON!
         앞머리: [{"categoryType":"metals","stockExchangeType":{"code":"CMX","zoneId":"CST6CDT","nationType":"USA","delayTime":10,"startTime":"1700","endTime":"1600","closePriceSendTime":"1600","nameKor":"뉴욕상품거래소","na
         남김: data/market/raw/session_metals.json
     API https://stock.naver.com/api/securityService/marketindex/exchange/FX_USDKRW
