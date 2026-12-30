@@ -313,6 +313,12 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
 .quick .new{position:absolute;top:-7px;right:-4px;background:#e5322d;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;line-height:1;padding:3px 6px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
 .quick button{position:relative;flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 4px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
 .pins{display:flex;flex-direction:column;gap:5px;margin:0 0 8px}
+.quick #qRe[aria-pressed="true"]{background:#a15c12;color:#fff;border-color:#a15c12;font-weight:800}
+.boardbar{display:flex;align-items:center;gap:10px;margin:0 16px 8px;padding:10px 12px;border-radius:14px;background:#fdf3e6;border:1px solid #e9c48f;color:#5b3608}
+.boardbar div{flex:1;font-size:13px}.boardbar b{display:block;font-size:15px}
+.boardbar button{border:1px solid #c98b3c;background:#fff;color:#5b3608;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+@media(prefers-color-scheme:dark){.boardbar{background:#3a2a14;border-color:#7a5524;color:#f3d9b0}.boardbar button{background:#2a1f10;color:#f3d9b0}}
+.realty .rk{font-weight:700;margin-right:4px}
 .pins button{display:flex;align-items:center;gap:7px;text-align:left;border:1px solid var(--warn);background:var(--warn-bg);border-radius:12px;padding:8px 11px;font-size:14px;cursor:pointer;color:var(--ink)}
 .pins button b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .pins .nb{font-size:11.5px;font-weight:800;color:#fff;background:var(--like);border-radius:999px;padding:1px 7px;flex:none}
@@ -554,8 +560,9 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
       <div class="bcard" id="brief" aria-live="polite"><div class="t">✦ 오늘의 브리핑</div><div class="wait">불러오는 중…</div></div>
       <button class="askbar" type="button" id="askOpen"><span>💬 <b>룸 자료로 물어보기</b> — 「요즘 반도체 의견 어때?」</span><span class="ar">›</span></button>
     </div>
-    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qRumor">🗞 풍문 정리</button><button type="button" id="qCheck" hidden>🏛 종목 점검</button></div>
+    <!--quick--><div class="quick"><button type="button" id="qNotice">📢 공지</button><button type="button" id="qLib">📁 자료실</button><button type="button" id="qCal">📅 일정</button><button type="button" id="qGurus">🧭 투자 대가</button><button type="button" id="qRe" aria-pressed="false">🏠 부동산</button><button type="button" id="qRumor">🗞 풍문 정리</button><button type="button" id="qCheck" hidden>🏛 종목 점검</button></div>
     <div class="pins" id="pins"></div><!--/quick-->
+    <div class="boardbar hidden" id="boardBar"><div><b>🏠 부동산 게시판</b>부동산 글만 따로 모입니다 · AI가 지역·단지·정책·일정·금리 영향으로 정리합니다</div><button type="button" id="boardBack">← 증시 피드</button></div>
     <div class="tabs2" id="fKind" role="group" aria-label="자료 종류">
       <button type="button" data-k="" aria-pressed="true">전체</button>
       <button type="button" data-k="notice" aria-pressed="false">공지</button>
@@ -692,6 +699,9 @@ dialog#postDlg{max-width:min(680px,calc(100vw - 16px))}
     <div class="lbl"><label for="wm">WM 한마디 코멘트</label> <small>(선택)</small></div>
     <input class="field" type="text" id="wm" maxlength="300" placeholder="왜 의미 있는 자료인지 코멘트를 달아주세요">
     <div class="hint">관련 종목이 있으면 여기에 함께 적어 주세요. AI는 자료에 나온 종목을 따로 뽑아 둡니다.</div>
+
+    <div class="lbl" id="boardLbl"><label for="boardIn">올릴 곳</label></div>
+    <select class="field" id="boardIn"><option value="">📈 증시 피드</option><option value="realestate">🏠 부동산 게시판 (부동산 형식으로 정리)</option></select>
 
     <div class="lbl" id="shelfLbl"><label for="shelfIn">📁 자료실에도 꽂기</label> <small>(선택 · 상품설명서·상품안내장·제안서 등, 직접 입력도 됩니다)</small></div>
     <select class="field" id="shelfIn"><option value="">자료실에 넣지 않음</option></select>
@@ -925,9 +935,9 @@ async function boot() {
   const r = await api("/api/me");
   if (r.invite_label) state.inviteLabel = r.invite_label;
   if (!r.user) { showAuth(); if (location.hash.startsWith("#join")) setTab(true); return; }
-  state.me = r.user; state.cats = r.categories || [];
+  state.me = r.user; state.cats = r.categories || []; state.reCats = r.re_categories || [];
   state.shelves = r.shelves || []; state.eventKinds = r.event_kinds || [];
-  state.features = r.features || {}; applyFeatures(); setTimeout(gurusCheck, 0); setTimeout(rumorCheck, 0);
+  state.features = r.features || {}; applyFeatures(); try { const b = sessionStorage.getItem("ih_board"); if (b === "realestate" && featOn("realestate")) { state.filters.board = b; $("#qRe").setAttribute("aria-pressed", "true"); $("#boardBar").classList.remove("hidden"); } } catch {} setTimeout(gurusCheck, 0); setTimeout(rumorCheck, 0);
   shelfFill($("#shelfIn"), "자료실에 넣지 않음", "");
   $("#shelfIn").onchange = () => { const s = $("#shelfIn"); if (s.value === SHELF_NEW) { const v = askShelf(); shelfFill(s, "자료실에 넣지 않음", v || ""); } };
   $("#evKind").replaceChildren(...state.eventKinds.map(v => h("option", { value: v, text: v })));
@@ -951,8 +961,8 @@ async function boot() {
 // ── 필터 ──
 function fillSelects() {
   const cat = $("#fCat"), cv = cat.value; cat.replaceChildren(new Option("전체 분류", ""));
-  for (const c of state.cats) cat.append(new Option(c, c));
-  cat.value = cv;
+  for (const c of (state.filters.board ? state.reCats : state.cats)) cat.append(new Option(c, c));
+  cat.value = [...cat.options].some(o => o.value === cv) ? cv : "";
   const who = $("#fWho"), wv = who.value; who.replaceChildren(new Option("직원 전체", ""));
   for (const a of state.authors) who.append(new Option(a.name, a.id));
   who.value = state.authors.some(a => String(a.id) === wv) ? wv : "";
@@ -993,7 +1003,19 @@ function qs(extra = {}) {
   for (const [k, v] of Object.entries({ ...state.filters, ...dateRange(state.dateSel || ""), ...extra })) if (v !== "" && v != null) p.set(k, v);
   return p.toString();
 }
-const filtering = () => Object.values(state.filters).some(Boolean) || !!state.dateSel;
+const filtering = () => Object.entries(state.filters).some(([k, v]) => k !== "board" && v) || !!state.dateSel;
+// ── 부동산 게시판: 증시 피드와 따로 모아 본다 ──
+function setBoard(b) {
+  b = b && featOn("realestate") ? b : "";
+  state.filters.board = b; state.filters.category = "";
+  try { sessionStorage.setItem("ih_board", b); } catch {}
+  $("#qRe").setAttribute("aria-pressed", String(!!b));
+  $("#boardBar").classList.toggle("hidden", !b);
+  fillSelects(); loadFeed();
+  if (b) $("#boardBar").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+$("#qRe").onclick = () => setBoard(state.filters.board ? "" : "realestate");
+$("#boardBack").onclick = () => setBoard("");
 
 // ── 정리 실행(서버리스판: 화면이 "이 글 정리해" 하고 부른다) ──
 const running = new Map();
@@ -1026,10 +1048,12 @@ async function loadFeed(more = false) {
 $("#loadMore").onclick = () => loadFeed(true);
 
 // ── 새 기능 켜기·끄기(관리자가 끄면 기존 화면으로) ──
-const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", rumor: "🗞 증시 풍문 정리", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)", research: "🔬 종목 점검 · 심층 리서치 탭 (4대가 관점 · Gemini · 시험)" };
+const FEAT = { notice: "📢 공지 게시판", lib: "📁 상품·판매 자료실", cal: "📅 일정 공유", gurus: "🧭 투자 대가 노트", rumor: "🗞 증시 풍문 정리", realestate: "🏠 부동산 게시판", checklist: "🏛 종목 점검 (매수 전 체크리스트 · Gemini · 시험)", research: "🔬 종목 점검 · 심층 리서치 탭 (4대가 관점 · Gemini · 시험)" };
 const featOn = k => !state.features || state.features[k] !== false;
 function applyFeatures() {
   $("#qNotice").hidden = !featOn("notice"); $("#qLib").hidden = !featOn("lib"); $("#qCal").hidden = !featOn("cal"); $("#qGurus").hidden = !featOn("gurus"); $("#qRumor").hidden = !featOn("rumor");
+  $("#qRe").hidden = $("#boardLbl").hidden = $("#boardIn").hidden = !featOn("realestate");
+  if (!featOn("realestate")) { $("#boardIn").value = ""; if (state.filters.board) setBoard(""); }
   $("#qCheck").hidden = !(state.features && (state.features.checklist === true || state.features.research === true));  // 시험 기능: 켜야만 보인다
   checkFresh();
   $(".quick").hidden = !Object.keys(FEAT).some(featOn);
@@ -1046,8 +1070,8 @@ function featBox() {
     catch (e) { toast(e.message); featBox(); }
   };
   box.replaceChildren(...Object.entries(FEAT).filter(([k]) => !state.features || k in state.features).map(([k, t]) => h("label", {}, h("input", { type: "checkbox", checked: featOn(k), onchange: e => save({ [k]: e.target.checked }) }), t)),
-    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가·풍문 정리를 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, rumor: false, checklist: false, research: false }); } }),
-      h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true, rumor: true }) })),
+    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "모두 끄기 (기존 버전으로)", onclick: () => { if (confirm("공지·자료실·일정·투자 대가·풍문 정리·부동산 게시판을 모두 끄고 기존 화면으로 돌릴까요?\n써 둔 공지·자료실 칸·일정은 지우지 않고 남겨 두며, 다시 켜면 그대로 보입니다.")) save({ notice: false, lib: false, cal: false, gurus: false, rumor: false, realestate: false, checklist: false, research: false }); } }),
+      h("button", { class: "btn small", type: "button", text: "모두 켜기", onclick: () => save({ notice: true, lib: true, cal: true, gurus: true, rumor: true, realestate: true }) })),
     h("div", { class: "hint2", text: "끄면 그 기능의 단추·창이 사라져 기존 화면으로 돌아갑니다. 써 둔 내용은 지우지 않으니 언제든 다시 켤 수 있습니다." }));
 }
 
@@ -1086,7 +1110,7 @@ function renderFeed() {
     return;
   }
   if (!state.posts.length) {
-    feed.replaceChildren(h("div", { class: "empty" }, filtering() ? "조건에 맞는 글이 없습니다." : "아직 공유된 자료가 없습니다. 오른쪽 아래 ＋ 「자료 공유」로 첫 자료를 나눠 보세요."));
+    feed.replaceChildren(h("div", { class: "empty" }, filtering() ? "조건에 맞는 글이 없습니다." : state.filters.board ? "아직 부동산 게시판에 올린 글이 없습니다. 오른쪽 아래 ＋ 「자료 공유」에서 올릴 곳을 「🏠 부동산 게시판」으로 골라 올려 보세요." : "아직 공유된 자료가 없습니다. 오른쪽 아래 ＋ 「자료 공유」로 첫 자료를 나눠 보세요."));
     return;
   }
   const out = [];
@@ -1266,13 +1290,23 @@ function postCard(p, inDialog = false) {
   if (done && open) {
     const det = h("div", { class: "det" });
     const sec = (label, arr) => { if (arr && arr.length) det.append(h("div", { class: "sec" }, label, copyBtn("복사", () => arr.map(t => "• " + t).join("\n"), label + "을(를)")), h("ul", {}, arr.map(t => h("li", { text: t })))); };
+    const rt = s.realty;
+    if (rt) {
+      const pair = (label, arr, a, b) => { if (arr && arr.length) det.append(h("div", { class: "sec" }, label, copyBtn("복사", () => arr.map(o => "• " + o[a] + (o[b] ? " — " + o[b] : "")).join("\n"), label + "을(를)")),
+        h("ul", { class: "realty" }, arr.map(o => h("li", {}, h("span", { class: "rk", text: o[a] }), o[b] ? "— " + o[b] : "")))); };
+      pair("🏘 지역·단지", rt.areas, "name", "detail");
+      sec("📜 정책·규제·세제", rt.policies);
+      if (rt.schedule && rt.schedule.length) det.append(h("div", { class: "sec" }, "🗓 청약·분양·입주·시행 일정", copyBtn("복사", () => rt.schedule.map(o => "• " + (o.when ? o.when + " " : "") + o.what).join("\n"), "일정을")),
+        h("ul", { class: "realty" }, rt.schedule.map(o => h("li", {}, h("span", { class: "rk", text: o.when || "시기 표기 없음" }), o.what))));
+      sec("🏦 금리·대출과의 관계", rt.finance);
+    }
     sec("자료가 말하는 시사점", s.implications);
     if (s.figures && s.figures.length) {
       det.append(h("div", { class: "sec" }, "자료에 나온 숫자 (원문 그대로)", copyBtn("복사", () => figText(s.figures.slice(0, 5)), "숫자를")),
         h("div", { class: "nums" }, s.figures.slice(0, 5).map(f => h("div", { class: "nr" }, f.label ? h("div", { class: "nl", text: f.label }) : null,
           h("div", { class: "nv", text: f.value || "" }), h("div", { class: "nb", text: f.as_of ? "기준: " + f.as_of : "기준 시점 표기 없음" })))));
     }
-    if (s.related && s.related.length) det.append(h("div", { class: "sec" }, "자료에 나온 종목·자산", copyBtn("복사", () => s.related.map(r => r.name + (r.code ? " (" + r.code + ")" : "")).join(", "), "종목을")),
+    if (s.related && s.related.length) det.append(h("div", { class: "sec" }, rt ? "자료에 나온 지역·단지·종목" : "자료에 나온 종목·자산", copyBtn("복사", () => s.related.map(r => r.name + (r.code ? " (" + r.code + ")" : "")).join(", "), "종목을")),
       h("div", { class: "meta", style: "margin-top:6px" }, s.related.map(r => h("span", { class: "chip", text: `${r.name}${r.code ? " (" + r.code + ")" : ""}${r.kind ? " · " + r.kind : ""}` }))));
     sec("위험 요인", s.risks);
     sec("근거가 약하거나 확인되지 않은 주장", s.unverified);
@@ -1417,6 +1451,13 @@ function sumText(p, s, full) {
   if (kp.length) L.push("", ...kp.map(k => "• " + k.point + (k.at ? " [" + k.at + "]" : "")));
   if (!full) return L.join("\n");
   const part = (t, arr) => { if (arr && arr.length) L.push("", t, ...arr.map(x => "• " + x)); };
+  const rt = s.realty;
+  if (rt) {
+    if (rt.areas && rt.areas.length) L.push("", "🏘 지역·단지", ...rt.areas.map(o => "• " + o.name + (o.detail ? " — " + o.detail : "")));
+    part("📜 정책·규제·세제", rt.policies);
+    if (rt.schedule && rt.schedule.length) L.push("", "🗓 일정", ...rt.schedule.map(o => "• " + (o.when ? o.when + " " : "") + o.what));
+    part("🏦 금리·대출", rt.finance);
+  }
   part("💡 시사점", s.implications);
   if (s.figures && s.figures.length) L.push("", "🔢 자료에 나온 숫자", figText(s.figures.slice(0, 5)));
   part("⚠️ 위험 요인", s.risks);
@@ -1864,7 +1905,7 @@ const MAX_IMGS = 10;
   new MutationObserver(sync).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
   sync();
 })();
-function openSheet() { $("#scrim").classList.remove("hidden"); document.body.style.overflow = "hidden"; say(""); validate(); }
+function openSheet() { if (!editing) { $("#boardIn").value = state.filters.board || ""; } $("#sheetTitle").textContent = editing ? "올린 글 고치기" : state.filters.board ? "자료 공유 · 🏠 부동산" : "자료 공유"; $("#scrim").classList.remove("hidden"); document.body.style.overflow = "hidden"; say(""); validate(); }
 function closeSheet(force) { if (sending && !force) return; if (editing) resetForm(); $("#scrim").classList.add("hidden"); document.body.style.overflow = ""; setTimeout(() => window.applyUpdate && applyUpdate(), 800); }
 $("#openSheet").onclick = openSheet; $("#openSheet2").onclick = openSheet;
 $("#closeSheet").onclick = () => closeSheet();
@@ -1902,6 +1943,7 @@ async function startEdit(id) {
   else { $("#xUrl").value = p.url || ""; $("#xText").value = p.pasted || ""; }
   $("#wm").value = p.note || "";
   if (featOn("lib")) shelfFill($("#shelfIn"), "자료실에 넣지 않음", p.shelf || "");
+  $("#boardIn").value = p.board || "";
   $("#editBar").classList.remove("hidden"); $("#sheetTitle").textContent = "올린 글 고치기";
   $("#submit span").textContent = "고쳐서 다시 올리기";
   setKind(k); openSheet();
@@ -2100,6 +2142,7 @@ $("#submit").onclick = async () => {
   const body = { note: $("#wm").value.trim() };
   if ($("#shelfIn").value && $("#shelfIn").value !== SHELF_NEW) body.shelf = $("#shelfIn").value;
   else if (editing) body.shelf = "";  // 고칠 때 비워 두면 자료실에서 뺀다
+  if (featOn("realestate")) body.board = $("#boardIn").value;
   if (kind === "image" || kind === "pdf") {   // 첨부 + 설명 글 · 참고 링크
     const xu = $("#xUrl").value.trim();
     if (xu && isYT(xu)) { say("참고 링크에 유튜브 영상은 넣을 수 없습니다. 영상은 ‘유튜브’ 탭으로 따로 올려 주세요.", true); return; }
@@ -2154,6 +2197,8 @@ async function submitPost(body) {
     resetForm(); sending = false; closeSheet();
     if (ed) { toast("고쳐 올렸습니다. AI가 새 자료로 다시 정리합니다."); loadFeed(); return; }
     if (!$("#tagView").classList.contains("hidden")) closeTag();
+    const to = body.board || "";
+    if (featOn("realestate") && to !== (state.filters.board || "")) { toast(to ? "🏠 부동산 게시판에 올렸습니다 — 그쪽으로 옮겨 보여 드립니다." : "📈 증시 피드에 올렸습니다 — 그쪽으로 옮겨 보여 드립니다."); setBoard(to); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     toast("공유했습니다. AI가 정리하는 동안 잠시 기다려 주세요.");
     window.scrollTo({ top: 0, behavior: "smooth" });
     loadFeed();
