@@ -665,7 +665,9 @@ export async function analyze(rcpNo) {
     offer: (batch.offer || '').split('~').map((s) => s.trim().replace(/-/g, '.')),
     checkedAt: w.ELS_DATA.checkedAt || w.ELS_DATA.updatedAt || null,
     mc: { ...MC, version: MC_VERSION },
-    onOfferNow: states?.['01']?.count ?? null,
+    // 청약완료(02)·전체(00)까지 0건이면 목록이 비어서 온 것이다(2026-12-30: 진행중 회차가
+    // 있는데 모든 상태가 0건). 그 0 을 "현재 청약 진행중 0건" 으로 찍지 않도록 비운다.
+    onOfferNow: (states && ['02', '00'].every((k) => (states?.[k]?.count ?? 0) === 0)) ? null : (states?.['01']?.count ?? null),
     plan,
     byKind, mcAvgAll, kindRatio, safest, idxWorst, stockBest,
     slots, caution, perRisk, idxPerRisk,
