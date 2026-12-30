@@ -133,6 +133,9 @@ ACCT_LOCK_SEC = 60 * 60
 PBKDF2_ROUNDS = 310_000
 
 CATEGORIES = ["국내주식", "해외주식", "채권·금리", "환율", "원자재", "매크로", "부동산", "상품·전략", "기타"]
+# 부동산 게시판 — 증시 피드와 따로 모이고, AI 도 부동산용 형식으로 정리한다
+BOARDS = {"realestate": "🏠 부동산"}
+RE_CATEGORIES = ["아파트·주택", "청약·분양", "정책·세제", "금리·대출", "상업용·리츠", "토지·개발", "시장 동향", "기타"]
 SENTIMENTS = ["긍정", "중립", "부정", "혼재"]
 ALLOWED_UPLOAD = {
     "application/pdf": ".pdf",
@@ -214,7 +217,8 @@ CREATE TABLE IF NOT EXISTS posts (
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL,
   pinned INTEGER,                     -- 공지를 피드 맨 위에 고정(1)
-  shelf TEXT                          -- 자료실 칸(상품설명서·제안서·판매 스크립트·교육자료·기타), 없으면 자료실에 안 보임
+  shelf TEXT,                         -- 자료실 칸(상품설명서·제안서·판매 스크립트·교육자료·기타), 없으면 자료실에 안 보임
+  board TEXT                          -- 따로 모이는 게시판(realestate). 없으면 증시 피드
 );
 CREATE INDEX IF NOT EXISTS posts_created ON posts(created_at DESC);
 CREATE TABLE IF NOT EXISTS likes (
@@ -283,7 +287,8 @@ PG_EXTRA = ["CREATE TABLE IF NOT EXISTS files (name TEXT PRIMARY KEY, data BYTEA
             "ALTER TABLE posts ADD COLUMN IF NOT EXISTS title_edit TEXT",  # 이전 판 DB 이어 쓰기
             "ALTER TABLE posts ADD COLUMN IF NOT EXISTS pinned BIGINT",
             "ALTER TABLE posts ADD COLUMN IF NOT EXISTS shelf TEXT",
-            "ALTER TABLE posts ADD COLUMN IF NOT EXISTS more_files TEXT"]  # 둘째 장부터의 이미지 [{path,type,name}]
+            "ALTER TABLE posts ADD COLUMN IF NOT EXISTS more_files TEXT",
+            "ALTER TABLE posts ADD COLUMN IF NOT EXISTS board TEXT"]  # 둘째 장부터의 이미지 [{path,type,name}]
 _RETURNING_ID = re.compile(r"^\s*INSERT\s+INTO\s+(users|invites|posts|comments|events)\b", re.I)
 SHELVES = ["상품설명서", "상품안내장", "제안서", "판매 스크립트", "교육자료", "기타"]
 SHELF_MAX = 20
@@ -305,8 +310,9 @@ def shelves_all() -> list:
     return SHELVES + extra
 EVENT_KINDS = ["설명회", "교육", "상품 출시", "기타"]
 # 관리자가 언제든 끌 수 있는 새 기능. 끄면 화면은 이 기능을 넣기 전 모습으로 돌아가고, 써 둔 자료는 지우지 않고 그대로 둔다.
-FEATURES = {"notice": "📢 공지 게시판", "lib": "📁 상품·판매 자료실", "cal": "📅 일정 공유", "gurus": "🧭 투자 대가 노트", "rumor": "🗞 증시 풍문 정리"}
-FEATURES_DEFAULT_OFF: set = set()   # 관리자가 켜기 전까지 꺼져 있는 기능(시험 기능 — checklist.py 가 채운다)
+FEATURES = {"notice": "📢 공지 게시판", "lib": "📁 상품·판매 자료실", "cal": "📅 일정 공유", "gurus": "🧭 투자 대가 노트", "rumor": "🗞 증시 풍문 정리",
+            "realestate": "🏠 부동산 게시판"}
+FEATURES_DEFAULT_OFF: set = {"rumor"}   # 관리자가 켜기 전까지 꺼져 있는 기능(풍문 정리 + 시험 기능 — checklist.py 가 더 채운다)
 
 # 투자 대가 노트 — 저장소의 데이터 가지(gurus-data)에 매일 올라오는 완성 화면을 받아 로그인한 직원에게만 보여 준다.
 # 다시 배포하지 않아도 새 판이 보이게, 여기서는 받아서 잠깐(GURUS_TTL) 들고 있기만 한다.
@@ -435,7 +441,7 @@ def db():
         if "fails" not in cols:  # 이전 판 DB 이어 쓰기
             conn.execute("ALTER TABLE invites ADD COLUMN fails INTEGER NOT NULL DEFAULT 0")
         pcols = {r[1] for r in conn.execute("PRAGMA table_info(posts)")}
-        for col, typ in (("title_edit", "TEXT"), ("pinned", "INTEGER"), ("shelf", "TEXT"), ("more_files", "TEXT")):
+        for col, typ in (("title_edit", "TEXT"), ("pinned", "INTEGER"), ("shelf", "TEXT"), ("more_files", "TEXT"), ("board", "TEXT")):
             if col not in pcols:
                 conn.execute(f"ALTER TABLE posts ADD COLUMN {col} {typ}")
         _db = conn
@@ -1038,6 +1044,55 @@ SYSTEM_PROMPT = f"""당신은 증권사 WM 센터의 리서치 보조입니다. 
 - counterpoint: 자료를 다르게 볼 수 있는 점 최대 3개 — 자료 안에 있는 반대 근거, 주장이 성립하려면 필요한 전제·조건, 논리의 빈틈. 자료 밖의 사실이나 시세를 끌어오지 않습니다. 찾을 것이 없으면 빈 배열입니다.
 """
 
+RE_SCHEMA = json.loads(json.dumps(SUMMARY_SCHEMA))
+RE_SCHEMA["properties"]["category"]["enum"] = RE_CATEGORIES
+RE_SCHEMA["properties"]["related"]["items"]["properties"]["kind"]["enum"] = ["지역", "단지", "리츠", "종목", "정책", "지표", "기타"]
+RE_SCHEMA["required"] = RE_SCHEMA["required"] + ["realty"]
+RE_SCHEMA["properties"]["realty"] = {
+    "type": "object", "additionalProperties": False, "required": ["areas", "policies", "schedule", "finance"],
+    "properties": {
+        "areas": {"type": "array", "description": "자료에 나온 지역·단지와 자료가 그곳에 대해 말하는 내용", "items": {
+            "type": "object", "additionalProperties": False, "required": ["name", "detail"],
+            "properties": {"name": {"type": "string", "description": "지역·단지 이름(자료에 적힌 그대로)"},
+                           "detail": {"type": "string", "description": "가격·거래·공급 등 자료가 말하는 내용 한 문장"}}}},
+        "policies": {"type": "array", "items": {"type": "string"}, "description": "자료에 나온 정책·규제·세제 변화"},
+        "schedule": {"type": "array", "description": "청약·분양·입주·정책 시행 일정", "items": {
+            "type": "object", "additionalProperties": False, "required": ["what", "when"],
+            "properties": {"what": {"type": "string"},
+                           "when": {"type": "string", "description": "자료에 적힌 날짜·시기. 없으면 빈 문자열"}}}},
+        "finance": {"type": "array", "items": {"type": "string"}, "description": "금리·대출·자금 흐름과의 관계"}}}
+
+RE_PROMPT = SYSTEM_PROMPT.replace("투자와 무관한 자료라면", "부동산과 무관한 자료라면").replace(
+    "- category 는 다음 중 하나: " + ", ".join(CATEGORIES) + ".", "- category 는 다음 중 하나: " + ", ".join(RE_CATEGORIES) + ".") + """
+이 자료는 센터의 「부동산 게시판」에 올라왔습니다. 부동산 자료로 정리합니다:
+- realty.areas: 자료에 나온 지역·단지(최대 6개)와 자료가 그곳에 대해 말하는 내용(매매가·전세가·평당가·거래량·공급·미분양 등)을 한 문장씩.
+- realty.policies: 자료에 나온 정책·규제·세제(대출 규제, 취득세·양도세·보유세, 청약 제도, 재건축·재개발 규제 등) 최대 4개.
+- realty.schedule: 청약·분양·입주·정책 시행 일정 최대 6개. when 은 자료에 적힌 날짜·시기 그대로, 없으면 빈 문자열.
+- realty.finance: 금리·대출·자금 흐름과 관련해 자료가 말하는 내용 최대 3개.
+- 가격·면적·세율·날짜는 자료에 적힌 단위 그대로 옮깁니다(억·만원·㎡·평을 서로 바꾸지 않습니다). 세법·대출 규제는 자료가 기준으로 삼은 시점을 figures 의 as_of 에 적습니다.
+- 자료에 없는 칸은 빈 배열입니다. 채우려고 지어내지 않습니다.
+- client_talk 에 매수·매도·청약을 권하는 표현을 쓰지 않습니다.
+"""
+assert RE_PROMPT.count("부동산과 무관한") == 1 and RE_CATEGORIES[0] in RE_PROMPT
+
+
+def board_now() -> str:
+    """지금 정리하는 글의 게시판(스레드마다). 증시 피드는 빈 문자열."""
+    return getattr(_run_ctx, "board", "") or ""
+
+
+def sys_prompt() -> str:
+    return RE_PROMPT if board_now() == "realestate" else SYSTEM_PROMPT
+
+
+def summary_schema() -> dict:
+    return RE_SCHEMA if board_now() == "realestate" else SUMMARY_SCHEMA
+
+
+def json_instruction() -> str:
+    return "\n\n다음 JSON 스키마에 맞춘 JSON 객체 하나만 출력하십시오. 앞뒤 설명이나 코드펜스를 붙이지 마십시오.\n" + json.dumps(summary_schema(), ensure_ascii=False)
+
+
 JSON_INSTRUCTION = "\n\n다음 JSON 스키마에 맞춘 JSON 객체 하나만 출력하십시오. 앞뒤 설명이나 코드펜스를 붙이지 마십시오.\n" + json.dumps(SUMMARY_SCHEMA, ensure_ascii=False)
 
 
@@ -1236,9 +1291,9 @@ def call_claude(content: list[dict], kp_max: int = 5) -> tuple[dict, str]:
     body = {
         "model": CLAUDE_MODEL,
         "max_tokens": 16000,
-        "system": SYSTEM_PROMPT,
+        "system": sys_prompt(),
         "output_config": {"effort": CLAUDE_EFFORT,
-                          "format": {"type": "json_schema", "schema": SUMMARY_SCHEMA}},
+                          "format": {"type": "json_schema", "schema": summary_schema()}},
         "fallbacks": "default",  # 안전 분류기가 거절하면 서버가 대체 모델로 다시 돌린다
         "messages": [{"role": "user", "content": content}],
     }
@@ -1265,12 +1320,12 @@ def call_gemini(video_url: str, note: str) -> tuple[dict, str]:
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise AIError("GEMINI_API_KEY 가 설정되지 않았습니다 — 영상 정리는 Gemini 키가 있어야 합니다")
-    prompt = (SYSTEM_PROMPT + "\n\n위 영상을 정리하십시오. key_points 의 at 에는 해당 내용이 나오는 영상 시각(mm:ss)을 적습니다."
+    prompt = (sys_prompt() + "\n\n위 영상을 정리하십시오. key_points 의 at 에는 해당 내용이 나오는 영상 시각(mm:ss)을 적습니다."
               "\n- 영상을 처음부터 끝까지 다 보고 들은 뒤 정리합니다. 앞부분만 정리하고 멈추지 않습니다."
               "\n- 영상의 key_points 는 3~8개로, 도입·중간·후반·마무리 발언까지 영상 전체 구간에 고르게 나누어 시간 순서대로 적습니다."
               " 영상 뒷부분에서 다룬 주제(종목·업종·일정·결론)가 빠지지 않게 합니다."
               "\n- one_line·implications·client_talk 도 앞부분이 아니라 영상 전체 내용을 대표하게 씁니다."
-              + (f"\n올린 직원의 메모: {note}" if note else "") + JSON_INSTRUCTION)
+              + (f"\n올린 직원의 메모: {note}" if note else "") + json_instruction())
     # 긴 영상도 제한 시간(서버리스 240초) 안에 끝나게: 화면은 낮은 해상도·드문 프레임으로 보고
     # (말로 하는 영상은 소리가 핵심), 생각은 짧게. 이 설정을 모르는 모델이면 400 → 기본값으로 다시.
     fast = {"mediaResolution": "MEDIA_RESOLUTION_LOW", "thinkingConfig": {"thinkingLevel": "low"}}
@@ -1350,13 +1405,13 @@ def call_gemini_part(video_url: str, note: str, i: int):
     if not key:
         raise AIError("GEMINI_API_KEY 가 설정되지 않았습니다 — 영상 정리는 Gemini 키가 있어야 합니다")
     start, end = i * VIDEO_PART_SEC, (i + 1) * VIDEO_PART_SEC
-    prompt = (SYSTEM_PROMPT
+    prompt = (sys_prompt()
               + f"\n\n이 영상은 길어서 45분씩 나눠 정리합니다. 지금은 {i + 1}번째 구간({_hms(start)}~{_hms(end)})만 봅니다."
               "\n- 이 구간을 처음부터 끝까지 보고 들은 뒤, 구간 안의 내용을 key_points 3~6개로 시간 순서대로 고르게 정리합니다."
               f"\n- key_points 의 at 에는 영상 전체 기준 시각을 h:mm:ss 로 적습니다(이 구간은 {_hms(start)} 에서 시작합니다)."
               "\n- 방송 시작 전 대기 화면·광고·잡담만 있는 구간이면 key_points 를 비워 두고 one_line 에 그렇다고 적습니다."
               "\n- 이 구간에 영상 내용이 전혀 없으면(영상이 이미 끝남) readable 을 false 로 합니다."
-              + (f"\n올린 직원의 메모: {note}" if note else "") + JSON_INSTRUCTION
+              + (f"\n올린 직원의 메모: {note}" if note else "") + json_instruction()
               + '\n위 스키마의 필드에 더해 "video_ended"(boolean) 를 넣으십시오: 영상이 이 구간 안에서 끝나면 true, '
                 "구간 끝 너머로 이어지면 false.")
     fast = {"mediaResolution": "MEDIA_RESOLUTION_LOW", "thinkingConfig": {"thinkingLevel": "low"}}
@@ -1447,9 +1502,9 @@ def call_gemini_blocks(content: list[dict], kp_max: int = 5) -> tuple[dict, str]
                 parts.append({"inline_data": {"mime_type": src["media_type"], "data": src["data"]}})
         elif b.get("type") == "text":
             parts.append({"text": b["text"]})
-    parts.append({"text": JSON_INSTRUCTION})
+    parts.append({"text": json_instruction()})
     body = {
-        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "system_instruction": {"parts": [{"text": sys_prompt()}]},
         "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
     }
@@ -1872,7 +1927,8 @@ def normalize_summary(d: dict, kp_max: int = 5) -> dict:
                 out.append({keys[0]: str(o).strip(), **{k: "" for k in keys[1:]}})
         return out
 
-    cat = d.get("category") if d.get("category") in CATEGORIES else "기타"
+    re_ = board_now() == "realestate"
+    cat = d.get("category") if d.get("category") in (RE_CATEGORIES if re_ else CATEGORIES) else "기타"
     sen = d.get("sentiment") if d.get("sentiment") in SENTIMENTS else "중립"
     tags = [re.sub(r"^#", "", t)[:30] for t in strs(d.get("tags"), 8)]
     return {
@@ -1890,7 +1946,9 @@ def normalize_summary(d: dict, kp_max: int = 5) -> dict:
         "unverified": strs(d.get("unverified"), 3),
         "client_talk": str(d.get("client_talk") or "").strip()[:800],
         "counterpoint": strs(d.get("counterpoint"), 3),
-    }
+    } | ({"realty": {"areas": objs(rt.get("areas"), ["name", "detail"], 6), "policies": strs(rt.get("policies"), 4),
+                     "schedule": objs(rt.get("schedule"), ["what", "when"], 6), "finance": strs(rt.get("finance"), 3)}}
+         if re_ and isinstance(rt := d.get("realty") or {}, dict) else {})
 
 
 def text_block(label: str, text: str, meta: dict) -> tuple[str, list[str]]:
@@ -1998,7 +2056,8 @@ def process(pid: int) -> None:
     try:
         _process(pid)
     finally:
-        _run_ctx.deadline = None   # 같은 스레드의 다음 요청이 지난 마감을 물려받지 않게
+        _run_ctx.deadline = None
+        _run_ctx.board = ""   # 같은 스레드의 다음 요청이 지난 마감을 물려받지 않게
 
 
 def _process(pid: int) -> None:
@@ -2007,6 +2066,7 @@ def _process(pid: int) -> None:
         return
     set_status(pid, "working", "AI가 읽는 중")
     _run_ctx.deadline = time.time() + RUN_BUDGET_SEC
+    _run_ctx.board = (p["board"] or "") if features().get("realestate") else ""
     notes: list[str] = []
     note = p["note"] or ""
     user_hint = f"\n\n올린 직원의 메모(참고용, 자료 내용이 아님): {note}" if note else ""
@@ -2605,6 +2665,7 @@ def post_row(r: sqlite3.Row, me: int, full: bool = False, admin: bool = False) -
         "created_at": r["created_at"], "updated_at": r["updated_at"], "author": r["author"], "author_id": r["user_id"],
         "likes": r["likes"], "liked": bool(r["liked"]), "comments": r["ncomments"], "mine": r["user_id"] == me,
         "views": r["nviews"], "pinned": bool(r["pinned"]), "shelf": r["shelf"],
+        "board": r["board"] or "",
     }
     if r["kind"] == "notice":  # 공지는 AI 요약 없이 본문 그대로 보인다
         d["body"] = r["pasted_text"] or ""
@@ -3013,7 +3074,7 @@ class Handler(BaseHTTPRequestHandler):
         if not u:
             return self.send_json(200, {"user": None, "center": CENTER_NAME, "invite_label": invite_label()})
         self.send_json(200, {"user": {"id": u["id"], "name": u["name"], "role": u["role"]}, "center": CENTER_NAME,
-                             "categories": CATEGORIES, "session_days": SESSION_DAYS, "invite_label": invite_label(),
+                             "categories": CATEGORIES, "re_categories": RE_CATEGORIES, "session_days": SESSION_DAYS, "invite_label": invite_label(),
                              "serverless": SERVERLESS, "max_upload": MAX_UPLOAD, "upload_chunk": UPLOAD_CHUNK, "now": now(),
                              "text_engine": text_engine(), "app_name": V2_NAME, "ui": UI_DEFAULT,
                              "shelves": shelves_all(), "event_kinds": EVENT_KINDS, "features": features(),
@@ -3227,6 +3288,12 @@ class Handler(BaseHTTPRequestHandler):
             where.append("p.shelf IS NOT NULL")
         elif g("shelf"):
             where.append("p.shelf=?"); args.append(g("shelf"))
+        if not feat.get("realestate"):
+            pass   # 게시판을 꺼 두면 부동산 글도 증시 피드에 함께 보인다(지우지 않는다)
+        elif g("board") in BOARDS:
+            where.append("p.board=?"); args.append(g("board"))
+        elif not g("shelf"):   # 자료실은 게시판과 상관없이 칸에 넣은 글을 모두 보인다
+            where.append("(p.board IS NULL OR p.board='')")
         if kinds:
             where.append("p.kind IN (" + ",".join("?" * len(kinds)) + ")"); args += kinds
         if g("author").isdigit():
@@ -3365,6 +3432,8 @@ class Handler(BaseHTTPRequestHandler):
         shelf = clean_shelf(d.get("shelf")) if features()["lib"] else None
         if shelf:
             x("UPDATE posts SET shelf=? WHERE id=?", (shelf, pid))
+        if d.get("board") in BOARDS and features().get("realestate"):
+            x("UPDATE posts SET board=? WHERE id=?", (d["board"], pid))
         enqueue(pid)
         self.send_json(201, {"id": pid})
 
@@ -3391,12 +3460,18 @@ class Handler(BaseHTTPRequestHandler):
         """새 기능 켜기·끄기(관리자). 끄면 기존 화면으로 돌아가고, 써 둔 자료는 그대로 남는다."""
         u = self.need_user(admin=True)
         d = self.body_json()
-        cur = features()
+        # 바꾼 기능만 적어 둔다 — 손대지 않은 기능까지 지금 값으로 박아 두면 나중에 기본값을 바꿔도 따라가지 않는다
+        r = q("SELECT value FROM app_settings WHERE key=?", ("features",), one=True)
+        try:
+            raw = json.loads(r["value"]) if r and r["value"] else {}
+        except ValueError:
+            raw = {}
         for k in FEATURES:
             if k in d:
-                cur[k] = bool(d[k])
+                raw[k] = bool(d[k])
         x("INSERT INTO app_settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
-          ("features", json.dumps(cur)))
+          ("features", json.dumps(raw)))
+        cur = features()
         print(f"[관리] 새 기능 설정 변경: {cur} (by {u['name']})", file=sys.stderr)
         self.send_json(200, {"features": cur})
 
@@ -3541,6 +3616,8 @@ class Handler(BaseHTTPRequestHandler):
            json.dumps(sr["more"], ensure_ascii=False) if sr["more"] else None, sr["title"], sr["site"], pid))
         if features()["lib"] and "shelf" in d:
             x("UPDATE posts SET shelf=? WHERE id=?", (clean_shelf(d.get("shelf")), pid))
+        if "board" in d and features().get("realestate"):   # 게시판을 옮겨 다시 올릴 수 있다
+            x("UPDATE posts SET board=? WHERE id=?", (d["board"] if d["board"] in BOARDS else None, pid))
         if not keep:  # 새 파일로 바꿨거나 파일을 뺐으면 옛 파일은 지운다
             for path in old:
                 blob_del(path)
