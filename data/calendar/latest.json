@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-28 10:10 KST",
- "builtAtUtc": "2026-12-28T01:10:38Z",
+ "builtAt": "2026-12-31 08:04 KST",
+ "builtAtUtc": "2026-12-30T23:04:35Z",
  "window": {
-  "from": "2026-11-13",
-  "to": "2028-05-11"
+  "from": "2026-11-15",
+  "to": "2028-05-13"
  },
  "note": "증시 일정 캘린더. confirmed 는 official(공식 확인) · websearch(검색 교차 확인) · tentative(기관이 잠정으로 공표) · estimate(제공사 추정 구간) · rule(규칙으로 만든 날짜) 다. 확정이 아닌 것은 화면에서 배지로 구분한다.",
  "confirmed_legend": {
@@ -22,19 +22,19 @@
  },
  "counts": {
   "policy": 57,
-  "indicator": 163,
+  "indicator": 181,
   "earnings": 264,
-  "conference": 7,
+  "conference": 6,
   "supply": 36,
   "holiday": 87,
   "other": 1,
-  "total": 615,
+  "total": 632,
   "confirmed": {
-   "official": 395,
-   "websearch": 8,
+   "official": 430,
+   "websearch": 7,
    "tentative": 0,
    "estimate": 0,
-   "rule": 212
+   "rule": 195
   }
  },
  "sources": {
@@ -78,10 +78,10 @@
  "context": {
   "policy_rate_us": {
    "effr_pct": 4.14,
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "percentile_1": 4.11,
    "percentile_99": 4.2,
-   "volume_bn_usd": 99,
+   "volume_bn_usd": 100,
    "note": "실효 연방기금금리. 하루 지연 공표라 시세일보다 하루 이르다",
    "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr",
    "perf": {
@@ -92,32 +92,32 @@
     "y1": 50.0,
     "ytd": 50.0,
     "unit": "bp",
-    "from": "2025-05-20"
+    "from": "2025-05-23"
    },
    "series_days": 400
   },
   "fed_implied": {
-   "contract_price": 95.83,
-   "implied_rate_pct": 4.17,
-   "quote_date": "2026-12-28",
+   "contract_price": 95.645,
+   "implied_rate_pct": 4.355,
+   "quote_date": "2026-12-30",
    "note": "해당 결제월의 평균 연방기금금리 기대치. policy_rate_us.effr 와 견주십시오 — 단기 국채와 견주면 안 됩니다(국채는 정책금리 위에서 거래되는 게 보통)",
    "source": "CBOT 30일 연방기금 금리선물 (ZQ=F)",
    "effr_pct": 4.14,
-   "vs_effr_bp": 3,
+   "vs_effr_bp": 22,
    "perf": {
-    "w1": 10.6,
-    "m1": 28.8,
-    "m3": 42.4,
-    "m6": 54.0,
-    "y1": 44.3,
-    "ytd": 44.3,
+    "w1": 28.8,
+    "m1": 47.1,
+    "m3": 47.1,
+    "m6": 72.3,
+    "y1": 63.5,
+    "ytd": 63.5,
     "unit": "bp",
     "basis": "내재금리(100 − 가격) 기준. 선물 가격 등락률에서 되짚었다"
    }
   },
   "rates_kr": {
-   "call": 3.277,
-   "cd91": 3.42,
+   "call": 3.252,
+   "cd91": 3.41,
    "cofix_new": 3.74,
    "cofix_balance": 3.38,
    "cofix_new_balance": 3.02,
@@ -134,46 +134,46 @@
     "il.naver?marketindexCd=IRR_GOVT10Y -> 값 없음(100714 bytes)",
     "nds/south-korea-10-year-bond-yield -> HTTP Error 403: Forbidden"
    ],
-   "ktb1y": 3.652,
-   "ktb5y": 3.543,
-   "ktb10y": 3.642,
+   "ktb1y": 3.662,
+   "ktb5y": 3.566,
+   "ktb10y": 3.681,
    "perf": {
     "ktb1y": {
-     "w1": -1.6,
-     "m1": -2.5,
-     "m3": -7.4,
+     "w1": 1.0,
+     "m1": -2.3,
+     "m3": -7.1,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb5y": {
-     "w1": -5.7,
-     "m1": -19.1,
-     "m3": -80.2,
+     "w1": 0.9,
+     "m1": -16.0,
+     "m3": -63.7,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "ktb10y": {
-     "w1": -2.9,
-     "m1": -19.0,
-     "m3": -89.7,
+     "w1": 2.1,
+     "m1": -16.0,
+     "m3": -72.6,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "cd91": {
-     "w1": 0.0,
-     "m1": 2.0,
-     "m3": 21.0,
+     "w1": -1.0,
+     "m1": 1.0,
+     "m3": 19.0,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
     },
     "call": {
-     "w1": -1.4,
-     "m1": -4.4,
-     "m3": 22.9,
+     "w1": -1.6,
+     "m1": -5.3,
+     "m3": 18.4,
      "unit": "bp",
      "from": "2026-08-14",
      "basis": "네이버 시장지표 누적본(history.json) 대비"
@@ -196,7 +196,7 @@
     }
    }
   },
-  "asof_kst": "2026-12-28 10:07:42"
+  "asof_kst": "2026-12-31 07:33:21"
  },
  "holidays": [
   {
@@ -2707,7 +2707,7 @@
    "calendar_url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "rule_note_en": "Usually in the second week of the month, 08:30 ET",
    "why_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
-   "fetched_at": "2026-11-27"
+   "fetched_at": "2026-12-30"
   },
   {
    "id": "us-empsit",
@@ -2725,7 +2725,7 @@
    "calendar_url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "rule_note_en": "Usually the first Friday of the month, 08:30 ET",
    "why_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
-   "fetched_at": "2026-11-16"
+   "fetched_at": "2026-12-30"
   },
   {
    "id": "us-pce",
@@ -2824,7 +2824,7 @@
    "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
    "rule_note_en": "Usually in the same week as CPI, 08:30 ET",
    "why_en": "Price pressure one stage before it reaches CPI",
-   "fetched_at": "2026-11-27"
+   "fetched_at": "2026-12-30"
   },
   {
    "id": "us-claims",
@@ -3087,7 +3087,7 @@
    "source_en": "Federal Reserve — FOMC meeting calendars",
    "minutes_rule_en": "Minutes three weeks after the meeting, 14:00 local",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-28"
+   "fetched_at": "2026-12-30"
   },
   {
    "key": "bok",
@@ -3126,7 +3126,7 @@
    "source_en": "ECB — Meetings of the Governing Council and the General Council",
    "projections_note_en": "ECB staff macroeconomic projections accompany the March, June, September and December meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-28"
+   "fetched_at": "2026-12-30"
   },
   {
    "key": "boj",
@@ -3144,7 +3144,7 @@
    "source_en": "Bank of Japan — Monetary Policy Meetings",
    "projections_note_en": "The quarterly Outlook Report accompanies the January, April, July and October meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-28"
+   "fetched_at": "2026-12-30"
   },
   {
    "key": "boe",
@@ -3162,7 +3162,7 @@
    "source_en": "Bank of England — Upcoming MPC dates",
    "projections_note_en": "A Monetary Policy Report and press conference accompany the February, April (May), July (August) and November meetings",
    "meetings_per_year": 8,
-   "fetched_at": "2026-12-28"
+   "fetched_at": "2026-12-30"
   },
   {
    "key": "pboc",
@@ -3566,57 +3566,6 @@
   }
  ],
  "events": [
-  {
-   "id": "indicator-us-ppi-2026-11-13",
-   "date": "2026-11-13",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "미국 생산자물가지수 (PPI)",
-   "title_en": "US Producer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
-   "detail_en": "Price pressure one stage before it reaches CPI",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2026-11-13 22:30",
-   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "official",
-   "tags": [
-    "indicator",
-    "us-ppi"
-   ]
-  },
-  {
-   "id": "conf-obesityweek-2026",
-   "date": "2026-11-14",
-   "end_date": "2026-11-17",
-   "country": "us",
-   "category": "conference",
-   "importance": 2,
-   "title_ko": "ObesityWeek 2026 (미국비만학회)",
-   "title_en": "ObesityWeek 2026",
-   "org": "ObesityWeek",
-   "org_en": "ObesityWeek",
-   "detail_ko": "비만 · 대사 (GLP-1 계열) · 워싱턴 D.C.",
-   "detail_en": "Obesity, metabolic (GLP-1) · Washington, DC",
-   "time_local": null,
-   "tz": null,
-   "time_kst": null,
-   "url": "https://obesityweek.org/",
-   "source": "ObesityWeek 공식 사이트",
-   "source_en": "ObesityWeek — official site",
-   "confirmed": "websearch",
-   "tags": [
-    "conference",
-    "bio",
-    "obesityweek"
-   ]
-  },
   {
    "id": "indicator-cn-activity-2026-11-16",
    "date": "2026-11-16",
@@ -5566,6 +5515,31 @@
    ]
   },
   {
+   "id": "indicator-us-empsit-2027-01-08",
+   "date": "2027-01-08",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
+   "title_en": "US Employment Situation",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-01-08 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-empsit"
+   ]
+  },
+  {
    "id": "indicator-kr-bop-2027-01-08",
    "date": "2027-01-08",
    "end_date": null,
@@ -5653,15 +5627,15 @@
    "title_en": "US Consumer Price Index",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 둘째 주 (수요일 전후) 08:30 ET",
-   "detail_en": "Usually in the second week of the month, 08:30 ET",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-01-13 22:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-cpi"
@@ -5831,15 +5805,15 @@
    "title_en": "US Producer Price Index",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 CPI 앞뒤로 같은 주 08:30 ET",
-   "detail_en": "Usually in the same week as CPI, 08:30 ET",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-01-14 22:30",
    "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-ppi"
@@ -6254,6 +6228,32 @@
     "earnings",
     "us",
     "GS"
+   ]
+  },
+  {
+   "id": "earnings-IBKR-2027-01-19",
+   "date": "2027-01-19",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "인터랙티브브로커스 실적발표",
+   "title_en": "Interactive Brokers earnings",
+   "org": "IBKR",
+   "org_en": "IBKR",
+   "detail_ko": "회사 IR 공지가 원문이다",
+   "detail_en": "The company's IR notice is the record",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "https://finance.yahoo.com/quote/IBKR",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "IBKR"
    ]
   },
   {
@@ -6930,32 +6930,6 @@
    ]
   },
   {
-   "id": "earnings-SCCO-2027-01-26",
-   "date": "2027-01-26",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "서던코퍼 실적발표",
-   "title_en": "Southern Copper earnings",
-   "org": "SCCO",
-   "org_en": "SCCO",
-   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
-   "detail_en": "No conference-call time in this source — see the company's IR notice",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "http://www.southerncoppercorp.com/ENG/invrel/Pages/Home.aspx",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "SCCO"
-   ]
-  },
-  {
    "id": "earnings-SHW-2027-01-26",
    "date": "2027-01-26",
    "end_date": null,
@@ -7034,32 +7008,6 @@
    ]
   },
   {
-   "id": "earnings-IBKR-2027-01-26",
-   "date": "2027-01-26",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "인터랙티브브로커스 실적발표",
-   "title_en": "Interactive Brokers earnings",
-   "org": "IBKR",
-   "org_en": "IBKR",
-   "detail_ko": "회사 IR 공지가 원문이다",
-   "detail_en": "The company's IR notice is the record",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://finance.yahoo.com/quote/IBKR",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "IBKR"
-   ]
-  },
-  {
    "id": "indicator-jp-cpi-2027-01-26",
    "date": "2027-01-26",
    "end_date": null,
@@ -7108,6 +7056,32 @@
     "earnings",
     "us",
     "JNJ"
+   ]
+  },
+  {
+   "id": "earnings-JCI-2027-01-26",
+   "date": "2027-01-26",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "존슨콘트롤즈 실적발표",
+   "title_en": "Johnson Controls International earnings",
+   "org": "JCI",
+   "org_en": "JCI",
+   "detail_ko": "회사 IR 공지가 원문이다",
+   "detail_en": "The company's IR notice is the record",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "https://finance.yahoo.com/quote/JCI",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "JCI"
    ]
   },
   {
@@ -9312,6 +9286,32 @@
    ]
   },
   {
+   "id": "earnings-SCCO-2027-02-02",
+   "date": "2027-02-02",
+   "end_date": null,
+   "country": "us",
+   "category": "earnings",
+   "importance": 1,
+   "title_ko": "서던코퍼 실적발표",
+   "title_en": "Southern Copper earnings",
+   "org": "SCCO",
+   "org_en": "SCCO",
+   "detail_ko": "컨퍼런스콜 시각은 이 화면이 쓰는 소스에 없다 — 회사 IR 공지를 보십시오",
+   "detail_en": "No conference-call time in this source — see the company's IR notice",
+   "time_local": null,
+   "tz": "America/New_York",
+   "time_kst": null,
+   "url": "http://www.southerncoppercorp.com/ENG/invrel/Pages/Home.aspx",
+   "source": "US 스냅샷 (data/us100/latest.json)",
+   "source_en": "US100 snapshot (data/us100/latest.json)",
+   "confirmed": "official",
+   "tags": [
+    "earnings",
+    "us",
+    "SCCO"
+   ]
+  },
+  {
    "id": "earnings-AMGN-2027-02-02",
    "date": "2027-02-02",
    "end_date": null,
@@ -9828,32 +9828,6 @@
     "earnings",
     "us",
     "LLY"
-   ]
-  },
-  {
-   "id": "earnings-JCI-2027-02-03",
-   "date": "2027-02-03",
-   "end_date": null,
-   "country": "us",
-   "category": "earnings",
-   "importance": 1,
-   "title_ko": "존슨콘트롤즈 실적발표",
-   "title_en": "Johnson Controls International earnings",
-   "org": "JCI",
-   "org_en": "JCI",
-   "detail_ko": "회사 IR 공지가 원문이다",
-   "detail_en": "The company's IR notice is the record",
-   "time_local": null,
-   "tz": "America/New_York",
-   "time_kst": null,
-   "url": "https://finance.yahoo.com/quote/JCI",
-   "source": "US 스냅샷 (data/us100/latest.json)",
-   "source_en": "US100 snapshot (data/us100/latest.json)",
-   "confirmed": "official",
-   "tags": [
-    "earnings",
-    "us",
-    "JCI"
    ]
   },
   {
@@ -10723,15 +10697,15 @@
    "title_en": "US Employment Situation",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 첫 금요일 08:30 ET",
-   "detail_en": "Usually the first Friday of the month, 08:30 ET",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-02-05 22:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-empsit"
@@ -11516,31 +11490,6 @@
    ]
   },
   {
-   "id": "indicator-us-cpi-2027-02-10",
-   "date": "2027-02-10",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "미국 소비자물가지수 (CPI)",
-   "title_en": "US Consumer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 둘째 주 (수요일 전후) 08:30 ET",
-   "detail_en": "Usually in the second week of the month, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2027-02-10 22:30",
-   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-cpi"
-   ]
-  },
-  {
    "id": "earnings-078930.KS-2027-02-10",
    "date": "2027-02-10",
    "end_date": null,
@@ -11930,6 +11879,31 @@
    ]
   },
   {
+   "id": "indicator-us-cpi-2027-02-11",
+   "date": "2027-02-11",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 소비자물가지수 (CPI)",
+   "title_en": "US Consumer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-02-11 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-cpi"
+   ]
+  },
+  {
    "id": "earnings-009540.KS-2027-02-11",
    "date": "2027-02-11",
    "end_date": null,
@@ -12189,31 +12163,6 @@
    ]
   },
   {
-   "id": "indicator-us-ppi-2027-02-11",
-   "date": "2027-02-11",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "미국 생산자물가지수 (PPI)",
-   "title_en": "US Producer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 CPI 앞뒤로 같은 주 08:30 ET",
-   "detail_en": "Usually in the same week as CPI, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2027-02-11 22:30",
-   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-ppi"
-   ]
-  },
-  {
    "id": "indicator-us-claims-2027-02-11",
    "date": "2027-02-11",
    "end_date": null,
@@ -12418,6 +12367,31 @@
     "earnings",
     "us",
     "MRNA"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-02-12",
+   "date": "2027-02-12",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-02-12 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
    ]
   },
   {
@@ -14025,15 +13999,15 @@
    "title_en": "US Employment Situation",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 첫 금요일 08:30 ET",
-   "detail_en": "Usually the first Friday of the month, 08:30 ET",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-03-05 22:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-empsit"
@@ -14125,15 +14099,15 @@
    "title_en": "US Consumer Price Index",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 둘째 주 (수요일 전후) 08:30 ET",
-   "detail_en": "Usually in the second week of the month, 08:30 ET",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-03-10 22:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-cpi"
@@ -14215,31 +14189,6 @@
    ]
   },
   {
-   "id": "indicator-us-ppi-2027-03-11",
-   "date": "2027-03-11",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "미국 생산자물가지수 (PPI)",
-   "title_en": "US Producer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 CPI 앞뒤로 같은 주 08:30 ET",
-   "detail_en": "Usually in the same week as CPI, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2027-03-11 22:30",
-   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-ppi"
-   ]
-  },
-  {
    "id": "earnings-ADBE-2027-03-11",
    "date": "2027-03-11",
    "end_date": null,
@@ -14289,6 +14238,31 @@
     "earnings",
     "us",
     "ORCL"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-03-12",
+   "date": "2027-03-12",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-03-12 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
    ]
   },
   {
@@ -15142,15 +15116,15 @@
    "title_en": "US Employment Situation",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 첫 금요일 08:30 ET",
-   "detail_en": "Usually the first Friday of the month, 08:30 ET",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-04-02 21:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-empsit"
@@ -15359,33 +15333,8 @@
    ]
   },
   {
-   "id": "indicator-us-ppi-2027-04-08",
-   "date": "2027-04-08",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "미국 생산자물가지수 (PPI)",
-   "title_en": "US Producer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 CPI 앞뒤로 같은 주 08:30 ET",
-   "detail_en": "Usually in the same week as CPI, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2027-04-08 21:30",
-   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-ppi"
-   ]
-  },
-  {
-   "id": "indicator-us-cpi-2027-04-14",
-   "date": "2027-04-14",
+   "id": "indicator-us-cpi-2027-04-13",
+   "date": "2027-04-13",
    "end_date": null,
    "country": "us",
    "category": "indicator",
@@ -15394,18 +15343,43 @@
    "title_en": "US Consumer Price Index",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 둘째 주 (수요일 전후) 08:30 ET",
-   "detail_en": "Usually in the second week of the month, 08:30 ET",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
    "time_local": "08:30",
    "tz": "America/New_York",
-   "time_kst": "2027-04-14 21:30",
+   "time_kst": "2027-04-13 21:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-cpi"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-04-14",
+   "date": "2027-04-14",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-04-14 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
    ]
   },
   {
@@ -16154,15 +16128,15 @@
    "title_en": "US Employment Situation",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 첫 금요일 08:30 ET",
-   "detail_en": "Usually the first Friday of the month, 08:30 ET",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-05-07 21:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-empsit"
@@ -16229,15 +16203,15 @@
    "title_en": "US Consumer Price Index",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 둘째 주 (수요일 전후) 08:30 ET",
-   "detail_en": "Usually in the second week of the month, 08:30 ET",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-05-12 21:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-cpi"
@@ -16330,15 +16304,15 @@
    "title_en": "US Producer Price Index",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 CPI 앞뒤로 같은 주 08:30 ET",
-   "detail_en": "Usually in the same week as CPI, 08:30 ET",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-05-13 21:30",
    "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-ppi"
@@ -16832,15 +16806,15 @@
    "title_en": "US Employment Situation",
    "org": "美 노동통계국 (BLS)",
    "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 첫 금요일 08:30 ET",
-   "detail_en": "Usually the first Friday of the month, 08:30 ET",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
    "time_local": "08:30",
    "tz": "America/New_York",
    "time_kst": "2027-06-04 21:30",
    "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
    "source": "美 노동통계국 (BLS)",
    "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
+   "confirmed": "official",
    "tags": [
     "indicator",
     "us-empsit"
@@ -16949,31 +16923,6 @@
    ]
   },
   {
-   "id": "indicator-us-cpi-2027-06-09",
-   "date": "2027-06-09",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 3,
-   "title_ko": "미국 소비자물가지수 (CPI)",
-   "title_en": "US Consumer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 매월 둘째 주 (수요일 전후) 08:30 ET",
-   "detail_en": "Usually in the second week of the month, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2027-06-09 21:30",
-   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-cpi"
-   ]
-  },
-  {
    "id": "policy-fed-2027-06-09",
    "date": "2027-06-09",
    "end_date": null,
@@ -17022,6 +16971,31 @@
    "tags": [
     "indicator",
     "kr-employment"
+   ]
+  },
+  {
+   "id": "indicator-us-cpi-2027-06-10",
+   "date": "2027-06-10",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 소비자물가지수 (CPI)",
+   "title_en": "US Consumer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-06-10 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-cpi"
    ]
   },
   {
@@ -17101,31 +17075,6 @@
    ]
   },
   {
-   "id": "indicator-us-ppi-2027-06-10",
-   "date": "2027-06-10",
-   "end_date": null,
-   "country": "us",
-   "category": "indicator",
-   "importance": 1,
-   "title_ko": "미국 생산자물가지수 (PPI)",
-   "title_en": "US Producer Price Index",
-   "org": "美 노동통계국 (BLS)",
-   "org_en": "Bureau of Labor Statistics",
-   "detail_ko": "통상 CPI 앞뒤로 같은 주 08:30 ET",
-   "detail_en": "Usually in the same week as CPI, 08:30 ET",
-   "time_local": "08:30",
-   "tz": "America/New_York",
-   "time_kst": "2027-06-10 21:30",
-   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source": "美 노동통계국 (BLS)",
-   "source_en": "Bureau of Labor Statistics",
-   "confirmed": "rule",
-   "tags": [
-    "indicator",
-    "us-ppi"
-   ]
-  },
-  {
    "id": "policy-boj-2027-06-11",
    "date": "2027-06-11",
    "end_date": null,
@@ -17148,6 +17097,31 @@
    "tags": [
     "central-bank",
     "boj"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-06-11",
+   "date": "2027-06-11",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-06-11 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
    ]
   },
   {
@@ -17504,6 +17478,31 @@
    ]
   },
   {
+   "id": "indicator-us-empsit-2027-07-02",
+   "date": "2027-07-02",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
+   "title_en": "US Employment Situation",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-07-02 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-empsit"
+   ]
+  },
+  {
    "id": "holiday-us-2027-07-05",
    "date": "2027-07-05",
    "end_date": null,
@@ -17530,6 +17529,31 @@
    ]
   },
   {
+   "id": "indicator-us-cpi-2027-07-14",
+   "date": "2027-07-14",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 소비자물가지수 (CPI)",
+   "title_en": "US Consumer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-07-14 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-cpi"
+   ]
+  },
+  {
    "id": "indicator-beige-book-2027-07-14",
    "date": "2027-07-14",
    "end_date": null,
@@ -17552,6 +17576,31 @@
    "tags": [
     "fed",
     "beige-book"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-07-15",
+   "date": "2027-07-15",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-07-15 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
    ]
   },
   {
@@ -17705,6 +17754,81 @@
     "central-bank",
     "boe",
     "sep"
+   ]
+  },
+  {
+   "id": "indicator-us-empsit-2027-08-06",
+   "date": "2027-08-06",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
+   "title_en": "US Employment Situation",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-08-06 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-empsit"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-08-10",
+   "date": "2027-08-10",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-08-10 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
+   ]
+  },
+  {
+   "id": "indicator-us-cpi-2027-08-11",
+   "date": "2027-08-11",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 소비자물가지수 (CPI)",
+   "title_en": "US Consumer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-08-11 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-cpi"
    ]
   },
   {
@@ -17862,6 +17986,31 @@
    ]
   },
   {
+   "id": "indicator-us-empsit-2027-09-03",
+   "date": "2027-09-03",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
+   "title_en": "US Employment Situation",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-09-03 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-empsit"
+   ]
+  },
+  {
    "id": "policy-fed-blackout-2027-09-15",
    "date": "2027-09-04",
    "end_date": "2027-09-16",
@@ -17961,6 +18110,56 @@
    "tags": [
     "supply",
     "kr-quadruple-expiry"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-09-10",
+   "date": "2027-09-10",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-09-10 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
+   ]
+  },
+  {
+   "id": "indicator-us-cpi-2027-09-14",
+   "date": "2027-09-14",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 소비자물가지수 (CPI)",
+   "title_en": "US Consumer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-09-14 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-cpi"
    ]
   },
   {
@@ -18373,6 +18572,31 @@
    ]
   },
   {
+   "id": "indicator-us-empsit-2027-10-08",
+   "date": "2027-10-08",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
+   "title_en": "US Employment Situation",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-10-08 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-empsit"
+   ]
+  },
+  {
    "id": "holiday-kr-2027-10-09",
    "date": "2027-10-09",
    "end_date": null,
@@ -18473,6 +18697,56 @@
    "tags": [
     "fed",
     "beige-book"
+   ]
+  },
+  {
+   "id": "indicator-us-cpi-2027-10-14",
+   "date": "2027-10-14",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 소비자물가지수 (CPI)",
+   "title_en": "US Consumer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-10-14 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-cpi"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-10-15",
+   "date": "2027-10-15",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-10-15 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
    ]
   },
   {
@@ -18654,6 +18928,31 @@
    ]
   },
   {
+   "id": "indicator-us-empsit-2027-11-05",
+   "date": "2027-11-05",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
+   "title_en": "US Employment Situation",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-11-05 21:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-empsit"
+   ]
+  },
+  {
    "id": "policy-fed-blackout-2027-11-17",
    "date": "2027-11-06",
    "end_date": "2027-11-18",
@@ -18676,6 +18975,56 @@
    "tags": [
     "fed",
     "blackout"
+   ]
+  },
+  {
+   "id": "indicator-us-cpi-2027-11-10",
+   "date": "2027-11-10",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 소비자물가지수 (CPI)",
+   "title_en": "US Consumer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-11-10 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-cpi"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-11-12",
+   "date": "2027-11-12",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-11-12 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
    ]
   },
   {
@@ -18808,6 +19157,31 @@
    ]
   },
   {
+   "id": "indicator-us-empsit-2027-12-03",
+   "date": "2027-12-03",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 고용상황 (비농업 취업자수·실업률)",
+   "title_en": "US Employment Situation",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "고용이 꺾이는지로 금리 인하 기대가 갈린다. 시간당임금 상승률도 함께 본다",
+   "detail_en": "Whether hiring is cracking decides rate-cut expectations; average hourly earnings matter too",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-12-03 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-empsit"
+   ]
+  },
+  {
    "id": "indicator-fomc-minutes-2027-12-08",
    "date": "2027-12-08",
    "end_date": null,
@@ -18855,6 +19229,56 @@
    "tags": [
     "supply",
     "kr-quadruple-expiry"
+   ]
+  },
+  {
+   "id": "indicator-us-cpi-2027-12-10",
+   "date": "2027-12-10",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 3,
+   "title_ko": "미국 소비자물가지수 (CPI)",
+   "title_en": "US Consumer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "정책금리 경로를 가장 크게 흔드는 지표. 근원(core) 전월비가 핵심",
+   "detail_en": "The single biggest mover of the expected policy path; core month-on-month is what matters",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-12-10 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/2026_sched.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-cpi"
+   ]
+  },
+  {
+   "id": "indicator-us-ppi-2027-12-15",
+   "date": "2027-12-15",
+   "end_date": null,
+   "country": "us",
+   "category": "indicator",
+   "importance": 1,
+   "title_ko": "미국 생산자물가지수 (PPI)",
+   "title_en": "US Producer Price Index",
+   "org": "美 노동통계국 (BLS)",
+   "org_en": "Bureau of Labor Statistics",
+   "detail_ko": "CPI 로 넘어가기 전 단계의 물가 압력",
+   "detail_en": "Price pressure one stage before it reaches CPI",
+   "time_local": "08:30",
+   "tz": "America/New_York",
+   "time_kst": "2027-12-15 22:30",
+   "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "source": "美 노동통계국 (BLS)",
+   "source_en": "Bureau of Labor Statistics",
+   "confirmed": "official",
+   "tags": [
+    "indicator",
+    "us-ppi"
    ]
   },
   {
