@@ -191,6 +191,9 @@ function topAnswer() {
 
 const rateVs = (alt, base) => {
   const d = alt.annualRate - base.annualRate;
+  // 권하는 쪽이 조금이라도 더 주면 "사실상 같다" 로 뭉개지 않는다 — 2026-12-30 24.5% 대 23.5% 를
+  // "받는 돈은 사실상 같은데" 로 적어, 더 받고 덜 위험하다는 요점이 가려졌다.
+  if (d >= 0.1) return `오히려 연 ${f1(d, 1)}%p 더 받으시는데`;
   if (Math.abs(d) < 1.5) return '받는 돈은 사실상 같은데';
   return d > 0 ? `오히려 연 ${f1(d, 1)}%p 더 받으시는데` : `연 ${f1(-d, 1)}%p 덜 받으시지만`;
 };
