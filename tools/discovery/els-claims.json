@@ -10099,24 +10099,6 @@
       ]
     },
     {
-      "id": "OFFER_NOW_COUNT",
-      "kind": "data_quality",
-      "metric": "청약 진행 건수",
-      "text": "미래에셋증권 ELS/DLS 캘린더에서 청약 진행중인 상품 수(ELB 포함)",
-      "value": 0,
-      "unit": "건",
-      "series": "미래에셋증권 ELS/DLS 캘린더 목록 API (자체 수집)",
-      "as_of": "2026-12-30",
-      "tier": 1,
-      "source_url": "https://securities.miraeasset.com/hks/hks4022/n01.do",
-      "verdict": "confirmed",
-      "render": "assert",
-      "note": "tools/discovery/offer_states.json 의 진행상태 01 건수",
-      "printed_on": [
-        "p1-asof"
-      ]
-    },
-    {
       "id": "HIST_STALE",
       "kind": "data_quality",
       "metric": "기초자산 시세",
