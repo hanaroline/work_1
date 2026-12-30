@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-22T05:34:08Z",
+  "ranAt": "2026-12-28T01:10:34Z",
   "note": "발표기관 원문에서 확정 날짜를 받아 seed 를 갱신한 결과. ok=false 인 경로는 seed 를 손대지 않았다 — 검색으로 확인해 둔 날짜가 그대로 남아 있다.",
   "dryRun": false,
   "sources": {
@@ -30,7 +30,7 @@
       ],
       "ok": true,
       "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
-      "bytes": 83303,
+      "bytes": 83306,
       "count": 16,
       "changes": []
     },
@@ -41,7 +41,7 @@
       ],
       "ok": true,
       "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-      "bytes": 41926,
+      "bytes": 42071,
       "count": 11,
       "changes": []
     },
@@ -65,7 +65,7 @@
       "tried": [
         {
           "url": "https://www.bls.gov/schedule/news_release/bls.ics",
-          "why": "믿을 수 없어 반영하지 않았다 — 구간 안의 발표일이 2개뿐이다",
+          "why": "믿을 수 없어 반영하지 않았다 — 구간 안의 발표일이 1개뿐이다",
           "probe": {
             "title": null,
             "bytes": 80672,
