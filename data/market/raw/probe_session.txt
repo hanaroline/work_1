@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2026-12-30 11:18:11 KST
+세션을 지닌 채 API 부르기 2026-12-30 11:37:25 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102772 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89492 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8931 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"138","officeHname":"디지털데일리","articleId":"0002253743","title":"“중국발 메모리 수요 둔화”…신한證, 삼성전자·하이닉스 목표가 29%·37% 하향","datetime":"2026-12-30 11:04:10","type":"1","subcontent":"신한투자증권이
+        HTTP 200 · 8907 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002743318","title":"코스닥 15곳 ‘결산 비상’…분기마다 상폐 고비","datetime":"2026-12-30 11:20:07","type":"1","subcontent":"새해부터 시가총액이 200억원에 못 미치는 코스닥
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8931 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"138","officeHname":"디지털데일리","articleId":"0002253743","title":"“중국발 메모리 수요 둔화”…신한證, 삼성전자·하이닉스 목표가 29%·37% 하향","datetime":"2026-12-30 11:04:10","type":"1","subcontent":"신한투자증권이
+        HTTP 200 · 8907 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"016","officeHname":"헤럴드경제","articleId":"0002743318","title":"코스닥 15곳 ‘결산 비상’…분기마다 상폐 고비","datetime":"2026-12-30 11:20:07","type":"1","subcontent":"새해부터 시가총액이 200억원에 못 미치는 코스닥
         남김: data/market/raw/session_list.json
 
 ### 시장지표
@@ -40,7 +40,7 @@
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
-        HTTP 200 · 7382 bytes · JSON!
+        HTTP 200 · 7379 bytes · JSON!
         앞머리: [{"categoryType":"bond","stockExchangeType":null,"reutersCode":"US10YT=RR","symbolCode":null,"name":"미국 국채 10년","fullName":null,"nameEng":null,"itemLogoUrl":null,"itemLogoPngUrl":null,"delayTime":0,"d
         남김: data/market/raw/session_bond.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dminte
