@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2027-01-01 11:39:05 KST
+세션을 지닌 채 API 부르기 2027-01-02 00:21:58 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102772 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89492 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8784 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"015","officeHname":"한국경제","articleId":"0005372159","title":"'-30%' 엔비디아 곡소리 나는데…\"그래도 사라\"는 까닭","datetime":"2027-01-01 11:11:11","type":"1","subcontent":"엔비디아 주가가 지난해 30% 가까이
+        HTTP 200 · 8870 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"629","officeHname":"더팩트","articleId":"0000567297","title":"MBK의 엇갈린 연말…김병주 불기소·고려아연 인수전 제동[주간사모펀드]","datetime":"2027-01-02 00:01:44","type":"1","subcontent":"이사 직무정지 가처분 기각에 
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8784 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"015","officeHname":"한국경제","articleId":"0005372159","title":"'-30%' 엔비디아 곡소리 나는데…\"그래도 사라\"는 까닭","datetime":"2027-01-01 11:11:11","type":"1","subcontent":"엔비디아 주가가 지난해 30% 가까이
+        HTTP 200 · 8870 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"629","officeHname":"더팩트","articleId":"0000567297","title":"MBK의 엇갈린 연말…김병주 불기소·고려아연 인수전 제동[주간사모펀드]","datetime":"2027-01-02 00:01:44","type":"1","subcontent":"이사 직무정지 가처분 기각에 
         남김: data/market/raw/session_list.json
 
 ### 시장지표
@@ -40,7 +40,7 @@
         앞머리: [{"categoryType":"exchange","stockExchangeType":{"code":"IUS","zoneId":"EST5EDT","nationType":"USA","delayTime":10,"startTime":"","endTime":"","closePriceSendTime":"","nameKor":"미국 ICE선물거래소","nameEng"
         남김: data/market/raw/session_exchange.json
     API https://stock.naver.com/api/securityService/marketindex/majors/bond
-        HTTP 200 · 7374 bytes · JSON!
+        HTTP 200 · 7375 bytes · JSON!
         앞머리: [{"categoryType":"bond","stockExchangeType":null,"reutersCode":"US10YT=RR","symbolCode":null,"name":"미국 국채 10년","fullName":null,"nameEng":null,"itemLogoUrl":null,"itemLogoPngUrl":null,"delayTime":0,"d
         남김: data/market/raw/session_bond.json
     API https://stock.naver.com/api/securityService/marketindex/majors/dminte
