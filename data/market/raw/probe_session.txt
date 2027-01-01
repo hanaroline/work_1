@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2027-01-01 10:56:41 KST
+세션을 지닌 채 API 부르기 2027-01-01 11:11:17 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102772 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89492 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8784 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"215","officeHname":"한국경제TV","articleId":"0001278166","title":"[속보] 30년 만에 가장 씁쓸한 폐장일…뉴욕, 끝내 못 웃었다","datetime":"2027-01-01 10:38:04","type":"1","subcontent":"미국 뉴욕증시가 2026년 마지
+        HTTP 200 · 8800 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005627523","title":"PRS로 산 주식, 언제 채권으로 잡히나…회계기준원, 만기 정산 사례 공개 [fn마켓워치]","datetime":"2027-01-01 10:40:14","type":"1","subcontent":"한국
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8784 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"215","officeHname":"한국경제TV","articleId":"0001278166","title":"[속보] 30년 만에 가장 씁쓸한 폐장일…뉴욕, 끝내 못 웃었다","datetime":"2027-01-01 10:38:04","type":"1","subcontent":"미국 뉴욕증시가 2026년 마지
+        HTTP 200 · 8800 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"014","officeHname":"파이낸셜뉴스","articleId":"0005627523","title":"PRS로 산 주식, 언제 채권으로 잡히나…회계기준원, 만기 정산 사례 공개 [fn마켓워치]","datetime":"2027-01-01 10:40:14","type":"1","subcontent":"한국
         남김: data/market/raw/session_list.json
 
 ### 시장지표
