@@ -1,4 +1,4 @@
-세션을 지닌 채 API 부르기 2027-01-02 11:01:01 KST
+세션을 지닌 채 API 부르기 2027-01-02 11:14:51 KST
 
 ### 증시자금동향
     페이지 https://stock.naver.com/market/stock/kr/deposit → HTTP 200 · 최종주소 https://stock.naver.com/market/stock/kr/deposit · 102772 bytes
@@ -16,12 +16,12 @@
     페이지 https://stock.naver.com/news/mainnews → HTTP 200 · 최종주소 https://stock.naver.com/news/mainnews · 89492 bytes
     받은 쿠키: 없음
     API https://stock.naver.com/api/domestic/news/list?startIdx=0&pageSize=20
-        HTTP 200 · 8847 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"009","officeHname":"매일경제","articleId":"0005785906","title":"[단독] “나도 모르게 빚투”…현금보다 많이 사지는 주식앱, 3년간 제재 0건","datetime":"2027-01-02 10:23:13","type":"1","subcontent":"미수거래 선택 안 해
+        HTTP 200 · 8850 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"243","officeHname":"이코노미스트","articleId":"0000107835","title":"카드·밴·PG 건너뛰는 디지털화폐…결제 지형 바뀌나[여의도 실험실]","datetime":"2027-01-02 11:01:06","type":"1","subcontent":"‘여의도 실험실’은 급변하는
         남김: data/market/raw/session_list.json
     API https://stock.naver.com/api/domestic/news/list?category=mainnews&startIdx=0&pageSize=20
-        HTTP 200 · 8847 bytes · JSON!
-        앞머리: {"articles":[{"officeId":"009","officeHname":"매일경제","articleId":"0005785906","title":"[단독] “나도 모르게 빚투”…현금보다 많이 사지는 주식앱, 3년간 제재 0건","datetime":"2027-01-02 10:23:13","type":"1","subcontent":"미수거래 선택 안 해
+        HTTP 200 · 8850 bytes · JSON!
+        앞머리: {"articles":[{"officeId":"243","officeHname":"이코노미스트","articleId":"0000107835","title":"카드·밴·PG 건너뛰는 디지털화폐…결제 지형 바뀌나[여의도 실험실]","datetime":"2027-01-02 11:01:06","type":"1","subcontent":"‘여의도 실험실’은 급변하는
         남김: data/market/raw/session_list.json
 
 ### 시장지표
